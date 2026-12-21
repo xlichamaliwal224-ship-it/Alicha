@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ประวัติผู้จัดทำ (Profile) — English Hub ม.ต้น–ม.ปลาย</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7ff;
+      --surface: #ffffff;
+      --ink: #1b1834;
+      --muted: #5c577a;
+      --primary: #5b46f6;
+      --primary-2: #ff5d8f;
+      --teal: #00a896;
+      --amber: #ff9f1c;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow: 0 12px 30px rgba(27, 24, 52, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fredoka', 'Sarabun', sans-serif;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(27, 24, 52, 0.07);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: #efeaff;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: #e1d7ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      background: #f0edff;
+      color: var(--primary);
+    }
+
+    /* Hero / Banner */
+    .hero {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .banner {
+      background: linear-gradient(125deg, #4f3df5 0%, #7b4dff 52%, #ff5d8f 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 18px 40px rgba(91, 70, 246, 0.22);
+    }
+
+    .avatar {
+      width: 116px;
+      height: 116px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 3px solid rgba(255, 255, 255, 0.65);
+      display: grid;
+      place-items: center;
+      font-family: 'Fredoka', 'Sarabun', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .banner-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .banner p {
+      opacity: 0.96;
+      font-size: 1.05rem;
+    }
+
+    /* Main */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(27, 24, 52, 0.05);
+    }
+
+    .card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .info-list li {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #e6e3f7;
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .label {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 120px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      background: #f4f2ff;
+      color: #3628b5;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .page-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
+      background: #faf9ff;
+      border: 1.5px solid #e4e0fa;
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--ink);
+      transition: all 0.2s ease;
+    }
+
+    .page-link:hover {
+      border-color: var(--primary);
+      background: #efeaff;
+      transform: translateY(-2px);
+    }
+
+    .page-link strong {
+      font-size: 0.98rem;
+    }
+
+    .page-link span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    footer {
+      background: #1b1834;
+      color: #dcd8f5;
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 720px) {
+      .banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
+      <nav class="nav-links">
+        <a href="#about">ข้อมูลการศึกษา</a>
+        <a href="#role">บทบาทผู้จัดทำ</a>
+        <a href="#modules">สื่อในระบบ</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="banner">
+      <div class="avatar" aria-hidden="true">อล</div>
+      <div>
+        <span class="banner-badge">🎓 ผู้จัดทำสื่อการเรียนรู้ • English Hub</span>
+        <h1>นางสาว อลิชา มะลิวัล</h1>
+        <p>สาขาภาษาอังกฤษ คณะศึกษาศาสตร์• มหาวิทยาลัยฟาฏอนี</p>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="grid-2">
+      <section id="about" class="card">
+        <h2>📌 ข้อมูลส่วนตัวและการศึกษา</h2>
+        <ul class="info-list">
+          <li><span class="label">ชื่อ–นามสกุล</span><span>นางสาว อลิชา มะลิวัล</span></li>
+          <li><span class="label">คณะ</span><span>คณะศึกษาศาสตร์</span></li>
+          <li><span class="label">สาขาวิชา</span><span>ภาษาอังกฤษ</span></li>
+          <li><span class="label">สถาบัน</span><span>มหาวิทยาลัยฟาฏอนี</span></li>
+        </ul>
+      </section>
+
+      <section id="role" class="card">
+        <h2>💡 แนวคิดในการพัฒนาสื่อ</h2>
+        <p style="color: var(--muted);">
+          ออกแบบคลังสื่อการสอนภาษาอังกฤษระดับมัธยมศึกษา (ม.ต้น–ม.ปลาย) ให้เน้นความเข้าใจง่าย เห็นภาพชัดเจน
+          ผสมผสานการเรียนรู้ไวยากรณ์ คำศัพท์ สำนวน การอ่านจับใจความ บทสนทนา และเกมทบทวนแบบโต้ตอบได้
+        </p>
+        <div class="chips">
+          <span class="chip">Grammar Visuals</span>
+          <span class="chip">Vocabulary &amp; Idioms</span>
+          <span class="chip">Reading Comprehension</span>
+          <span class="chip">Interactive Quiz &amp; Game</span>
+        </div>
+      </section>
+    </div>
+
+    <section id="modules" class="card">
+      <h2>🗂️ หน้าบทเรียนและกิจกรรมใน English Hub</h2>
+      <div class="pages-grid">
+        <a href="tenses.html" class="page-link">
+          <strong>12 Tenses แบบเห็นภาพ</strong>
+          <span>tenses.html • ไวยากรณ์</span>
+        </a>
+        <a href="if-clause.html" class="page-link">
+          <strong>If-Clauses</strong>
+          <span>if-clause.html • ไวยากรณ์</span>
+        </a>
+        <a href="passive-voice.html" class="page-link">
+          <strong>Active &amp; Passive Voice</strong>
+          <span>passive-voice.html • ไวยากรณ์</span>
+        </a>
+        <a href="idioms.html" class="page-link">
+          <strong>สำนวนภาษาอังกฤษ (Idioms)</strong>
+          <span>idioms.html • คำศัพท์ &amp; สำนวน</span>
+        </a>
+        <a href="phrasal-verbs.html" class="page-link">
+          <strong>Phrasal Verbs ยอดฮิต</strong>
+          <span>phrasal-verbs.html • คำศัพท์ &amp; สำนวน</span>
+        </a>
+        <a href="word-roots.html" class="page-link">
+          <strong>Word Roots &amp; Affixes</strong>
+          <span>word-roots.html • คำศัพท์ &amp; สำนวน</span>
+        </a>
+        <a href="short-stories.html" class="page-link">
+          <strong>Short Stories</strong>
+          <span>short-stories.html • การอ่าน</span>
+        </a>
+        <a href="science-articles.html" class="page-link">
+          <strong>Science Articles</strong>
+          <span>science-articles.html • การอ่าน</span>
+        </a>
+        <a href="youth-news.html" class="page-link">
+          <strong>Youth News</strong>
+          <span>youth-news.html • การอ่าน</span>
+        </a>
+        <a href="daily-conversation.html" class="page-link">
+          <strong>Daily Conversation</strong>
+          <span>daily-conversation.html • การฟัง &amp; พูด</span>
+        </a>
+        <a href="list-game.html" class="page-link">
+          <strong>List Game</strong>
+          <span>list-game.html • เกมทบทวน</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    English Hub ม.ต้น–ม.ปลาย • จัดทำโดย นางสาว อลิชา มะลิวัล คณะศึกษาศาสตร์ สาขาภาษาอังกฤษ มหาวิทยาลัยฟาฏอนี | บันทึกไว้ที่ <code>pages/profile.html</code>
+  </footer>
+
+</body>
+</html>
