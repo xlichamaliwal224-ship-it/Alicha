@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Continuous Tense - บทเรียนและแบบทดสอบ</title>
+    <style>
+        /* ตั้งค่าฟอนต์และพื้นฐาน */
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            color: #2c3e50;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; }
+
+        /* ส่วนหัว */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(118, 75, 162, 0.4);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .header::before, .header::after {
+            content: '⏳';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.1;
+        }
+        .header::before { top: -30px; left: -30px; transform: rotate(-20deg); }
+        .header::after { bottom: -40px; right: -30px; transform: rotate(20deg); }
+        .header h1 { margin: 0; font-size: 2.5em; font-weight: 600; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .header p { margin-top: 10px; font-size: 1.2em; opacity: 0.9; }
+
+        /* กล่องเนื้อหาบทเรียน */
+        .lesson-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-left: 8px solid #764ba2;
+        }
+        .lesson-box h2 {
+            color: #764ba2;
+            border-bottom: 3px dashed #e0e0e0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .lesson-box h3 { color: #4a5568; margin: 20px 0 10px; }
+        .lesson-box p, .lesson-box li { line-height: 1.7; font-size: 1.05em; }
+        .lesson-box ul { padding-left: 20px; margin-bottom: 15px; }
+        .lesson-box strong { color: #e74c3c; }
+
+        /* ตารางสรุปกฎ */
+        .rule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .rule-table th, .rule-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .rule-table th {
+            background-color: #764ba2;
+            color: white;
+            font-weight: 600;
+        }
+        .rule-table tr:nth-child(even) { background-color: #f8f9fa; }
+        .rule-table tr:hover { background-color: #f1f0f5; }
+
+        /* การ์ดตัวอย่างประโยค */
+        .example-box {
+            background: #e8f4f8;
+            border-left: 5px solid #48dbfb;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        .example-box .highlight { color: #e74c3c; font-weight: 600; font-style: normal; }
+
+        /* สีประจำข้อ */
+        .question-card:nth-child(1) { border-left: 8px solid #ff6b6b; }
+        .question-card:nth-child(2) { border-left: 8px solid #feca57; }
+        .question-card:nth-child(3) { border-left: 8px solid #48dbfb; }
+        .question-card:nth-child(4) { border-left: 8px solid #1dd1a1; }
+        .question-card:nth-child(5) { border-left: 8px solid #f368e0; }
+        .question-card:nth-child(6) { border-left: 8px solid #ff9f43; }
+        .question-card:nth-child(7) { border-left: 8px solid #0abde3; }
+        .question-card:nth-child(8) { border-left: 8px solid #10ac84; }
+        .question-card:nth-child(9) { border-left: 8px solid #ee5253; }
+        .question-card:nth-child(10){ border-left: 8px solid #5f27cd; }
+        .question-card:nth-child(11){ border-left: 8px solid #ff6b6b; }
+        .question-card:nth-child(12){ border-left: 8px solid #feca57; }
+        .question-card:nth-child(13){ border-left: 8px solid #48dbfb; }
+        .question-card:nth-child(14){ border-left: 8px solid #1dd1a1; }
+        .question-card:nth-child(15){ border-left: 8px solid #f368e0; }
+        .question-card:nth-child(16){ border-left: 8px solid #ff9f43; }
+        .question-card:nth-child(17){ border-left: 8px solid #0abde3; }
+        .question-card:nth-child(18){ border-left: 8px solid #10ac84; }
+        .question-card:nth-child(19){ border-left: 8px solid #ee5253; }
+        .question-card:nth-child(20){ border-left: 8px solid #5f27cd; }
+
+        /* การ์ดคำถาม */
+        .question-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+        .question-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+
+        /* ภาพประกอบ */
+        .illustration {
+            width: 80px; height: 80px; min-width: 80px;
+            border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3em;
+            background: #f0f4f8;
+            box-shadow: inset 0 -4px 0 rgba(0,0,0,0.1);
+        }
+
+        /* เนื้อหาคำถาม */
+        .content { flex: 1; }
+        .question-text {
+            font-size: 1.15em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            color: #2c3e50;
+        }
+        .question-text .number {
+            background: #764ba2;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.8em;
+            margin-right: 8px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* ตัวเลือก */
+        .options { display: flex; flex-direction: column; gap: 8px; }
+        .option-label {
+            display: flex; align-items: center;
+            background-color: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1em;
+            font-weight: 400;
+        }
+        .option-label:hover { background-color: #e2e6ea; border-color: #764ba2; }
+        .option-label input[type="radio"] { margin-right: 12px; transform: scale(1.2); accent-color: #764ba2; cursor: pointer; }
+
+        /* ปุ่ม */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.4em;
+            font-weight: 600;
+            font-family: 'Kanit', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(0, 114, 255, 0.4);
+            letter-spacing: 1px;
+        }
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0, 114, 255, 0.6); background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%); }
+
+        /* ผลลัพธ์ */
+        #result-container {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .result-success { background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); color: #155724; border: 3px solid #28a745; }
+        .result-fail { background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%); color: #721c24; border: 3px solid #dc3545; }
+        .score-display { font-size: 3em; font-weight: 600; margin: 10px 0; text-shadow: 2px 2px 0 rgba(255,255,255,0.5); }
+
+        /* สีบอกผลถูกผิด */
+        .correct-answer { border-color: #28a745 !important; background-color: #e8f5e9 !important; }
+        .correct-answer .illustration { background-color: #c8e6c9; }
+        .wrong-answer { border-color: #dc3545 !important; background-color: #ffebee !important; }
+        .wrong-answer .illustration { background-color: #ffcdd2; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .question-card { flex-direction: column; align-items: center; text-align: center; }
+            .illustration { margin-bottom: 10px; }
+            .options { width: 100%; }
+            .header h1 { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ส่วนหัว -->
+    <div class="header">
+        <h1>⏳ Future Continuous Tense ⏳</h1>
+        <p>บทเรียนไวยากรณ์ภาษาอังกฤษพื้นฐาน + แบบทดสอบ 20 ข้อ</p>
+    </div>
+
+    <!-- ส่วนเนื้อหาบทเรียน -->
+    <div class="lesson-box">
+        <h2>📌 Future Continuous Tense คืออะไร?</h2>
+        <p><strong>Future Continuous Tense</strong> (อนาคตกาลต่อเนื่อง) ใช้พูดถึงเหตุการณ์หรือการกระทำที่จะ<strong>กำลังดำเนินอยู่</strong>ในเวลาหนึ่งในอนาคต ใช้โครงสร้าง <strong>will be + V-ing</strong></p>
+        
+        <h3>✅ ใช้เมื่อไหร่?</h3>
+        <ul>
+            <li><strong>1. เหตุการณ์ที่กำลังเกิดขึ้นในเวลาหนึ่งในอนาคต:</strong> เช่น "พรุ่งนี้เวลานี้ฉันกำลังสอบอยู่"</li>
+            <li><strong>2. เหตุการณ์ที่คาดว่าจะเกิดขึ้นอย่างแน่นอนในอนาคต:</strong> เช่น "คืนนี้เขาจะกำลังทำงานอยู่"</li>
+            <li><strong>3. เหตุการณ์ที่เกิดขึ้นต่อเนื่องเป็นระยะเวลาหนึ่งในอนาคต:</strong> เช่น "ปีหน้าฉันจะกำลังเรียนอยู่ที่มหาวิทยาลัย"</li>
+            <li><strong>4. การถามอย่างสุภาพเกี่ยวกับแผนการในอนาคต:</strong> เช่น "คุณจะกำลังทำอะไรในวันเสาร์นี้?"</li>
+        </ul>
+
+        <h3>🛠 โครงสร้างประโยค</h3>
+        <table class="rule-table">
+            <tr>
+                <th>รูปแบบ</th>
+                <th>ประธาน</th>
+                <th>คำกริยา</th>
+                <th>ตัวอย่าง</th>
+            </tr>
+            <tr>
+                <td>บอกเล่า</td>
+                <td>ทุกประธาน</td>
+                <td>will be + V-ing</td>
+                <td>I <span style="color:#e74c3c">will be playing</span> football.</td>
+            </tr>
+            <tr>
+                <td>บอกเล่า (คำย่อ)</td>
+                <td>ทุกประธาน</td>
+                <td>'ll be + V-ing</td>
+                <td>She<span style="color:#e74c3c">'ll be playing</span> tennis.</td>
+            </tr>
+            <tr>
+                <td>ปฏิเสธ</td>
+                <td>ทุกประธาน</td>
+                <td>will not (won't) be + V-ing</td>
+                <td>He <span style="color:#e74c3c">won't be playing</span> tennis.</td>
+            </tr>
+            <tr>
+                <td>คำถาม</td>
+                <td>ทุกประธาน</td>
+                <td>Will + S + be + V-ing?</td>
+                <td><span style="color:#e74c3c">Will</span> you <span style="color:#e74c3c">be playing</span> football?</td>
+            </tr>
+            <tr>
+                <td>คำถาม (Wh-)</td>
+                <td>ทุกประธาน</td>
+                <td>Wh- + will + S + be + V-ing?</td>
+                <td>What <span style="color:#e74c3c">will</span> you <span style="color:#e74c3c">be doing</span> tomorrow?</td>
+            </tr>
+        </table>
+
+        <h3>⚠️ กฎการใช้งาน</h3>
+        <ul>
+            <li>โครงสร้างคือ <strong>will + be + V-ing</strong> (กริยาช่อง 1 เติม ing) ใช้ได้กับทุกประธาน</li>
+            <li>คำย่อ: will not = <strong>won't</strong>, will = <strong>'ll</strong></li>
+            <li>ต้องมี <strong>be</strong> หลัง will เสมอ ไม่ใช่ will + V-ing โดยตรง</li>
+            <li>คำบอกเวลาที่มักใช้: <strong>this time tomorrow</strong>, <strong>at 8 o'clock tonight</strong>, <strong>next week at this time</strong>, <strong>all day tomorrow</strong></li>
+            <li>ใช้กับเหตุการณ์ที่กำลังดำเนินอยู่ ณ จุดเวลาหนึ่งในอนาคต ไม่ใช่เหตุการณ์ที่เสร็จสิ้น</li>
+            <li>เปรียบเทียบ: Future Simple (will + V1) = จะทำ, Future Continuous (will be + V-ing) = กำลังจะทำอยู่</li>
+        </ul>
+
+        <div class="example-box">
+            <strong>ตัวอย่าง:</strong> This time tomorrow, Shola <span class="highlight">will be waking up</span> at 6:30 a.m. He <span class="highlight">will be having</span> a big breakfast and then he <span class="highlight">will be going</span> jogging. He <span class="highlight">won't be staying</span> out late.
+        </div>
+    </div>
+
+    <!-- ส่วนแบบทดสอบ -->
+    <h2 style="text-align: center; color: #764ba2; margin-bottom: 20px; font-size: 1.8em;">🎯 แบบทดสอบ 20 ข้อ</h2>
+    <form id="quiz-form">
+        <!-- 1 -->
+        <div class="question-card" id="q1">
+            <div class="illustration">⏰</div>
+            <div class="content">
+                <div class="question-text"><span class="number">1</span> My brother ______ up at 6:30 a.m. this time tomorrow.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q1" value="a"> a) will be getting</label>
+                    <label class="option-label"><input type="radio" name="q1" value="b"> b) will get</label>
+                    <label class="option-label"><input type="radio" name="q1" value="c"> c) gets</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="question-card" id="q2">
+            <div class="illustration">⚽</div>
+            <div class="content">
+                <div class="question-text"><span class="number">2</span> Shola Shoretire ______ football practice at 4 p.m. tomorrow.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q2" value="a"> a) will be having</label>
+                    <label class="option-label"><input type="radio" name="q2" value="b"> b) will have</label>
+                    <label class="option-label"><input type="radio" name="q2" value="c"> c) has</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="question-card" id="q3">
+            <div class="illustration">🚫</div>
+            <div class="content">
+                <div class="question-text"><span class="number">3</span> They ______ out late at this time tonight.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q3" value="a"> a) won't be staying</label>
+                    <label class="option-label"><input type="radio" name="q3" value="b"> b) won't stay</label>
+                    <label class="option-label"><input type="radio" name="q3" value="c"> c) don't stay</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="question-card" id="q4">
+            <div class="illustration">👨‍⚕️</div>
+            <div class="content">
+                <div class="question-text"><span class="number">4</span> ______ your father ______ in a hospital at 9 a.m. tomorrow?</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q4" value="a"> a) Will / be working</label>
+                    <label class="option-label"><input type="radio" name="q4" value="b"> b) Will / work</label>
+                    <label class="option-label"><input type="radio" name="q4" value="c"> c) Does / work</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="question-card" id="q5">
+            <div class="illustration">🎮</div>
+            <div class="content">
+                <div class="question-text"><span class="number">5</span> I ______ video games at 8 p.m. tomorrow evening.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q5" value="a"> a) will be playing</label>
+                    <label class="option-label"><input type="radio" name="q5" value="b"> b) will play</label>
+                    <label class="option-label"><input type="radio" name="q5" value="c"> c) play</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="question-card" id="q6">
+            <div class="illustration">☕</div>
+            <div class="content">
+                <div class="question-text"><span class="number">6</span> She ______ coffee at this time tomorrow morning.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q6" value="a"> a) will be drinking</label>
+                    <label class="option-label"><input type="radio" name="q6" value="b"> b) will drink</label>
+                    <label class="option-label"><input type="radio" name="q6" value="c"> c) drinks</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="question-card" id="q7">
+            <div class="illustration">🏫</div>
+            <div class="content">
+                <div class="question-text"><span class="number">7</span> We ______ to school by bus at 7:30 a.m. tomorrow.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q7" value="a"> a) will be going</label>
+                    <label class="option-label"><input type="radio" name="q7" value="b"> b) will go</label>
+                    <label class="option-label"><input type="radio" name="q7" value="c"> c) go</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="question-card" id="q8">
+            <div class="illustration">🐕</div>
+            <div class="content">
+                <div class="question-text"><span class="number">8</span> My dog ______ at the mailman at 10 a.m. tomorrow.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q8" value="a"> a) will be barking</label>
+                    <label class="option-label"><input type="radio" name="q8" value="b"> b) will bark</label>
+                    <label class="option-label"><input type="radio" name="q8" value="c"> c) barks</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="question-card" id="q9">
+            <div class="illustration">📺</div>
+            <div class="content">
+                <div class="question-text"><span class="number">9</span> ______ they ______ TV at 8 p.m. tonight?</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q9" value="a"> a) Will / be watching</label>
+                    <label class="option-label"><input type="radio" name="q9" value="b"> b) Will / watch</label>
+                    <label class="option-label"><input type="radio" name="q9" value="c"> c) Do / watch</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="question-card" id="q10">
+            <div class="illustration">🏊‍♂️</div>
+            <div class="content">
+                <div class="question-text"><span class="number">10</span> He ______ in the pool at this time next Saturday.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q10" value="a"> a) will be swimming</label>
+                    <label class="option-label"><input type="radio" name="q10" value="b"> b) will swim</label>
+                    <label class="option-label"><input type="radio" name="q10" value="c"> c) swims</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="question-card" id="q11">
+            <div class="illustration">🍎</div>
+            <div class="content">
+                <div class="question-text"><span class="number">11</span> The students ______ lunch at 12:00 p.m. tomorrow.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q11" value="a"> a) will be having</label>
+                    <label class="option-label"><input type="radio" name="q11" value="b"> b) will have</label>
+                    <label class="option-label"><input type="radio" name="q11" value="c"> c) have</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="question-card" id="q12">
+            <div class="illustration">🗺️</div>
+            <div class="content">
+                <div class="question-text"><span class="number">12</span> My sister ______ a map to find her way at this time tomorrow.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q12" value="a"> a) will be using</label>
+                    <label class="option-label"><input type="radio" name="q12" value="b"> b) will use</label>
+                    <label class="option-label"><input type="radio" name="q12" value="c"> c) uses</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13 -->
+        <div class="question-card" id="q13">
+            <div class="illustration">🎸</div>
+            <div class="content">
+                <div class="question-text"><span class="number">13</span> They ______ the guitar at the concert at 7 p.m. tomorrow.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q13" value="a"> a) will be playing</label>
+                    <label class="option-label"><input type="radio" name="q13" value="b"> b) will play</label>
+                    <label class="option-label"><input type="radio" name="q13" value="c"> c) play</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 14 -->
+        <div class="question-card" id="q14">
+            <div class="illustration">🌧️</div>
+            <div class="content">
+                <div class="question-text"><span class="number">14</span> It ______ in Chiang Rai at this time next month.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q14" value="a"> a) will be raining</label>
+                    <label class="option-label"><input type="radio" name="q14" value="b"> b) will rain</label>
+                    <label class="option-label"><input type="radio" name="q14" value="c"> c) rains</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 15 -->
+        <div class="question-card" id="q15">
+            <div class="illustration">📝</div>
+            <div class="content">
+                <div class="question-text"><span class="number">15</span> ______ she ______ her homework at 9 p.m. tonight?</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q15" value="a"> a) Will / be doing</label>
+                    <label class="option-label"><input type="radio" name="q15" value="b"> b) Will / do</label>
+                    <label class="option-label"><input type="radio" name="q15" value="c"> c) Does / do</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 16 -->
+        <div class="question-card" id="q16">
+            <div class="illustration">🐦</div>
+            <div class="content">
+                <div class="question-text"><span class="number">16</span> The birds ______ beautifully at this time tomorrow morning.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q16" value="a"> a) will be singing</label>
+                    <label class="option-label"><input type="radio" name="q16" value="b"> b) will sing</label>
+                    <label class="option-label"><input type="radio" name="q16" value="c"> c) sing</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 17 -->
+        <div class="question-card" id="q17">
+            <div class="illustration">🚴</div>
+            <div class="content">
+                <div class="question-text"><span class="number">17</span> My father ______ to work by bicycle at 7 a.m. tomorrow.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q17" value="a"> a) will be going</label>
+                    <label class="option-label"><input type="radio" name="q17" value="b"> b) will go</label>
+                    <label class="option-label"><input type="radio" name="q17" value="c"> c) goes</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 18 -->
+        <div class="question-card" id="q18">
+            <div class="illustration">🍔</div>
+            <div class="content">
+                <div class="question-text"><span class="number">18</span> We ______ fast food at this time tomorrow.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q18" value="a"> a) won't be eating</label>
+                    <label class="option-label"><input type="radio" name="q18" value="b"> b) won't eat</label>
+                    <label class="option-label"><input type="radio" name="q18" value="c"> c) don't eat</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 19 -->
+        <div class="question-card" id="q19">
+            <div class="illustration">🎬</div>
+            <div class="content">
+                <div class="question-text"><span class="number">19</span> He ______ movies on Netflix at 10 p.m. tonight; he'll be on YouTube.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q19" value="a"> a) won't be watching</label>
+                    <label class="option-label"><input type="radio" name="q19" value="b"> b) won't watch</label>
+                    <label class="option-label"><input type="radio" name="q19" value="c"> c) doesn't watch</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 20 -->
+        <div class="question-card" id="q20">
+            <div class="illustration">📅</div>
+            <div class="content">
+                <div class="question-text"><span class="number">20</span> The school ______ at 8:00 a.m. at this time next Monday.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q20" value="a"> a) will be starting</label>
+                    <label class="option-label"><input type="radio" name="q20" value="b"> b) will start</label>
+                    <label class="option-label"><input type="radio" name="q20" value="c"> c) starts</label>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="checkAnswers()">🏆 ตรวจคำตอบทั้งหมด 🏆</button>
+    </form>
+
+    <div id="result-container"></div>
+</div>
+
+<script>
+    function checkAnswers() {
+        // เฉลย 20 ข้อ
+        const answers = {
+            q1: 'a', q2: 'a', q3: 'a', q4: 'a', q5: 'a',
+            q6: 'a', q7: 'a', q8: 'a', q9: 'a', q10: 'a',
+            q11: 'a', q12: 'a', q13: 'a', q14: 'a', q15: 'a',
+            q16: 'a', q17: 'a', q18: 'a', q19: 'a', q20: 'a'
+        };
+
+        let score = 0;
+        const totalQuestions = Object.keys(answers).length;
+        const form = document.getElementById('quiz-form');
+
+        // ล้างสีเดิม
+        for (let i = 1; i <= totalQuestions; i++) {
+            document.getElementById('q' + i).classList.remove('correct-answer', 'wrong-answer');
+        }
+
+        // ตรวจคำตอบ
+        for (let i = 1; i <= totalQuestions; i++) {
+            const qName = 'q' + i;
+            const selectedOption = form.querySelector(`input[name="${qName}"]:checked`);
+            const questionCard = document.getElementById(qName);
+
+            if (selectedOption && selectedOption.value === answers[qName]) {
+                score++;
+                questionCard.classList.add('correct-answer');
+            } else {
+                questionCard.classList.add('wrong-answer');
+            }
+        }
+
+        // แสดงผลลัพธ์
+        const resultContainer = document.getElementById('result-container');
+        resultContainer.style.display = 'block';
+        
+        let resultMessage = '';
+        let resultClass = '';
+
+        if (score === totalQuestions) {
+            resultMessage = `🌟 สุดยอดไปเลย! คุณได้คะแนนเต็ม ${score}/${totalQuestions} 🌟`;
+            resultClass = 'result-success';
+        } else if (score >= totalQuestions * 0.7) {
+            resultMessage = `🎉 เก่งมาก! คุณได้ ${score}/${totalQuestions} คะแนน ลองทบทวนข้อที่ผิดอีกนิดนะ 🎉`;
+            resultClass = 'result-success';
+        } else if (score >= totalQuestions / 2) {
+            resultMessage = `👍 พอใช้ได้! คุณได้ ${score}/${totalQuestions} คะแนน ลองอ่านเนื้อหา Future Continuous เพิ่มเติมนะ 👍`;
+            resultClass = 'result-fail';
+        } else {
+            resultMessage = `💪 พยายามอีกนิด! คุณได้ ${score}/${totalQuestions} คะแนน อย่าลืมทบทวนโครงสร้าง will be + V-ing นะ 💪`;
+            resultClass = 'result-fail';
+        }
+
+        resultContainer.innerHTML = `<div class="score-display">${score} / ${totalQuestions}</div><p>${resultMessage}</p>`;
+        resultContainer.className = resultClass;
+
+        // เลื่อนหน้าจอไปที่ผลลัพธ์
+        resultContainer.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Hub — สื่อการเรียนรู้ภาษาอังกฤษระดับมัธยม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7ff;
+      --surface: #ffffff;
+      --ink: #1b1834;
+      --muted: #5c577a;
+      --primary: #5b46f6;
+      --primary-2: #ff5d8f;
+      --accent-teal: #00a896;
+      --accent-amber: #ff9f1c;
+      --accent-sky: #2ec4b6;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow: 0 12px 30px rgba(27, 24, 52, 0.08);
+      --shadow-hover: 0 18px 38px rgba(91, 70, 246, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fredoka', 'Sarabun', sans-serif;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(27, 24, 52, 0.07);
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 16px rgba(91, 70, 246, 0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: #efeaff;
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(125deg, #4f3df5 0%, #7b4dff 48%, #ff5d8f 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 44px 32px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 20px 45px rgba(79, 61, 245, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      max-width: 560px;
+      margin-bottom: 22px;
+    }
+
+    .search-box {
+      display: flex;
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 6px 6px 18px;
+      max-width: 480px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .search-box button {
+      border: none;
+      background: var(--accent-amber);
+      color: #1b1834;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .search-box button:hover {
+      transform: scale(1.03);
+    }
+
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-visual img:first-child {
+      grid-column: span 2;
+      height: 185px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      border: 2px solid #e4e0fa;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Category Sections */
+    .category-section {
+      margin-bottom: 48px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-left: 14px;
+      border-left: 6px solid var(--primary);
+    }
+
+    .section-header.grammar { border-color: #5b46f6; }
+    .section-header.vocab   { border-color: #00a896; }
+    .section-header.reading { border-color: #ff5d8f; }
+    .section-header.speaking{ border-color: #ff9f1c; }
+
+    .section-header h2 {
+      font-size: 1.55rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      border: 1px solid rgba(27, 24, 52, 0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 165px;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .level-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(27, 24, 52, 0.82);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: #fff;
+      background: var(--primary);
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .grammar .card-link  { background: #5b46f6; }
+    .vocab .card-link    { background: #008f7f; }
+    .reading .card-link  { background: #e84378; }
+    .speaking .card-link { background: #e68200; }
+
+    .card-link:hover {
+      opacity: 0.92;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: #fff;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    footer {
+      background: #1b1834;
+      color: #dcd8f5;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 32px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-badge">EN</span>
+        <span>English Hub ม.ต้น–ม.ปลาย</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#grammar">ไวยากรณ์</a>
+        <a href="#vocab">คำศัพท์ & สำนวน</a>
+        <a href="#reading">การอ่าน & เข้าใจ</a>
+        <a href="list-game.html">เกมทั้งหมด</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <span class="hero-tag">✨ สื่อการสอนภาษาอังกฤษระดับมัธยม</span>
+        <h1>เรียนภาษาอังกฤษสนุก เข้าใจง่าย ใช้ได้จริง</h1>
+        <p>รวมบทเรียน แฟลชการ์ด แบบฝึกหัด และคลังสื่อการสอนแบ่งตามทักษะ เลือกหมวดหมู่ที่สนใจแล้วคลิกเข้าสู่บทเรียนได้ทันที</p>
+        <div class="search-box">
+          <input id="searchInput" type="text" placeholder="ค้นหาหัวข้อ เช่น Tenses, Idioms, Reading..." />
+          <button type="button" id="clearSearch">ล้างคำค้น</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80" alt="นักเรียนกำลังเรียนรู้ภาษาอังกฤษด้วยสื่อการสอนสีสันสดใส" />
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80" alt="สมุดบันทึกและหนังสือเรียนภาษาอังกฤษ" />
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="กลุ่มนักเรียนฝึกสนทนาภาษาอังกฤษร่วมกัน" />
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="filter-bar" role="group" aria-label="ตัวกรองหมวดหมู่">
+      <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+      <button class="filter-btn" data-filter="grammar">📘 ไวยากรณ์ (Grammar)</button>
+      <button class="filter-btn" data-filter="vocab">🧩 คำศัพท์ & สำนวน (Vocabulary)</button>
+      <button class="filter-btn" data-filter="reading">📖 การอ่าน (Reading & Comprehension)</button>
+      <button class="filter-btn" data-filter="speaking">🎧 การฟัง & พูด (Listening & Speaking)</button>
+    </div>
+
+    <!-- หมวด 1: ไวยากรณ์ -->
+    <section id="grammar" class="category-section grammar" data-category="grammar">
+      <div class="section-header grammar">
+        <div>
+          <h2>📘 ไวยากรณ์ (Grammar)</h2>
+          <p>สรุปโครงสร้างประโยคและหลักการใช้ที่ออกสอบบ่อยระดับมัธยม</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card" data-keywords="tenses present past future grammar">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=80" alt="การจดสรุปโครงสร้างไวยากรณ์ภาษาอังกฤษ" />
+            <span class="level-pill">ม.1–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>12 Tenses แบบเห็นภาพ</h3>
+            <p>เปรียบเทียบเส้นเวลา (Timeline) จุดสังเกตคำบอกเวลา และตัวอย่างประโยคที่เข้าใจง่าย</p>
+            <a href="tenses.html" class="card-link">เข้าสู่บทเรียน →</a>
+          </div>
+        </article>
+
+        <article class="card" data-keywords="if clause conditional sentences grammar">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="การเรียนรู้เงื่อนไขและโครงสร้างประโยค" />
+            <span class="level-pill">ม.3–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>If-Clauses (Conditional Sentences)</h3>
+            <p>แยกแยะ Zero, First, Second และ Third Conditional พร้อมแบบฝึกหัดเติมคำ</p>
+            <a href="if-clause.html" class="card-link">เข้าสู่บทเรียน →</a>
+          </div>
+        </article>
+
+        <article class="card" data-keywords="passive voice active grammar">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80" alt="การเขียนประโยคภาษาอังกฤษบนสมุด" />
+            <span class="level-pill">ม.2–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>Active & Passive Voice</h3>
+            <p>เทคนิคเปลี่ยนประธานเป็นกรรมและเลือกใช้ Verb to be + V.3 ให้ถูกต้องตามกาล</p>
+            <a href="passive-voice.html" class="card-link">เข้าสู่บทเรียน →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- หมวด 2: คำศัพท์และสำนวน -->
+    <section id="vocab" class="category-section vocab" data-category="vocab">
+      <div class="section-header vocab">
+        <div>
+          <h2>🧩 คำศัพท์ & สำนวน (Vocabulary & Idioms)</h2>
+          <p>เพิ่มคลังคำศัพท์ตามธีม สำนวนน่ารู้ และรากศัพท์สำหรับสอบเข้า</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card" data-keywords="idioms phrasal verbs slang vocabulary">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80" alt="เพื่อนวัยรุ่นพูดคุยแลกเปลี่ยนสำนวนภาษาอังกฤษ" />
+            <span class="level-pill">ม.1–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>สำนวนภาษาอังกฤษใช้บ่อย (Idioms)</h3>
+            <p>รวมสำนวนที่ความหมายไม่ตรงตัว พร้อมบริบทการใช้ในชีวิตประจำวันและข้อสอบ</p>
+            <a href="idioms.html" class="card-link">เปิดคลังสำนวน →</a>
+          </div>
+        </article>
+
+        <article class="card" data-keywords="phrasal verbs vocabulary">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=700&q=80" alt="การทบทวนคำศัพท์และวลีภาษาอังกฤษ" />
+            <span class="level-pill">ม.2–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>Phrasal Verbs ยอดฮิต</h3>
+            <p>กริยาวลีที่เจอบ่อยในบทสนทนาและข้อสอบ เช่น look forward to, give up, figure out</p>
+            <a href="phrasal-verbs.html" class="card-link">เปิดคลังคำศัพท์ →</a>
+          </div>
+        </article>
+
+        <article class="card" data-keywords="roots prefixes suffixes vocabulary exam">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=700&q=80" alt="กองหนังสือเรียนสำหรับเตรียมสอบภาษาอังกฤษ" />
+            <span class="level-pill">ม.4–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>Prefixes, Suffixes & Roots</h3>
+            <p>เดาความหมายคำศัพท์ใหม่ได้แม่นยำขึ้นจากคำนำหน้า คำลงท้าย และรากศัพท์</p>
+            <a href="word-roots.html" class="card-link">เปิดคลังคำศัพท์ →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- หมวด 3: การอ่าน -->
+    <section id="reading" class="category-section reading" data-category="reading">
+      <div class="section-header reading">
+        <div>
+          <h2>📖 การอ่าน & เข้าใจ (Reading & Comprehension)</h2>
+          <p>ฝึกจับใจความสำคัญ หาเหตุผล และวิเคราะห์บทความหลากหลายแนว</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card" data-keywords="short stories fiction reading">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=80" alt="หนังสือเรื่องสั้นภาษาอังกฤษสำหรับฝึกอ่าน" />
+            <span class="level-pill">ม.1–ม.3</span>
+          </div>
+          <div class="card-body">
+            <h3>เรื่องสั้นภาษาอังกฤษ (Short Stories)</h3>
+            <p>เรื่องสั้นน่าติดตามพร้อมคำถามฝึกจับใจความ Main Idea และ Detail</p>
+            <a href="short-stories.html" class="card-link">เริ่มฝึกอ่าน →</a>
+          </div>
+        </article>
+
+        <article class="card" data-keywords="science environment articles reading">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=700&q=80" alt="ภาพโลกและอวกาศสำหรับบทความวิทยาศาสตร์" />
+            <span class="level-pill">ม.4–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>บทความวิทย์ & สิ่งแวดล้อม</h3>
+            <p>ฝึกอ่านบทความเชิงวิชาการเกี่ยวกับเทคโนโลยี พลังงานสะอาด และธรรมชาติ</p>
+            <a href="science-articles.html" class="card-link">เริ่มฝึกอ่าน →</a>
+          </div>
+        </article>
+
+        <article class="card" data-keywords="news media headlines reading">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=700&q=80" alt="ข่าวสารและสื่อสิ่งพิมพ์ภาษาอังกฤษ" />
+            <span class="level-pill">ม.3–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>ข่าวสั้น & บทความทันสมัย</h3>
+            <p>อัปเดตคำศัพท์ยุคใหม่จากข่าวสั้นระดับเยาวชน พร้อมสรุปคำสำคัญท้ายเรื่อง</p>
+            <a href="youth-news.html" class="card-link">เริ่มฝึกอ่าน →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- หมวด 4: การฟังและการพูด -->
+    <section id="speaking" class="category-section speaking" data-category="speaking">
+      <div class="section-header speaking">
+        <div>
+          <h2>🎧 การฟัง & พูด (Listening & Speaking)</h2>
+          <p>ฝึกบทสนทนาในชีวิตจริง การออกเสียง และสถานการณ์จำลอง</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card" data-keywords="conversation daily life speaking">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=700&q=80" alt="นักเรียนสนทนาแลกเปลี่ยนความคิดเห็น" />
+            <span class="level-pill">ม.1–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>บทสนทนาในชีวิตประจำวัน</h3>
+            <p>ประโยคโต้ตอบที่เป็นธรรมชาติ เช่น การขอความช่วยเหลือ แสดงความคิดเห็น และนัดหมาย</p>
+            <a href="daily-conversation.html" class="card-link">เริ่มฝึกอ่าน →</a>
