@@ -506,6 +506,56 @@
 @media (prefers-reduced-motion: reduce) {
   .student.girl, .student.boy, .float-letters text { animation: none; }
 }
+/* พื้นหลังการ์ตูน */
+.cartoon-wrap {
+  display: grid;
+  place-items: center;
+  height: 165px;
+  overflow: visible;
+  background: linear-gradient(135deg, #38bdf8, #5b46f6 55%, #ff5d8f);
+}
+
+.card-cartoon {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+}
+
+/* หนังสือโยก */
+.book {
+  transform-origin: 100px 82px;
+  animation: bookBounce 3s ease-in-out infinite;
+}
+@keyframes bookBounce {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50%      { transform: rotate(2deg) translateY(-4px); }
+}
+
+/* ตัวเลขลอย */
+.num { animation: numFloat 2.6s ease-in-out infinite; }
+.num2 { animation-delay: 0.3s; }
+.num3 { animation-delay: 0.6s; }
+.num4 { animation-delay: 0.9s; }
+.num5 { animation-delay: 1.2s; }
+.num6 { animation-delay: 1.5s; }
+@keyframes numFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50%      { transform: translateY(-9px); opacity: 1; }
+}
+
+/* ป้าย 12 Tenses */
+.badge-tenses {
+  transform-origin: 100px 126px;
+  animation: badgePulse 2.2s ease-in-out infinite;
+}
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book, .num, .badge-tenses { animation: none; }
+}
   </style>
 </head>
 <body>
@@ -603,44 +653,40 @@
   </div>
 
   <div class="cards-grid">
-    <!-- การ์ด 1: 12 Tenses — การ์ตูนหนังสือ + เลข 12 ขยับ -->
+   <!-- การ์ด 1: 12 Tenses — การ์ตูนหนังสือ + เลข 12 ขยับ -->
 <article class="card" data-keywords="tenses present past future grammar">
   <div class="card-img-wrap cartoon-wrap">
     <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหนังสือเปิดและเลข 12 Tenses ขยับ">
-      <!-- เงาใต้หนังสือ -->
-      <ellipse cx="100" cy="132" rx="58" ry="8" fill="rgba(0,0,0,0.15)"/>
+      <!-- เงา -->
+      <ellipse cx="100" cy="120" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
 
-      <!-- หนังสือเปิด (ซ้าย-ขวา) -->
+      <!-- หนังสือเปิด -->
       <g class="book">
-        <!-- ปกหลัง -->
-        <path d="M100 44 Q68 34 38 44 L38 122 Q68 112 100 122 Z" fill="#5b46f6" opacity="0.9"/>
-        <path d="M100 44 Q132 34 162 44 L162 122 Q132 112 100 122 Z" fill="#ff5d8f" opacity="0.9"/>
-        <!-- หน้ากระดาษ -->
-        <path d="M100 48 Q70 38 42 47 L42 116 Q70 107 100 117 Z" fill="#fff"/>
-        <path d="M100 48 Q130 38 158 47 L158 116 Q130 107 100 117 Z" fill="#fffdf8"/>
-        <!-- สันหนังสือ -->
-        <line x1="100" y1="48" x2="100" y2="117" stroke="#5b46f6" stroke-width="3"/>
-        <!-- เส้นข้อความ -->
-        <line x1="54" y1="62" x2="90" y2="60" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-        <line x1="54" y1="74" x2="90" y2="72" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-        <line x1="54" y1="86" x2="86" y2="84" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-        <line x1="110" y1="60" x2="146" y2="62" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
-        <line x1="110" y1="72" x2="146" y2="74" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
-        <line x1="114" y1="84" x2="142" y2="86" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M100 36 Q68 26 38 36 L38 108 Q68 98 100 108 Z" fill="#5b46f6" opacity="0.9"/>
+        <path d="M100 36 Q132 26 162 36 L162 108 Q132 98 100 108 Z" fill="#ff5d8f" opacity="0.9"/>
+        <path d="M100 40 Q70 30 42 39 L42 102 Q70 93 100 103 Z" fill="#fff"/>
+        <path d="M100 40 Q130 30 158 39 L158 102 Q130 93 100 103 Z" fill="#fffdf8"/>
+        <line x1="100" y1="40" x2="100" y2="103" stroke="#5b46f6" stroke-width="3"/>
+        <line x1="54" y1="54" x2="90" y2="52" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+        <line x1="54" y1="66" x2="90" y2="64" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+        <line x1="54" y1="78" x2="86" y2="76" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+        <line x1="110" y1="52" x2="146" y2="54" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+        <line x1="110" y1="64" x2="146" y2="66" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+        <line x1="114" y1="76" x2="142" y2="78" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
       </g>
 
-      <!-- ตัวเลข 12 ลอยขยับ -->
-      <g class="num num1"><text x="26" y="42" font-size="20" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">1</text></g>
-      <g class="num num2"><text x="160" y="38" font-size="20" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">2</text></g>
-      <g class="num num3"><text x="172" y="78" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">3</text></g>
-      <g class="num num4"><text x="14" y="82" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">4</text></g>
-      <g class="num num5"><text x="34" y="128" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">5</text></g>
-      <g class="num num6"><text x="150" y="130" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">6</text></g>
+      <!-- ตัวเลขลอย -->
+      <g class="num num1"><text x="22" y="34" font-size="20" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">1</text></g>
+      <g class="num num2"><text x="162" y="30" font-size="20" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">2</text></g>
+      <g class="num num3"><text x="170" y="70" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">3</text></g>
+      <g class="num num4"><text x="10" y="74" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">4</text></g>
+      <g class="num num5"><text x="26" y="118" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">5</text></g>
+      <g class="num num6"><text x="156" y="120" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">6</text></g>
 
-      <!-- ป้าย 12 Tenses -->
+      <!-- ป้าย 12 Tenses (ขยับขึ้นมาอยู่ในกรอบ) -->
       <g class="badge-tenses">
-        <rect x="58" y="126" width="84" height="26" rx="13" fill="#fff"/>
-        <text x="100" y="144" font-size="14" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">12 Tenses</text>
+        <rect x="52" y="112" width="96" height="28" rx="14" fill="#fff"/>
+        <text x="100" y="131" font-size="15" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">12 Tenses</text>
       </g>
     </svg>
     <span class="level-pill">ม.1–ม.6</span>
@@ -652,27 +698,6 @@
     </a>
   </div>
 </article>
-
-    <!-- การ์ด 2: If-Clauses -->
-    <article class="card" data-keywords="if clause conditional sentences grammar">
-      <div class="card-img-wrap cartoon-wrap">
-        <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนเงื่อนไข If-Clauses">
-          <path d="M100 28 L150 62 L100 96 L50 62 Z" fill="#fff" opacity="0.85" class="diamond"/>
-          <text x="100" y="68" font-size="20" font-weight="700" fill="#5b46f6" text-anchor="middle">IF</text>
-          <path d="M100 96 L150 62 L165 75 L115 109 Z" fill="#ffd6e7" opacity="0.9"/>
-          <path d="M100 96 L50 62 L35 75 L85 109 Z" fill="#bae6fd" opacity="0.9"/>
-          <text x="128" y="130" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">then</text>
-          <path d="M100 112 Q100 128 118 128" stroke="#fff" stroke-width="2" fill="none" class="flow"/>
-        </svg>
-        <span class="level-pill">ม.3–ม.6</span>
-      </div>
-      <div class="card-body">
-        <h3>If-Clauses (Conditional Sentences)</h3>
-        <a href="if-clause.html" class="card-link">
-          <span class="play-icon">▶</span> เข้าสู่บทเรียน
-        </a>
-      </div>
-    </article>
 
     <!-- การ์ด 3: Active & Passive Voice -->
     <article class="card" data-keywords="passive voice active grammar">
