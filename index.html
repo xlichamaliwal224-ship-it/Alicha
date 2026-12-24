@@ -390,7 +390,44 @@
       padding: 28px 20px;
       font-size: 0.92rem;
     }
+    .hero-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+}
 
+.menu-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-family: 'Fredoka', 'Mali', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  padding: 16px 22px;
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-box:hover {
+  transform: translateX(6px);
+  background: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.mb-icon { font-size: 1.35rem; }
+.mb-text { line-height: 1.2; }
+
+/* แถบสี accent ด้านซ้าย */
+.menu-box.grammar { border-left: 6px solid #38bdf8; }
+.menu-box.vocab   { border-left: 6px solid #ffd6e7; }
+.menu-box.reading { border-left: 6px solid #ff9f1c; }
     @media (max-width: 860px) {
       .hero-card {
         grid-template-columns: 1fr;
@@ -458,12 +495,23 @@
       <span class="hero-tag">✨ สื่อการสอนภาษาอังกฤษระดับมัธยม</span>
       <h1>เรียนภาษาอังกฤษสนุก เข้าใจง่าย</h1>
       <p class="credit">Created by Alicha Maliwan</p>
-      <div class="hero-menu">
-      <a href="#grammar" class="menu-box grammar">📘 Grammar</a>
-      <a href="#vocab" class="menu-box vocab">🧩 Vocabulary & Idioms</a>
-      <a href="#reading" class="menu-box reading">📖 Reading & Comprehension</a>
     </div>
+
+    <div class="hero-menu">
+      <a href="#grammar" class="menu-box grammar">
+        <span class="mb-icon">📘</span>
+        <span class="mb-text">Grammar</span>
+      </a>
+      <a href="#vocab" class="menu-box vocab">
+        <span class="mb-icon">🧩</span>
+        <span class="mb-text">Vocabulary & Idioms</span>
+      </a>
+      <a href="#reading" class="menu-box reading">
+        <span class="mb-icon">📖</span>
+        <span class="mb-text">Reading & Comprehension</span>
+      </a>
     </div>
+</div>
     <div class="hero-visual">
       <svg class="hero-cartoon" viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนมุสลิมกำลังเรียนภาษาอังกฤษ">
         <circle cx="210" cy="160" r="150" fill="rgba(255,255,255,0.18)"/>
