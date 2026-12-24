@@ -141,10 +141,10 @@
       font-size: 1.02rem;
     }
 
-    /* เอากล่องพื้นหลัง/กรอบออก — ให้การ์ตูนลอยอยู่บนพื้นหลัง banner โดยตรง */
+    /* กรอบการ์ตูน: จัดกึ่งกลางทั้งแนวตั้งและแนวนอน ไม่มีกล่องขาว */
     .banner-illustration {
       width: 100%;
-      height: 260px;
+      height: 280px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -152,12 +152,13 @@
       border: none;
       padding: 0;
       overflow: visible;
+      text-align: center;
     }
 
     .banner-illustration svg {
       height: 100%;
-      width: auto;
-      max-width: 100%;
+      width: 100%;
+      max-width: 240px;
       display: block;
       margin: 0 auto;
       overflow: visible;
@@ -204,7 +205,6 @@
       margin-bottom: 52px;
     }
 
-    /* ลิงก์ครอบการ์ดให้เป็น block เพื่อไม่ให้ layout เพี้ยน */
     .tense-grid > a {
       display: block;
       color: inherit;
@@ -394,7 +394,7 @@
       }
 
       .banner-illustration {
-        height: 230px;
+        height: 240px;
       }
 
       body {
@@ -406,11 +406,6 @@
     @keyframes floatUpDown {
       0%, 100% { transform: translateY(0); }
       50%      { transform: translateY(-8px); }
-    }
-
-    @keyframes bookBounce {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50%      { transform: translateY(-6px) rotate(-3deg); }
     }
 
     @keyframes tenseFloat {
@@ -426,11 +421,6 @@
     .banner-illustration svg .boy {
       animation: floatUpDown 2.6s ease-in-out infinite;
       transform-origin: center bottom;
-    }
-
-    .banner-illustration svg .book {
-      animation: bookBounce 2.2s ease-in-out infinite;
-      transform-origin: center;
     }
 
     .banner-illustration svg .tense-label {
@@ -465,33 +455,25 @@
       </div>
 
       <div class="banner-illustration">
-        <svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนมุสลิมชายและตัวอักษร Tense">
-          <!-- ตัวอักษร Tense (ด้านบนสุด) -->
-          <g class="tense-label" transform="translate(60 5)">
+        <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนมุสลิมชายและตัวอักษร Tense">
+          <!-- ตัวอักษร Tense อยู่ด้านบนสุด -->
+          <g class="tense-label" transform="translate(60 10)">
             <rect x="0" y="0" width="80" height="30" rx="10" fill="#3a2500"/>
             <text x="40" y="21" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#ffe066">Tense</text>
           </g>
 
-          <!-- ตัวการ์ตูนนักเรียนมุสลิมชาย (ขยับลงมาให้ห่างจากตัวอักษรชัดเจน) -->
-          <g class="boy" transform="translate(50 135)">
-            <!-- ลำตัว / เสื้อเชิ้ต -->
+          <!-- ตัวการ์ตูนอยู่ด้านล่าง ห่างจากตัวอักษรชัดเจน -->
+          <g class="boy" transform="translate(50 140)">
             <path d="M22 122 Q22 80 50 78 Q78 80 78 122 Z" fill="#3a86ff"/>
-            <!-- ปกเสื้อ -->
             <path d="M42 80 L50 92 L58 80" fill="#fff" stroke="#2a6fd6" stroke-width="2"/>
-            <!-- แขนซ้าย -->
             <path d="M24 92 Q8 100 12 118" stroke="#3a86ff" stroke-width="10" stroke-linecap="round" fill="none"/>
             <circle cx="12" cy="120" r="6" fill="#f5c9a0"/>
-            <!-- แขนขวา (โบก) -->
             <path class="arm-wave" d="M76 90 Q96 78 92 62" stroke="#3a86ff" stroke-width="10" stroke-linecap="round" fill="none"/>
             <circle cx="92" cy="60" r="6" fill="#f5c9a0"/>
-            <!-- คอ -->
             <rect x="44" y="68" width="12" height="14" fill="#f5c9a0"/>
-            <!-- ใบหน้า -->
             <circle cx="50" cy="52" r="25" fill="#f5c9a0"/>
-            <!-- หู -->
             <circle cx="25" cy="54" r="5" fill="#f5c9a0"/>
             <circle cx="75" cy="54" r="5" fill="#f5c9a0"/>
-            <!-- หมวกกะปิเยาะห์ -->
             <path d="M26 40 Q26 14 50 12 Q74 14 74 40 Z" fill="#1b1834"/>
             <rect x="26" y="38" width="48" height="6" rx="3" fill="#1b1834"/>
             <line x1="34" y1="30" x2="34" y2="38" stroke="#3a2500" stroke-width="1.5"/>
@@ -499,13 +481,10 @@
             <line x1="50" y1="20" x2="50" y2="38" stroke="#3a2500" stroke-width="1.5"/>
             <line x1="58" y1="24" x2="58" y2="38" stroke="#3a2500" stroke-width="1.5"/>
             <line x1="66" y1="30" x2="66" y2="38" stroke="#3a2500" stroke-width="1.5"/>
-            <!-- ตา -->
             <circle cx="42" cy="52" r="3" fill="#3a2500"/>
             <circle cx="58" cy="52" r="3" fill="#3a2500"/>
-            <!-- แก้ม -->
             <circle cx="36" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
             <circle cx="64" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
-            <!-- ยิ้ม -->
             <path d="M44 62 Q50 68 56 62" stroke="#3a2500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
           </g>
         </svg>
