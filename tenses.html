@@ -212,7 +212,6 @@
     }
 
     .tense-card {
-      background: var(--surface);
       border-radius: var(--radius-md);
       padding: 20px;
       box-shadow: var(--shadow);
@@ -259,79 +258,91 @@
       border-radius: 0 8px 8px 0;
     }
 
-    /* ===== สีการ์ด 12 Tenses แยกโทนสดใส ===== */
+    /* ===== สีพื้นหลังเต็มกล่อง 12 Tenses ===== */
 
-    /* 1. Present Simple — Teal */
-    .tense-card.t1 { border-top-color: #00b4d8; background: linear-gradient(180deg, #ffffff 0%, #eaf9ff 100%); }
-    .tense-card.t1 .tense-tag { background: #d4f4ff; color: #0077a3; }
-    .tense-card.t1 .formula { background: #e3f7ff; color: #006c94; }
-    .tense-card.t1 .example { background: #f4fcff; border-left: 3px solid #00b4d8; }
+    /* 1. Present Simple — ฟ้า Teal */
+    .tense-card.t1 { border-top-color: #00a6c7; background: linear-gradient(160deg, #c8f3ff 0%, #e9fbff 100%); }
+    .tense-card.t1 .tense-tag { background: #0099b8; color: #ffffff; }
+    .tense-card.t1 .formula { background: #a9e8fa; color: #005f75; }
+    .tense-card.t1 .usage { color: #0a4f61; }
+    .tense-card.t1 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #00a6c7; }
 
-    /* 2. Present Continuous — Emerald */
-    .tense-card.t2 { border-top-color: #10b981; background: linear-gradient(180deg, #ffffff 0%, #eafbf3 100%); }
-    .tense-card.t2 .tense-tag { background: #d1fae5; color: #047857; }
-    .tense-card.t2 .formula { background: #e2fbf0; color: #056c4f; }
-    .tense-card.t2 .example { background: #f4fdf9; border-left: 3px solid #10b981; }
+    /* 2. Present Continuous — เขียวมรกต Emerald */
+    .tense-card.t2 { border-top-color: #10b981; background: linear-gradient(160deg, #c8f7e1 0%, #eafcf3 100%); }
+    .tense-card.t2 .tense-tag { background: #0d9a6c; color: #ffffff; }
+    .tense-card.t2 .formula { background: #a6efd0; color: #045c3f; }
+    .tense-card.t2 .usage { color: #0a4d39; }
+    .tense-card.t2 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #10b981; }
 
-    /* 3. Present Perfect — Violet */
-    .tense-card.t3 { border-top-color: #8b5cf6; background: linear-gradient(180deg, #ffffff 0%, #f3efff 100%); }
-    .tense-card.t3 .tense-tag { background: #ede9fe; color: #6d28d9; }
-    .tense-card.t3 .formula { background: #efeaff; color: #5b21b6; }
-    .tense-card.t3 .example { background: #faf8ff; border-left: 3px solid #8b5cf6; }
+    /* 3. Present Perfect — ม่วง Violet */
+    .tense-card.t3 { border-top-color: #8b5cf6; background: linear-gradient(160deg, #ddd0ff 0%, #f3edff 100%); }
+    .tense-card.t3 .tense-tag { background: #7c3aed; color: #ffffff; }
+    .tense-card.t3 .formula { background: #c9b6ff; color: #45228f; }
+    .tense-card.t3 .usage { color: #3d2a6b; }
+    .tense-card.t3 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #8b5cf6; }
 
-    /* 4. Present Perfect Continuous — Indigo */
-    .tense-card.t4 { border-top-color: #6366f1; background: linear-gradient(180deg, #ffffff 0%, #eef0ff 100%); }
-    .tense-card.t4 .tense-tag { background: #e0e7ff; color: #4338ca; }
-    .tense-card.t4 .formula { background: #e8ebff; color: #3730a3; }
-    .tense-card.t4 .example { background: #f7f8ff; border-left: 3px solid #6366f1; }
+    /* 4. Present Perfect Continuous — คราม Indigo */
+    .tense-card.t4 { border-top-color: #6366f1; background: linear-gradient(160deg, #d3d7ff 0%, #eff1ff 100%); }
+    .tense-card.t4 .tense-tag { background: #4f46e5; color: #ffffff; }
+    .tense-card.t4 .formula { background: #bcc2ff; color: #2a278a; }
+    .tense-card.t4 .usage { color: #2f2d6b; }
+    .tense-card.t4 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #6366f1; }
 
-    /* 5. Past Simple — Rose */
-    .tense-card.t5 { border-top-color: #f43f5e; background: linear-gradient(180deg, #ffffff 0%, #fff0f3 100%); }
-    .tense-card.t5 .tense-tag { background: #ffe4e6; color: #be123c; }
-    .tense-card.t5 .formula { background: #ffe9ec; color: #9f1239; }
-    .tense-card.t5 .example { background: #fff7f8; border-left: 3px solid #f43f5e; }
+    /* 5. Past Simple — ชมพู Rose */
+    .tense-card.t5 { border-top-color: #f43f5e; background: linear-gradient(160deg, #ffc9d3 0%, #fff0f3 100%); }
+    .tense-card.t5 .tense-tag { background: #e11d48; color: #ffffff; }
+    .tense-card.t5 .formula { background: #ffb3c2; color: #8a0f2c; }
+    .tense-card.t5 .usage { color: #6e1b31; }
+    .tense-card.t5 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #f43f5e; }
 
-    /* 6. Past Continuous — Orange */
-    .tense-card.t6 { border-top-color: #f97316; background: linear-gradient(180deg, #ffffff 0%, #fff4e8 100%); }
-    .tense-card.t6 .tense-tag { background: #ffedd5; color: #c2410c; }
-    .tense-card.t6 .formula { background: #ffefdc; color: #9a3412; }
-    .tense-card.t6 .example { background: #fffaf3; border-left: 3px solid #f97316; }
+    /* 6. Past Continuous — ส้ม Orange */
+    .tense-card.t6 { border-top-color: #f97316; background: linear-gradient(160deg, #ffd6ad 0%, #fff4e8 100%); }
+    .tense-card.t6 .tense-tag { background: #ea580c; color: #ffffff; }
+    .tense-card.t6 .formula { background: #ffc085; color: #8a3a05; }
+    .tense-card.t6 .usage { color: #6b3410; }
+    .tense-card.t6 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #f97316; }
 
-    /* 7. Past Perfect — Amber */
-    .tense-card.t7 { border-top-color: #d97706; background: linear-gradient(180deg, #ffffff 0%, #fff9e6 100%); }
-    .tense-card.t7 .tense-tag { background: #fef3c7; color: #b45309; }
-    .tense-card.t7 .formula { background: #fef3cf; color: #92400e; }
-    .tense-card.t7 .example { background: #fffdf5; border-left: 3px solid #d97706; }
+    /* 7. Past Perfect — เหลืองอำพัน Amber */
+    .tense-card.t7 { border-top-color: #d97706; background: linear-gradient(160deg, #ffe8a6 0%, #fff9e6 100%); }
+    .tense-card.t7 .tense-tag { background: #b45309; color: #ffffff; }
+    .tense-card.t7 .formula { background: #ffd97a; color: #6b3a00; }
+    .tense-card.t7 .usage { color: #5c3a0a; }
+    .tense-card.t7 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #d97706; }
 
-    /* 8. Past Perfect Continuous — Fuchsia */
-    .tense-card.t8 { border-top-color: #d946ef; background: linear-gradient(180deg, #ffffff 0%, #fdf0ff 100%); }
-    .tense-card.t8 .tense-tag { background: #fae8ff; color: #a21caf; }
-    .tense-card.t8 .formula { background: #fbe9ff; color: #86198f; }
-    .tense-card.t8 .example { background: #fff7ff; border-left: 3px solid #d946ef; }
+    /* 8. Past Perfect Continuous — บานเย็น Fuchsia */
+    .tense-card.t8 { border-top-color: #d946ef; background: linear-gradient(160deg, #f5c8ff 0%, #fdf0ff 100%); }
+    .tense-card.t8 .tense-tag { background: #c026d3; color: #ffffff; }
+    .tense-card.t8 .formula { background: #eba9ff; color: #6b1080; }
+    .tense-card.t8 .usage { color: #5a1b6b; }
+    .tense-card.t8 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #d946ef; }
 
-    /* 9. Future Simple — Sky */
-    .tense-card.t9 { border-top-color: #0ea5e9; background: linear-gradient(180deg, #ffffff 0%, #eef8ff 100%); }
-    .tense-card.t9 .tense-tag { background: #e0f2fe; color: #0369a1; }
-    .tense-card.t9 .formula { background: #e4f4ff; color: #075985; }
-    .tense-card.t9 .example { background: #f6fbff; border-left: 3px solid #0ea5e9; }
+    /* 9. Future Simple — ฟ้า Sky */
+    .tense-card.t9 { border-top-color: #0ea5e9; background: linear-gradient(160deg, #c3e8ff 0%, #eef8ff 100%); }
+    .tense-card.t9 .tense-tag { background: #0284c7; color: #ffffff; }
+    .tense-card.t9 .formula { background: #a6d9ff; color: #064e70; }
+    .tense-card.t9 .usage { color: #124a63; }
+    .tense-card.t9 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #0ea5e9; }
 
-    /* 10. Future Continuous — Lime */
-    .tense-card.t10 { border-top-color: #84cc16; background: linear-gradient(180deg, #ffffff 0%, #f5fce8 100%); }
-    .tense-card.t10 .tense-tag { background: #ecfccb; color: #4d7c0f; }
-    .tense-card.t10 .formula { background: #effbda; color: #3f6212; }
-    .tense-card.t10 .example { background: #fbfff5; border-left: 3px solid #84cc16; }
+    /* 10. Future Continuous — เขียวไลม์ Lime */
+    .tense-card.t10 { border-top-color: #84cc16; background: linear-gradient(160deg, #e2f7b8 0%, #f5fce8 100%); }
+    .tense-card.t10 .tense-tag { background: #65a30d; color: #ffffff; }
+    .tense-card.t10 .formula { background: #cdf09a; color: #3f6212; }
+    .tense-card.t10 .usage { color: #3b5413; }
+    .tense-card.t10 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #84cc16; }
 
-    /* 11. Future Perfect — Pink */
-    .tense-card.t11 { border-top-color: #ec4899; background: linear-gradient(180deg, #ffffff 0%, #fff0f8 100%); }
-    .tense-card.t11 .tense-tag { background: #fce7f3; color: #be185d; }
-    .tense-card.t11 .formula { background: #fdeaf4; color: #9d174d; }
-    .tense-card.t11 .example { background: #fff7fb; border-left: 3px solid #ec4899; }
+    /* 11. Future Perfect — ชมพู Pink */
+    .tense-card.t11 { border-top-color: #ec4899; background: linear-gradient(160deg, #ffc8e3 0%, #fff0f8 100%); }
+    .tense-card.t11 .tense-tag { background: #db2777; color: #ffffff; }
+    .tense-card.t11 .formula { background: #ffaed4; color: #8a1150; }
+    .tense-card.t11 .usage { color: #6e1c45; }
+    .tense-card.t11 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #ec4899; }
 
-    /* 12. Future Perfect Continuous — Cyan */
-    .tense-card.t12 { border-top-color: #06b6d4; background: linear-gradient(180deg, #ffffff 0%, #eafcff 100%); }
-    .tense-card.t12 .tense-tag { background: #cffafe; color: #0e7490; }
-    .tense-card.t12 .formula { background: #dcfafe; color: #155e75; }
-    .tense-card.t12 .example { background: #f4fdff; border-left: 3px solid #06b6d4; }
+    /* 12. Future Perfect Continuous — ฟ้าไซแอน Cyan */
+    .tense-card.t12 { border-top-color: #06b6d4; background: linear-gradient(160deg, #bdf4fc 0%, #eafcff 100%); }
+    .tense-card.t12 .tense-tag { background: #0891b2; color: #ffffff; }
+    .tense-card.t12 .formula { background: #9eeaf6; color: #0b5668; }
+    .tense-card.t12 .usage { color: #0e4b5a; }
+    .tense-card.t12 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #06b6d4; }
 
     /* Quiz Section */
     .quiz-box {
@@ -461,9 +472,9 @@
       50%      { transform: translateY(-6px); }
     }
 
-    @keyframes letterFloat {
+    @keyframes wordFloat {
       0%, 100% { transform: translateY(0) scale(1); }
-      50%      { transform: translateY(-6px) scale(1.05); }
+      50%      { transform: translateY(-5px) scale(1.04); }
     }
 
     @keyframes waveHand {
@@ -476,8 +487,8 @@
       transform-origin: center bottom;
     }
 
-    .banner-illustration svg .letter {
-      animation: letterFloat 2.8s ease-in-out infinite;
+    .banner-illustration svg .tense-word {
+      animation: wordFloat 2.8s ease-in-out infinite;
       transform-origin: center;
     }
 
@@ -508,30 +519,19 @@
       </div>
 
       <div class="banner-illustration">
-        <svg viewBox="0 0 280 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนมุสลิมชาย surrounded by English letters">
+        <svg viewBox="0 0 280 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนมุสลิมชายและคำว่า TENSE">
           <!-- วงกลมพื้นหลังจางๆ -->
-          <circle cx="140" cy="110" r="95" fill="rgba(255,255,255,0.16)"/>
-          <circle cx="140" cy="110" r="68" fill="rgba(255,255,255,0.18)"/>
+          <circle cx="140" cy="105" r="95" fill="rgba(255,255,255,0.16)"/>
+          <circle cx="140" cy="105" r="68" fill="rgba(255,255,255,0.18)"/>
 
-          <!-- ตัวอักษร A B C D ABC ลอยรอบตัว -->
-          <g class="letter" transform="translate(28 58)">
-            <text x="0" y="0" font-family="Fredoka, sans-serif" font-size="26" font-weight="700" fill="#ffffff" opacity="0.95">A</text>
-          </g>
-          <g class="letter" transform="translate(232 88)">
-            <text x="0" y="0" font-family="Fredoka, sans-serif" font-size="24" font-weight="700" fill="#ffffff" opacity="0.95">B</text>
-          </g>
-          <g class="letter" transform="translate(36 168)">
-            <text x="0" y="0" font-family="Fredoka, sans-serif" font-size="24" font-weight="700" fill="#ffffff" opacity="0.95">C</text>
-          </g>
-          <g class="letter" transform="translate(228 164)">
-            <text x="0" y="0" font-family="Fredoka, sans-serif" font-size="24" font-weight="700" fill="#ffffff" opacity="0.95">D</text>
-          </g>
-          <g class="letter" transform="translate(112 26)">
-            <text x="0" y="0" font-family="Fredoka, sans-serif" font-size="20" font-weight="700" fill="#ffffff" opacity="0.9">ABC</text>
+          <!-- คำว่า TENSE อยู่ด้านบน เหนือหัวการ์ตูน เรียงถูกต้อง -->
+          <g class="tense-word">
+            <rect x="82" y="10" width="116" height="34" rx="12" fill="#3a2500"/>
+            <text x="140" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#ffe066">TENSE</text>
           </g>
 
           <!-- เด็กชายอยู่ตรงกลางกล่อง กึ่งกลางแนวตั้ง -->
-          <g class="boy" transform="translate(82 48)">
+          <g class="boy" transform="translate(94 60)">
             <!-- ลำตัว / เสื้อเชิ้ต -->
             <path d="M16 128 Q16 86 46 82 Q76 86 76 128 Z" fill="#3a86ff"/>
             <!-- แขนซ้าย -->
