@@ -397,6 +397,43 @@
         padding: 32px 22px;
       }
     }
+    .credit {
+  font-family: 'Fredoka', 'Mali', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  opacity: 0.95;
+  margin-bottom: 22px;
+}
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-cartoon {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.18));
+}
+.student.girl { animation: bob 3.2s ease-in-out infinite; }
+.student.boy  { animation: bob 3.6s ease-in-out infinite 0.4s; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.float-letters text { animation: floatUp 4s ease-in-out infinite; }
+.float-letters .f2 { animation-delay: 0.6s; }
+.float-letters .f3 { animation-delay: 1.2s; }
+.float-letters .f4 { animation-delay: 1.8s; }
+.float-letters .f5 { animation-delay: 2.4s; }
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+  50%      { transform: translateY(-10px) rotate(6deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student.girl, .student.boy, .float-letters text { animation: none; }
+}
   </style>
 </head>
 <body>
@@ -419,20 +456,48 @@
   </header>
 
   <section class="hero">
-    <div class="hero-card">
-      <div>
-        <span class="hero-tag">✨ สื่อการสอนภาษาอังกฤษระดับมัธยม</span>
-        <h1>เรียนภาษาอังกฤษสนุก เข้าใจง่าย ใช้ได้จริง</h1>
-        <p>รวมบทเรียน แฟลชการ์ด แบบฝึกหัด และคลังสื่อการสอนแบ่งตามทักษะ เลือกหมวดหมู่ที่สนใจแล้วคลิกเข้าสู่บทเรียนได้ทันที</p>
-        <div class="search-box">
-          <input id="searchInput" type="text" placeholder="ค้นหาหัวข้อ เช่น Tenses, Idioms, Reading..." />
-          <button type="button" id="clearSearch">ล้างคำค้น</button>
-        </div>
+  <div class="hero-card">
+    <div>
+      <span class="hero-tag">✨ สื่อการสอนภาษาอังกฤษระดับมัธยม</span>
+      <h1>เรียนภาษาอังกฤษสนุก เข้าใจง่าย</h1>
+      <p class="credit">Created by Alicha Maliwan</p>
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="ค้นหาหัวข้อ เช่น Tenses, Idioms, Reading..." />
+        <button type="button" id="clearSearch">ล้างคำค้น</button>
       </div>
-      <div class="hero-visual">
-        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80" alt="นักเรียนกำลังเรียนรู้ภาษาอังกฤษด้วยสื่อการสอนสีสันสดใส" />
-        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80" alt="สมุดบันทึกและหนังสือเรียนภาษาอังกฤษ" />
-        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="กลุ่มนักเรียนฝึกสนทนาภาษาอังกฤษร่วมกัน" />
+    </div>
+    <div class="hero-visual">
+      <svg class="hero-cartoon" viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนมุสลิมกำลังเรียนภาษาอังกฤษ">
+        <circle cx="210" cy="160" r="150" fill="rgba(255,255,255,0.18)"/>
+        <circle cx="210" cy="160" r="110" fill="rgba(255,255,255,0.14)"/>
+        <g class="float-letters" font-family="Fredoka, sans-serif" font-weight="700" fill="#fff">
+          <text x="48" y="70" font-size="34" class="f1">A</text>
+          <text x="330" y="90" font-size="30" class="f2">B</text>
+          <text x="60" y="250" font-size="28" class="f3">C</text>
+          <text x="340" y="240" font-size="32" class="f4">D</text>
+          <text x="200" y="40" font-size="26" class="f5">ABC</text>
+        </g>
+        <g class="student girl">
+          <path d="M120 150 Q120 90 165 90 Q210 90 210 150 L210 200 Q165 215 120 200 Z" fill="#ff7eb3"/>
+          <path d="M130 150 Q130 105 165 105 Q200 105 200 150" fill="#ffd6e7"/>
+          <circle cx="165" cy="150" r="28" fill="#ffe0c2"/>
+          <circle cx="155" cy="148" r="3.5" fill="#1b1834"/>
+          <circle cx="175" cy="148" r="3.5" fill="#1b1834"/>
+          <path d="M157 160 Q165 168 173 160" stroke="#1b1834" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <rect x="150" y="185" width="46" height="34" rx="5" fill="#fff" stroke="#5b46f6" stroke-width="3"/>
+          <text x="173" y="208" font-size="14" font-family="Fredoka, sans-serif" font-weight="700" fill="#5b46f6" text-anchor="middle">ENG</text>
+        </g>
+        <g class="student boy">
+          <ellipse cx="285" cy="120" rx="30" ry="10" fill="#fff"/>
+          <path d="M258 120 Q258 80 285 80 Q312 80 312 120" fill="#fff"/>
+          <circle cx="285" cy="150" r="28" fill="#f5c9a0"/>
+          <circle cx="275" cy="148" r="3.5" fill="#1b1834"/>
+          <circle cx="295" cy="148" r="3.5" fill="#1b1834"/>
+          <path d="M277 160 Q285 168 293 160" stroke="#1b1834" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M255 200 Q285 180 315 200 L315 240 L255 240 Z" fill="#38bdf8"/>
+          <path d="M315 205 Q340 190 350 165" stroke="#f5c9a0" stroke-width="10" fill="none" stroke-linecap="round"/>
+        </g>
+        </svg>
       </div>
     </div>
   </section>
