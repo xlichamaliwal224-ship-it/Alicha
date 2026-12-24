@@ -1,525 +1,810 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Past Continuous Tense</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Past Continuous Tense - บทเรียนและแบบทดสอบ</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
-* {
-    box-sizing: border-box;
-}
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            color: #2c3e50;
+            padding: 20px;
+            min-height: 100vh;
+        }
 
-body {
-    margin: 0;
-    padding: 30px 15px;
-    font-family: 'Kanit', sans-serif;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: #333;
-}
+        .container { max-width: 1100px; margin: 0 auto; }
 
-.container {
-    max-width: 950px;
-    margin: auto;
-}
+        /* ปุ่มกลับหน้าหลัก — โทนส้มเหลือง */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #ffb347 0%, #ffe066 100%);
+            color: #5a3500;
+            font-weight: 600;
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 6px 16px rgba(255, 154, 60, 0.35);
+            cursor: pointer;
+            margin-bottom: 18px;
+            font-size: 0.95em;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(255, 154, 60, 0.45);
+            filter: brightness(1.04);
+        }
+        .back-btn:active {
+            transform: translateY(1px) scale(0.98);
+            box-shadow: 0 3px 10px rgba(255, 154, 60, 0.35);
+        }
 
-header {
-    text-align: center;
-    color: white;
-    margin-bottom: 25px;
-}
+        /* ส่วนหัว */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(118, 75, 162, 0.4);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 26px;
+        }
+        .header::before, .header::after {
+            content: '📖';
+            position: absolute;
+            font-size: 130px;
+            opacity: 0.1;
+        }
+        .header::before { top: -25px; left: -25px; transform: rotate(-20deg); }
+        .header::after { bottom: -35px; right: -25px; transform: rotate(20deg); }
+        .header h1 { margin: 0; font-size: 2.2em; font-weight: 600; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .header p { margin-top: 8px; font-size: 1.05em; opacity: 0.9; }
 
-header h1 {
-    font-size: 36px;
-    margin: 0;
-}
+        /* ===== กล่องเนื้อหาแบบการ์ด ===== */
+        .lesson-box {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-left: 8px solid #764ba2;
+        }
+        .lesson-box h2 {
+            color: #764ba2;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.35em;
+            border-bottom: 2px dashed #e6e0f5;
+        }
+        .lesson-box h3 { color: #4a5568; margin: 16px 0 10px; font-size: 1.1em; }
+        .lesson-box p, .lesson-box li { line-height: 1.65; font-size: 1em; }
+        .lesson-box ul { padding-left: 20px; margin-bottom: 10px; }
+        .lesson-box strong { color: #e74c3c; }
 
-header p {
-    font-size: 17px;
-    margin-top: 5px;
-}
+        /* แถวไอคอน + เนื้อหา */
+        .use-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .use-card {
+            background: #f8f6ff;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            border: 1px solid #ece7ff;
+        }
+        .use-emoji {
+            font-size: 1.8em;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .use-card h4 { font-size: 0.98em; color: #5b46f6; margin-bottom: 4px; }
+        .use-card p { font-size: 0.9em; color: #555; line-height: 1.4; }
 
-.lesson-box, .quiz-box {
-    background: white;
-    border-radius: 18px;
-    padding: 25px;
-    margin-bottom: 25px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
-}
+        /* ตารางสรุปกฎ */
+        .rule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-size: 0.95em;
+        }
+        .rule-table th, .rule-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .rule-table th {
+            background-color: #764ba2;
+            color: white;
+            font-weight: 600;
+        }
+        .rule-table tr:nth-child(even) { background-color: #f8f9fa; }
+        .rule-table tr:hover { background-color: #f1f0f5; }
 
-h2 {
-    color: #6652c8;
-    margin-top: 0;
-}
+        /* ===== ตารางกฎ/คำบอกเวลา — แบบเรียงระเบียบ ===== */
+        .spelling-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 12px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(255, 179, 71, 0.18);
+            font-size: 0.95em;
+        }
+        .spelling-table thead th {
+            background: linear-gradient(135deg, #ffb347 0%, #ffd166 100%);
+            color: #5a3500;
+            font-weight: 600;
+            padding: 12px 14px;
+            text-align: left;
+        }
+        .spelling-table tbody td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #f1e6cc;
+            background: #fffdf7;
+            vertical-align: middle;
+        }
+        .spelling-table tbody tr:nth-child(even) td { background: #fff7e8; }
+        .spelling-table tbody tr:last-child td { border-bottom: none; }
+        .spelling-table tbody tr:hover td { background: #fff1d6; }
+        .spelling-table .icon-cell {
+            width: 48px;
+            text-align: center;
+            font-size: 1.4em;
+        }
+        .spelling-table .example-cell {
+            font-weight: 600;
+            color: #b35c00;
+            white-space: nowrap;
+        }
 
-h3 {
-    color: #5b4ab5;
-}
+        /* การ์ดตัวอย่างประโยค */
+        .example-box {
+            background: #e8f4f8;
+            border-left: 5px solid #48dbfb;
+            padding: 14px 16px;
+            border-radius: 0 10px 10px 0;
+            margin: 12px 0;
+            font-style: italic;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .example-box .emoji-big { font-size: 2em; flex-shrink: 0; }
+        .example-box .highlight { color: #e74c3c; font-weight: 600; font-style: normal; }
 
-.formula {
-    background: #f0efff;
-    border-left: 5px solid #7665d5;
-    padding: 15px;
-    border-radius: 8px;
-    margin: 15px 0;
-    font-size: 18px;
-    text-align: center;
-}
+        /* ===== แบบทดสอบ 2 คอลัมน์ทุกจอ ===== */
+        .quiz-title {
+            text-align: center;
+            color: #764ba2;
+            margin: 26px 0 16px;
+            font-size: 1.6em;
+        }
+        #quiz-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+        .question-card {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            transition: all 0.25s ease;
+            border: 2px solid transparent;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            border-left: 8px solid #764ba2;
+            min-width: 0;
+        }
+        .question-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
 
-.example {
-    background: #f8f7ff;
-    padding: 12px 15px;
-    border-radius: 8px;
-    margin: 10px 0;
-}
+        /* ภาพประกอบ */
+        .illustration {
+            width: 60px; height: 60px; min-width: 60px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2em;
+            background: #f0f4f8;
+            box-shadow: inset 0 -3px 0 rgba(0,0,0,0.08);
+        }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 15px 0;
-}
+        /* เนื้อหาคำถาม */
+        .content { flex: 1; min-width: 0; }
+        .question-text {
+            font-size: 1em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.45;
+            color: #2c3e50;
+        }
+        .question-text .number {
+            background: #764ba2;
+            color: white;
+            padding: 1px 7px;
+            border-radius: 6px;
+            font-size: 0.78em;
+            margin-right: 6px;
+            display: inline-block;
+            vertical-align: middle;
+        }
 
-th, td {
-    border: 1px solid #ddd;
-    padding: 10px;
-    text-align: center;
-}
+        /* ตัวเลือก */
+        .options { display: flex; flex-direction: column; gap: 6px; }
+        .option-label {
+            display: flex; align-items: center;
+            background-color: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 9px;
+            border: 2px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.92em;
+        }
+        .option-label:hover { background-color: #e2e6ea; border-color: #764ba2; }
+        .option-label input[type="radio"] { margin-right: 10px; transform: scale(1.1); accent-color: #764ba2; cursor: pointer; }
 
-th {
-    background: #7665d5;
-    color: white;
-}
+        /* ปุ่มตรวจ */
+        .submit-btn {
+            grid-column: 1 / -1;
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.25em;
+            font-weight: 600;
+            font-family: 'Kanit', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 114, 255, 0.4);
+            letter-spacing: 1px;
+        }
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0, 114, 255, 0.6); background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%); }
 
-tr:nth-child(even) {
-    background: #f7f6ff;
-}
+        /* ผลลัพธ์ */
+        #result-container {
+            display: none;
+            margin-top: 22px;
+            padding: 26px;
+            border-radius: 20px;
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .result-success { background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); color: #155724; border: 3px solid #28a745; }
+        .result-fail { background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%); color: #721c24; border: 3px solid #dc3545; }
+        .score-display { font-size: 2.6em; font-weight: 600; margin: 8px 0; text-shadow: 2px 2px 0 rgba(255,255,255,0.5); }
 
-.question-card {
-    padding: 17px;
-    margin: 15px 0;
-    border-radius: 12px;
-    background: #f8f7ff;
-    border: 1px solid #e3e0ff;
-}
+        /* สีบอกผลถูกผิด */
+        .correct-answer { border-color: #28a745 !important; background-color: #e8f5e9 !important; }
+        .correct-answer .illustration { background-color: #c8e6c9; }
+        .wrong-answer { border-color: #dc3545 !important; background-color: #ffebee !important; }
+        .wrong-answer .illustration { background-color: #ffcdd2; }
 
-.question-card p {
-    font-weight: 500;
-    margin-top: 0;
-}
-
-.question-card label {
-    display: block;
-    padding: 8px 12px;
-    margin: 7px 0;
-    border-radius: 7px;
-    background: white;
-    cursor: pointer;
-    border: 1px solid #e5e5e5;
-}
-
-.question-card label:hover {
-    background: #eeeaff;
-}
-
-.question-card input {
-    margin-right: 8px;
-    accent-color: #7665d5;
-}
-
-.correct {
-    background: #d9f7e5 !important;
-    border: 1px solid #43b879 !important;
-}
-
-.incorrect {
-    background: #ffe1e1 !important;
-    border: 1px solid #e76b6b !important;
-}
-
-button {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin-top: 20px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: white;
-    font-family: 'Kanit', sans-serif;
-    font-size: 18px;
-    cursor: pointer;
-}
-
-button:hover {
-    opacity: 0.9;
-}
-
-#result {
-    display: none;
-    text-align: center;
-    margin-top: 20px;
-    padding: 20px;
-    border-radius: 12px;
-    background: #f0efff;
-    font-size: 20px;
-    font-weight: 600;
-    color: #5b4ab5;
-}
-
-@media (max-width: 600px) {
-    header h1 {
-        font-size: 28px;
-    }
-
-    .lesson-box, .quiz-box {
-        padding: 18px;
-    }
-
-    table {
-        font-size: 13px;
-    }
-}
-</style>
+        /* มือถือ: ยังคง 2 คอลัมน์ แต่ลดระยะขอบ/ตัวอักษร */
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            #quiz-form { gap: 10px; }
+            .question-card { padding: 10px; flex-direction: column; align-items: center; text-align: center; }
+            .illustration { width: 44px; height: 44px; min-width: 44px; font-size: 1.5em; margin-bottom: 4px; }
+            .question-text { font-size: 0.86em; }
+            .option-label { font-size: 0.82em; padding: 6px 8px; }
+            .header h1 { font-size: 1.5em; }
+            .spelling-table { font-size: 0.85em; }
+            .spelling-table thead th, .spelling-table tbody td { padding: 8px 10px; }
+            .spelling-table .example-cell { white-space: normal; }
+        }
+    </style>
 </head>
-
 <body>
 
 <div class="container">
+    <!-- ปุ่มกลับหน้าหลัก -->
+    <a href="index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
 
-<header>
-    <h1>Past Continuous Tense</h1>
-    <p>กำลังเกิดขึ้นในอดีต</p>
-</header>
+    <!-- ส่วนหัว -->
+    <div class="header">
+        <h1>📖 Past Continuous Tense 📖</h1>
+        <p>เรียนง่าย เข้าใจไว + แบบทดสอบ 20 ข้อ</p>
+    </div>
 
-<section class="lesson-box">
+    <!-- ส่วนเนื้อหาบทเรียน -->
+    <div class="lesson-box">
+        <h2>📌 Past Continuous Tense คืออะไร?</h2>
+        <p><strong>Past Continuous Tense</strong> ใช้พูดถึงเหตุการณ์ที่กำลังเกิดขึ้นในช่วงเวลาหนึ่งในอดีต โดยเน้นว่าเหตุการณ์นั้นกำลังดำเนินอยู่</p>
 
-<h2>📚 What is Past Continuous Tense?</h2>
+        <h3>✅ ใช้เมื่อไหร่?</h3>
+        <div class="use-grid">
+            <div class="use-card">
+                <div class="use-emoji">⏰</div>
+                <div>
+                    <h4>กำลังเกิดในอดีต</h4>
+                    <p>I was studying at 8 p.m. yesterday.</p>
+                </div>
+            </div>
+            <div class="use-card">
+                <div class="use-emoji">⚡</div>
+                <div>
+                    <h4>มีอีกเหตุการณ์แทรก</h4>
+                    <p>I was sleeping when my mother called.</p>
+                </div>
+            </div>
+            <div class="use-card">
+                <div class="use-emoji">🔁</div>
+                <div>
+                    <h4>สองเหตุการณ์เกิดพร้อมกัน</h4>
+                    <p>While I was cooking, my sister was watching TV.</p>
+                </div>
+            </div>
+        </div>
 
-<p>
-Past Continuous Tense ใช้พูดถึงเหตุการณ์ที่กำลังเกิดขึ้นในช่วงเวลาหนึ่งในอดีต
-โดยเน้นว่าเหตุการณ์นั้นกำลังดำเนินอยู่
-</p>
+        <h3>🛠 โครงสร้างประโยค</h3>
+        <table class="rule-table">
+            <tr>
+                <th>รูปแบบ</th>
+                <th>ประธาน</th>
+                <th>โครงสร้าง</th>
+                <th>ตัวอย่าง</th>
+            </tr>
+            <tr>
+                <td>บอกเล่า (+)</td>
+                <td>I / He / She / It</td>
+                <td>was + V.ing</td>
+                <td>She <span style="color:#e74c3c">was reading</span>.</td>
+            </tr>
+            <tr>
+                <td>บอกเล่า (+)</td>
+                <td>You / We / They</td>
+                <td>were + V.ing</td>
+                <td>They <span style="color:#e74c3c">were playing</span>.</td>
+            </tr>
+            <tr>
+                <td>ปฏิเสธ (-)</td>
+                <td>ทุกประธาน</td>
+                <td>was / were + not + V.ing</td>
+                <td>He <span style="color:#e74c3c">was not sleeping</span>.</td>
+            </tr>
+            <tr>
+                <td>คำถาม (?)</td>
+                <td>ทุกประธาน</td>
+                <td>Was / Were + S + V.ing?</td>
+                <td><span style="color:#e74c3c">Were</span> you <span style="color:#e74c3c">studying</span>?</td>
+            </tr>
+        </table>
 
-<div class="formula">
-    <strong>Subject + was / were + Verb-ing</strong>
-</div>
+        <h3>🔤 การใช้ Was และ Were</h3>
+        <table class="spelling-table">
+            <thead>
+                <tr>
+                    <th style="width:48px; text-align:center;">#</th>
+                    <th>ประธาน (Subject)</th>
+                    <th>คำที่ใช้</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="icon-cell">👤</td>
+                    <td>I / He / She / It</td>
+                    <td class="example-cell">was + V.ing</td>
+                </tr>
+                <tr>
+                    <td class="icon-cell">👥</td>
+                    <td>You / We / They</td>
+                    <td class="example-cell">were + V.ing</td>
+                </tr>
+            </tbody>
+        </table>
 
-<h3>1. การใช้ Was และ Were</h3>
+        <h3>⏰ คำบอกเวลาที่พบบ่อย</h3>
+        <table class="spelling-table">
+            <thead>
+                <tr>
+                    <th style="width:48px; text-align:center;">#</th>
+                    <th>คำบอกเวลา</th>
+                    <th>ความหมาย</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="icon-cell">🕗</td>
+                    <td class="example-cell">At 8 p.m. yesterday</td>
+                    <td>ตอนสองทุ่มเมื่อวาน</td>
+                </tr>
+                <tr>
+                    <td class="icon-cell">🔁</td>
+                    <td class="example-cell">While</td>
+                    <td>ในขณะที่</td>
+                </tr>
+                <tr>
+                    <td class="icon-cell">⚡</td>
+                    <td class="example-cell">When</td>
+                    <td>เมื่อ</td>
+                </tr>
+                <tr>
+                    <td class="icon-cell">🕰️</td>
+                    <td class="example-cell">At that time</td>
+                    <td>ในเวลานั้น</td>
+                </tr>
+            </tbody>
+        </table>
 
-<table>
-<tr>
-    <th>Subject</th>
-    <th>Verb to be</th>
-    <th>Example</th>
-</tr>
-<tr>
-    <td>I / He / She / It</td>
-    <td>was</td>
-    <td>She was reading.</td>
-</tr>
-<tr>
-    <td>You / We / They</td>
-    <td>were</td>
-    <td>They were playing.</td>
-</tr>
-</table>
+        <div class="example-box">
+            <div class="emoji-big">📖</div>
+            <div>
+                <strong>ตัวอย่าง:</strong> I <span class="highlight">was reading</span> a book. They <span class="highlight">were playing</span> football. My mother <span class="highlight">was cooking</span> dinner. He <span class="highlight">was listening</span> to music.
+            </div>
+        </div>
+    </div>
 
-<h3>2. Sentence Structure</h3>
+    <!-- ส่วนแบบทดสอบ -->
+    <h2 class="quiz-title">🎯 แบบทดสอบ 20 ข้อ</h2>
+    <form id="quiz-form">
+        <!-- 1 -->
+        <div class="question-card" id="q1">
+            <div class="illustration">📺</div>
+            <div class="content">
+                <div class="question-text"><span class="number">1</span> She ______ watching TV last night.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q1" value="a"> a) was</label>
+                    <label class="option-label"><input type="radio" name="q1" value="b"> b) were</label>
+                    <label class="option-label"><input type="radio" name="q1" value="c"> c) is</label>
+                    <label class="option-label"><input type="radio" name="q1" value="d"> d) are</label>
+                </div>
+            </div>
+        </div>
 
-<p><strong>Positive (ประโยคบอกเล่า)</strong></p>
-<div class="formula">
-    Subject + was / were + V-ing
-</div>
-<div class="example">
-    She was watching TV. <br>
-    (เธอกำลังดูโทรทัศน์)
-</div>
+        <!-- 2 -->
+        <div class="question-card" id="q2">
+            <div class="illustration">⚽</div>
+            <div class="content">
+                <div class="question-text"><span class="number">2</span> They ______ playing football yesterday.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q2" value="a"> a) was</label>
+                    <label class="option-label"><input type="radio" name="q2" value="b"> b) were</label>
+                    <label class="option-label"><input type="radio" name="q2" value="c"> c) is</label>
+                    <label class="option-label"><input type="radio" name="q2" value="d"> d) am</label>
+                </div>
+            </div>
+        </div>
 
-<p><strong>Negative (ประโยคปฏิเสธ)</strong></p>
-<div class="formula">
-    Subject + was / were + not + V-ing
-</div>
-<div class="example">
-    He was not sleeping. <br>
-    (เขาไม่ได้กำลังนอนหลับ)
-</div>
+        <!-- 3 -->
+        <div class="question-card" id="q3">
+            <div class="illustration">📚</div>
+            <div class="content">
+                <div class="question-text"><span class="number">3</span> I ______ studying at 7 p.m.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q3" value="a"> a) were</label>
+                    <label class="option-label"><input type="radio" name="q3" value="b"> b) am</label>
+                    <label class="option-label"><input type="radio" name="q3" value="c"> c) was</label>
+                    <label class="option-label"><input type="radio" name="q3" value="d"> d) are</label>
+                </div>
+            </div>
+        </div>
 
-<p><strong>Question (ประโยคคำถาม)</strong></p>
-<div class="formula">
-    Was / Were + Subject + V-ing?
-</div>
-<div class="example">
-    Were you studying? <br>
-    (คุณกำลังอ่านหนังสืออยู่หรือเปล่า)
-</div>
+        <!-- 4 -->
+        <div class="question-card" id="q4">
+            <div class="illustration">📖</div>
+            <div class="content">
+                <div class="question-text"><span class="number">4</span> He was ______ a book.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q4" value="a"> a) read</label>
+                    <label class="option-label"><input type="radio" name="q4" value="b"> b) reads</label>
+                    <label class="option-label"><input type="radio" name="q4" value="c"> c) reading</label>
+                    <label class="option-label"><input type="radio" name="q4" value="d"> d) readed</label>
+                </div>
+            </div>
+        </div>
 
-<h3>3. When do we use Past Continuous?</h3>
+        <!-- 5 -->
+        <div class="question-card" id="q5">
+            <div class="illustration">🍳</div>
+            <div class="content">
+                <div class="question-text"><span class="number">5</span> We were ______ dinner.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q5" value="a"> a) cook</label>
+                    <label class="option-label"><input type="radio" name="q5" value="b"> b) cooking</label>
+                    <label class="option-label"><input type="radio" name="q5" value="c"> c) cooked</label>
+                    <label class="option-label"><input type="radio" name="q5" value="d"> d) cooks</label>
+                </div>
+            </div>
+        </div>
 
-<div class="example">
-    <strong>1. เหตุการณ์ที่กำลังเกิดขึ้นในอดีต</strong><br>
-    I was studying at 8 p.m. yesterday.
-</div>
+        <!-- 6 -->
+        <div class="question-card" id="q6">
+            <div class="illustration">😴</div>
+            <div class="content">
+                <div class="question-text"><span class="number">6</span> My mother ______ sleeping at that time.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q6" value="a"> a) were</label>
+                    <label class="option-label"><input type="radio" name="q6" value="b"> b) are</label>
+                    <label class="option-label"><input type="radio" name="q6" value="c"> c) was</label>
+                    <label class="option-label"><input type="radio" name="q6" value="d"> d) be</label>
+                </div>
+            </div>
+        </div>
 
-<div class="example">
-    <strong>2. เหตุการณ์หนึ่งกำลังเกิดขึ้น แล้วมีอีกเหตุการณ์เข้ามาแทรก</strong><br>
-    I was sleeping when my mother called.
-</div>
+        <!-- 7 -->
+        <div class="question-card" id="q7">
+            <div class="illustration">🎵</div>
+            <div class="content">
+                <div class="question-text"><span class="number">7</span> You ______ listening to music.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q7" value="a"> a) was</label>
+                    <label class="option-label"><input type="radio" name="q7" value="b"> b) were</label>
+                    <label class="option-label"><input type="radio" name="q7" value="c"> c) is</label>
+                    <label class="option-label"><input type="radio" name="q7" value="d"> d) am</label>
+                </div>
+            </div>
+        </div>
 
-<div class="example">
-    <strong>3. เหตุการณ์สองอย่างกำลังเกิดขึ้นพร้อมกันในอดีต</strong><br>
-    While I was cooking, my sister was watching TV.
-</div>
+        <!-- 8 -->
+        <div class="question-card" id="q8">
+            <div class="illustration">🎮</div>
+            <div class="content">
+                <div class="question-text"><span class="number">8</span> He was not ______ computer games.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q8" value="a"> a) play</label>
+                    <label class="option-label"><input type="radio" name="q8" value="b"> b) played</label>
+                    <label class="option-label"><input type="radio" name="q8" value="c"> c) plays</label>
+                    <label class="option-label"><input type="radio" name="q8" value="d"> d) playing</label>
+                </div>
+            </div>
+        </div>
 
-<h3>4. Time Expressions</h3>
+        <!-- 9 -->
+        <div class="question-card" id="q9">
+            <div class="illustration">❓</div>
+            <div class="content">
+                <div class="question-text"><span class="number">9</span> ______ she studying English?</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q9" value="a"> a) Was</label>
+                    <label class="option-label"><input type="radio" name="q9" value="b"> b) Were</label>
+                    <label class="option-label"><input type="radio" name="q9" value="c"> c) Do</label>
+                    <label class="option-label"><input type="radio" name="q9" value="d"> d) Are</label>
+                </div>
+            </div>
+        </div>
 
-<table>
-<tr>
-    <th>คำบอกเวลา</th>
-    <th>ความหมาย</th>
-</tr>
-<tr>
-    <td>At 8 p.m. yesterday</td>
-    <td>ตอนสองทุ่มเมื่อวาน</td>
-</tr>
-<tr>
-    <td>While</td>
-    <td>ในขณะที่</td>
-</tr>
-<tr>
-    <td>When</td>
-    <td>เมื่อ</td>
-</tr>
-<tr>
-    <td>At that time</td>
-    <td>ในเวลานั้น</td>
-</tr>
-</table>
+        <!-- 10 -->
+        <div class="question-card" id="q10">
+            <div class="illustration">❓</div>
+            <div class="content">
+                <div class="question-text"><span class="number">10</span> ______ they sleeping?</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q10" value="a"> a) Was</label>
+                    <label class="option-label"><input type="radio" name="q10" value="b"> b) Is</label>
+                    <label class="option-label"><input type="radio" name="q10" value="c"> c) Were</label>
+                    <label class="option-label"><input type="radio" name="q10" value="d"> d) Am</label>
+                </div>
+            </div>
+        </div>
 
-<h3>5. Examples</h3>
+        <!-- 11 -->
+        <div class="question-card" id="q11">
+            <div class="illustration">🍽️</div>
+            <div class="content">
+                <div class="question-text"><span class="number">11</span> I was ______ breakfast at 8 a.m.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q11" value="a"> a) have</label>
+                    <label class="option-label"><input type="radio" name="q11" value="b"> b) having</label>
+                    <label class="option-label"><input type="radio" name="q11" value="c"> c) has</label>
+                    <label class="option-label"><input type="radio" name="q11" value="d"> d) had</label>
+                </div>
+            </div>
+        </div>
 
-<div class="example">📖 I was reading a book.</div>
-<div class="example">⚽ They were playing football.</div>
-<div class="example">🍳 My mother was cooking dinner.</div>
-<div class="example">🎵 He was listening to music.</div>
+        <!-- 12 -->
+        <div class="question-card" id="q12">
+            <div class="illustration">🏃</div>
+            <div class="content">
+                <div class="question-text"><span class="number">12</span> The children were ______ in the park.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q12" value="a"> a) run</label>
+                    <label class="option-label"><input type="radio" name="q12" value="b"> b) runs</label>
+                    <label class="option-label"><input type="radio" name="q12" value="c"> c) running</label>
+                    <label class="option-label"><input type="radio" name="q12" value="d"> d) ran</label>
+                </div>
+            </div>
+        </div>
 
-</section>
+        <!-- 13 -->
+        <div class="question-card" id="q13">
+            <div class="illustration">🚫</div>
+            <div class="content">
+                <div class="question-text"><span class="number">13</span> She ______ not working yesterday.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q13" value="a"> a) were</label>
+                    <label class="option-label"><input type="radio" name="q13" value="b"> b) was</label>
+                    <label class="option-label"><input type="radio" name="q13" value="c"> c) are</label>
+                    <label class="option-label"><input type="radio" name="q13" value="d"> d) is</label>
+                </div>
+            </div>
+        </div>
 
-<section class="quiz-box">
+        <!-- 14 -->
+        <div class="question-card" id="q14">
+            <div class="illustration">📺</div>
+            <div class="content">
+                <div class="question-text"><span class="number">14</span> While I was reading, my brother ______ TV.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q14" value="a"> a) was watching</label>
+                    <label class="option-label"><input type="radio" name="q14" value="b"> b) watch</label>
+                    <label class="option-label"><input type="radio" name="q14" value="c"> c) watches</label>
+                    <label class="option-label"><input type="radio" name="q14" value="d"> d) watched</label>
+                </div>
+            </div>
+        </div>
 
-<h2>📝 Past Continuous Quiz</h2>
-<p>เลือกคำตอบที่ถูกต้องทั้งหมด 20 ข้อ ข้อละ 1 คะแนน</p>
+        <!-- 15 -->
+        <div class="question-card" id="q15">
+            <div class="illustration">📞</div>
+            <div class="content">
+                <div class="question-text"><span class="number">15</span> I was sleeping when the phone ______.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q15" value="a"> a) ring</label>
+                    <label class="option-label"><input type="radio" name="q15" value="b"> b) rings</label>
+                    <label class="option-label"><input type="radio" name="q15" value="c"> c) rang</label>
+                    <label class="option-label"><input type="radio" name="q15" value="d"> d) ringing</label>
+                </div>
+            </div>
+        </div>
 
-<form id="quizForm">
+        <!-- 16 -->
+        <div class="question-card" id="q16">
+            <div class="illustration">🕘</div>
+            <div class="content">
+                <div class="question-text"><span class="number">16</span> What ______ you doing at 9 p.m.?</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q16" value="a"> a) was</label>
+                    <label class="option-label"><input type="radio" name="q16" value="b"> b) were</label>
+                    <label class="option-label"><input type="radio" name="q16" value="c"> c) is</label>
+                    <label class="option-label"><input type="radio" name="q16" value="d"> d) am</label>
+                </div>
+            </div>
+        </div>
 
-<div id="questions"></div>
+        <!-- 17 -->
+        <div class="question-card" id="q17">
+            <div class="illustration">🚶</div>
+            <div class="content">
+                <div class="question-text"><span class="number">17</span> They were ______ to school.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q17" value="a"> a) walk</label>
+                    <label class="option-label"><input type="radio" name="q17" value="b"> b) walks</label>
+                    <label class="option-label"><input type="radio" name="q17" value="c"> c) walking</label>
+                    <label class="option-label"><input type="radio" name="q17" value="d"> d) walked</label>
+                </div>
+            </div>
+        </div>
 
-<button type="button" onclick="checkAnswers()">Check My Answers</button>
+        <!-- 18 -->
+        <div class="question-card" id="q18">
+            <div class="illustration">📰</div>
+            <div class="content">
+                <div class="question-text"><span class="number">18</span> My father was ______ a newspaper.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q18" value="a"> a) read</label>
+                    <label class="option-label"><input type="radio" name="q18" value="b"> b) reading</label>
+                    <label class="option-label"><input type="radio" name="q18" value="c"> c) reads</label>
+                    <label class="option-label"><input type="radio" name="q18" value="d"> d) readed</label>
+                </div>
+            </div>
+        </div>
 
-</form>
+        <!-- 19 -->
+        <div class="question-card" id="q19">
+            <div class="illustration">✅</div>
+            <div class="content">
+                <div class="question-text"><span class="number">19</span> Which sentence is correct?</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q19" value="a"> a) He were playing.</label>
+                    <label class="option-label"><input type="radio" name="q19" value="b"> b) They was studying.</label>
+                    <label class="option-label"><input type="radio" name="q19" value="c"> c) She was dancing.</label>
+                    <label class="option-label"><input type="radio" name="q19" value="d"> d) I were sleeping.</label>
+                </div>
+            </div>
+        </div>
 
-<div id="result"></div>
+        <!-- 20 -->
+        <div class="question-card" id="q20">
+            <div class="illustration">✍️</div>
+            <div class="content">
+                <div class="question-text"><span class="number">20</span> Which sentence uses Past Continuous correctly?</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q20" value="a"> a) I am eating dinner.</label>
+                    <label class="option-label"><input type="radio" name="q20" value="b"> b) She was writing a letter.</label>
+                    <label class="option-label"><input type="radio" name="q20" value="c"> c) They play football.</label>
+                    <label class="option-label"><input type="radio" name="q20" value="d"> d) He goes to school.</label>
+                </div>
+            </div>
+        </div>
 
-</section>
+        <button type="button" class="submit-btn" onclick="checkAnswers()">🏆 ตรวจคำตอบทั้งหมด 🏆</button>
+    </form>
+
+    <div id="result-container"></div>
 </div>
 
 <script>
-const quiz = [
-{
-q: "1. She _____ watching TV last night.",
-options: ["was", "were", "is", "are"],
-answer: 0
-},
-{
-q: "2. They _____ playing football yesterday.",
-options: ["was", "were", "is", "am"],
-answer: 1
-},
-{
-q: "3. I _____ studying at 7 p.m.",
-options: ["were", "am", "was", "are"],
-answer: 2
-},
-{
-q: "4. He was _____ a book.",
-options: ["read", "reads", "reading", "readed"],
-answer: 2
-},
-{
-q: "5. We were _____ dinner.",
-options: ["cook", "cooking", "cooked", "cooks"],
-answer: 1
-},
-{
-q: "6. My mother _____ sleeping at that time.",
-options: ["were", "are", "was", "be"],
-answer: 2
-},
-{
-q: "7. You _____ listening to music.",
-options: ["was", "were", "is", "am"],
-answer: 1
-},
-{
-q: "8. He was not _____ computer games.",
-options: ["play", "played", "plays", "playing"],
-answer: 3
-},
-{
-q: "9. _____ she studying English?",
-options: ["Was", "Were", "Do", "Are"],
-answer: 0
-},
-{
-q: "10. _____ they sleeping?",
-options: ["Was", "Is", "Were", "Am"],
-answer: 2
-},
-{
-q: "11. I was _____ breakfast at 8 a.m.",
-options: ["have", "having", "has", "had"],
-answer: 1
-},
-{
-q: "12. The children were _____ in the park.",
-options: ["run", "runs", "running", "ran"],
-answer: 2
-},
-{
-q: "13. She _____ not working yesterday.",
-options: ["were", "was", "are", "is"],
-answer: 1
-},
-{
-q: "14. While I was reading, my brother _____ TV.",
-options: ["was watching", "watch", "watches", "watched"],
-answer: 0
-},
-{
-q: "15. I was sleeping when the phone _____.",
-options: ["ring", "rings", "rang", "ringing"],
-answer: 2
-},
-{
-q: "16. What _____ you doing at 9 p.m.?",
-options: ["was", "were", "is", "am"],
-answer: 1
-},
-{
-q: "17. They were _____ to school.",
-options: ["walk", "walks", "walking", "walked"],
-answer: 2
-},
-{
-q: "18. My father was _____ a newspaper.",
-options: ["read", "reading", "reads", "readed"],
-answer: 1
-},
-{
-q: "19. Which sentence is correct?",
-options: [
-"He were playing.",
-"They was studying.",
-"She was dancing.",
-"I were sleeping."
-],
-answer: 2
-},
-{
-q: "20. Which sentence uses Past Continuous correctly?",
-options: [
-"I am eating dinner.",
-"She was writing a letter.",
-"They play football.",
-"He goes to school."
-],
-answer: 1
-}
-];
+    function checkAnswers() {
+        const answers = {
+            q1: 'a', q2: 'b', q3: 'c', q4: 'c', q5: 'b',
+            q6: 'c', q7: 'b', q8: 'd', q9: 'a', q10: 'c',
+            q11: 'b', q12: 'c', q13: 'b', q14: 'a', q15: 'c',
+            q16: 'b', q17: 'c', q18: 'b', q19: 'c', q20: 'b'
+        };
 
-const questionsDiv = document.getElementById("questions");
+        let score = 0;
+        const totalQuestions = Object.keys(answers).length;
+        const form = document.getElementById('quiz-form');
 
-quiz.forEach((item, index) => {
-    const card = document.createElement("div");
-    card.className = "question-card";
-
-    let html = `<p>${item.q}</p>`;
-
-    item.options.forEach((option, i) => {
-        html += `
-        <label id="q${index}option${i}">
-            <input type="radio" name="q${index}" value="${i}">
-            ${String.fromCharCode(65 + i)}. ${option}
-        </label>`;
-    });
-
-    card.innerHTML = html;
-    questionsDiv.appendChild(card);
-});
-
-function checkAnswers() {
-    let score = 0;
-    let unanswered = 0;
-
-    quiz.forEach((item, index) => {
-        const selected = document.querySelector(
-            `input[name="q${index}"]:checked`
-        );
-
-        if (!selected) {
-            unanswered++;
-            return;
+        for (let i = 1; i <= totalQuestions; i++) {
+            document.getElementById('q' + i).classList.remove('correct-answer', 'wrong-answer');
         }
 
-        const answer = Number(selected.value);
+        for (let i = 1; i <= totalQuestions; i++) {
+            const qName = 'q' + i;
+            const selectedOption = form.querySelector(`input[name="${qName}"]:checked`);
+            const questionCard = document.getElementById(qName);
 
-        if (answer === item.answer) {
-            score++;
+            if (selectedOption && selectedOption.value === answers[qName]) {
+                score++;
+                questionCard.classList.add('correct-answer');
+            } else {
+                questionCard.classList.add('wrong-answer');
+            }
         }
 
-        item.options.forEach((option, i) => {
-            const label = document.getElementById(`q${index}option${i}`);
-            label.classList.remove("correct", "incorrect");
+        const resultContainer = document.getElementById('result-container');
+        resultContainer.style.display = 'block';
 
-            if (i === item.answer) {
-                label.classList.add("correct");
-            }
+        let resultMessage = '';
+        let resultClass = '';
 
-            if (i === answer && answer !== item.answer) {
-                label.classList.add("incorrect");
-            }
-        });
-    });
+        if (score === totalQuestions) {
+            resultMessage = `🌟 สุดยอดไปเลย! คุณได้คะแนนเต็ม ${score}/${totalQuestions} 🌟`;
+            resultClass = 'result-success';
+        } else if (score >= totalQuestions * 0.7) {
+            resultMessage = `🎉 เก่งมาก! คุณได้ ${score}/${totalQuestions} คะแนน ลองทบทวนข้อที่ผิดอีกนิดนะ 🎉`;
+            resultClass = 'result-success';
+        } else if (score >= totalQuestions / 2) {
+            resultMessage = `👍 พอใช้ได้! คุณได้ ${score}/${totalQuestions} คะแนน ลองอ่านเนื้อหา Past Continuous เพิ่มเติมนะ 👍`;
+            resultClass = 'result-fail';
+        } else {
+            resultMessage = `💪 พยายามอีกนิด! คุณได้ ${score}/${totalQuestions} คะแนน อย่าลืมทบทวน was/were + V.ing นะ 💪`;
+            resultClass = 'result-fail';
+        }
 
-    if (unanswered > 0) {
-        alert("กรุณาตอบคำถามให้ครบทุกข้อก่อนตรวจคำตอบ");
-        return;
+        resultContainer.innerHTML = `<div class="score-display">${score} / ${totalQuestions}</div><p>${resultMessage}</p>`;
+        resultContainer.className = resultClass;
+
+        resultContainer.scrollIntoView({ behavior: 'smooth' });
     }
-
-    const result = document.getElementById("result");
-    result.style.display = "block";
-
-    let message = "";
-
-    if (score >= 18) {
-        message = "Excellent! เก่งมาก! 🌟";
-    } else if (score >= 15) {
-        message = "Very Good! ทำได้ดีมาก! 🎉";
-    } else if (score >= 10) {
-        message = "Good Job! พยายามต่อไปนะ! 💪";
-    } else {
-        message = "Keep Practicing! ลองทบทวนบทเรียนอีกครั้งนะ! 📚";
-    }
-
-    result.innerHTML = `
-        Your Score: ${score} / 20 <br>
-        ${message}
-    `;
-
-    result.scrollIntoView({ behavior: "smooth" });
-}
 </script>
 
 </body>
