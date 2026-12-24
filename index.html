@@ -280,7 +280,7 @@
     /* Cards Grid */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 22px;
     }
 
@@ -598,6 +598,12 @@
 @media (prefers-reduced-motion: reduce) {
   .box-active, .box-passive, .flow-arrow, .pulse { animation: none; }
 }
+@media (max-width: 900px) {
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .cards-grid { grid-template-columns: 1fr; }
+}
   </style>
 </head>
 <body>
@@ -734,7 +740,7 @@
     <span class="level-pill">ม.1–ม.6</span>
   </div>
   <div class="card-body">
-    <h3>12 Tenses แบบเห็นภาพ</h3>
+    <h3>12 Tenses</h3>
     <a href="tenses.html" class="card-link">
       <span class="play-icon">▶</span> เข้าสู่บทเรียน
     </a>
@@ -778,7 +784,7 @@
     <span class="level-pill">ม.3–ม.6</span>
   </div>
   <div class="card-body">
-    <h3>If-Clauses (Conditional Sentences)</h3>
+    <h3>If-Clauses</h3>
     <a href="if-clause.html" class="card-link">
       <span class="play-icon">▶</span> เข้าสู่บทเรียน
     </a>
