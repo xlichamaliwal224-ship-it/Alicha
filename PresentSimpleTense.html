@@ -141,6 +141,44 @@
         .rule-table tr:nth-child(even) { background-color: #f8f9fa; }
         .rule-table tr:hover { background-color: #f1f0f5; }
 
+        /* ===== กฎการเติม s / es — แบบตารางเรียงระเบียบ ===== */
+        .spelling-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 12px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(255, 179, 71, 0.18);
+            font-size: 0.95em;
+        }
+        .spelling-table thead th {
+            background: linear-gradient(135deg, #ffb347 0%, #ffd166 100%);
+            color: #5a3500;
+            font-weight: 600;
+            padding: 12px 14px;
+            text-align: left;
+        }
+        .spelling-table tbody td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #f1e6cc;
+            background: #fffdf7;
+            vertical-align: middle;
+        }
+        .spelling-table tbody tr:nth-child(even) td { background: #fff7e8; }
+        .spelling-table tbody tr:last-child td { border-bottom: none; }
+        .spelling-table tbody tr:hover td { background: #fff1d6; }
+        .spelling-table .icon-cell {
+            width: 48px;
+            text-align: center;
+            font-size: 1.4em;
+        }
+        .spelling-table .example-cell {
+            font-weight: 600;
+            color: #b35c00;
+            white-space: nowrap;
+        }
+
         /* การ์ดตัวอย่างประโยค */
         .example-box {
             background: #e8f4f8;
@@ -155,23 +193,6 @@
         }
         .example-box .emoji-big { font-size: 2em; flex-shrink: 0; }
         .example-box .highlight { color: #e74c3c; font-weight: 600; font-style: normal; }
-
-        /* กฎเติม s/es แบบการ์ด */
-        .rule-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 10px;
-            margin-top: 10px;
-        }
-        .rule-item {
-            background: #fff8e8;
-            border-radius: 12px;
-            padding: 12px;
-            border-left: 4px solid #ffb347;
-            font-size: 0.92em;
-            line-height: 1.5;
-        }
-        .rule-item strong { color: #b35c00; }
 
         /* ===== แบบทดสอบ 2 คอลัมน์ทุกจอ ===== */
         .quiz-title {
@@ -294,6 +315,9 @@
             .question-text { font-size: 0.86em; }
             .option-label { font-size: 0.82em; padding: 6px 8px; }
             .header h1 { font-size: 1.5em; }
+            .spelling-table { font-size: 0.85em; }
+            .spelling-table thead th, .spelling-table tbody td { padding: 8px 10px; }
+            .spelling-table .example-cell { white-space: normal; }
         }
     </style>
 </head>
@@ -393,13 +417,42 @@
         </table>
 
         <h3>⚠️ กฎการเติม s / es</h3>
-        <div class="rule-grid">
-            <div class="rule-item">กริยาทั่วไปเติม <strong>s</strong><br>work → works</div>
-            <div class="rule-item">ลงท้าย s, sh, ch, x, o เติม <strong>es</strong><br>go → goes</div>
-            <div class="rule-item">พยัญชนะ + y เปลี่ยนเป็น <strong>ies</strong><br>study → studies</div>
-            <div class="rule-item">สระ + y เติม <strong>s</strong><br>play → plays</div>
-            <div class="rule-item">ข้อยกเว้น: have → <strong>has</strong><br>be → am / is / are</div>
-        </div>
+        <table class="spelling-table">
+            <thead>
+                <tr>
+                    <th style="width:48px; text-align:center;">#</th>
+                    <th>กฎ</th>
+                    <th>ตัวอย่าง</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="icon-cell">➕</td>
+                    <td>กริยาทั่วไปเติม <strong>s</strong></td>
+                    <td class="example-cell">work → works</td>
+                </tr>
+                <tr>
+                    <td class="icon-cell">🔤</td>
+                    <td>ลงท้าย <strong>s, sh, ch, x, o</strong> เติม <strong>es</strong></td>
+                    <td class="example-cell">go → goes</td>
+                </tr>
+                <tr>
+                    <td class="icon-cell">🔄</td>
+                    <td>พยัญชนะ + <strong>y</strong> เปลี่ยนเป็น <strong>ies</strong></td>
+                    <td class="example-cell">study → studies</td>
+                </tr>
+                <tr>
+                    <td class="icon-cell">🅰️</td>
+                    <td>สระ + <strong>y</strong> เติม <strong>s</strong></td>
+                    <td class="example-cell">play → plays</td>
+                </tr>
+                <tr>
+                    <td class="icon-cell">⭐</td>
+                    <td>ข้อยกเว้น</td>
+                    <td class="example-cell">have → has · be → am/is/are</td>
+                </tr>
+            </tbody>
+        </table>
 
         <div class="example-box">
             <div class="emoji-big">⚽</div>
