@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Present Continuous Tense - บทเรียนและแบบทดสอบ</title>
     <style>
-        /* ตั้งค่าฟอนต์และพื้นฐาน */
         @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
-        
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
@@ -18,65 +17,119 @@
             min-height: 100vh;
         }
 
-        .container { max-width: 900px; margin: 0 auto; }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* ปุ่มกลับหน้าหลัก — โทนส้มเหลือง */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #ffb347 0%, #ffe066 100%);
+            color: #5a3500;
+            font-weight: 600;
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 6px 16px rgba(255, 154, 60, 0.35);
+            cursor: pointer;
+            margin-bottom: 18px;
+            font-size: 0.95em;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(255, 154, 60, 0.45);
+            filter: brightness(1.04);
+        }
+        .back-btn:active {
+            transform: translateY(1px) scale(0.98);
+            box-shadow: 0 3px 10px rgba(255, 154, 60, 0.35);
+        }
 
         /* ส่วนหัว */
         .header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 40px 20px;
+            padding: 30px 20px;
             text-align: center;
             border-radius: 20px;
             box-shadow: 0 10px 25px rgba(118, 75, 162, 0.4);
             position: relative;
             overflow: hidden;
-            margin-bottom: 30px;
+            margin-bottom: 26px;
         }
         .header::before, .header::after {
             content: '📖';
             position: absolute;
-            font-size: 150px;
+            font-size: 130px;
             opacity: 0.1;
         }
-        .header::before { top: -30px; left: -30px; transform: rotate(-20deg); }
-        .header::after { bottom: -40px; right: -30px; transform: rotate(20deg); }
-        .header h1 { margin: 0; font-size: 2.5em; font-weight: 600; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
-        .header p { margin-top: 10px; font-size: 1.2em; opacity: 0.9; }
+        .header::before { top: -25px; left: -25px; transform: rotate(-20deg); }
+        .header::after { bottom: -35px; right: -25px; transform: rotate(20deg); }
+        .header h1 { margin: 0; font-size: 2.2em; font-weight: 600; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .header p { margin-top: 8px; font-size: 1.05em; opacity: 0.9; }
 
-        /* กล่องเนื้อหาบทเรียน */
+        /* ===== กล่องเนื้อหาแบบการ์ด ===== */
         .lesson-box {
             background: white;
             border-radius: 20px;
-            padding: 30px;
-            margin-bottom: 30px;
+            padding: 24px;
+            margin-bottom: 22px;
             box-shadow: 0 8px 20px rgba(0,0,0,0.08);
             border-left: 8px solid #764ba2;
         }
         .lesson-box h2 {
             color: #764ba2;
-            border-bottom: 3px dashed #e0e0e0;
             padding-bottom: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
+            font-size: 1.35em;
+            border-bottom: 2px dashed #e6e0f5;
         }
-        .lesson-box h3 { color: #4a5568; margin: 20px 0 10px; }
-        .lesson-box p, .lesson-box li { line-height: 1.7; font-size: 1.05em; }
-        .lesson-box ul { padding-left: 20px; margin-bottom: 15px; }
+        .lesson-box h3 { color: #4a5568; margin: 16px 0 10px; font-size: 1.1em; }
+        .lesson-box p, .lesson-box li { line-height: 1.65; font-size: 1em; }
+        .lesson-box ul { padding-left: 20px; margin-bottom: 10px; }
         .lesson-box strong { color: #e74c3c; }
+
+        /* แถวไอคอน + เนื้อหา */
+        .use-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .use-card {
+            background: #f8f6ff;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            border: 1px solid #ece7ff;
+        }
+        .use-emoji {
+            font-size: 1.8em;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .use-card h4 { font-size: 0.98em; color: #5b46f6; margin-bottom: 4px; }
+        .use-card p { font-size: 0.9em; color: #555; line-height: 1.4; }
 
         /* ตารางสรุปกฎ */
         .rule-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 15px 0;
+            margin: 12px 0;
             border-radius: 10px;
             overflow: hidden;
             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-size: 0.95em;
         }
         .rule-table th, .rule-table td {
-            padding: 12px 15px;
+            padding: 10px 12px;
             text-align: left;
             border-bottom: 1px solid #eee;
         }
@@ -88,117 +141,146 @@
         .rule-table tr:nth-child(even) { background-color: #f8f9fa; }
         .rule-table tr:hover { background-color: #f1f0f5; }
 
+        /* ===== กฎการเติม -ing — แบบตารางเรียงระเบียบ ===== */
+        .spelling-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 12px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(255, 179, 71, 0.18);
+            font-size: 0.95em;
+        }
+        .spelling-table thead th {
+            background: linear-gradient(135deg, #ffb347 0%, #ffd166 100%);
+            color: #5a3500;
+            font-weight: 600;
+            padding: 12px 14px;
+            text-align: left;
+        }
+        .spelling-table tbody td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #f1e6cc;
+            background: #fffdf7;
+            vertical-align: middle;
+        }
+        .spelling-table tbody tr:nth-child(even) td { background: #fff7e8; }
+        .spelling-table tbody tr:last-child td { border-bottom: none; }
+        .spelling-table tbody tr:hover td { background: #fff1d6; }
+        .spelling-table .icon-cell {
+            width: 48px;
+            text-align: center;
+            font-size: 1.4em;
+        }
+        .spelling-table .example-cell {
+            font-weight: 600;
+            color: #b35c00;
+            white-space: nowrap;
+        }
+
         /* การ์ดตัวอย่างประโยค */
         .example-box {
             background: #e8f4f8;
             border-left: 5px solid #48dbfb;
-            padding: 15px;
+            padding: 14px 16px;
             border-radius: 0 10px 10px 0;
-            margin: 15px 0;
+            margin: 12px 0;
             font-style: italic;
+            display: flex;
+            gap: 12px;
+            align-items: center;
         }
+        .example-box .emoji-big { font-size: 2em; flex-shrink: 0; }
         .example-box .highlight { color: #e74c3c; font-weight: 600; font-style: normal; }
 
-        /* สีประจำข้อ */
-        .question-card:nth-child(1) { border-left: 8px solid #ff6b6b; }
-        .question-card:nth-child(2) { border-left: 8px solid #feca57; }
-        .question-card:nth-child(3) { border-left: 8px solid #48dbfb; }
-        .question-card:nth-child(4) { border-left: 8px solid #1dd1a1; }
-        .question-card:nth-child(5) { border-left: 8px solid #f368e0; }
-        .question-card:nth-child(6) { border-left: 8px solid #ff9f43; }
-        .question-card:nth-child(7) { border-left: 8px solid #0abde3; }
-        .question-card:nth-child(8) { border-left: 8px solid #10ac84; }
-        .question-card:nth-child(9) { border-left: 8px solid #ee5253; }
-        .question-card:nth-child(10){ border-left: 8px solid #5f27cd; }
-        .question-card:nth-child(11){ border-left: 8px solid #ff6b6b; }
-        .question-card:nth-child(12){ border-left: 8px solid #feca57; }
-        .question-card:nth-child(13){ border-left: 8px solid #48dbfb; }
-        .question-card:nth-child(14){ border-left: 8px solid #1dd1a1; }
-        .question-card:nth-child(15){ border-left: 8px solid #f368e0; }
-        .question-card:nth-child(16){ border-left: 8px solid #ff9f43; }
-        .question-card:nth-child(17){ border-left: 8px solid #0abde3; }
-        .question-card:nth-child(18){ border-left: 8px solid #10ac84; }
-        .question-card:nth-child(19){ border-left: 8px solid #ee5253; }
-        .question-card:nth-child(20){ border-left: 8px solid #5f27cd; }
-
-        /* การ์ดคำถาม */
+        /* ===== แบบทดสอบ 2 คอลัมน์ทุกจอ ===== */
+        .quiz-title {
+            text-align: center;
+            color: #764ba2;
+            margin: 26px 0 16px;
+            font-size: 1.6em;
+        }
+        #quiz-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
         .question-card {
             background: white;
-            border-radius: 20px;
-            padding: 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            transition: all 0.25s ease;
             border: 2px solid transparent;
             display: flex;
-            gap: 20px;
+            gap: 14px;
             align-items: flex-start;
-            position: relative;
-            overflow: hidden;
+            border-left: 8px solid #764ba2;
+            min-width: 0;
         }
-        .question-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+        .question-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
 
         /* ภาพประกอบ */
         .illustration {
-            width: 80px; height: 80px; min-width: 80px;
-            border-radius: 15px;
+            width: 60px; height: 60px; min-width: 60px;
+            border-radius: 12px;
             display: flex; align-items: center; justify-content: center;
-            font-size: 3em;
+            font-size: 2em;
             background: #f0f4f8;
-            box-shadow: inset 0 -4px 0 rgba(0,0,0,0.1);
+            box-shadow: inset 0 -3px 0 rgba(0,0,0,0.08);
         }
 
         /* เนื้อหาคำถาม */
-        .content { flex: 1; }
+        .content { flex: 1; min-width: 0; }
         .question-text {
-            font-size: 1.15em;
+            font-size: 1em;
             font-weight: 600;
-            margin-bottom: 15px;
-            line-height: 1.5;
+            margin-bottom: 10px;
+            line-height: 1.45;
             color: #2c3e50;
         }
         .question-text .number {
             background: #764ba2;
             color: white;
-            padding: 2px 8px;
+            padding: 1px 7px;
             border-radius: 6px;
-            font-size: 0.8em;
-            margin-right: 8px;
+            font-size: 0.78em;
+            margin-right: 6px;
             display: inline-block;
             vertical-align: middle;
         }
 
         /* ตัวเลือก */
-        .options { display: flex; flex-direction: column; gap: 8px; }
+        .options { display: flex; flex-direction: column; gap: 6px; }
         .option-label {
             display: flex; align-items: center;
             background-color: #f8f9fa;
-            padding: 10px 15px;
-            border-radius: 10px;
+            padding: 8px 12px;
+            border-radius: 9px;
             border: 2px solid #e9ecef;
             cursor: pointer;
             transition: all 0.2s ease;
-            font-size: 1em;
-            font-weight: 400;
+            font-size: 0.92em;
         }
         .option-label:hover { background-color: #e2e6ea; border-color: #764ba2; }
-        .option-label input[type="radio"] { margin-right: 12px; transform: scale(1.2); accent-color: #764ba2; cursor: pointer; }
+        .option-label input[type="radio"] { margin-right: 10px; transform: scale(1.1); accent-color: #764ba2; cursor: pointer; }
 
-        /* ปุ่ม */
+        /* ปุ่มตรวจ */
         .submit-btn {
+            grid-column: 1 / -1;
             display: block;
             width: 100%;
-            padding: 20px;
+            padding: 18px;
             background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
             color: white;
             border: none;
             border-radius: 15px;
-            font-size: 1.4em;
+            font-size: 1.25em;
             font-weight: 600;
             font-family: 'Kanit', sans-serif;
             cursor: pointer;
             transition: all 0.3s ease;
-            margin-top: 10px;
             box-shadow: 0 8px 20px rgba(0, 114, 255, 0.4);
             letter-spacing: 1px;
         }
@@ -207,8 +289,8 @@
         /* ผลลัพธ์ */
         #result-container {
             display: none;
-            margin-top: 30px;
-            padding: 30px;
+            margin-top: 22px;
+            padding: 26px;
             border-radius: 20px;
             text-align: center;
             animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -216,7 +298,7 @@
         @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
         .result-success { background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); color: #155724; border: 3px solid #28a745; }
         .result-fail { background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%); color: #721c24; border: 3px solid #dc3545; }
-        .score-display { font-size: 3em; font-weight: 600; margin: 10px 0; text-shadow: 2px 2px 0 rgba(255,255,255,0.5); }
+        .score-display { font-size: 2.6em; font-weight: 600; margin: 8px 0; text-shadow: 2px 2px 0 rgba(255,255,255,0.5); }
 
         /* สีบอกผลถูกผิด */
         .correct-answer { border-color: #28a745 !important; background-color: #e8f5e9 !important; }
@@ -224,36 +306,69 @@
         .wrong-answer { border-color: #dc3545 !important; background-color: #ffebee !important; }
         .wrong-answer .illustration { background-color: #ffcdd2; }
 
-        /* Responsive */
+        /* มือถือ: ยังคง 2 คอลัมน์ แต่ลดระยะขอบ/ตัวอักษร */
         @media (max-width: 600px) {
-            .question-card { flex-direction: column; align-items: center; text-align: center; }
-            .illustration { margin-bottom: 10px; }
-            .options { width: 100%; }
-            .header h1 { font-size: 1.8em; }
+            body { padding: 12px; }
+            #quiz-form { gap: 10px; }
+            .question-card { padding: 10px; flex-direction: column; align-items: center; text-align: center; }
+            .illustration { width: 44px; height: 44px; min-width: 44px; font-size: 1.5em; margin-bottom: 4px; }
+            .question-text { font-size: 0.86em; }
+            .option-label { font-size: 0.82em; padding: 6px 8px; }
+            .header h1 { font-size: 1.5em; }
+            .spelling-table { font-size: 0.85em; }
+            .spelling-table thead th, .spelling-table tbody td { padding: 8px 10px; }
+            .spelling-table .example-cell { white-space: normal; }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
+    <!-- ปุ่มกลับหน้าหลัก -->
+    <a href="index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
+
     <!-- ส่วนหัว -->
     <div class="header">
         <h1>📖 Present Continuous Tense 📖</h1>
-        <p>บทเรียนไวยากรณ์ภาษาอังกฤษพื้นฐาน + แบบทดสอบ 20 ข้อ</p>
+        <p>เรียนง่าย เข้าใจไว + แบบทดสอบ 20 ข้อ</p>
     </div>
 
     <!-- ส่วนเนื้อหาบทเรียน -->
     <div class="lesson-box">
         <h2>📌 Present Continuous Tense คืออะไร?</h2>
-        <p><strong>Present Continuous Tense</strong> (ปัจจุบันกาลกำลังกระทำ) ใช้พูดถึงเหตุการณ์หรือการกระทำที่กำลังเกิดขึ้นอยู่ในขณะที่พูด หรือกำลังดำเนินอยู่ในช่วงเวลานี้</p>
-        
+        <p><strong>Present Continuous Tense</strong> ใช้พูดถึงเหตุการณ์ที่กำลังเกิดขึ้นในขณะที่พูด หรือกำลังดำเนินอยู่ในช่วงเวลานี้</p>
+
         <h3>✅ ใช้เมื่อไหร่?</h3>
-        <ul>
-            <li><strong>1. กำลังเกิดขึ้นในขณะที่พูด (Happening Now):</strong> เช่น ฉันกำลังอ่านหนังสืออยู่ตอนนี้ (now, right now, at the moment)</li>
-            <li><strong>2. เหตุการณ์ชั่วคราวในช่วงนี้ (Temporary Actions):</strong> เช่น สัปดาห์นี้เขากำลังฝึกซ้อมอย่างหนักเพื่อเตรียมแข่ง</li>
-            <li><strong>3. แผนการที่วางไว้แน่นอนในอนาคตอันใกล้ (Fixed Future Plans):</strong> เช่น พรุ่งนี้พวกเราจะบินไปกรุงเทพฯ (มีเวลาหรือนัดหมายชัดเจน)</li>
-            <li><strong>4. การเปลี่ยนแปลงที่กำลังดำเนินอยู่ (Changing Situations):</strong> เช่น อากาศกำลังร้อนขึ้นเรื่อยๆ</li>
-        </ul>
+        <div class="use-grid">
+            <div class="use-card">
+                <div class="use-emoji">⏱️</div>
+                <div>
+                    <h4>กำลังเกิดตอนนี้</h4>
+                    <p>ฉันกำลังอ่านหนังสืออยู่ตอนนี้</p>
+                </div>
+            </div>
+            <div class="use-card">
+                <div class="use-emoji">📅</div>
+                <div>
+                    <h4>เหตุการณ์ชั่วคราว</h4>
+                    <p>สัปดาห์นี้กำลังฝึกซ้อมหนัก</p>
+                </div>
+            </div>
+            <div class="use-card">
+                <div class="use-emoji">✈️</div>
+                <div>
+                    <h4>แผนอนาคตอันใกล้</h4>
+                    <p>พรุ่งนี้จะบินไปกรุงเทพฯ</p>
+                </div>
+            </div>
+            <div class="use-card">
+                <div class="use-emoji">🌡️</div>
+                <div>
+                    <h4>การเปลี่ยนแปลง</h4>
+                    <p>อากาศกำลังร้อนขึ้นเรื่อยๆ</p>
+                </div>
+            </div>
+        </div>
 
         <h3>🛠 โครงสร้างประโยค</h3>
         <table class="rule-table">
@@ -296,21 +411,53 @@
         </table>
 
         <h3>⚠️ กฎการเติม -ing ท้ายคำกริยา</h3>
-        <ul>
-            <li>กริยาทั่วไปเติม <strong>-ing</strong> ได้เลย (eat → eating, read → reading, play → playing)</li>
-            <li>กริยาที่ลงท้ายด้วย <strong>e</strong> ตัวเดียว ให้ตัด e ทิ้งแล้วเติม <strong>-ing</strong> (write → writing, make → making, dance → dancing)</li>
-            <li>กริยา 1 พยางค์ที่มีสระเสียงสั้นตัวเดียว + ตัวสะกดตัวเดียว ให้เบิ้ลตัวสะกดอีก 1 ตัวแล้วเติม <strong>-ing</strong> (run → running, swim → swimming, sit → sitting)</li>
-            <li>กริยาที่ลงท้ายด้วย <strong>ie</strong> ให้เปลี่ยน ie เป็น <strong>y</strong> แล้วเติม <strong>-ing</strong> (lie → lying, die → dying)</li>
-            <li>ข้อควรระวัง: กริยาแสดงความรู้สึก/ความคิด เช่น <strong>know, like, love, want, understand</strong> มักไม่ใช้ในรูป V.ing</li>
-        </ul>
+        <table class="spelling-table">
+            <thead>
+                <tr>
+                    <th style="width:48px; text-align:center;">#</th>
+                    <th>กฎ</th>
+                    <th>ตัวอย่าง</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="icon-cell">➕</td>
+                    <td>กริยาทั่วไปเติม <strong>-ing</strong></td>
+                    <td class="example-cell">eat → eating</td>
+                </tr>
+                <tr>
+                    <td class="icon-cell">✂️</td>
+                    <td>ลงท้าย <strong>e</strong> ตัด e แล้วเติม <strong>-ing</strong></td>
+                    <td class="example-cell">write → writing</td>
+                </tr>
+                <tr>
+                    <td class="icon-cell">🔁</td>
+                    <td>สระเสียงสั้น + ตัวสะกดตัวเดียว เบิ้ลตัวสะกด</td>
+                    <td class="example-cell">run → running</td>
+                </tr>
+                <tr>
+                    <td class="icon-cell">🔄</td>
+                    <td>ลงท้าย <strong>ie</strong> เปลี่ยนเป็น <strong>y</strong> + ing</td>
+                    <td class="example-cell">lie → lying</td>
+                </tr>
+                <tr>
+                    <td class="icon-cell">⭐</td>
+                    <td>กริยาแสดงความรู้สึก/ความคิด มักไม่ใช้ V.ing</td>
+                    <td class="example-cell">know, like, want</td>
+                </tr>
+            </tbody>
+        </table>
 
         <div class="example-box">
-            <strong>ตัวอย่าง:</strong> Look! The students <span class="highlight">are preparing</span> for the science fair. Somchai <span class="highlight">is writing</span> the report, and Malee <span class="highlight">is making</span> a poster. They <span class="highlight">aren't wasting</span> any time!
+            <div class="emoji-big">🔬</div>
+            <div>
+                <strong>ตัวอย่าง:</strong> Look! The students <span class="highlight">are preparing</span> for the science fair. Somchai <span class="highlight">is writing</span> the report, and Malee <span class="highlight">is making</span> a poster. They <span class="highlight">aren't wasting</span> any time!
+            </div>
         </div>
     </div>
 
     <!-- ส่วนแบบทดสอบ -->
-    <h2 style="text-align: center; color: #764ba2; margin-bottom: 20px; font-size: 1.8em;">🎯 แบบทดสอบ 20 ข้อ</h2>
+    <h2 class="quiz-title">🎯 แบบทดสอบ 20 ข้อ</h2>
     <form id="quiz-form">
         <!-- 1 -->
         <div class="question-card" id="q1">
@@ -580,7 +727,6 @@
 
 <script>
     function checkAnswers() {
-        // เฉลย 20 ข้อ
         const answers = {
             q1: 'b', q2: 'c', q3: 'a', q4: 'b', q5: 'a',
             q6: 'b', q7: 'a', q8: 'b', q9: 'b', q10: 'c',
@@ -592,12 +738,10 @@
         const totalQuestions = Object.keys(answers).length;
         const form = document.getElementById('quiz-form');
 
-        // ล้างสีเดิม
         for (let i = 1; i <= totalQuestions; i++) {
             document.getElementById('q' + i).classList.remove('correct-answer', 'wrong-answer');
         }
 
-        // ตรวจคำตอบ
         for (let i = 1; i <= totalQuestions; i++) {
             const qName = 'q' + i;
             const selectedOption = form.querySelector(`input[name="${qName}"]:checked`);
@@ -611,10 +755,9 @@
             }
         }
 
-        // แสดงผลลัพธ์
         const resultContainer = document.getElementById('result-container');
         resultContainer.style.display = 'block';
-        
+
         let resultMessage = '';
         let resultClass = '';
 
@@ -635,7 +778,6 @@
         resultContainer.innerHTML = `<div class="score-display">${score} / ${totalQuestions}</div><p>${resultMessage}</p>`;
         resultContainer.className = resultClass;
 
-        // เลื่อนหน้าจอไปที่ผลลัพธ์
         resultContainer.scrollIntoView({ behavior: 'smooth' });
     }
 </script>
