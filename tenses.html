@@ -40,6 +40,11 @@
       font-family: 'Fredoka', 'Sarabun', sans-serif;
     }
 
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
     /* Header */
     header {
       position: sticky;
@@ -136,25 +141,28 @@
       font-size: 1.02rem;
     }
 
+    /* จัดการ์ตูนให้อยู่กึ่งกลางทั้งแนวตั้งและแนวนอน */
     .banner-illustration {
-  width: 100%;
-  height: 210px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.28);
-  border-radius: 16px;
-  border: 3px solid rgba(255, 255, 255, 0.55);
-  padding: 10px;
-}
+      width: 100%;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      padding: 10px;
+      overflow: hidden;
+    }
 
-.banner-illustration svg {
-  height: 100%;
-  width: auto;
-  max-width: 100%;
-  display: block;
-  margin: 0 auto;
-}
+    .banner-illustration svg {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+
     /* Main */
     main {
       max-width: 1180px;
@@ -196,6 +204,13 @@
       margin-bottom: 52px;
     }
 
+    /* ลิงก์ครอบการ์ดให้เป็น block เพื่อไม่ให้ layout เพี้ยน */
+    .tense-grid > a {
+      display: block;
+      color: inherit;
+      height: 100%;
+    }
+
     .tense-card {
       background: var(--surface);
       border-radius: var(--radius-md);
@@ -205,6 +220,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      height: 100%;
       transition: transform 0.2s ease;
     }
 
@@ -230,7 +246,7 @@
 
     .tense-card h3 {
       font-size: 1.18rem;
-       color: #000000;
+      color: var(--ink);
     }
 
     .formula {
@@ -376,50 +392,56 @@
       .banner {
         grid-template-columns: 1fr;
       }
+
+      .banner-illustration {
+        height: 230px;
+      }
+
+      body {
+        background-attachment: scroll;
+      }
     }
-    a {
-  text-decoration: none;
-}
-/* === Animation for banner cartoon === */
-@keyframes floatUpDown {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-8px); }
-}
 
-@keyframes bookBounce {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50%      { transform: translateY(-6px) rotate(-3deg); }
-}
+    /* === Animation for banner cartoon === */
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
 
-@keyframes tenseFloat {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50%      { transform: translateY(-10px) scale(1.05); }
-}
+    @keyframes bookBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-6px) rotate(-3deg); }
+    }
 
-@keyframes waveHand {
-  0%, 100% { transform: rotate(0deg); }
-  50%      { transform: rotate(-18deg); }
-}
+    @keyframes tenseFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-10px) scale(1.05); }
+    }
 
-.banner-illustration svg .boy {
-  animation: floatUpDown 2.6s ease-in-out infinite;
-  transform-origin: center bottom;
-}
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-18deg); }
+    }
 
-.banner-illustration svg .book {
-  animation: bookBounce 2.2s ease-in-out infinite;
-  transform-origin: center;
-}
+    .banner-illustration svg .boy {
+      animation: floatUpDown 2.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
 
-.banner-illustration svg .tense-label {
-  animation: tenseFloat 2.8s ease-in-out infinite;
-  transform-origin: center;
-}
+    .banner-illustration svg .book {
+      animation: bookBounce 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
 
-.banner-illustration svg .arm-wave {
-  animation: waveHand 1.4s ease-in-out infinite;
-  transform-origin: 78px 90px;
-}
+    .banner-illustration svg .tense-label {
+      animation: tenseFloat 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .banner-illustration svg .arm-wave {
+      animation: waveHand 1.4s ease-in-out infinite;
+      transform-origin: 78px 90px;
+    }
   </style>
 </head>
 <body>
@@ -435,59 +457,60 @@
   </header>
 
   <section class="hero">
-  <div class="banner">
-    <div>
-      <span class="banner-badge">📘 หมวดไวยากรณ์ (Grammar)</span>
-      <h1>12 Tenses แบบเห็นภาพ เข้าใจง่าย</h1>
-      <p>จำแนกตามช่วงเวลา ปัจจุบัน (Present) อดีต (Past) และอนาคต (Future) พร้อมโครงสร้างประโยค ตัวอย่าง และคำบอกเวลาที่ออกสอบบ่อย</p>
+    <div class="banner">
+      <div>
+        <span class="banner-badge">📘 หมวดไวยากรณ์ (Grammar)</span>
+        <h1>12 Tenses แบบเห็นภาพ เข้าใจง่าย</h1>
+        <p>จำแนกตามช่วงเวลา ปัจจุบัน (Present) อดีต (Past) และอนาคต (Future) พร้อมโครงสร้างประโยค ตัวอย่าง และคำบอกเวลาที่ออกสอบบ่อย</p>
+      </div>
+
+      <div class="banner-illustration">
+        <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนมุสลิมชายและตัวอักษร Tense">
+          <!-- ตัวอักษร Tense (ด้านบน) -->
+          <g class="tense-label" transform="translate(60 5)">
+            <rect x="0" y="0" width="80" height="30" rx="10" fill="#3a2500"/>
+            <text x="40" y="21" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#ffe066">Tense</text>
+          </g>
+
+          <!-- ตัวการ์ตูนนักเรียนมุสลิมชาย (ขยับลงมาให้ห่างจากตัวอักษร) -->
+          <g class="boy" transform="translate(50 95)">
+            <!-- ลำตัว / เสื้อเชิ้ต -->
+            <path d="M22 122 Q22 80 50 78 Q78 80 78 122 Z" fill="#3a86ff"/>
+            <!-- ปกเสื้อ -->
+            <path d="M42 80 L50 92 L58 80" fill="#fff" stroke="#2a6fd6" stroke-width="2"/>
+            <!-- แขนซ้าย -->
+            <path d="M24 92 Q8 100 12 118" stroke="#3a86ff" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <circle cx="12" cy="120" r="6" fill="#f5c9a0"/>
+            <!-- แขนขวา (โบก) -->
+            <path class="arm-wave" d="M76 90 Q96 78 92 62" stroke="#3a86ff" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <circle cx="92" cy="60" r="6" fill="#f5c9a0"/>
+            <!-- คอ -->
+            <rect x="44" y="68" width="12" height="14" fill="#f5c9a0"/>
+            <!-- ใบหน้า -->
+            <circle cx="50" cy="52" r="25" fill="#f5c9a0"/>
+            <!-- หู -->
+            <circle cx="25" cy="54" r="5" fill="#f5c9a0"/>
+            <circle cx="75" cy="54" r="5" fill="#f5c9a0"/>
+            <!-- หมวกกะปิเยาะห์ -->
+            <path d="M26 40 Q26 14 50 12 Q74 14 74 40 Z" fill="#1b1834"/>
+            <rect x="26" y="38" width="48" height="6" rx="3" fill="#1b1834"/>
+            <line x1="34" y1="30" x2="34" y2="38" stroke="#3a2500" stroke-width="1.5"/>
+            <line x1="42" y1="24" x2="42" y2="38" stroke="#3a2500" stroke-width="1.5"/>
+            <line x1="50" y1="20" x2="50" y2="38" stroke="#3a2500" stroke-width="1.5"/>
+            <line x1="58" y1="24" x2="58" y2="38" stroke="#3a2500" stroke-width="1.5"/>
+            <line x1="66" y1="30" x2="66" y2="38" stroke="#3a2500" stroke-width="1.5"/>
+            <!-- ตา -->
+            <circle cx="42" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="58" cy="52" r="3" fill="#3a2500"/>
+            <!-- แก้ม -->
+            <circle cx="36" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <circle cx="64" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <!-- ยิ้ม -->
+            <path d="M44 62 Q50 68 56 62" stroke="#3a2500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
     </div>
-
-    <div class="banner-illustration">
-  <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนมุสลิมชายและตัวอักษร Tense">
-    <!-- ตัวอักษร Tense (ด้านบน) -->
-    <g class="tense-label" transform="translate(40 5)">
-      <rect x="0" y="0" width="80" height="30" rx="10" fill="#3a2500"/>
-      <text x="40" y="21" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#ffe066">Tense</text>
-    </g>
-
-    <!-- ตัวการ์ตูนนักเรียนมุสลิมชาย -->
-    <g class="boy" transform="translate(30 55)">
-      <!-- ลำตัว / เสื้อเชิ้ต -->
-      <path d="M22 122 Q22 80 50 78 Q78 80 78 122 Z" fill="#3a86ff"/>
-      <!-- ปกเสื้อ -->
-      <path d="M42 80 L50 92 L58 80" fill="#fff" stroke="#2a6fd6" stroke-width="2"/>
-      <!-- แขนซ้าย -->
-      <path d="M24 92 Q8 100 12 118" stroke="#3a86ff" stroke-width="10" stroke-linecap="round" fill="none"/>
-      <circle cx="12" cy="120" r="6" fill="#f5c9a0"/>
-      <!-- แขนขวา (โบก) -->
-      <path class="arm-wave" d="M76 90 Q96 78 92 62" stroke="#3a86ff" stroke-width="10" stroke-linecap="round" fill="none"/>
-      <circle cx="92" cy="60" r="6" fill="#f5c9a0"/>
-      <!-- คอ -->
-      <rect x="44" y="68" width="12" height="14" fill="#f5c9a0"/>
-      <!-- ใบหน้า -->
-      <circle cx="50" cy="52" r="25" fill="#f5c9a0"/>
-      <!-- หู -->
-      <circle cx="25" cy="54" r="5" fill="#f5c9a0"/>
-      <circle cx="75" cy="54" r="5" fill="#f5c9a0"/>
-      <!-- หมวกกะปิเยาะห์ -->
-      <path d="M26 40 Q26 14 50 12 Q74 14 74 40 Z" fill="#1b1834"/>
-      <rect x="26" y="38" width="48" height="6" rx="3" fill="#1b1834"/>
-      <line x1="34" y1="30" x2="34" y2="38" stroke="#3a2500" stroke-width="1.5"/>
-      <line x1="42" y1="24" x2="42" y2="38" stroke="#3a2500" stroke-width="1.5"/>
-      <line x1="50" y1="20" x2="50" y2="38" stroke="#3a2500" stroke-width="1.5"/>
-      <line x1="58" y1="24" x2="58" y2="38" stroke="#3a2500" stroke-width="1.5"/>
-      <line x1="66" y1="30" x2="66" y2="38" stroke="#3a2500" stroke-width="1.5"/>
-      <!-- ตา -->
-      <circle cx="42" cy="52" r="3" fill="#3a2500"/>
-      <circle cx="58" cy="52" r="3" fill="#3a2500"/>
-      <!-- แก้ม -->
-      <circle cx="36" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
-      <circle cx="64" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
-      <!-- ยิ้ม -->
-      <path d="M44 62 Q50 68 56 62" stroke="#3a2500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    </g>
-  </svg>
-  </div>
   </section>
 
   <main>
@@ -501,126 +524,138 @@
     <div class="tense-grid">
       <!-- PRESENT TENSES (4) -->
       <a href="PresentSimpleTense.html">
-      <article class="tense-card present" data-time="present">
-        <span class="tense-tag">Present Simple</span>
-        <h3>1. Present Simple</h3>
-        <div class="formula">S + V.1 (เติม s/es เมื่อ S เป็นเอกพจน์)</div>
-        <p class="usage">บอกข้อเท็จจริงทั่วไป กิจวัตรประจำวัน หรือตารางเวลาที่แน่นอน</p>
-        <div class="example">She <strong>drinks</strong> coffee every morning.</div>
-        <div class="keywords"><strong>คำบอกเวลา:</strong> always, usually, often, sometimes, every day</div>
-      </article></a>
+        <article class="tense-card present" data-time="present">
+          <span class="tense-tag">Present Simple</span>
+          <h3>1. Present Simple</h3>
+          <div class="formula">S + V.1 (เติม s/es เมื่อ S เป็นเอกพจน์)</div>
+          <p class="usage">บอกข้อเท็จจริงทั่วไป กิจวัตรประจำวัน หรือตารางเวลาที่แน่นอน</p>
+          <div class="example">She <strong>drinks</strong> coffee every morning.</div>
+          <div class="keywords"><strong>คำบอกเวลา:</strong> always, usually, often, sometimes, every day</div>
+        </article>
+      </a>
 
       <a href="PresentContinuousTense.html">
-      <article class="tense-card present" data-time="present">
-        <span class="tense-tag">Present Continuous</span>
-        <h3>2. Present Continuous</h3>
-        <div class="formula">S + is / am / are + V.ing</div>
-        <p class="usage">บอกเหตุการณ์ที่กำลังเกิดขึ้นในขณะที่พูด หรือแผนที่วางไว้แน่นอนในอนาคตอันใกล้</p>
-        <div class="example">They <strong>are studying</strong> for the exam right now.</div>
-        <div class="keywords"><strong>คำบอกเวลา:</strong> now, right now, at the moment, Look!, Listen!</div>
-      </article></a>
+        <article class="tense-card present" data-time="present">
+          <span class="tense-tag">Present Continuous</span>
+          <h3>2. Present Continuous</h3>
+          <div class="formula">S + is / am / are + V.ing</div>
+          <p class="usage">บอกเหตุการณ์ที่กำลังเกิดขึ้นในขณะที่พูด หรือแผนที่วางไว้แน่นอนในอนาคตอันใกล้</p>
+          <div class="example">They <strong>are studying</strong> for the exam right now.</div>
+          <div class="keywords"><strong>คำบอกเวลา:</strong> now, right now, at the moment, Look!, Listen!</div>
+        </article>
+      </a>
 
       <a href="PresentPerfectTense.html">
-      <article class="tense-card present" data-time="present">
-        <span class="tense-tag">Present Perfect</span>
-        <h3>3. Present Perfect</h3>
-        <div class="formula">S + has / have + V.3</div>
-        <p class="usage">บอกเหตุการณ์ที่เกิดในอดีตและดำเนินต่อเนื่องมาถึงปัจจุบัน หรือเพิ่งจบลงและยังมีผลอยู่</p>
-        <div class="example">I <strong>have lived</strong> here since 2020.</div>
-        <div class="keywords"><strong>คำบอกเวลา:</strong> since, for, already, yet, just, ever, never</div>
-      </article></a>
+        <article class="tense-card present" data-time="present">
+          <span class="tense-tag">Present Perfect</span>
+          <h3>3. Present Perfect</h3>
+          <div class="formula">S + has / have + V.3</div>
+          <p class="usage">บอกเหตุการณ์ที่เกิดในอดีตและดำเนินต่อเนื่องมาถึงปัจจุบัน หรือเพิ่งจบลงและยังมีผลอยู่</p>
+          <div class="example">I <strong>have lived</strong> here since 2020.</div>
+          <div class="keywords"><strong>คำบอกเวลา:</strong> since, for, already, yet, just, ever, never</div>
+        </article>
+      </a>
 
       <a href="PresentPerfectContinuous.html">
-      <article class="tense-card present" data-time="present">
-        <span class="tense-tag">Present Perfect Continuous</span>
-        <h3>4. Present Perfect Continuous</h3>
-        <div class="formula">S + has / have + been + V.ing</div>
-        <p class="usage">เน้นความต่อเนื่องยาวนานของเหตุการณ์ที่เริ่มในอดีตและยังคงทำอยู่จนถึงปัจจุบัน</p>
-        <div class="example">He <strong>has been waiting</strong> for two hours.</div>
-        <div class="keywords"><strong>คำบอกเวลา:</strong> for + ระยะเวลา, since + จุดเริ่มต้น, all day</div>
-      </article></a>
+        <article class="tense-card present" data-time="present">
+          <span class="tense-tag">Present Perfect Continuous</span>
+          <h3>4. Present Perfect Continuous</h3>
+          <div class="formula">S + has / have + been + V.ing</div>
+          <p class="usage">เน้นความต่อเนื่องยาวนานของเหตุการณ์ที่เริ่มในอดีตและยังคงทำอยู่จนถึงปัจจุบัน</p>
+          <div class="example">He <strong>has been waiting</strong> for two hours.</div>
+          <div class="keywords"><strong>คำบอกเวลา:</strong> for + ระยะเวลา, since + จุดเริ่มต้น, all day</div>
+        </article>
+      </a>
 
       <!-- PAST TENSES (4) -->
       <a href="PastSimpleTense.html">
-      <article class="tense-card past" data-time="past">
-        <span class="tense-tag">Past Simple</span>
-        <h3>5. Past Simple</h3>
-        <div class="formula">S + V.2</div>
-        <p class="usage">บอกเหตุการณ์ที่เกิดขึ้นและจบลงไปแล้วในอดีต มีเวลาบอกชัดเจน</p>
-        <div class="example">We <strong>visited</strong> Chiang Mai last weekend.</div>
-        <div class="keywords"><strong>คำบอกเวลา:</strong> yesterday, last night/week/year, ago, in 2019</div>
-      </article></a>
+        <article class="tense-card past" data-time="past">
+          <span class="tense-tag">Past Simple</span>
+          <h3>5. Past Simple</h3>
+          <div class="formula">S + V.2</div>
+          <p class="usage">บอกเหตุการณ์ที่เกิดขึ้นและจบลงไปแล้วในอดีต มีเวลาบอกชัดเจน</p>
+          <div class="example">We <strong>visited</strong> Chiang Mai last weekend.</div>
+          <div class="keywords"><strong>คำบอกเวลา:</strong> yesterday, last night/week/year, ago, in 2019</div>
+        </article>
+      </a>
 
       <a href="PastContinuousTense.html">
-      <article class="tense-card past" data-time="past">
-        <span class="tense-tag">Past Continuous</span>
-        <h3>6. Past Continuous</h3>
-        <div class="formula">S + was / were + V.ing</div>
-        <p class="usage">บอกเหตุการณ์ที่กำลังเกิดขึ้นในอดีต ณ เวลาใดเวลาหนึ่ง หรือกำลังเกิดอยู่เมื่ออีกเหตุการณ์แทรกเข้ามา</p>
-        <div class="example">I <strong>was reading</strong> when the phone rang.</div>
-        <div class="keywords"><strong>คำบอกเวลา:</strong> while, when, at 8 PM yesterday</div>
-      </article></a>
+        <article class="tense-card past" data-time="past">
+          <span class="tense-tag">Past Continuous</span>
+          <h3>6. Past Continuous</h3>
+          <div class="formula">S + was / were + V.ing</div>
+          <p class="usage">บอกเหตุการณ์ที่กำลังเกิดขึ้นในอดีต ณ เวลาใดเวลาหนึ่ง หรือกำลังเกิดอยู่เมื่ออีกเหตุการณ์แทรกเข้ามา</p>
+          <div class="example">I <strong>was reading</strong> when the phone rang.</div>
+          <div class="keywords"><strong>คำบอกเวลา:</strong> while, when, at 8 PM yesterday</div>
+        </article>
+      </a>
 
       <a href="PastPerfectTense.html">
-      <article class="tense-card past" data-time="past">
-        <span class="tense-tag">Past Perfect</span>
-        <h3>7. Past Perfect</h3>
-        <div class="formula">S + had + V.3</div>
-        <p class="usage">บอกเหตุการณ์ที่เกิดและจบลงก่อนอีกเหตุการณ์หนึ่งในอดีต (เกิดก่อนใช้ had + V.3)</p>
-        <div class="example">The train <strong>had left</strong> before we arrived.</div>
-        <div class="keywords"><strong>คำบอกเวลา:</strong> before, after, by the time, already (ในบริบทอดีต)</div>
-      </article></a>
+        <article class="tense-card past" data-time="past">
+          <span class="tense-tag">Past Perfect</span>
+          <h3>7. Past Perfect</h3>
+          <div class="formula">S + had + V.3</div>
+          <p class="usage">บอกเหตุการณ์ที่เกิดและจบลงก่อนอีกเหตุการณ์หนึ่งในอดีต (เกิดก่อนใช้ had + V.3)</p>
+          <div class="example">The train <strong>had left</strong> before we arrived.</div>
+          <div class="keywords"><strong>คำบอกเวลา:</strong> before, after, by the time, already (ในบริบทอดีต)</div>
+        </article>
+      </a>
 
       <a href="PastPerfectContinuousTense.html">
-      <article class="tense-card past" data-time="past">
-        <span class="tense-tag">Past Perfect Continuous</span>
-        <h3>8. Past Perfect Continuous</h3>
-        <div class="formula">S + had + been + V.ing</div>
-        <p class="usage">เน้นความต่อเนื่องของเหตุการณ์หนึ่งในอดีตที่ดำเนินมาก่อนอีกเหตุการณ์หนึ่งในอดีต</p>
-        <div class="example">She <strong>had been practicing</strong> for months before the show.</div>
-        <div class="keywords"><strong>คำบอกเวลา:</strong> for, since, before (ในบริบทอดีต)</div>
-      </article></a>
+        <article class="tense-card past" data-time="past">
+          <span class="tense-tag">Past Perfect Continuous</span>
+          <h3>8. Past Perfect Continuous</h3>
+          <div class="formula">S + had + been + V.ing</div>
+          <p class="usage">เน้นความต่อเนื่องของเหตุการณ์หนึ่งในอดีตที่ดำเนินมาก่อนอีกเหตุการณ์หนึ่งในอดีต</p>
+          <div class="example">She <strong>had been practicing</strong> for months before the show.</div>
+          <div class="keywords"><strong>คำบอกเวลา:</strong> for, since, before (ในบริบทอดีต)</div>
+        </article>
+      </a>
 
       <!-- FUTURE TENSES (4) -->
       <a href="FutureSimpleTense.html">
-      <article class="tense-card future" data-time="future">
-        <span class="tense-tag">Future Simple</span>
-        <h3>9. Future Simple</h3>
-        <div class="formula">S + will + V.1 (inf.)</div>
-        <p class="usage">บอกเหตุการณ์ในอนาคต การคาดเดา การให้สัญญา หรือการตัดสินใจทันทีขณะพูด</p>
-        <div class="example">I <strong>will call</strong> you tonight.</div>
-        <div class="keywords"><strong>คำบอกเวลา:</strong> tomorrow, next week/month/year, soon, in the future</div>
-      </article></a>
+        <article class="tense-card future" data-time="future">
+          <span class="tense-tag">Future Simple</span>
+          <h3>9. Future Simple</h3>
+          <div class="formula">S + will + V.1 (inf.)</div>
+          <p class="usage">บอกเหตุการณ์ในอนาคต การคาดเดา การให้สัญญา หรือการตัดสินใจทันทีขณะพูด</p>
+          <div class="example">I <strong>will call</strong> you tonight.</div>
+          <div class="keywords"><strong>คำบอกเวลา:</strong> tomorrow, next week/month/year, soon, in the future</div>
+        </article>
+      </a>
 
       <a href="FutureContinuousTense.html">
-      <article class="tense-card future" data-time="future">
-        <span class="tense-tag">Future Continuous</span>
-        <h3>10. Future Continuous</h3>
-        <div class="formula">S + will + be + V.ing</div>
-        <p class="usage">บอกเหตุการณ์ที่จะกำลังเกิดขึ้น ณ เวลาใดเวลาหนึ่งในอนาคต</p>
-        <div class="example">At 10 AM tomorrow, I <strong>will be taking</strong> a test.</div>
-        <div class="keywords"><strong>คำบอกเวลา:</strong> at this time tomorrow, at + เวลา + tomorrow</div>
-      </article></a>
+        <article class="tense-card future" data-time="future">
+          <span class="tense-tag">Future Continuous</span>
+          <h3>10. Future Continuous</h3>
+          <div class="formula">S + will + be + V.ing</div>
+          <p class="usage">บอกเหตุการณ์ที่จะกำลังเกิดขึ้น ณ เวลาใดเวลาหนึ่งในอนาคต</p>
+          <div class="example">At 10 AM tomorrow, I <strong>will be taking</strong> a test.</div>
+          <div class="keywords"><strong>คำบอกเวลา:</strong> at this time tomorrow, at + เวลา + tomorrow</div>
+        </article>
+      </a>
 
       <a href="FuturePerfectTense.html">
-      <article class="tense-card future" data-time="future">
-        <span class="tense-tag">Future Perfect</span>
-        <h3>11. Future Perfect</h3>
-        <div class="formula">S + will + have + V.3</div>
-        <p class="usage">บอกเหตุการณ์ที่จะเสร็จสมบูรณ์ก่อนเวลาหรือก่อนอีกเหตุการณ์หนึ่งในอนาคต</p>
-        <div class="example">By next June, she <strong>will have graduated</strong>.</div>
-        <div class="keywords"><strong>คำบอกเวลา:</strong> by + เวลาในอนาคต, by the time, before</div>
-      </article></a>
+        <article class="tense-card future" data-time="future">
+          <span class="tense-tag">Future Perfect</span>
+          <h3>11. Future Perfect</h3>
+          <div class="formula">S + will + have + V.3</div>
+          <p class="usage">บอกเหตุการณ์ที่จะเสร็จสมบูรณ์ก่อนเวลาหรือก่อนอีกเหตุการณ์หนึ่งในอนาคต</p>
+          <div class="example">By next June, she <strong>will have graduated</strong>.</div>
+          <div class="keywords"><strong>คำบอกเวลา:</strong> by + เวลาในอนาคต, by the time, before</div>
+        </article>
+      </a>
 
       <a href="FuturePerfectContinuousTense.html">
-      <article class="tense-card future" data-time="future">
-        <span class="tense-tag">Future Perfect Continuous</span>
-        <h3>12. Future Perfect Continuous</h3>
-        <div class="formula">S + will + have + been + V.ing</div>
-        <p class="usage">เน้นระยะเวลาต่อเนื่องของเหตุการณ์ที่จะดำเนินไปจนถึงจุดหนึ่งในอนาคต</p>
-        <div class="example">By December, they <strong>will have been working</strong> here for 5 years.</div>
-        <div class="keywords"><strong>คำบอกเวลา:</strong> by + เวลาในอนาคต + for/since</div>
-      </article></a>
+        <article class="tense-card future" data-time="future">
+          <span class="tense-tag">Future Perfect Continuous</span>
+          <h3>12. Future Perfect Continuous</h3>
+          <div class="formula">S + will + have + been + V.ing</div>
+          <p class="usage">เน้นระยะเวลาต่อเนื่องของเหตุการณ์ที่จะดำเนินไปจนถึงจุดหนึ่งในอนาคต</p>
+          <div class="example">By December, they <strong>will have been working</strong> here for 5 years.</div>
+          <div class="keywords"><strong>คำบอกเวลา:</strong> by + เวลาในอนาคต + for/since</div>
+        </article>
+      </a>
     </div>
 
     <!-- Mini Quiz Section -->
@@ -713,7 +748,12 @@
 
         tenseCards.forEach((card) => {
           const matches = selectedTime === 'all' || card.dataset.time === selectedTime;
-          card.style.display = matches ? 'flex' : 'none';
+          const wrapper = card.closest('.tense-grid > a');
+          if (wrapper) {
+            wrapper.style.display = matches ? 'block' : 'none';
+          } else {
+            card.style.display = matches ? 'flex' : 'none';
+          }
         });
       });
     });
@@ -741,16 +781,23 @@
         const correctAnswer = card.dataset.answer;
         const selected = quizForm.querySelector(`input[name="${qName}"]:checked`);
         const feedback = card.querySelector('.feedback');
+        const exp = explanations[qName] || 'ไม่มีคำอธิบาย';
 
         feedback.style.display = 'block';
 
-        if (selected && selected.value === correctAnswer) {
+        if (!selected) {
+          feedback.style.color = '#b35c00';
+          feedback.textContent = `⚠️ ยังไม่ได้เลือกคำตอบ — เฉลย: ${correctAnswer.toUpperCase()} — ${exp}`;
+          return;
+        }
+
+        if (selected.value === correctAnswer) {
           score++;
           feedback.style.color = '#00796b';
-          feedback.textContent = `✓ ถูกต้อง! — ${explanations[qName]}`;
+          feedback.textContent = `✓ ถูกต้อง! — ${exp}`;
         } else {
           feedback.style.color = '#c2185b';
-          feedback.textContent = `✕ ยังไม่ถูก (เฉลย: ${correctAnswer.toUpperCase()}) — ${explanations[qName]}`;
+          feedback.textContent = `✕ ยังไม่ถูก (เฉลย: ${correctAnswer.toUpperCase()}) — ${exp}`;
         }
       });
 
