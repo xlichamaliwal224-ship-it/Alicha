@@ -105,15 +105,15 @@
     }
 
     .banner {
-      background: linear-gradient(125deg, #5b46f6 0%, #3a86ff 55%, #00a896 100%);
-      color: #fff;
+      background: linear-gradient(125deg, #ff9a3c 0%, #ffb347 45%, #ffe066 100%);
+      color: #3a2500;
       border-radius: var(--radius-lg);
       padding: 36px 28px;
       display: grid;
       grid-template-columns: 1.4fr 0.8fr;
       gap: 24px;
       align-items: center;
-      box-shadow: 0 18px 40px rgba(91, 70, 246, 0.22);
+      box-shadow: 0 18px 40px rgba(255, 154, 60, 0.28);
     }
 
     .banner-badge {
@@ -136,14 +136,21 @@
       font-size: 1.02rem;
     }
 
-    .banner img {
+    .banner-illustration {
       width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 3px solid rgba(255, 255, 255, 0.45);
-    }
+      height: 210px;
+      align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 16px;
+  border: 3px solid rgba(255, 255, 255, 0.55);
+  padding: 10px;
+}
 
+.banner-illustration svg {
+  width: 100%;
+  height: 100%;
+}
     /* Main */
     main {
       max-width: 1180px;
@@ -385,12 +392,61 @@
 
   <section class="hero">
     <div class="banner">
-      <div>
-        <span class="banner-badge">📘 หมวดไวยากรณ์ (Grammar)</span>
-        <h1>12 Tenses แบบเห็นภาพ เข้าใจง่าย</h1>
-        <p>จำแนกตามช่วงเวลา ปัจจุบัน (Present) อดีต (Past) และอนาคต (Future) พร้อมโครงสร้างประโยค ตัวอย่าง และคำบอกเวลาที่ออกสอบบ่อย</p>
-      </div>
-      <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80" alt="สรุปไวยากรณ์ 12 Tenses" />
+  <div>
+    <span class="banner-badge">📘 หมวดไวยากรณ์ (Grammar)</span>
+    <h1>12 Tenses แบบเห็นภาพ เข้าใจง่าย</h1>
+    <p>จำแนกตามช่วงเวลา ปัจจุบัน (Present) อดีต (Past) และอนาคต (Future) พร้อมโครงสร้างประโยค ตัวอย่าง และคำบอกเวลาที่ออกสอบบ่อย</p>
+  </div>
+
+  <div class="banner-illustration">
+    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนมุสลิมถือหนังสือและตัวอักษร Tense">
+      <!-- พื้นหลังวงกลม -->
+      <circle cx="160" cy="115" r="95" fill="#fff6d6" opacity="0.7"/>
+
+      <!-- หนังสือ (ด้านซ้าย) -->
+      <g transform="translate(35 150)">
+        <rect x="0" y="0" width="70" height="48" rx="4" fill="#e85d5d"/>
+        <rect x="4" y="4" width="62" height="40" rx="2" fill="#fff"/>
+        <line x1="12" y1="14" x2="58" y2="14" stroke="#e85d5d" stroke-width="3" stroke-linecap="round"/>
+        <line x1="12" y1="24" x2="50" y2="24" stroke="#f2a65a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="12" y1="34" x2="54" y2="34" stroke="#f2a65a" stroke-width="3" stroke-linecap="round"/>
+      </g>
+
+      <!-- ตัวอักษร Tense (มุมขวาบน) -->
+      <g transform="translate(215 35)">
+        <rect x="0" y="0" width="78" height="30" rx="10" fill="#3a2500"/>
+        <text x="39" y="21" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#ffe066">Tense</text>
+      </g>
+
+      <!-- ตัวการ์ตูนนักเรียนมุสลิม -->
+      <g transform="translate(120 60)">
+        <!-- ลำตัว / ชุด -->
+        <path d="M20 120 Q20 80 50 78 Q80 80 80 120 Z" fill="#2e8b8b"/>
+        <!-- แขนซ้าย -->
+        <path d="M22 90 Q5 100 8 120" stroke="#2e8b8b" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <!-- แขนขวา -->
+        <path d="M78 90 Q95 100 92 120" stroke="#2e8b8b" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <!-- มือ -->
+        <circle cx="8" cy="122" r="6" fill="#f5c9a0"/>
+        <circle cx="92" cy="122" r="6" fill="#f5c9a0"/>
+        <!-- คอ -->
+        <rect x="44" y="68" width="12" height="14" fill="#f5c9a0"/>
+        <!-- ใบหน้า -->
+        <circle cx="50" cy="52" r="26" fill="#f5c9a0"/>
+        <!-- ฮิญาบ (ผ้าคลุมศีรษะ) -->
+        <path d="M22 55 Q20 18 50 16 Q80 18 78 55 Q78 70 60 72 Q50 60 40 72 Q22 70 22 55 Z" fill="#ff9f1c"/>
+        <path d="M28 52 Q28 24 50 22 Q72 24 72 52 Q72 60 60 62 Q50 52 40 62 Q28 60 28 52 Z" fill="#ffb347"/>
+        <!-- ตา -->
+        <circle cx="42" cy="50" r="3" fill="#3a2500"/>
+        <circle cx="58" cy="50" r="3" fill="#3a2500"/>
+        <!-- แก้ม -->
+        <circle cx="36" cy="58" r="3" fill="#ffb3b3" opacity="0.8"/>
+        <circle cx="64" cy="58" r="3" fill="#ffb3b3" opacity="0.8"/>
+        <!-- ยิ้ม -->
+        <path d="M44 60 Q50 66 56 60" stroke="#3a2500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
     </div>
   </section>
 
