@@ -644,6 +644,51 @@
 .category-section.vocab .card-body h3 {
   color: #1b1834;
   margin-bottom: 14px;
+}/* === พื้นหลังการ์ดสีชมพู ทุกหมวด === */
+.category-section .card {
+  border-top: none;
+  background: linear-gradient(160deg, #ffe4ef 0%, #ffd6e7 50%, #ffc2dc 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+}
+
+.category-section .card-body h3 {
+  color: #1b1834;
+  margin-bottom: 14px;
+}
+
+/* === ปุ่มเข้าสู่บทเรียน ฟ้าอ่อน เหมือนกันทุกหมวด === */
+.category-section .card-link {
+  background: #bae6fd;
+  color: #0c4a6e;
+  border: 1.5px solid #7dd3fc;
+  box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
+}
+
+.category-section .card-link:hover {
+  background: #7dd3fc;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(56, 189, 248, 0.35);
+}
+/* ปุ่มเข้าสู่บทเรียน + พื้นการ์ดชมพู หมวด Reading (เหมือนหมวดอื่น) */
+.category-section.reading .card {
+  border-top: none;
+  background: linear-gradient(160deg, #ffe4ef 0%, #ffd6e7 50%, #ffc2dc 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+}
+.category-section.reading .card-body h3 {
+  color: #1b1834;
+  margin-bottom: 14px;
+}
+.category-section.reading .card-link {
+  background: #bae6fd;
+  color: #0c4a6e;
+  border: 1.5px solid #7dd3fc;
+  box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
+}
+.category-section.reading .card-link:hover {
+  background: #7dd3fc;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(56, 189, 248, 0.35);
 }
   </style>
 </head>
@@ -1033,51 +1078,138 @@
 </section>
 
     <!-- หมวด 3: การอ่าน -->
-    <section id="reading" class="category-section reading" data-category="reading">
-      <div class="section-header reading">
-        <div>
-          <h2>📖 การอ่าน & เข้าใจ (Reading & Comprehension)</h2>
-          <p>ฝึกจับใจความสำคัญ หาเหตุผล และวิเคราะห์บทความหลากหลายแนว</p>
-        </div>
+<section id="reading" class="category-section reading" data-category="reading">
+  <div class="section-header reading">
+    <div>
+      <h2>📖 การอ่าน &amp; เข้าใจ (Reading &amp; Comprehension)</h2>
+      <p>ฝึกจับใจความสำคัญ หาเหตุผล และวิเคราะห์บทความหลากหลายแนว</p>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- การ์ด 1: Short Stories — การ์ตูนหนังสือเปิด + ดาว -->
+    <article class="card" data-keywords="short stories fiction reading">
+      <div class="card-img-wrap cartoon-wrap">
+        <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหนังสือเปิดสำหรับเรื่องสั้น">
+          <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+
+          <!-- หนังสือเปิด -->
+          <g class="book">
+            <path d="M100 40 Q68 30 38 40 L38 112 Q68 102 100 112 Z" fill="#5b46f6" opacity="0.9"/>
+            <path d="M100 40 Q132 30 162 40 L162 112 Q132 102 100 112 Z" fill="#ff5d8f" opacity="0.9"/>
+            <path d="M100 44 Q70 34 42 43 L42 106 Q70 97 100 107 Z" fill="#fff"/>
+            <path d="M100 44 Q130 34 158 43 L158 106 Q130 97 100 107 Z" fill="#fffdf8"/>
+            <line x1="100" y1="44" x2="100" y2="107" stroke="#5b46f6" stroke-width="3"/>
+            <line x1="54" y1="58" x2="90" y2="56" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+            <line x1="54" y1="70" x2="90" y2="68" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+            <line x1="54" y1="82" x2="86" y2="80" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+            <line x1="110" y1="56" x2="146" y2="58" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+            <line x1="110" y1="68" x2="146" y2="70" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+            <line x1="114" y1="80" x2="142" y2="82" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- ดาวและประกาย -->
+          <g class="num num1"><text x="22" y="38" font-size="18" fill="#fff">✨</text></g>
+          <g class="num num2"><text x="158" y="34" font-size="16" fill="#fff">✨</text></g>
+          <g class="num num3"><text x="18" y="112" font-size="14" fill="#fff">✦</text></g>
+          <g class="num num4"><text x="158" y="116" font-size="14" fill="#fff">✦</text></g>
+
+          <!-- ป้ายชื่อ -->
+          <g class="badge-tenses">
+            <rect x="46" y="118" width="108" height="26" rx="13" fill="#fff"/>
+            <text x="100" y="136" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Short Stories</text>
+          </g>
+        </svg>
+        <span class="level-pill">ม.1–ม.3</span>
       </div>
-
-      <div class="cards-grid">
-        <article class="card" data-keywords="short stories fiction reading">
-          <div class="card-img-wrap">
-            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=80" alt="หนังสือเรื่องสั้นภาษาอังกฤษสำหรับฝึกอ่าน" />
-            <span class="level-pill">ม.1–ม.3</span>
-          </div>
-          <div class="card-body">
-            <h3>เรื่องสั้นภาษาอังกฤษ (Short Stories)</h3>
-            <p>เรื่องสั้นน่าติดตามพร้อมคำถามฝึกจับใจความ Main Idea และ Detail</p>
-            <a href="short-stories.html" class="card-link">เริ่มฝึกอ่าน →</a>
-          </div>
-        </article>
-
-        <article class="card" data-keywords="science environment articles reading">
-          <div class="card-img-wrap">
-            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=700&q=80" alt="ภาพโลกและอวกาศสำหรับบทความวิทยาศาสตร์" />
-            <span class="level-pill">ม.4–ม.6</span>
-          </div>
-          <div class="card-body">
-            <h3>บทความวิทย์ & สิ่งแวดล้อม</h3>
-            <p>ฝึกอ่านบทความเชิงวิชาการเกี่ยวกับเทคโนโลยี พลังงานสะอาด และธรรมชาติ</p>
-            <a href="science-articles.html" class="card-link">เริ่มฝึกอ่าน →</a>
-          </div>
-        </article>
-
-        <article class="card" data-keywords="news media headlines reading">
-          <div class="card-img-wrap">
-            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=700&q=80" alt="ข่าวสารและสื่อสิ่งพิมพ์ภาษาอังกฤษ" />
-            <span class="level-pill">ม.3–ม.6</span>
-          </div>
-          <div class="card-body">
-            <h3>ข่าวสั้น & บทความทันสมัย</h3>
-            <p>อัปเดตคำศัพท์ยุคใหม่จากข่าวสั้นระดับเยาวชน พร้อมสรุปคำสำคัญท้ายเรื่อง</p>
-            <a href="youth-news.html" class="card-link">เริ่มฝึกอ่าน →</a>
-          </div>
-        </article>
+      <div class="card-body">
+        <h3>เรื่องสั้นภาษาอังกฤษ (Short Stories)</h3>
+        <a href="short-stories.html" class="card-link">
+          <span class="play-icon">▶</span> เข้าสู่บทเรียน
+        </a>
       </div>
-    </section>
+    </article>
+
+    <!-- การ์ด 2: Science & Environment — การ์ตูนโลก + ใบไม้ -->
+    <article class="card" data-keywords="science environment articles reading">
+      <div class="card-img-wrap cartoon-wrap">
+        <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนโลกและใบไม้สำหรับบทความวิทยาศาสตร์">
+          <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+
+          <!-- โลก -->
+          <g class="book">
+            <circle cx="100" cy="74" r="38" fill="#38bdf8"/>
+            <path d="M72 58 Q86 50 100 56 Q92 68 78 70 Z" fill="#22c55e"/>
+            <path d="M108 66 Q126 62 134 76 Q122 86 108 80 Z" fill="#22c55e"/>
+            <path d="M88 90 Q100 96 112 92 Q106 104 94 100 Z" fill="#22c55e"/>
+            <circle cx="100" cy="74" r="38" fill="none" stroke="#fff" stroke-width="3"/>
+          </g>
+
+          <!-- ใบไม้ลอย -->
+          <g class="num num1"><text x="24" y="46" font-size="18" fill="#fff">🍃</text></g>
+          <g class="num num2"><text x="150" y="42" font-size="16" fill="#fff">🍃</text></g>
+          <g class="num num3"><text x="30" y="112" font-size="14" fill="#fff">🌱</text></g>
+          <g class="num num4"><text x="150" y="110" font-size="14" fill="#fff">🌍</text></g>
+
+          <!-- ป้ายชื่อ -->
+          <g class="badge-tenses">
+            <rect x="34" y="118" width="132" height="26" rx="13" fill="#fff"/>
+            <text x="100" y="136" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Science &amp; Nature</text>
+          </g>
+        </svg>
+        <span class="level-pill">ม.4–ม.6</span>
+      </div>
+      <div class="card-body">
+        <h3>บทความวิทย์ &amp; สิ่งแวดล้อม</h3>
+        <a href="science-articles.html" class="card-link">
+          <span class="play-icon">▶</span> เข้าสู่บทเรียน
+        </a>
+      </div>
+    </article>
+
+    <!-- การ์ด 3: Youth News — การ์ตูนหนังสือพิมพ์ + ลูกโลก -->
+    <article class="card" data-keywords="news media headlines reading">
+      <div class="card-img-wrap cartoon-wrap">
+        <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหนังสือพิมพ์สำหรับข่าวสั้น">
+          <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+
+          <!-- หนังสือพิมพ์ -->
+          <g class="book">
+            <rect x="34" y="38" width="132" height="72" rx="10" fill="#fff"/>
+            <rect x="34" y="38" width="132" height="16" rx="6" fill="#5b46f6"/>
+            <text x="100" y="50" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka, sans-serif">YOUTH NEWS</text>
+            <!-- คอลัมน์ข่าว -->
+            <rect x="44" y="62" width="54" height="10" rx="4" fill="#ffd6e7"/>
+            <rect x="44" y="78" width="54" height="6" rx="3" fill="#bae6fd"/>
+            <rect x="44" y="88" width="44" height="6" rx="3" fill="#bae6fd"/>
+            <rect x="106" y="62" width="50" height="36" rx="6" fill="#bae6fd"/>
+            <circle cx="131" cy="80" r="10" fill="#38bdf8"/>
+          </g>
+
+          <!-- ประกาย -->
+          <g class="num num1"><text x="18" y="42" font-size="16" fill="#fff">✨</text></g>
+          <g class="num num2"><text x="160" y="38" font-size="14" fill="#fff">✦</text></g>
+          <g class="num num3"><text x="24" y="116" font-size="14" fill="#fff">📰</text></g>
+          <g class="num num4"><text x="152" y="114" font-size="14" fill="#fff">✦</text></g>
+
+          <!-- ป้ายชื่อ -->
+          <g class="badge-tenses">
+            <rect x="42" y="118" width="116" height="26" rx="13" fill="#fff"/>
+            <text x="100" y="136" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Youth News</text>
+          </g>
+        </svg>
+        <span class="level-pill">ม.3–ม.6</span>
+      </div>
+      <div class="card-body">
+        <h3>ข่าวสั้น &amp; บทความทันสมัย</h3>
+        <a href="youth-news.html" class="card-link">
+          <span class="play-icon">▶</span> เข้าสู่บทเรียน
+        </a>
+      </div>
+    </article>
+
+  </div>
+</section>
 
     
