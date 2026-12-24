@@ -363,7 +363,6 @@
     }
 
     .question-card {
-      background: #faf9ff;
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
@@ -374,6 +373,53 @@
       font-weight: 700;
       margin-bottom: 12px;
     }
+
+    /* ===== สีสัน + อีโมจิ ของแต่ละข้อในแบบฝึกหัด ===== */
+
+    /* ข้อ 1 — ฟ้า Teal */
+    .question-card.q1 {
+      background: linear-gradient(135deg, #e6fbff 0%, #ffffff 100%);
+      border: 2px solid #7edcf2;
+      border-left: 8px solid #00a6c7;
+      box-shadow: 0 6px 18px rgba(0, 166, 199, 0.12);
+    }
+    .question-card.q1 p { color: #005f75; }
+
+    /* ข้อ 2 — ม่วง Violet */
+    .question-card.q2 {
+      background: linear-gradient(135deg, #f3edff 0%, #ffffff 100%);
+      border: 2px solid #c4b5fd;
+      border-left: 8px solid #8b5cf6;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.12);
+    }
+    .question-card.q2 p { color: #45228f; }
+
+    /* ข้อ 3 — เขียวมรกต Emerald */
+    .question-card.q3 {
+      background: linear-gradient(135deg, #eafcf3 0%, #ffffff 100%);
+      border: 2px solid #86efac;
+      border-left: 8px solid #10b981;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+    }
+    .question-card.q3 p { color: #045c3f; }
+
+    /* ข้อ 4 — ส้ม Orange */
+    .question-card.q4 {
+      background: linear-gradient(135deg, #fff4e8 0%, #ffffff 100%);
+      border: 2px solid #fdba74;
+      border-left: 8px solid #f97316;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.12);
+    }
+    .question-card.q4 p { color: #8a3a05; }
+
+    /* ข้อ 5 — ชมพู Rose */
+    .question-card.q5 {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
+      border: 2px solid #fda4af;
+      border-left: 8px solid #f43f5e;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.12);
+    }
+    .question-card.q5 p { color: #8a0f2c; }
 
     .options {
       display: grid;
@@ -391,12 +437,18 @@
       border: 1px solid #dcd7fa;
       cursor: pointer;
       font-size: 0.95rem;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .options label:hover {
       background: #f1eeff;
     }
+
+    .question-card.q1 .options label:hover { background: #d9f7ff; border-color: #7edcf2; }
+    .question-card.q2 .options label:hover { background: #ede5ff; border-color: #c4b5fd; }
+    .question-card.q3 .options label:hover { background: #d9fbe9; border-color: #86efac; }
+    .question-card.q4 .options label:hover { background: #ffe9d4; border-color: #fdba74; }
+    .question-card.q5 .options label:hover { background: #ffe1e6; border-color: #fda4af; }
 
     .quiz-actions {
       display: flex;
@@ -705,8 +757,8 @@
       </div>
 
       <form id="quiz-form">
-        <div class="question-card" data-answer="a">
-          <p>1. Listen! Someone ______ the piano next door.</p>
+        <div class="question-card q1" data-answer="a">
+          <p>🎧 1. Listen! Someone ______ the piano next door.</p>
           <div class="options">
             <label><input type="radio" name="q1" value="a" /> is playing</label>
             <label><input type="radio" name="q1" value="b" /> plays</label>
@@ -716,8 +768,8 @@
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="c">
-          <p>2. When we got to the cinema, the movie ______.</p>
+        <div class="question-card q2" data-answer="c">
+          <p>🎬 2. When we got to the cinema, the movie ______.</p>
           <div class="options">
             <label><input type="radio" name="q2" value="a" /> starts</label>
             <label><input type="radio" name="q2" value="b" /> is starting</label>
@@ -727,8 +779,8 @@
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="b">
-          <p>3. My brother ______ in Japan since 2022.</p>
+        <div class="question-card q3" data-answer="b">
+          <p>🇯🇵 3. My brother ______ in Japan since 2022.</p>
           <div class="options">
             <label><input type="radio" name="q3" value="a" /> works</label>
             <label><input type="radio" name="q3" value="b" /> has worked</label>
@@ -738,8 +790,8 @@
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="d">
-          <p>4. By the end of this month, I ______ this book.</p>
+        <div class="question-card q4" data-answer="d">
+          <p>📚 4. By the end of this month, I ______ this book.</p>
           <div class="options">
             <label><input type="radio" name="q4" value="a" /> read</label>
             <label><input type="radio" name="q4" value="b" /> am reading</label>
@@ -749,8 +801,8 @@
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="a">
-          <p>5. While I ______ dinner, the lights went out.</p>
+        <div class="question-card q5" data-answer="a">
+          <p>🍳 5. While I ______ dinner, the lights went out.</p>
           <div class="options">
             <label><input type="radio" name="q5" value="a" /> was cooking</label>
             <label><input type="radio" name="q5" value="b" /> cook</label>
