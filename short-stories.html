@@ -9,11 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8f7ff;
+      --bg: #6b1035;
       --surface: #ffffff;
       --ink: #1b1834;
       --muted: #5c577a;
-      --primary: #5b46f6;
+      --primary: #c2185b;
       --beginner: #00a896;
       --intermediate: #ff5d8f;
       --moral: #ff9f1c;
@@ -30,13 +30,19 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      background: var(--bg);
+      background: linear-gradient(135deg, #6b1035 0%, #a81c5a 35%, #e0568a 65%, #ffd6e8 100%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.6;
     }
 
     h1, h2, h3, .brand-font {
       font-family: 'Fredoka', 'Sarabun', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
     }
 
     /* Header */
@@ -65,16 +71,31 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      background: #efeaff;
-      color: var(--primary);
+      background: linear-gradient(135deg, #a81c5a 0%, #ffd6e8 100%);
+      color: #ffffff;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
-      transition: background 0.2s ease;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 16px rgba(168, 28, 90, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
     .back-btn:hover {
-      background: #e1d7ff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(168, 28, 90, 0.45);
+      filter: brightness(1.04);
+    }
+
+    .back-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 3px 10px rgba(168, 28, 90, 0.35);
+    }
+
+    .back-btn:focus-visible {
+      outline: 3px solid #ffd6e8;
+      outline-offset: 2px;
     }
 
     .nav-links {
@@ -92,8 +113,8 @@
     }
 
     .nav-links a:hover {
-      background: #f0edff;
-      color: var(--primary);
+      background: #ffe1ec;
+      color: #a81c5a;
     }
 
     /* Banner */
@@ -104,15 +125,15 @@
     }
 
     .banner {
-      background: linear-gradient(125deg, #5b46f6 0%, #3a86ff 55%, #00a896 100%);
-      color: #fff;
+      background: linear-gradient(125deg, #6b1035 0%, #c2185b 50%, #ffd6e8 100%);
+      color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 36px 28px;
+      padding: 32px 28px;
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 24px;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 20px;
       align-items: center;
-      box-shadow: 0 18px 40px rgba(91, 70, 246, 0.22);
+      box-shadow: 0 18px 40px rgba(107, 16, 53, 0.35);
     }
 
     .banner-badge {
@@ -135,12 +156,26 @@
       font-size: 1.02rem;
     }
 
-    .banner img {
+    .banner-illustration {
       width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 3px solid rgba(255, 255, 255, 0.45);
+      max-width: 280px;
+      height: 210px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .banner-illustration svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      margin: 0 auto;
+      overflow: visible;
     }
 
     /* Main */
@@ -159,7 +194,7 @@
     }
 
     .tab-btn {
-      border: 2px solid #e4e0fa;
+      border: 2px solid #f5c2d6;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
@@ -171,28 +206,29 @@
       transition: all 0.2s ease;
     }
 
-    .tab-btn.active[data-cat="all"]          { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .tab-btn.active[data-cat="beginner"]     { background: var(--beginner); border-color: var(--beginner); color: #fff; }
-    .tab-btn.active[data-cat="intermediate"] { background: var(--intermediate); border-color: var(--intermediate); color: #fff; }
-    .tab-btn.active[data-cat="moral"]        { background: var(--moral); border-color: var(--moral); color: #fff; }
+    .tab-btn.active[data-cat="all"]          { background: #c2185b; border-color: #c2185b; color: #fff; }
+    .tab-btn.active[data-cat="beginner"]     { background: #10b981; border-color: #10b981; color: #fff; }
+    .tab-btn.active[data-cat="intermediate"] { background: #8b5cf6; border-color: #8b5cf6; color: #fff; }
+    .tab-btn.active[data-cat="moral"]        { background: #f97316; border-color: #f97316; color: #fff; }
 
-    /* Cards Grid */
+    /* Cards — เต็มความกว้าง เรียงแนวตั้ง */
     .story-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-      gap: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
       margin-bottom: 52px;
     }
 
     .story-card {
-      background: var(--surface);
+      width: 100%;
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 26px;
       box-shadow: var(--shadow);
       border-top: 6px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: 1.6fr 0.85fr;
+      gap: 24px;
+      align-items: center;
       transition: transform 0.2s ease;
     }
 
@@ -200,9 +236,29 @@
       transform: translateY(-4px);
     }
 
-    .story-card.beginner     { border-top-color: var(--beginner); }
-    .story-card.intermediate { border-top-color: var(--intermediate); }
-    .story-card.moral        { border-top-color: var(--moral); }
+    .story-card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .story-card-art {
+      width: 100%;
+      max-width: 230px;
+      height: 185px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .story-card-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
 
     .story-tag {
       align-self: flex-start;
@@ -212,17 +268,12 @@
       border-radius: 999px;
     }
 
-    .beginner .story-tag     { background: #e0f7f4; color: #00796b; }
-    .intermediate .story-tag { background: #ffe4ee; color: #c2185b; }
-    .moral .story-tag        { background: #fff0db; color: #c76b00; }
-
     .story-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.28rem;
+      color: var(--ink);
     }
 
     .excerpt {
-      background: #f4f2ff;
-      color: #261d78;
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 0.92rem;
@@ -231,26 +282,69 @@
 
     .summary-th {
       font-size: 0.92rem;
-      color: var(--muted);
     }
 
     .vocab-box {
-      background: #fafafa;
-      border-left: 3px solid #d5d1f5;
       padding: 8px 10px;
       font-size: 0.88rem;
       border-radius: 0 8px 8px 0;
     }
 
     .lesson-note {
-      margin-top: auto;
       font-size: 0.85rem;
-      color: var(--muted);
     }
 
-    .lesson-note strong {
-      color: var(--ink);
+    .extra-list {
+      margin: 2px 0 0 18px;
+      padding: 0;
+      font-size: 0.9rem;
     }
+
+    .extra-list li { margin-bottom: 4px; }
+
+    /* ===== สีพื้นหลังเต็มกล่อง Short Stories 6 เรื่อง ===== */
+
+    /* 1. The Missed Bus — เขียวมรกต */
+    .story-card.c1 { border-top-color: #10b981; background: linear-gradient(160deg, #c8f7e1 0%, #eafcf3 100%); }
+    .story-card.c1 .story-tag { background: #0d9a6c; color: #fff; }
+    .story-card.c1 .excerpt { background: rgba(255,255,255,0.72); color: #045c3f; border-left: 3px solid #10b981; }
+    .story-card.c1 .summary-th, .story-card.c1 .lesson-note, .story-card.c1 .extra-list { color: #0a4d39; }
+    .story-card.c1 .vocab-box { background: rgba(255,255,255,0.72); border-left: 3px solid #10b981; color: #0a4d39; }
+
+    /* 2. A Rainy Afternoon — ฟ้า */
+    .story-card.c2 { border-top-color: #0ea5e9; background: linear-gradient(160deg, #c3e8ff 0%, #eef8ff 100%); }
+    .story-card.c2 .story-tag { background: #0284c7; color: #fff; }
+    .story-card.c2 .excerpt { background: rgba(255,255,255,0.72); color: #064e70; border-left: 3px solid #0ea5e9; }
+    .story-card.c2 .summary-th, .story-card.c2 .lesson-note, .story-card.c2 .extra-list { color: #124a63; }
+    .story-card.c2 .vocab-box { background: rgba(255,255,255,0.72); border-left: 3px solid #0ea5e9; color: #124a63; }
+
+    /* 3. The Group Project — ม่วง */
+    .story-card.c3 { border-top-color: #8b5cf6; background: linear-gradient(160deg, #ddd0ff 0%, #f3edff 100%); }
+    .story-card.c3 .story-tag { background: #7c3aed; color: #fff; }
+    .story-card.c3 .excerpt { background: rgba(255,255,255,0.72); color: #45228f; border-left: 3px solid #8b5cf6; }
+    .story-card.c3 .summary-th, .story-card.c3 .lesson-note, .story-card.c3 .extra-list { color: #3d2a6b; }
+    .story-card.c3 .vocab-box { background: rgba(255,255,255,0.72); border-left: 3px solid #8b5cf6; color: #3d2a6b; }
+
+    /* 4. The Secondhand Bookshop — ส้ม */
+    .story-card.c4 { border-top-color: #f97316; background: linear-gradient(160deg, #ffd6ad 0%, #fff4e8 100%); }
+    .story-card.c4 .story-tag { background: #ea580c; color: #fff; }
+    .story-card.c4 .excerpt { background: rgba(255,255,255,0.72); color: #8a3a05; border-left: 3px solid #f97316; }
+    .story-card.c4 .summary-th, .story-card.c4 .lesson-note, .story-card.c4 .extra-list { color: #6b3410; }
+    .story-card.c4 .vocab-box { background: rgba(255,255,255,0.72); border-left: 3px solid #f97316; color: #6b3410; }
+
+    /* 5. The Tortoise and the Gardener — ชมพู */
+    .story-card.c5 { border-top-color: #f43f5e; background: linear-gradient(160deg, #ffc9d3 0%, #fff0f3 100%); }
+    .story-card.c5 .story-tag { background: #e11d48; color: #fff; }
+    .story-card.c5 .excerpt { background: rgba(255,255,255,0.72); color: #8a0f2c; border-left: 3px solid #f43f5e; }
+    .story-card.c5 .summary-th, .story-card.c5 .lesson-note, .story-card.c5 .extra-list { color: #6e1b31; }
+    .story-card.c5 .vocab-box { background: rgba(255,255,255,0.72); border-left: 3px solid #f43f5e; color: #6e1b31; }
+
+    /* 6. The Borrowed Umbrella — เหลืองอำพัน */
+    .story-card.c6 { border-top-color: #d97706; background: linear-gradient(160deg, #ffe8a6 0%, #fff9e6 100%); }
+    .story-card.c6 .story-tag { background: #b45309; color: #fff; }
+    .story-card.c6 .excerpt { background: rgba(255,255,255,0.72); color: #6b3a00; border-left: 3px solid #d97706; }
+    .story-card.c6 .summary-th, .story-card.c6 .lesson-note, .story-card.c6 .extra-list { color: #5c3a0a; }
+    .story-card.c6 .vocab-box { background: rgba(255,255,255,0.72); border-left: 3px solid #d97706; color: #5c3a0a; }
 
     /* Quiz Section */
     .quiz-box {
@@ -258,7 +352,7 @@
       border-radius: var(--radius-lg);
       padding: 30px 26px;
       box-shadow: var(--shadow);
-      border: 2px solid #ebe7ff;
+      border: 2px solid #f5c2d6;
     }
 
     .quiz-header {
@@ -270,12 +364,102 @@
       margin-bottom: 6px;
     }
 
+    /* ===== สีสันของแต่ละข้อในแบบฝึกหัด (10 ข้อ) ===== */
+
+    .question-card.q1 {
+      background: linear-gradient(135deg, #eafcf3 0%, #ffffff 100%);
+      border: 2px solid #86efac;
+      border-left: 8px solid #10b981;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+    }
+    .question-card.q1 p { color: #045c3f; }
+    .question-card.q1 .options label:hover { background: #d9fbe9; border-color: #86efac; }
+
+    .question-card.q2 {
+      background: linear-gradient(135deg, #eef8ff 0%, #ffffff 100%);
+      border: 2px solid #7dd3fc;
+      border-left: 8px solid #0ea5e9;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.12);
+    }
+    .question-card.q2 p { color: #064e70; }
+    .question-card.q2 .options label:hover { background: #d9f1ff; border-color: #7dd3fc; }
+
+    .question-card.q3 {
+      background: linear-gradient(135deg, #fff4e8 0%, #ffffff 100%);
+      border: 2px solid #fdba74;
+      border-left: 8px solid #f97316;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.12);
+    }
+    .question-card.q3 p { color: #8a3a05; }
+    .question-card.q3 .options label:hover { background: #ffe9d4; border-color: #fdba74; }
+
+    .question-card.q4 {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
+      border: 2px solid #fda4af;
+      border-left: 8px solid #f43f5e;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.12);
+    }
+    .question-card.q4 p { color: #8a0f2c; }
+    .question-card.q4 .options label:hover { background: #ffe1e6; border-color: #fda4af; }
+
+    .question-card.q5 {
+      background: linear-gradient(135deg, #f3edff 0%, #ffffff 100%);
+      border: 2px solid #c4b5fd;
+      border-left: 8px solid #8b5cf6;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.12);
+    }
+    .question-card.q5 p { color: #45228f; }
+    .question-card.q5 .options label:hover { background: #ede5ff; border-color: #c4b5fd; }
+
+    .question-card.q6 {
+      background: linear-gradient(135deg, #eff1ff 0%, #ffffff 100%);
+      border: 2px solid #a5b4fc;
+      border-left: 8px solid #6366f1;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.12);
+    }
+    .question-card.q6 p { color: #2a278a; }
+    .question-card.q6 .options label:hover { background: #e0e4ff; border-color: #a5b4fc; }
+
+    .question-card.q7 {
+      background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+      border: 2px solid #fcd34d;
+      border-left: 8px solid #d97706;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.12);
+    }
+    .question-card.q7 p { color: #6b3a00; }
+    .question-card.q7 .options label:hover { background: #fff0c2; border-color: #fcd34d; }
+
+    .question-card.q8 {
+      background: linear-gradient(135deg, #fdf0ff 0%, #ffffff 100%);
+      border: 2px solid #e879f9;
+      border-left: 8px solid #c026d3;
+      box-shadow: 0 6px 18px rgba(192, 38, 211, 0.12);
+    }
+    .question-card.q8 p { color: #6b1080; }
+    .question-card.q8 .options label:hover { background: #f7dcff; border-color: #e879f9; }
+
+    .question-card.q9 {
+      background: linear-gradient(135deg, #f5fce8 0%, #ffffff 100%);
+      border: 2px solid #bef264;
+      border-left: 8px solid #65a30d;
+      box-shadow: 0 6px 18px rgba(101, 163, 13, 0.12);
+    }
+    .question-card.q9 p { color: #3f6212; }
+    .question-card.q9 .options label:hover { background: #e8f9c8; border-color: #bef264; }
+
+    .question-card.q10 {
+      background: linear-gradient(135deg, #eafcff 0%, #ffffff 100%);
+      border: 2px solid #67e8f9;
+      border-left: 8px solid #06b6d4;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.12);
+    }
+    .question-card.q10 p { color: #0b5668; }
+    .question-card.q10 .options label:hover { background: #d4f8fd; border-color: #67e8f9; }
+
     .question-card {
-      background: #faf9ff;
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
-      border: 1px solid #ebe7ff;
     }
 
     .question-card p {
@@ -285,7 +469,7 @@
 
     .options {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
 
@@ -296,14 +480,14 @@
       background: #fff;
       padding: 10px 14px;
       border-radius: 10px;
-      border: 1px solid #dcd7fa;
+      border: 1px solid #f5c2d6;
       cursor: pointer;
       font-size: 0.95rem;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .options label:hover {
-      background: #f1eeff;
+      background: #ffe1ec;
     }
 
     .quiz-actions {
@@ -316,7 +500,7 @@
 
     .submit-btn {
       border: none;
-      background: var(--primary);
+      background: #c2185b;
       color: #fff;
       font-family: inherit;
       font-weight: 700;
@@ -327,7 +511,7 @@
     }
 
     .reset-btn {
-      border: 2px solid #dcd7fa;
+      border: 2px solid #f5c2d6;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
@@ -341,7 +525,7 @@
     .score-result {
       font-weight: 700;
       font-size: 1.08rem;
-      color: var(--primary);
+      color: #c2185b;
     }
 
     .feedback {
@@ -352,8 +536,8 @@
     }
 
     footer {
-      background: #1b1834;
-      color: #dcd8f5;
+      background: #6b1035;
+      color: #ffd6e8;
       text-align: center;
       padding: 26px 20px;
       font-size: 0.92rem;
@@ -363,14 +547,83 @@
       .banner {
         grid-template-columns: 1fr;
       }
+
+      .banner-illustration {
+        height: 190px;
+        max-width: 250px;
+      }
+
+      .story-card {
+        grid-template-columns: 1fr;
+      }
+
+      .story-card-art {
+        max-width: 220px;
+        height: 170px;
+      }
+
+      body {
+        background-attachment: scroll;
+      }
     }
+
+    /* === Animation for banner cartoon === */
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    @keyframes wordFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-5px) scale(1.04); }
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-16deg); }
+    }
+
+    .banner-illustration svg .boy {
+      animation: floatUpDown 2.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .banner-illustration svg .tense-word {
+      animation: wordFloat 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .banner-illustration svg .arm-wave {
+      animation: waveHand 1.4s ease-in-out infinite;
+      transform-origin: 122px 118px;
+    }
+
+    /* === Animation for card cartoons === */
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+
+    .story-card-art svg .float { animation: floatCard 2.8s ease-in-out infinite; transform-origin: center; }
+    .story-card-art svg .spin  { animation: spinSlow 6s linear infinite; transform-origin: center; }
+    .story-card-art svg .pulse { animation: pulseScale 2s ease-in-out infinite; transform-origin: center; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="nav-wrap">
-      <a href="../index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
+      <a href="index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
       <nav class="nav-links">
         <a href="#stories-cards">รวมเรื่องสั้น</a>
         <a href="#mini-quiz">แบบฝึกหัดจับใจความ</a>
@@ -385,7 +638,37 @@
         <h1>Short Stories ฝึกอ่านจับใจความ</h1>
         <p>รวมเรื่องสั้นภาษาอังกฤษอ่านสนุก แบ่งตามระดับความยากและแนวเรื่อง พร้อมสรุปใจความสำคัญ คำศัพท์น่ารู้ และข้อคิดจากเรื่อง</p>
       </div>
-      <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80" alt="หนังสือและเรื่องสั้นภาษาอังกฤษ" />
+
+      <div class="banner-illustration">
+        <svg viewBox="0 0 280 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนและคำว่า SHORT STORIES">
+          <circle cx="140" cy="105" r="95" fill="rgba(255,255,255,0.16)"/>
+          <circle cx="140" cy="105" r="68" fill="rgba(255,255,255,0.18)"/>
+
+          <g class="tense-word">
+            <rect x="36" y="10" width="208" height="34" rx="12" fill="#6b1035"/>
+            <text x="140" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" letter-spacing="1" fill="#ffd6e8">SHORT STORIES</text>
+          </g>
+
+          <g class="boy" transform="translate(94 60)">
+            <path d="M16 128 Q16 86 46 82 Q76 86 76 128 Z" fill="#c2185b"/>
+            <path d="M18 92 Q4 102 8 122" stroke="#c2185b" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="8" cy="124" r="7" fill="#f5c9a0"/>
+            <path class="arm-wave" d="M72 88 Q92 76 88 56" stroke="#c2185b" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="88" cy="53" r="7" fill="#f5c9a0"/>
+            <rect x="40" y="70" width="12" height="14" fill="#f5c9a0"/>
+            <circle cx="46" cy="52" r="24" fill="#f5c9a0"/>
+            <circle cx="22" cy="54" r="4.5" fill="#f5c9a0"/>
+            <circle cx="70" cy="54" r="4.5" fill="#f5c9a0"/>
+            <path d="M24 40 Q24 14 46 12 Q68 14 68 40 Z" fill="#6b1035"/>
+            <rect x="24" y="38" width="44" height="6" rx="3" fill="#6b1035"/>
+            <circle cx="38" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="54" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="32" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <circle cx="60" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <path d="M40 62 Q46 68 52 62" stroke="#3a2500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </section>
 
@@ -398,135 +681,320 @@
     </div>
 
     <div class="story-grid">
-      <!-- BEGINNER (2) -->
-      <article class="story-card beginner" data-cat="beginner">
-        <span class="story-tag">Beginner • ม.ต้น</span>
-        <h3>1. The Missed Bus</h3>
-        <div class="excerpt">
-          Leo woke up twenty minutes late because his alarm did not ring. He quickly brushed his teeth, grabbed a piece of toast, and ran to the bus stop. Just as he arrived, the morning bus pulled away. Instead of giving up, Leo walked to the next stop and caught another bus that got him to school five minutes before the bell.
+      <!-- 1. The Missed Bus -->
+      <article class="story-card c1" data-cat="beginner">
+        <div class="story-card-content">
+          <span class="story-tag">Beginner • ม.ต้น</span>
+          <h3>1. The Missed Bus</h3>
+          <div class="excerpt">
+            Leo woke up twenty minutes late because his alarm did not ring. He quickly brushed his teeth, grabbed a piece of toast, and ran to the bus stop. Just as he arrived, the morning bus pulled away. Instead of giving up, Leo walked to the next stop and caught another bus that got him to school five minutes before the bell.
+          </div>
+          <p class="summary-th"><strong>สรุป:</strong> ลีโอตื่นสายและตกรถเมล์คันแรก แต่ไม่ยอมแพ้ เดินไปขึ้นอีกป้ายจนไปถึงโรงเรียนทันเวลา</p>
+          <div class="vocab-box"><strong>คำศัพท์:</strong> alarm (นาฬิกาปลุก), grab (คว้า), pull away (เคลื่อนออกไป)</div>
+          <p class="lesson-note"><strong>ข้อคิด:</strong> เมื่อเจออุปสรรค ลองหาทางออกใหม่แทนที่จะถอดใจ</p>
+          <ul class="extra-list">
+            <li>Leo woke up 20 minutes late.</li>
+            <li>He ran to the bus stop but missed the first bus.</li>
+            <li>He walked to the next stop and still arrived on time.</li>
+          </ul>
         </div>
-        <p class="summary-th"><strong>สรุป:</strong> ลีโอตื่นสายและตกรถเมล์คันแรก แต่ไม่ยอมแพ้ เดินไปขึ้นอีกป้ายจนไปถึงโรงเรียนทันเวลา</p>
-        <div class="vocab-box"><strong>คำศัพท์:</strong> alarm (นาฬิกาปลุก), grab (คว้า), pull away (เคลื่อนออกไป)</div>
-        <div class="lesson-note"><strong>ข้อคิด:</strong> เมื่อเจออุปสรรค ลองหาทางออกใหม่แทนที่จะถอดใจ</div>
+        <div class="story-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนรถเมล์และคนวิ่ง">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="62" y="100" width="112" height="40" rx="10" fill="#a6efd0" stroke="#0d9a6c" stroke-width="3"/>
+              <rect x="76" y="84" width="84" height="18" rx="6" fill="#eafcf3" stroke="#0d9a6c" stroke-width="3"/>
+              <circle cx="88" cy="142" r="10" fill="#ffffff" stroke="#0d9a6c" stroke-width="3"/>
+              <circle cx="148" cy="142" r="10" fill="#ffffff" stroke="#0d9a6c" stroke-width="3"/>
+            </g>
+            <g class="pulse">
+              <circle cx="120" cy="58" r="14" fill="#f5c9a0" stroke="#0d9a6c" stroke-width="3"/>
+              <text x="120" y="30" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#045c3f">MISSED BUS</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="story-card beginner" data-cat="beginner">
-        <span class="story-tag">Beginner • ม.ต้น</span>
-        <h3>2. A Rainy Afternoon</h3>
-        <div class="excerpt">
-          Maya had planned to play badminton with her cousin at the park, but dark clouds covered the sky at noon. Soon, heavy rain began to fall. Rather than feeling upset, Maya brewed hot cocoa, opened a mystery novel, and spent a peaceful afternoon listening to the rain against her window.
+      <!-- 2. A Rainy Afternoon -->
+      <article class="story-card c2" data-cat="beginner">
+        <div class="story-card-content">
+          <span class="story-tag">Beginner • ม.ต้น</span>
+          <h3>2. A Rainy Afternoon</h3>
+          <div class="excerpt">
+            Maya had planned to play badminton with her cousin at the park, but dark clouds covered the sky at noon. Soon, heavy rain began to fall. Rather than feeling upset, Maya brewed hot cocoa, opened a mystery novel, and spent a peaceful afternoon listening to the rain against her window.
+          </div>
+          <p class="summary-th"><strong>สรุป:</strong> มายาวางแผนไปตีแบดมินตันแต่ฝนตกหนัก เธอจึงเปลี่ยนบรรยากาศมาชงโกโก้อุ่นๆ และอ่านนิยายอย่างมีความสุข</p>
+          <div class="vocab-box"><strong>คำศัพท์:</strong> brew (ชงเครื่องดื่ม), peaceful (สงบสุข), rather than (แทนที่จะ)</div>
+          <p class="lesson-note"><strong>ข้อคิด:</strong> ปรับตัวให้เข้ากับสถานการณ์ช่วยให้เรามีความสุขได้เสมอ</p>
+          <ul class="extra-list">
+            <li>Maya planned to play badminton.</li>
+            <li>Heavy rain changed her plan.</li>
+            <li>She enjoyed hot cocoa and a novel instead.</li>
+          </ul>
         </div>
-        <p class="summary-th"><strong>สรุป:</strong> มายาวางแผนไปตีแบดมินตันแต่ฝนตกหนัก เธอจึงเปลี่ยนบรรยากาศมาชงโกโก้อุ่นๆ และอ่านนิยายอย่างมีความสุข</p>
-        <div class="vocab-box"><strong>คำศัพท์:</strong> brew (ชงเครื่องดื่ม), peaceful (สงบสุข), rather than (แทนที่จะ)</div>
-        <div class="lesson-note"><strong>ข้อคิด:</strong> ปรับตัวให้เข้ากับสถานการณ์ช่วยให้เรามีความสุขได้เสมอ</div>
+        <div class="story-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนเมฆฝนและโกโก้ร้อน">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <ellipse cx="96" cy="60" rx="34" ry="18" fill="#a6d9ff" stroke="#0284c7" stroke-width="3"/>
+              <ellipse cx="132" cy="54" rx="28" ry="16" fill="#c3e8ff" stroke="#0284c7" stroke-width="3"/>
+              <line x1="98" y1="84" x2="94" y2="102" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+              <line x1="118" y1="84" x2="114" y2="102" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+              <line x1="138" y1="84" x2="134" y2="102" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="spin">
+              <path d="M92 116 L148 116 L140 152 Q120 162 100 152 Z" fill="#c3e8ff" stroke="#0284c7" stroke-width="3"/>
+              <ellipse cx="120" cy="116" rx="28" ry="7" fill="#eef8ff" stroke="#0284c7" stroke-width="3"/>
+              <path d="M108 108 Q112 98 108 90" stroke="#0284c7" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M132 108 Q136 98 132 90" stroke="#0284c7" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <!-- INTERMEDIATE (2) -->
-      <article class="story-card intermediate" data-cat="intermediate">
-        <span class="story-tag">Intermediate • ม.ปลาย</span>
-        <h3>3. The Group Project</h3>
-        <div class="excerpt">
-          Three days before the presentation, half of the team still had not sent their slides. Rather than panicking, Somchai created a clear checklist, assigned specific tasks with short deadlines, and hosted a thirty-minute call each evening. By presentation day, the team spoke smoothly and earned full marks.
+      <!-- 3. The Group Project -->
+      <article class="story-card c3" data-cat="intermediate">
+        <div class="story-card-content">
+          <span class="story-tag">Intermediate • ม.ปลาย</span>
+          <h3>3. The Group Project</h3>
+          <div class="excerpt">
+            Three days before the presentation, half of the team still had not sent their slides. Rather than panicking, Somchai created a clear checklist, assigned specific tasks with short deadlines, and hosted a thirty-minute call each evening. By presentation day, the team spoke smoothly and earned full marks.
+          </div>
+          <p class="summary-th"><strong>สรุป:</strong> ก่อนวันพรีเซนต์ 3 วันงานยังไม่คืบหน้า สมชายจึงจัดระบบเช็กลิสต์และนัดคุยสั้นๆ ทุกเย็น จนทีมทำคะแนนเต็มได้สำเร็จ</p>
+          <div class="vocab-box"><strong>คำศัพท์:</strong> checklist (รายการตรวจสอบ), assign (มอบหมาย), smoothly (อย่างราบรื่น)</div>
+          <p class="lesson-note"><strong>ข้อคิด:</strong> การวางแผนและสื่อสารอย่างสม่ำเสมอช่วยแก้ปัญหาหน้างานได้</p>
+          <ul class="extra-list">
+            <li>Half of the team had not sent slides.</li>
+            <li>Somchai made a checklist and assigned tasks.</li>
+            <li>The team presented smoothly and got full marks.</li>
+          </ul>
         </div>
-        <p class="summary-th"><strong>สรุป:</strong> ก่อนวันพรีเซนต์ 3 วันงานยังไม่คืบหน้า สมชายจึงจัดระบบเช็กลิสต์และนัดคุยสั้นๆ ทุกเย็น จนทีมทำคะแนนเต็มได้สำเร็จ</p>
-        <div class="vocab-box"><strong>คำศัพท์:</strong> checklist (รายการตรวจสอบ), assign (มอบหมาย), smoothly (อย่างราบรื่น)</div>
-        <div class="lesson-note"><strong>ข้อคิด:</strong> การวางแผนและสื่อสารอย่างสม่ำเสมอช่วยแก้ปัญหาหน้างานได้</div>
+        <div class="story-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนเช็กลิสต์และทีม">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="76" y="60" width="88" height="92" rx="10" fill="#ddd0ff" stroke="#7c3aed" stroke-width="3"/>
+              <line x1="92" y1="86" x2="112" y2="86" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+              <line x1="92" y1="108" x2="112" y2="108" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+              <line x1="92" y1="130" x2="112" y2="130" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+              <path d="M132 82 l6 7 10 -14" fill="none" stroke="#45228f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M132 104 l6 7 10 -14" fill="none" stroke="#45228f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M132 126 l6 7 10 -14" fill="none" stroke="#45228f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#45228f">TEAM WORK</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="story-card intermediate" data-cat="intermediate">
-        <span class="story-tag">Intermediate • ม.ปลาย</span>
-        <h3>4. The Secondhand Bookshop</h3>
-        <div class="excerpt">
-          Tucked inside a quiet alley, an old bookshop smelled of paper and cedarwood. Inside, Nora found a notebook filled with sketches and travel notes from someone who visited Kyoto ten years earlier. Inspired by those pages, she began keeping a journal of her own daily observations.
+      <!-- 4. The Secondhand Bookshop -->
+      <article class="story-card c4" data-cat="intermediate">
+        <div class="story-card-content">
+          <span class="story-tag">Intermediate • ม.ปลาย</span>
+          <h3>4. The Secondhand Bookshop</h3>
+          <div class="excerpt">
+            Tucked inside a quiet alley, an old bookshop smelled of paper and cedarwood. Inside, Nora found a notebook filled with sketches and travel notes from someone who visited Kyoto ten years earlier. Inspired by those pages, she began keeping a journal of her own daily observations.
+          </div>
+          <p class="summary-th"><strong>สรุป:</strong> นอร่าพบร้านหนังสือมือสองในซอยเงียบๆ และได้สมุดบันทึกการเดินทางที่สร้างแรงบันดาลใจให้เธอเริ่มจดบันทึกเรื่องราวของตัวเอง</p>
+          <div class="vocab-box"><strong>คำศัพท์:</strong> tucked (ซ่อนอยู่), sketch (ภาพร่าง), observation (การสังเกต)</div>
+          <p class="lesson-note"><strong>ข้อคิด:</strong> แรงบันดาลใจดีๆ มักซ่อนอยู่ในรายละเอียดรอบตัวเรา</p>
+          <ul class="extra-list">
+            <li>Nora found an old bookshop in a quiet alley.</li>
+            <li>She found a notebook with sketches and travel notes.</li>
+            <li>The notebook inspired her to keep a journal.</li>
+          </ul>
         </div>
-        <p class="summary-th"><strong>สรุป:</strong> นอร่าพบร้านหนังสือมือสองในซอยเงียบๆ และได้สมุดบันทึกการเดินทางที่สร้างแรงบันดาลใจให้เธอเริ่มจดบันทึกเรื่องราวของตัวเอง</p>
-        <div class="vocab-box"><strong>คำศัพท์:</strong> tucked (ซ่อนอยู่), sketch (ภาพร่าง), observation (การสังเกต)</div>
-        <div class="lesson-note"><strong>ข้อคิด:</strong> แรงบันดาลใจดีๆ มักซ่อนอยู่ในรายละเอียดรอบตัวเรา</div>
+        <div class="story-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนหนังสือและสมุดบันทึก">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="70" y="80" width="44" height="66" rx="8" fill="#ffc085" stroke="#ea580c" stroke-width="3"/>
+              <rect x="126" y="70" width="44" height="76" rx="8" fill="#ffd6ad" stroke="#ea580c" stroke-width="3"/>
+              <line x1="82" y1="98" x2="102" y2="98" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+              <line x1="82" y1="114" x2="102" y2="114" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+              <line x1="138" y1="90" x2="158" y2="90" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+              <line x1="138" y1="106" x2="158" y2="106" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="46" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#8a3a05">BOOKSHOP</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <!-- MORAL STORIES (2) -->
-      <article class="story-card moral" data-cat="moral">
-        <span class="story-tag">Moral Story • นิทานสอนใจ</span>
-        <h3>5. The Tortoise and the Gardener</h3>
-        <div class="excerpt">
-          A young gardener wanted giant pumpkins in two weeks and watered them nonstop, which rotted the roots. An old neighbor planted seeds in rich soil, watered them moderately, and pulled weeds every morning. Weeks later, the neighbor harvested healthy pumpkins while the young gardener started over.
+      <!-- 5. The Tortoise and the Gardener -->
+      <article class="story-card c5" data-cat="moral">
+        <div class="story-card-content">
+          <span class="story-tag">Moral Story • นิทานสอนใจ</span>
+          <h3>5. The Tortoise and the Gardener</h3>
+          <div class="excerpt">
+            A young gardener wanted giant pumpkins in two weeks and watered them nonstop, which rotted the roots. An old neighbor planted seeds in rich soil, watered them moderately, and pulled weeds every morning. Weeks later, the neighbor harvested healthy pumpkins while the young gardener started over.
+          </div>
+          <p class="summary-th"><strong>สรุป:</strong> ชาวสวนมือใหม่รดน้ำฟักทองไม่หยุดเพราะอยากได้ผลไวจนรากเน่า ต่างจากเพื่อนบ้านที่ดูแลพอดีและสม่ำเสมอจนเก็บเกี่ยวได้งดงาม</p>
+          <div class="vocab-box"><strong>คำศัพท์:</strong> nonstop (ไม่หยุดหย่อน), moderately (อย่างพอดี), harvest (เก็บเกี่ยว)</div>
+          <p class="lesson-note"><strong>ข้อคิด:</strong> ความก้าวหน้าที่ยั่งยืนเกิดจากความสม่ำเสมอและพอดี ไม่ใช่ความเร่งรีบเกินไป</p>
+          <ul class="extra-list">
+            <li>The young gardener watered nonstop.</li>
+            <li>The roots rotted from too much water.</li>
+            <li>The old neighbor watered moderately and harvested healthy pumpkins.</li>
+          </ul>
         </div>
-        <p class="summary-th"><strong>สรุป:</strong> ชาวสวนมือใหม่รดน้ำฟักทองไม่หยุดเพราะอยากได้ผลไวจนรากเน่า ต่างจากเพื่อนบ้านที่ดูแลพอดีและสม่ำเสมอจนเก็บเกี่ยวได้งดงาม</p>
-        <div class="vocab-box"><strong>คำศัพท์:</strong> nonstop (ไม่หยุดหย่อน), moderately (อย่างพอดี), harvest (เก็บเกี่ยว)</div>
-        <div class="lesson-note"><strong>ข้อคิด:</strong> ความก้าวหน้าที่ยั่งยืนเกิดจากความสม่ำเสมอและพอดี ไม่ใช่ความเร่งรีบเกินไป</div>
+        <div class="story-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนฟักทองและบัวรดน้ำ">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <ellipse cx="104" cy="118" rx="34" ry="26" fill="#ffb3c2" stroke="#e11d48" stroke-width="3"/>
+              <path d="M100 92 Q104 80 112 90" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="152" cy="132" rx="18" ry="12" fill="#ffd0d8" stroke="#e11d48" stroke-width="3"/>
+              <path d="M136 118 Q146 104 160 112" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#8a0f2c">PATIENCE</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="story-card moral" data-cat="moral">
-        <span class="story-tag">Moral Story • นิทานสอนใจ</span>
-        <h3>6. The Borrowed Umbrella</h3>
-        <div class="excerpt">
-          During a sudden downpour, an old man lent his spare umbrella to a stranger rushing home. The next sunny week, the stranger returned the umbrella washed, repaired, and tied with a basket of fresh fruit. A small act of kindness had returned tenfold.
+      <!-- 6. The Borrowed Umbrella -->
+      <article class="story-card c6" data-cat="moral">
+        <div class="story-card-content">
+          <span class="story-tag">Moral Story • นิทานสอนใจ</span>
+          <h3>6. The Borrowed Umbrella</h3>
+          <div class="excerpt">
+            During a sudden downpour, an old man lent his spare umbrella to a stranger rushing home. The next sunny week, the stranger returned the umbrella washed, repaired, and tied with a basket of fresh fruit. A small act of kindness had returned tenfold.
+          </div>
+          <p class="summary-th"><strong>สรุป:</strong> ชายชราให้คนแปลกหน้ายืมร่มตอนฝนตกหนัก สัปดาห์ต่อมาอีกฝ่ายนำร่มมาคืนพร้อมซ่อมแซมและนำผลไม้มาฝากเป็นการตอบแทน</p>
+          <div class="vocab-box"><strong>คำศัพท์:</strong> downpour (ฝนตกหนัก), spare (สำรอง), tenfold (สิบเท่า)</div>
+          <p class="lesson-note"><strong>ข้อคิด:</strong> น้ำใจเล็กๆ น้อยๆ ที่มอบให้ผู้อื่นมักย้อนกลับมาหาเราเสมอ</p>
+          <ul class="extra-list">
+            <li>An old man lent his spare umbrella.</li>
+            <li>The stranger returned it washed and repaired.</li>
+            <li>Kindness returned tenfold with fresh fruit.</li>
+          </ul>
         </div>
-        <p class="summary-th"><strong>สรุป:</strong> ชายชราให้คนแปลกหน้ายืมร่มตอนฝนตกหนัก สัปดาห์ต่อมาอีกฝ่ายนำร่มมาคืนพร้อมซ่อมแซมและนำผลไม้มาฝากเป็นการตอบแทน</p>
-        <div class="vocab-box"><strong>คำศัพท์:</strong> downpour (ฝนตกหนัก), spare (สำรอง), tenfold (สิบเท่า)</div>
-        <div class="lesson-note"><strong>ข้อคิด:</strong> น้ำใจเล็กๆ น้อยๆ ที่มอบให้ผู้อื่นมักย้อนกลับมาหาเราเสมอ</div>
+        <div class="story-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนร่มและผลไม้">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <path d="M120 62 Q160 70 160 100 L80 100 Q80 70 120 62 Z" fill="#ffd97a" stroke="#b45309" stroke-width="3"/>
+              <line x1="120" y1="100" x2="120" y2="146" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+              <path d="M120 146 Q112 154 104 148" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="pulse">
+              <circle cx="160" cy="132" r="10" fill="#ffb3c2" stroke="#b45309" stroke-width="2"/>
+              <circle cx="178" cy="140" r="8" fill="#ffd0d8" stroke="#b45309" stroke-width="2"/>
+              <text x="120" y="40" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#6b3a00">KINDNESS</text>
+            </g>
+          </svg>
+        </div>
       </article>
     </div>
 
     <!-- Mini Quiz Section -->
     <section id="mini-quiz" class="quiz-box">
       <div class="quiz-header">
-        <h2>✍️ แบบฝึกหัดอ่านจับใจความ (Reading Comprehension)</h2>
+        <h2>✍️ แบบฝึกหัดอ่านจับใจความ (10 ข้อ)</h2>
         <p>อ่านเรื่องสั้นด้านบน แล้วเลือกคำตอบที่ถูกต้องที่สุดเพื่อทดสอบความเข้าใจ</p>
       </div>
 
       <form id="quiz-form">
-        <div class="question-card" data-answer="c">
+        <div class="question-card q1" data-answer="c" data-explain="ในเรื่องที่ 1 ลีโอตื่นสายกว่ากำหนด 20 นาทีเพราะนาฬิกาปลุกไม่ดัง">
           <p>1. Why did Leo miss the first morning bus in Story 1?</p>
           <div class="options">
             <label><input type="radio" name="q1" value="a" /> It rained heavily.</label>
             <label><input type="radio" name="q1" value="b" /> He forgot his toast.</label>
             <label><input type="radio" name="q1" value="c" /> His alarm did not ring.</label>
-            <label><input type="radio" name="q1" value="d" /> The bus broke down.</label>
           </div>
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="b">
+        <div class="question-card q2" data-answer="b" data-explain="ในเรื่องที่ 2 มายาชงโกโก้อุ่นๆ และอ่านนิยายสืบสวนในช่วงบ่ายที่ฝนตก">
           <p>2. How did Maya spend her rainy afternoon in Story 2?</p>
           <div class="options">
             <label><input type="radio" name="q2" value="a" /> Playing badminton at the park</label>
             <label><input type="radio" name="q2" value="b" /> Drinking hot cocoa and reading a novel</label>
             <label><input type="radio" name="q2" value="c" /> Walking to another bus stop</label>
-            <label><input type="radio" name="q2" value="d" /> Visiting Kyoto</label>
           </div>
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="a">
+        <div class="question-card q3" data-answer="a" data-explain="ในเรื่องที่ 3 สมชายทำเช็กลิสต์ แบ่งงานชัดเจน และนัดคุยสั้นๆ ทุกเย็นจนพรีเซนต์ได้คะแนนเต็ม">
           <p>3. What helped Somchai's team succeed in Story 3?</p>
           <div class="options">
             <label><input type="radio" name="q3" value="a" /> A checklist, clear tasks, and short evening calls</label>
             <label><input type="radio" name="q3" value="b" /> Canceling the presentation</label>
             <label><input type="radio" name="q3" value="c" /> Buying a secondhand notebook</label>
-            <label><input type="radio" name="q3" value="d" /> Watering plants every day</label>
           </div>
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="d">
+        <div class="question-card q4" data-answer="d" data-explain="ในเรื่องที่ 5 ชาวสวนมือใหม่รดน้ำไม่หยุดจนรากเน่า">
           <p>4. What happened to the young gardener's pumpkins in Story 5?</p>
           <div class="options">
             <label><input type="radio" name="q4" value="a" /> They grew giant in two weeks.</label>
             <label><input type="radio" name="q4" value="b" /> Birds ate all the seeds.</label>
-            <label><input type="radio" name="q4" value="c" /> They were sold at a bookshop.</label>
             <label><input type="radio" name="q4" value="d" /> Their roots rotted from too much water.</label>
           </div>
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="b">
+        <div class="question-card q5" data-answer="b" data-explain="ในเรื่องที่ 6 คนแปลกหน้านำร่มมาคืนโดยซักและซ่อมให้เรียบร้อย พร้อมนำผลไม้สดมาฝาก">
           <p>5. How did the stranger return the umbrella in Story 6?</p>
           <div class="options">
             <label><input type="radio" name="q5" value="a" /> Broken and wet</label>
             <label><input type="radio" name="q5" value="b" /> Washed, repaired, and with fresh fruit</label>
-            <label><input type="radio" name="q5" value="c" /> Through a classmate</label>
-            <label><input type="radio" name="q5" value="d" /> Without saying a word</label>
+            <label><input type="radio" name="q5" value="c" /> Without saying a word</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q6" data-answer="a" data-explain="ในเรื่องที่ 1 ลีโอเดินไปขึ้นรถเมล์อีกป้ายและไปถึงโรงเรียนทันเวลา">
+          <p>6. What did Leo do after missing the first bus in Story 1?</p>
+          <div class="options">
+            <label><input type="radio" name="q6" value="a" /> Walked to the next stop and caught another bus</label>
+            <label><input type="radio" name="q6" value="b" /> Went back home</label>
+            <label><input type="radio" name="q6" value="c" /> Played badminton</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q7" data-answer="c" data-explain="ในเรื่องที่ 2 ฝนตกหนักทำให้มายาเปลี่ยนแผนจากตีแบดมินตัน">
+          <p>7. Why did Maya change her plan in Story 2?</p>
+          <div class="options">
+            <label><input type="radio" name="q7" value="a" /> Her cousin was sick.</label>
+            <label><input type="radio" name="q7" value="b" /> She lost her book.</label>
+            <label><input type="radio" name="q7" value="c" /> Heavy rain began to fall.</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q8" data-answer="b" data-explain="ในเรื่องที่ 4 นอร่าพบสมุดบันทึกที่มีภาพร่างและบันทึกการเดินทางจากคนที่ไปเกียวโต">
+          <p>8. What did Nora find in the old bookshop in Story 4?</p>
+          <div class="options">
+            <label><input type="radio" name="q8" value="a" /> A giant pumpkin</label>
+            <label><input type="radio" name="q8" value="b" /> A notebook with sketches and travel notes</label>
+            <label><input type="radio" name="q8" value="c" /> A spare umbrella</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q9" data-answer="a" data-explain="ในเรื่องที่ 5 เพื่อนบ้านรดน้ำอย่างพอดีและถอนวัชพืชทุกเช้าจนเก็บเกี่ยวฟักทองได้งดงาม">
+          <p>9. How did the old neighbor succeed in Story 5?</p>
+          <div class="options">
+            <label><input type="radio" name="q9" value="a" /> Watered moderately and pulled weeds every morning</label>
+            <label><input type="radio" name="q9" value="b" /> Watered nonstop for two weeks</label>
+            <label><input type="radio" name="q9" value="c" /> Bought pumpkins from a bookshop</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q10" data-answer="b" data-explain="ในเรื่องที่ 6 น้ำใจเล็กๆ ของชายชราได้ย้อนกลับมาสิบเท่า (returned tenfold)">
+          <p>10. What is the main lesson of Story 6?</p>
+          <div class="options">
+            <label><input type="radio" name="q10" value="a" /> Always carry an umbrella.</label>
+            <label><input type="radio" name="q10" value="b" /> Small acts of kindness return tenfold.</label>
+            <label><input type="radio" name="q10" value="c" /> Never lend anything to strangers.</label>
           </div>
           <div class="feedback"></div>
         </div>
@@ -558,7 +1026,7 @@
 
         storyCards.forEach((card) => {
           const matches = selectedCat === 'all' || card.dataset.cat === selectedCat;
-          card.style.display = matches ? 'flex' : 'none';
+          card.style.display = matches ? 'grid' : 'none';
         });
       });
     });
@@ -573,7 +1041,12 @@
       q2: 'ในเรื่องที่ 2 มายาชงโกโก้อุ่นๆ และอ่านนิยายสืบสวนในช่วงบ่ายที่ฝนตก',
       q3: 'ในเรื่องที่ 3 สมชายทำเช็กลิสต์ แบ่งงานชัดเจน และนัดคุยสั้นๆ ทุกเย็นจนพรีเซนต์ได้คะแนนเต็ม',
       q4: 'ในเรื่องที่ 5 ชาวสวนมือใหม่รดน้ำไม่หยุดจนรากเน่า (rotted the roots)',
-      q5: 'ในเรื่องที่ 6 คนแปลกหน้านำร่มมาคืนโดยซักและซ่อมให้เรียบร้อย พร้อมนำผลไม้สดมาฝาก'
+      q5: 'ในเรื่องที่ 6 คนแปลกหน้านำร่มมาคืนโดยซักและซ่อมให้เรียบร้อย พร้อมนำผลไม้สดมาฝาก',
+      q6: 'ในเรื่องที่ 1 ลีโอเดินไปขึ้นรถเมล์อีกป้ายและไปถึงโรงเรียนทันเวลา',
+      q7: 'ในเรื่องที่ 2 ฝนตกหนักทำให้มายาเปลี่ยนแผนจากตีแบดมินตัน',
+      q8: 'ในเรื่องที่ 4 นอร่าพบสมุดบันทึกที่มีภาพร่างและบันทึกการเดินทางจากคนที่ไปเกียวโต',
+      q9: 'ในเรื่องที่ 5 เพื่อนบ้านรดน้ำอย่างพอดีและถอนวัชพืชทุกเช้าจนเก็บเกี่ยวฟักทองได้งดงาม',
+      q10: 'ในเรื่องที่ 6 น้ำใจเล็กๆ ของชายชราได้ย้อนกลับมาสิบเท่า (returned tenfold)'
     };
 
     quizForm.addEventListener('submit', (e) => {
