@@ -41,7 +41,7 @@
     }
 
     .nav-wrap {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -64,7 +64,6 @@
       box-shadow: 0 8px 18px rgba(124, 93, 250, 0.25);
       transition: transform 0.15s ease;
     }
-
     .back-btn:hover { transform: translateY(-2px); }
 
     .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -76,7 +75,7 @@
     }
     .nav-links a:hover { background: #f3e8ff; color: #6d28d9; }
 
-    .hero { max-width: 1220px; margin: 24px auto 0; padding: 0 20px; }
+    .hero { max-width: 1240px; margin: 24px auto 0; padding: 0 20px; }
 
     .banner {
       background: linear-gradient(125deg, #a78bfa 0%, #7dd3fc 52%, #f9a8d4 100%);
@@ -95,7 +94,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       color: #5b21b6;
       padding: 5px 14px;
       border-radius: 999px;
@@ -105,7 +104,7 @@
     }
 
     .banner h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; margin-bottom: 10px; }
-    .banner p { font-size: 1.04rem; font-weight: 500; color: #2b215a; max-width: 62ch; }
+    .banner p { font-size: 1.04rem; font-weight: 500; color: #2b215a; max-width: 64ch; }
 
     .banner-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
     .banner-pill {
@@ -117,28 +116,51 @@
       border-radius: 999px;
     }
 
-    .banner-art { width: 100%; max-width: 310px; height: 225px; margin: 0 auto; }
+    .banner-art { width: 100%; max-width: 300px; height: 220px; margin: 0 auto; }
     .banner-art svg { width: 100%; height: 100%; overflow: visible; }
 
-    main { max-width: 1220px; margin: 0 auto; padding: 32px 20px 80px; }
+    main { max-width: 1240px; margin: 0 auto; padding: 30px 20px 80px; }
 
-    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    /* Game Types Filter Bar */
+    .type-filter-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      margin-bottom: 26px;
+    }
+    .type-filter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .type-filter-top h2 { font-size: 1.25rem; color: #241b4c; }
+    .type-filter-top p { font-size: 0.92rem; color: var(--muted); }
+
+    .tabs { display: flex; gap: 9px; flex-wrap: wrap; }
     .tab-btn {
-      border: 2px solid rgba(255, 255, 255, 0.95);
-      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
       color: var(--ink);
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.96rem;
-      padding: 10px 18px;
+      font-size: 0.92rem;
+      padding: 9px 15px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(72, 46, 148, 0.08);
+      transition: transform 0.14s ease, background 0.14s ease;
     }
-    .tab-btn.active[data-cat="all"] { background: #7c5dfa; border-color: #7c5dfa; color: #fff; }
-    .tab-btn.active[data-cat="grammar"] { background: #6366f1; border-color: #6366f1; color: #fff; }
-    .tab-btn.active[data-cat="vocabulary"] { background: #ec4899; border-color: #ec4899; color: #fff; }
-    .tab-btn.active[data-cat="reading"] { background: #0ea5e9; border-color: #0ea5e9; color: #fff; }
+    .tab-btn:hover { transform: translateY(-2px); border-color: #a78bfa; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 16px rgba(124, 58, 237, 0.24);
+    }
 
     .section-card {
       background: rgba(255, 255, 255, 0.94);
@@ -146,7 +168,7 @@
       padding: 28px;
       box-shadow: var(--shadow);
       border: 2px solid rgba(255, 255, 255, 0.9);
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .section-head {
@@ -171,95 +193,72 @@
       border: 1px solid rgba(124, 93, 250, 0.22);
     }
 
-    .domain-block { margin-bottom: 32px; }
-    .domain-block:last-child { margin-bottom: 0; }
-
-    .domain-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.32rem;
-      padding: 7px 18px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-      color: #fff;
-    }
-    .domain-title.grammar { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
-    .domain-title.vocabulary { background: linear-gradient(135deg, #ec4899, #f472b6); }
-    .domain-title.reading { background: linear-gradient(135deg, #0ea5e9, #38bdf8); }
-
-    .topic-group {
-      background: #faf8ff;
-      border: 2px solid #e9d5ff;
-      border-radius: var(--radius-md);
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    .topic-group:last-child { margin-bottom: 0; }
-
-    .topic-header {
+    .type-mechanic-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .topic-header h4 { font-size: 1.18rem; color: #241b4c; }
-    .topic-pill {
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #5b21b6;
-      border: 1px solid #ddd6fe;
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 14px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #fef9c3 0%, #fce7f3 50%, #e0f2fe 100%);
+      border: 2px solid #ffffff;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    .type-mechanic-banner strong { color: #4c1d95; font-size: 1.04rem; }
+    .type-mechanic-banner span { color: #334155; font-size: 0.93rem; }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
     }
 
-    .game-card {
-      border-radius: 16px;
-      padding: 16px;
+    .topic-card {
+      border-radius: 18px;
+      padding: 18px;
       border: 2px solid #ffffff;
-      box-shadow: 0 8px 20px rgba(36, 27, 76, 0.07);
+      box-shadow: 0 8px 20px rgba(36, 27, 76, 0.08);
       display: flex;
       flex-direction: column;
       gap: 10px;
       transition: transform 0.18s ease;
     }
-    .game-card:hover { transform: translateY(-3px); }
+    .topic-card:hover { transform: translateY(-3px); }
 
-    .game-card.cat-grammar { background: linear-gradient(160deg, #ede9fe 0%, #ffffff 100%); }
-    .game-card.cat-vocabulary { background: linear-gradient(160deg, #fce7f3 0%, #ffffff 100%); }
-    .game-card.cat-reading { background: linear-gradient(160deg, #e0f2fe 0%, #ffffff 100%); }
+    .topic-card.domain-grammar { background: linear-gradient(160deg, #ede9fe 0%, #ffffff 100%); border-top: 6px solid #7c3aed; }
+    .topic-card.domain-vocabulary { background: linear-gradient(160deg, #fce7f3 0%, #ffffff 100%); border-top: 6px solid #ec4899; }
+    .topic-card.domain-reading { background: linear-gradient(160deg, #e0f2fe 0%, #ffffff 100%); border-top: 6px solid #0284c7; }
 
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .mode-badge {
+    .topic-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .domain-pill {
       font-size: 0.78rem;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
-      color: #4c1d95;
+      background: #ffffff;
+      color: #3b1b6b;
       border: 1px solid rgba(124, 93, 250, 0.22);
     }
-    .card-art { width: 54px; height: 42px; flex-shrink: 0; }
-    .card-art svg { width: 100%; height: 100%; overflow: visible; }
+    .type-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #241b4c;
+      color: #ffffff;
+    }
 
-    .game-card h5 { font-size: 1.08rem; color: #241b4c; }
-    .game-card p { font-size: 0.9rem; color: var(--muted); }
+    .topic-card h3 { font-size: 1.18rem; color: #241b4c; }
+    .topic-card .game-name { font-weight: 700; color: #5b21b6; font-size: 0.96rem; }
+    .topic-card p { font-size: 0.9rem; color: var(--muted); }
 
     .btn {
       border: none;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 8px 14px;
+      font-size: 0.92rem;
+      padding: 9px 15px;
       border-radius: 12px;
       cursor: pointer;
       transition: transform 0.14s ease;
@@ -281,7 +280,7 @@
       padding: 28px;
       box-shadow: var(--shadow);
       border: 3px solid #ddd6fe;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
     .stage-header {
       display: flex;
@@ -294,7 +293,7 @@
       margin-bottom: 20px;
     }
     .stage-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .stage-body { display: grid; grid-template-columns: 1.45fr 0.72fr; gap: 22px; align-items: start; }
+    .stage-body { display: grid; grid-template-columns: 1.48fr 0.72fr; gap: 22px; align-items: start; }
     .stage-panel { background: #ffffff; border-radius: var(--radius-md); padding: 22px; border: 2px solid #ede9fe; }
 
     .stage-mascot {
@@ -304,21 +303,22 @@
       text-align: center;
       border: 2px solid #ffffff;
     }
-    .stage-mascot svg { width: 165px; height: 140px; margin: 0 auto 8px; display: block; overflow: visible; }
+    .stage-mascot svg { width: 155px; height: 132px; margin: 0 auto 8px; display: block; overflow: visible; }
 
+    /* Distinct Game Mechanics UI */
     .audio-script-box {
       background: linear-gradient(135deg, #eff6ff 0%, #fdf2f8 100%);
       border: 2px solid #93c5fd;
       border-radius: 14px;
       padding: 14px 16px;
-      margin: 12px 0 14px;
+      margin: 10px 0 14px;
     }
     .audio-script-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
     .transcript-box {
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border-left: 4px solid #0ea5e9;
       font-size: 0.94rem;
       color: #0f172a;
@@ -333,6 +333,15 @@
       margin: 10px 0;
       font-size: 0.94rem;
       color: #422006;
+    }
+
+    .role-line {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 9px;
+      font-size: 0.95rem;
     }
 
     .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
@@ -368,19 +377,51 @@
     .match-btn.selected { border-color: #7c5dfa; background: #ede9fe; }
     .match-btn.matched { background: #d1fae5; border-color: #10b981; color: #065f46; cursor: default; }
 
-    .role-line {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 9px;
-      font-size: 0.95rem;
-    }
-
-    .mission-steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .mission-steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
     .step-pill { padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; background: #e2e8f0; color: #334155; }
     .step-pill.done { background: #bbf7d0; color: #166534; }
     .step-pill.current { background: #ddd6fe; color: #4c1d95; }
+
+    .tile-bank { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .tile-btn {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #451a03;
+      font-family: 'Fredoka', 'Sarabun', sans-serif;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .tile-btn.used { opacity: 0.35; cursor: default; }
+
+    .puzzle-slot {
+      min-height: 50px;
+      background: #f8fafc;
+      border: 2px dashed #8b5cf6;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: #4c1d95;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
 
     .stage-feedback { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-weight: 700; display: none; }
     .stage-feedback.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
@@ -394,7 +435,6 @@
       box-shadow: 0 18px 38px rgba(236, 72, 153, 0.16);
       border: 4px solid #ffffff;
     }
-
     .practice-banner {
       display: flex;
       align-items: center;
@@ -407,18 +447,16 @@
       margin-bottom: 22px;
       border: 2px solid #fde047;
     }
-
     .practice-card {
       border-radius: 18px;
       padding: 18px 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border: 2.5px solid #ffffff;
       box-shadow: 0 8px 18px rgba(36, 27, 76, 0.07);
     }
     .practice-card.pc-grammar { background: linear-gradient(135deg, #ede9fe 0%, #ffffff 100%); border-left: 8px solid #7c3aed; }
     .practice-card.pc-vocab   { background: linear-gradient(135deg, #fce7f3 0%, #ffffff 100%); border-left: 8px solid #ec4899; }
     .practice-card.pc-reading { background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%); border-left: 8px solid #0284c7; }
-
     .practice-tag {
       display: inline-block;
       font-size: 0.8rem;
@@ -430,9 +468,7 @@
       margin-bottom: 8px;
       border: 1px solid rgba(124, 93, 250, 0.2);
     }
-
-    .practice-card p { font-weight: 700; margin-bottom: 12px; color: #241b4c; }
-
+    .practice-card p { font-weight: 700; margin-bottom: 10px; color: #241b4c; }
     .options-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     .options-row label, .tf-group label {
       display: flex;
@@ -443,22 +479,11 @@
       border-radius: 12px;
       border: 1.5px solid #ddd6fe;
       cursor: pointer;
-      font-size: 0.95rem;
     }
-
-    .fill-input, .select-input {
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 2px solid #c4b5fd;
-      font-family: inherit;
-      font-size: 0.96rem;
-      min-width: 240px;
-      background: #fff;
-    }
-
+    .fill-input, .select-input { padding: 10px 14px; border-radius: 12px; border: 2px solid #c4b5fd; font-family: inherit; min-width: 240px; background: #fff; }
     .tf-group { display: flex; gap: 10px; flex-wrap: wrap; }
-    .q-feedback { margin-top: 10px; font-weight: 700; font-size: 0.93rem; display: none; }
-    .practice-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .q-feedback { margin-top: 10px; font-weight: 700; display: none; }
+    .practice-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
     .score-banner { font-weight: 700; font-size: 1.14rem; color: #6d28d9; }
 
     footer {
@@ -469,27 +494,13 @@
       font-size: 0.94rem;
     }
 
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-    @keyframes waveArm {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-16deg); }
-    }
-    @keyframes pulsePop {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
-
-    .anim-float { animation: floatSlow 3s ease-in-out infinite; transform-origin: center; }
-    .anim-wave  { animation: waveArm 1.7s ease-in-out infinite; transform-origin: 72% 55%; }
-    .anim-pulse { animation: pulsePop 2.2s ease-in-out infinite; transform-origin: center; }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    @keyframes pulsePop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .anim-float { animation: floatSlow 3s ease-in-out infinite; }
+    .anim-pulse { animation: pulsePop 2.2s ease-in-out infinite; }
 
     @media (max-width: 860px) {
-      .banner { grid-template-columns: 1fr; }
-      .stage-body { grid-template-columns: 1fr; }
-      .match-columns { grid-template-columns: 1fr; }
+      .banner, .stage-body, .match-columns { grid-template-columns: 1fr; }
       body { background-attachment: scroll; }
     }
   </style>
@@ -500,7 +511,8 @@
     <div class="nav-wrap">
       <a href="index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
       <nav class="nav-links">
-        <a href="#game-library">Game Library</a>
+        <a href="#game-types-bar">Game Types</a>
+        <a href="#game-library">All</a>
         <a href="#game-stage">ห้องเล่นเกม</a>
         <a href="#end-practice">แบบฝึกหัดท้ายบท</a>
       </nav>
@@ -510,46 +522,32 @@
   <section class="hero">
     <div class="banner">
       <div>
-        <span class="banner-badge">🎮 ห้องเรียนภาษาอังกฤษออนไลน์ (Game-Based Learning)</span>
+        <span class="banner-badge">🎮 Game-Types Learning Hub</span>
         <h1>Game List</h1>
-        <p>เรียนรู้ไวยากรณ์ คำศัพท์ สำนวน และการอ่านผ่านเกมหลากหลายรูปแบบที่แยกอิสระในแต่ละหัวข้อ พร้อมเสียงฟัง บทสนทนา เรื่องสั้น และแอนิเมชันสุดสนุก</p>
+        <p>เลือกรูปแบบการเล่น (Game Types) ก่อน แล้วจึงเข้าสู่หัวข้อเนื้อหาที่รองรับรูปแบบนั้นจากทั้ง Grammar, Vocabulary และ Reading — แต่ละรูปแบบมีกลไกการเล่นเฉพาะตัวไม่ซ้ำกัน</p>
         <div class="banner-pills">
-          <span class="banner-pill">💜 Grammar</span>
-          <span class="banner-pill">💗 Vocabulary</span>
-          <span class="banner-pill">💙 Reading</span>
-          <span class="banner-pill">🎧 Listening + Story</span>
+          <span class="banner-pill">🕵️ Detective Game</span>
+          <span class="banner-pill">🎭 Role-play Game</span>
+          <span class="banner-pill">🎧 Listening Game</span>
+          <span class="banner-pill">🧩 Matching Game</span>
+          <span class="banner-pill">🎯 Mission Game</span>
+          <span class="banner-pill">🔍 Word Detective</span>
+          <span class="banner-pill">⚡ Grammar Challenge</span>
+          <span class="banner-pill">❓ Quiz Game</span>
+          <span class="banner-pill">🧱 Puzzle Game</span>
         </div>
       </div>
 
       <div class="banner-art">
-        <svg viewBox="0 0 300 220" role="img" aria-label="การ์ตูนเด็กน่ารักกำลังเล่นเกมภาษาอังกฤษ">
+        <svg viewBox="0 0 300 220" role="img" aria-label="ตัวการ์ตูนเลือกโหมดเกมภาษาอังกฤษ">
           <circle cx="150" cy="115" r="95" fill="rgba(255,255,255,0.45)" />
-          <g class="anim-pulse">
-            <rect x="34" y="28" width="66" height="32" rx="14" fill="#fff" />
-            <text x="67" y="49" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#7c3aed">ABC</text>
-          </g>
           <g class="anim-float">
-            <circle cx="242" cy="48" r="22" fill="#fef08a" stroke="#f59e0b" stroke-width="3" />
-            <text x="242" y="54" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#b45309">★</text>
-          </g>
-          <g class="anim-float">
-            <path d="M104 196 Q106 142 150 138 Q194 142 196 196 Z" fill="#8b5cf6" />
-            <rect x="139" y="122" width="22" height="20" rx="8" fill="#fed7aa" />
-            <circle cx="150" cy="96" r="36" fill="#fed7aa" />
-            <path d="M114 90 Q118 44 152 44 Q188 46 186 92 Q166 72 146 74 Q128 76 114 90 Z" fill="#4c1d95" />
-            <circle cx="136" cy="98" r="4.5" fill="#241b4c" />
-            <circle cx="164" cy="98" r="4.5" fill="#241b4c" />
-            <circle cx="126" cy="108" r="5" fill="#f9a8d4" opacity="0.7" />
-            <circle cx="174" cy="108" r="5" fill="#f9a8d4" opacity="0.7" />
-            <path d="M139 112 Q150 123 161 112" stroke="#241b4c" stroke-width="3" fill="none" stroke-linecap="round" />
-            <g class="anim-wave">
-              <path d="M188 154 Q226 134 222 106" stroke="#8b5cf6" stroke-width="14" stroke-linecap="round" fill="none" />
-              <circle cx="222" cy="102" r="9" fill="#fed7aa" />
-            </g>
-            <rect x="108" y="156" width="84" height="36" rx="18" fill="#38bdf8" stroke="#fff" stroke-width="3" />
-            <circle cx="130" cy="174" r="5" fill="#fff" />
-            <circle cx="172" cy="170" r="4.5" fill="#fef08a" />
-            <circle cx="180" cy="178" r="4.5" fill="#f472b6" />
+            <rect x="108" y="150" width="84" height="44" rx="18" fill="#8b5cf6" stroke="#fff" stroke-width="3" />
+            <circle cx="150" cy="96" r="35" fill="#fed7aa" />
+            <path d="M115 90 Q120 44 152 44 Q186 46 185 92 Q165 72 146 74 Q128 76 115 90 Z" fill="#4c1d95" />
+            <circle cx="137" cy="98" r="4.5" fill="#241b4c" />
+            <circle cx="163" cy="98" r="4.5" fill="#241b4c" />
+            <path d="M140 112 Q150 123 160 112" stroke="#241b4c" stroke-width="3" fill="none" stroke-linecap="round" />
           </g>
         </svg>
       </div>
@@ -557,293 +555,61 @@
   </section>
 
   <main>
-    <div class="tabs" role="tablist" aria-label="ตัวกรองหมวดหมู่เกม">
-      <button class="tab-btn active" data-cat="all">ทั้งหมด</button>
-      <button class="tab-btn" data-cat="grammar">💜 Grammar</button>
-      <button class="tab-btn" data-cat="vocabulary">💗 Vocabulary</button>
-      <button class="tab-btn" data-cat="reading">💙 Reading</button>
-    </div>
+    <!-- Game Types Selector -->
+    <section id="game-types-bar" class="type-filter-card">
+      <div class="type-filter-top">
+        <div>
+          <h2>เลือกรูปแบบเกม (Game Types)</h2>
+          <p>กดเลือกรูปแบบเกมเพื่อดูหัวข้อจาก Grammar, Vocabulary และ Reading ที่เปิดให้เล่นในรูปแบบนั้น</p>
+        </div>
+        <span class="stat-chip" id="active-type-chip">All</span>
+      </div>
+      <div class="tabs" id="type-tabs" role="tablist" aria-label="เลือกรูปแบบเกม">
+        <button class="tab-btn active" data-type="all">All</button>
+        <button class="tab-btn" data-type="detective">🕵️ Detective Game</button>
+        <button class="tab-btn" data-type="roleplay">🎭 Role-play Game</button>
+        <button class="tab-btn" data-type="listening">🎧 Listening Game</button>
+        <button class="tab-btn" data-type="matching">🧩 Matching Game</button>
+        <button class="tab-btn" data-type="mission">🎯 Mission Game</button>
+        <button class="tab-btn" data-type="word-detective">🔍 Word Detective</button>
+        <button class="tab-btn" data-type="grammar-challenge">⚡ Grammar Challenge</button>
+        <button class="tab-btn" data-type="quiz">❓ Quiz Game</button>
+        <button class="tab-btn" data-type="puzzle">🧱 Puzzle Game</button>
+      </div>
+    </section>
 
+    <!-- All / Filtered Topics Library -->
     <section id="game-library" class="section-card">
       <div class="section-head">
         <div>
-          <h2>Game Library</h2>
-          <p>แต่ละหัวข้อแยกเกมของตัวเองชัดเจน พร้อมโหมดฟังบทสนทนาและเรื่องสั้นที่มีเนื้อหาให้ฟังจริง</p>
+          <h2 id="library-heading">All</h2>
+          <p id="library-subtitle">แสดงหัวข้อเนื้อหาที่พร้อมเล่นตามรูปแบบเกมที่เลือก (หัวข้อที่ไม่เหมาะกับรูปแบบนั้นจะถูกเว้นไว้)</p>
         </div>
         <div class="stats-bar">
-          <span class="stat-chip" id="completed-count">เกมที่ผ่าน: 0 / 27</span>
+          <span class="stat-chip" id="shown-topics-count">หัวข้อที่แสดง: 0</span>
           <span class="stat-chip" id="xp-count">คะแนนสะสม: 0 XP</span>
         </div>
       </div>
 
-      <!-- DOMAIN 1: GRAMMAR -->
-      <div class="domain-block" data-domain="grammar">
-        <h3 class="domain-title grammar">Grammar (ไวยากรณ์)</h3>
-
-        <div class="topic-group">
-          <div class="topic-header">
-            <h4>12 Tenses</h4>
-            <span class="topic-pill">Grammar Challenge • Listening • Mission</span>
-          </div>
-          <div class="games-grid">
-            <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">⚡ Grammar Challenge</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><circle cx="32" cy="24" r="17" fill="#ddd6fe" stroke="#6366f1" stroke-width="3"/><path d="M32 14 V25 L40 29" stroke="#4338ca" stroke-width="3" fill="none"/></svg></div></div>
-              <h5>Tense Time Dash</h5>
-              <p>จับคู่คำบอกเวลากับ Tense ที่ถูกต้อง</p>
-              <button class="btn btn-play" data-open-game="tenses-1">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><circle cx="32" cy="24" r="16" fill="#c7d2fe"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#312e81">♪</text></svg></div></div>
-              <h5>Tense Dialogue Listen</h5>
-              <p>ฟังบทสนทนาเรื่องตารางเรียนแล้วระบุ Tense</p>
-              <button class="btn btn-play" data-open-game="tenses-2">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="14" y="10" width="36" height="28" rx="8" fill="#ddd6fe" stroke="#4f46e5" stroke-width="3"/></svg></div></div>
-              <h5>Timeline Mission</h5>
-              <p>ผ่านด่านลำดับเหตุการณ์อดีต ปัจจุบัน และอนาคต</p>
-              <button class="btn btn-play" data-open-game="tenses-3">เริ่มเล่น</button>
-            </article>
-          </div>
-        </div>
-
-        <div class="topic-group">
-          <div class="topic-header">
-            <h4>If Clause</h4>
-            <span class="topic-pill">Mission • Detective • Role-play</span>
-          </div>
-          <div class="games-grid">
-            <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="12" y="12" width="40" height="26" rx="9" fill="#c7d2fe" stroke="#4f46e5" stroke-width="3"/></svg></div></div>
-              <h5>Condition Ladder</h5>
-              <p>ผ่านภารกิจเงื่อนไข Type 0, Type 1 และ Type 2</p>
-              <button class="btn btn-play" data-open-game="if-1">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🕵️ Detective Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><circle cx="28" cy="22" r="11" fill="#e0e7ff" stroke="#4338ca" stroke-width="3"/><line x1="36" y1="31" x2="50" y2="41" stroke="#4338ca" stroke-width="4"/></svg></div></div>
-              <h5>Clause Clue Hunt</h5>
-              <p>สืบหาจุดผิดของโครงสร้าง If Clause ในประโยค</p>
-              <button class="btn btn-play" data-open-game="if-2">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🎭 Role-play Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="10" y="10" width="28" height="18" rx="7" fill="#a5b4fc"/><rect x="26" y="22" width="28" height="18" rx="7" fill="#ddd6fe"/></svg></div></div>
-              <h5>What-If Camp Chat</h5>
-              <p>จำลองบทสนทนาวางแผนเข้าค่ายด้วย If Clause</p>
-              <button class="btn btn-play" data-open-game="if-3">เริ่มเล่น</button>
-            </article>
-          </div>
-        </div>
-
-        <div class="topic-group">
-          <div class="topic-header">
-            <h4>Active &amp; Passive Voice</h4>
-            <span class="topic-pill">Detective • Matching • Listening</span>
-          </div>
-          <div class="games-grid">
-            <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🕵️ Detective Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><circle cx="32" cy="24" r="15" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/></svg></div></div>
-              <h5>Subject vs Object Sleuth</h5>
-              <p>แยกให้ชัดว่าประโยคเน้นผู้กระทำหรือผู้ถูกกระทำ</p>
-              <button class="btn btn-play" data-open-game="voice-1">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="10" y="14" width="18" height="22" rx="6" fill="#c4b5fd"/><rect x="36" y="14" width="18" height="22" rx="6" fill="#a5b4fc"/></svg></div></div>
-              <h5>Voice Pair Match</h5>
-              <p>จับคู่ประโยค Active กับรูป Passive ที่สมมูลกัน</p>
-              <button class="btn btn-play" data-open-game="voice-2">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><path d="M16 30 V22 A16 16 0 0 1 48 22 V30" stroke="#4f46e5" stroke-width="3.5" fill="none"/></svg></div></div>
-              <h5>Radio Report Listen</h5>
-              <p>ฟังรายงานข่าวสั้นแล้วตอบว่าใช้ Voice ใด</p>
-              <button class="btn btn-play" data-open-game="voice-3">เริ่มเล่น</button>
-            </article>
-          </div>
+      <div class="type-mechanic-banner" id="mechanic-banner">
+        <div>
+          <strong id="mechanic-title">All Game Types</strong>
+          <div id="mechanic-desc">สำรวจเกมแยกตามรูปแบบการเล่นครบทั้ง 9 หัวข้อจาก Grammar, Vocabulary และ Reading</div>
         </div>
       </div>
 
-      <!-- DOMAIN 2: VOCABULARY -->
-      <div class="domain-block" data-domain="vocabulary">
-        <h3 class="domain-title vocabulary">Vocabulary (คำศัพท์และสำนวน)</h3>
-
-        <div class="topic-group">
-          <div class="topic-header">
-            <h4>Idioms</h4>
-            <span class="topic-pill">Matching • Role-play • Listening</span>
-          </div>
-          <div class="games-grid">
-            <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="10" y="14" width="20" height="22" rx="6" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/><rect x="34" y="14" width="20" height="22" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/></svg></div></div>
-              <h5>Idiom Pair Arena</h5>
-              <p>จับคู่สำนวนยอดฮิตกับความหมายภาษาไทย</p>
-              <button class="btn btn-play" data-open-game="idioms-1">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🎭 Role-play Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="10" y="10" width="30" height="18" rx="7" fill="#f9a8d4"/></svg></div></div>
-              <h5>Cafe Idiom Chat</h5>
-              <p>เลือกสำนวนให้ตรงกับอารมณ์ในบทสนทนา</p>
-              <button class="btn btn-play" data-open-game="idioms-2">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><circle cx="32" cy="24" r="15" fill="#fce7f3" stroke="#ec4899" stroke-width="3"/></svg></div></div>
-              <h5>Idiom Story Listen</h5>
-              <p>ฟังเรื่องสั้นเกี่ยวกับการสอบแล้วทายความหมายสำนวน</p>
-              <button class="btn btn-play" data-open-game="idioms-3">เริ่มเล่น</button>
-            </article>
-          </div>
-        </div>
-
-        <div class="topic-group">
-          <div class="topic-header">
-            <h4>Phrasal Verbs</h4>
-            <span class="topic-pill">Role-play • Mission • Matching</span>
-          </div>
-          <div class="games-grid">
-            <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🎭 Role-play Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="12" y="12" width="40" height="24" rx="9" fill="#fbcfe8"/></svg></div></div>
-              <h5>Classroom Role-play</h5>
-              <p>สวมบทบาทเพื่อนร่วมชั้นและเติม Phrasal Verb</p>
-              <button class="btn btn-play" data-open-game="phrasal-1">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><circle cx="32" cy="24" r="15" fill="#f472b6"/></svg></div></div>
-              <h5>Particle Rescue</h5>
-              <p>ทำภารกิจเลือกคำบุพบทให้ตรงความหมาย</p>
-              <button class="btn btn-play" data-open-game="phrasal-2">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="12" y="14" width="18" height="20" rx="5" fill="#fde68a"/><rect x="34" y="14" width="18" height="20" rx="5" fill="#fbcfe8"/></svg></div></div>
-              <h5>Verb + Up/Off Match</h5>
-              <p>จับคู่ Phrasal Verb กับคำอธิบายสั้นๆ</p>
-              <button class="btn btn-play" data-open-game="phrasal-3">เริ่มเล่น</button>
-            </article>
-          </div>
-        </div>
-
-        <div class="topic-group">
-          <div class="topic-header">
-            <h4>Prefixes and Suffixes</h4>
-            <span class="topic-pill">Word Detective • Grammar Challenge • Matching</span>
-          </div>
-          <div class="games-grid">
-            <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🔍 Word Detective</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><polygon points="32,7 55,24 32,41 9,24" fill="#fce7f3" stroke="#ec4899" stroke-width="2.5"/></svg></div></div>
-              <h5>Prefix Lab</h5>
-              <p>ถอดรหัสคำนำหน้าเพื่อหาความหมายตรงข้าม</p>
-              <button class="btn btn-play" data-open-game="affix-1">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">⚡ Grammar Challenge</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="12" y="12" width="40" height="24" rx="8" fill="#fbcfe8"/></svg></div></div>
-              <h5>Suffix Builder</h5>
-              <p>เลือก Suffix ให้เปลี่ยนคำเป็นคำนามหรือคำคุณศัพท์</p>
-              <button class="btn btn-play" data-open-game="affix-2">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><circle cx="32" cy="24" r="14" fill="#f9a8d4"/></svg></div></div>
-              <h5>Affix Meaning Match</h5>
-              <p>จับคู่ส่วนประกอบคำกับหน้าที่ของมัน</p>
-              <button class="btn btn-play" data-open-game="affix-3">เริ่มเล่น</button>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <!-- DOMAIN 3: READING -->
-      <div class="domain-block" data-domain="reading">
-        <h3 class="domain-title reading">Reading (การอ่าน)</h3>
-
-        <div class="topic-group">
-          <div class="topic-header">
-            <h4>Short Stories</h4>
-            <span class="topic-pill">Listening • Detective • Mission</span>
-          </div>
-          <div class="games-grid">
-            <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><path d="M16 30 V22 A16 16 0 0 1 48 22 V30" stroke="#0284c7" stroke-width="3.5" fill="none"/></svg></div></div>
-              <h5>Attic Story Audio</h5>
-              <p>ฟังเรื่องสั้นของ Mia แล้วตอบคำถามจับใจความ</p>
-              <button class="btn btn-play" data-open-game="story-1">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🕵️ Detective Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><circle cx="32" cy="24" r="14" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/></svg></div></div>
-              <h5>Character Motive Clue</h5>
-              <p>สืบหาเหตุผลของตัวละครจากรายละเอียดในเรื่อง</p>
-              <button class="btn btn-play" data-open-game="story-2">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="14" y="10" width="36" height="28" rx="7" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/></svg></div></div>
-              <h5>Plot Order Quest</h5>
-              <p>เรียงลำดับเหตุการณ์สำคัญของเรื่องสั้นให้ถูกต้อง</p>
-              <button class="btn btn-play" data-open-game="story-3">เริ่มเล่น</button>
-            </article>
-          </div>
-        </div>
-
-        <div class="topic-group">
-          <div class="topic-header">
-            <h4>Science Shorts</h4>
-            <span class="topic-pill">Detective • Listening • Matching</span>
-          </div>
-          <div class="games-grid">
-            <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🕵️ Detective Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><path d="M24 12 H40 L36 22 L46 38 H18 L28 22 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/></svg></div></div>
-              <h5>Solar Lab Clue</h5>
-              <p>สืบหาหลักฐานการทำงานของแผงโซลาร์เซลล์</p>
-              <button class="btn btn-play" data-open-game="sci-1">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><circle cx="32" cy="24" r="15" fill="#7dd3fc"/></svg></div></div>
-              <h5>Podcast Science Listen</h5>
-              <p>ฟังพอดแคสต์วิทย์สั้นเรื่องต้นไม้และออกซิเจน</p>
-              <button class="btn btn-play" data-open-game="sci-2">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="12" y="14" width="18" height="20" rx="5" fill="#bae6fd"/><rect x="34" y="14" width="18" height="20" rx="5" fill="#a7f3d0"/></svg></div></div>
-              <h5>Term &amp; Fact Match</h5>
-              <p>จับคู่คำศัพท์วิทย์กับคำอธิบายที่ถูกต้อง</p>
-              <button class="btn btn-play" data-open-game="sci-3">เริ่มเล่น</button>
-            </article>
-          </div>
-        </div>
-
-        <div class="topic-group">
-          <div class="topic-header">
-            <h4>Modern Articles</h4>
-            <span class="topic-pill">Mission • Listening • Role-play</span>
-          </div>
-          <div class="games-grid">
-            <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="14" y="10" width="36" height="28" rx="7" fill="#bae6fd" stroke="#0369a1" stroke-width="2.5"/></svg></div></div>
-              <h5>Headline Mission</h5>
-              <p>สรุปใจความสำคัญจากบทความยุคใหม่เรื่อง AI</p>
-              <button class="btn btn-play" data-open-game="mod-1">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><path d="M16 30 V22 A16 16 0 0 1 48 22 V30" stroke="#0369a1" stroke-width="3.5" fill="none"/></svg></div></div>
-              <h5>Tech Brief Listen</h5>
-              <p>ฟังบทสนทนาเรื่องการเรียนออนไลน์แล้วตอบคำถาม</p>
-              <button class="btn btn-play" data-open-game="mod-2">เริ่มเล่น</button>
-            </article>
-            <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🎭 Role-play Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="12" y="12" width="40" height="24" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/></svg></div></div>
-              <h5>Debate Club Chat</h5>
-              <p>เลือกมุมมองที่สอดคล้องกับบทความในวงสนทนา</p>
-              <button class="btn btn-play" data-open-game="mod-3">เริ่มเล่น</button>
-            </article>
-          </div>
-        </div>
-      </div>
+      <div class="topics-grid" id="topics-grid"></div>
     </section>
 
     <!-- Interactive Game Stage -->
     <section id="game-stage" class="stage-box">
       <div class="stage-header">
         <div>
-          <h2 id="stage-title">Tense Time Dash</h2>
-          <p id="stage-subtitle">12 Tenses • Grammar Challenge</p>
+          <h2 id="stage-title">เลือกเกมเพื่อเริ่มเล่น</h2>
+          <p id="stage-subtitle">Game Type • Topic</p>
         </div>
         <div class="stage-meta">
-          <span class="stat-chip" id="stage-topic-chip">12 Tenses</span>
+          <span class="stat-chip" id="stage-type-chip">Game Type</span>
           <button class="btn btn-soft" id="prev-game-btn">← เกมก่อนหน้า</button>
           <button class="btn btn-soft" id="next-game-btn">เกมถัดไป →</button>
         </div>
@@ -862,8 +628,8 @@
             <rect x="56" y="108" width="68" height="28" rx="14" fill="#ec4899" />
             <text x="90" y="127" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#fff">PLAY!</text>
           </svg>
-          <h4 id="mascot-tip-title">คำแนะนำ</h4>
-          <p id="mascot-tip-text" style="font-size: 0.9rem; color: #3b1b6b;">ฟังเสียงให้จบก่อนตอบ แล้วลองกดดู Transcript เพื่อเทียบคำศัพท์</p>
+          <h4 id="mascot-tip-title">กลไกการเล่น</h4>
+          <p id="mascot-tip-text" style="font-size: 0.9rem; color: #3b1b6b;">แต่ละรูปแบบเกมมีวิธีเล่นแตกต่างกัน</p>
         </aside>
       </div>
     </section>
@@ -873,14 +639,14 @@
       <div class="practice-banner">
         <div>
           <h2>🌈 แบบฝึกหัดท้ายบทเรียน (End-of-Lesson Practice)</h2>
-          <p>สนุกครบทั้ง 9 หัวข้อจาก Grammar, Vocabulary และ Reading ✨</p>
+          <p>ทบทวนทั้ง 9 หัวข้อจาก Grammar, Vocabulary และ Reading ✨</p>
         </div>
         <div style="font-size:2rem;" class="anim-pulse">🎨🧠🏆</div>
       </div>
 
       <form id="practice-form">
         <div class="practice-card pc-grammar" data-type="mcq" data-answer="b">
-          <span class="practice-tag">⏰ Grammar • 12 Tenses</span>
+          <span class="practice-tag">⏰ 12 Tenses</span>
           <p>1. By next June, Pim ______ English for three years.</p>
           <div class="options-row">
             <label><input type="radio" name="p1" value="a" /> studies</label>
@@ -891,14 +657,14 @@
         </div>
 
         <div class="practice-card pc-grammar" data-type="fill" data-answer="studied">
-          <span class="practice-tag">🔀 Grammar • If Clause</span>
+          <span class="practice-tag">🔀 If Clause</span>
           <p>2. เติมคำกริยา (Type 2): If I ______ harder, I would pass the test. (study)</p>
           <input type="text" class="fill-input" name="p2" placeholder="พิมพ์ studied" />
           <div class="q-feedback"></div>
         </div>
 
         <div class="practice-card pc-grammar" data-type="tf" data-answer="false">
-          <span class="practice-tag">🕵️ Grammar • Active &amp; Passive Voice</span>
+          <span class="practice-tag">🕵️ Active &amp; Passive Voice</span>
           <p>3. ถูกหรือผิด: "The cake baked by Anna." เป็น Passive Voice ที่ถูกต้อง</p>
           <div class="tf-group">
             <label><input type="radio" name="p3" value="true" /> ถูก (True)</label>
@@ -908,7 +674,7 @@
         </div>
 
         <div class="practice-card pc-vocab" data-type="mcq" data-answer="c">
-          <span class="practice-tag">💬 Vocabulary • Idioms</span>
+          <span class="practice-tag">💬 Idioms</span>
           <p>4. สำนวน "break the ice" หมายถึงอะไร?</p>
           <div class="options-row">
             <label><input type="radio" name="p4" value="a" /> ทำแก้วน้ำแข็งแตก</label>
@@ -919,7 +685,7 @@
         </div>
 
         <div class="practice-card pc-vocab" data-type="select" data-answer="give up">
-          <span class="practice-tag">🚀 Vocabulary • Phrasal Verbs</span>
+          <span class="practice-tag">🚀 Phrasal Verbs</span>
           <p>5. เลือก Phrasal Verb ที่แปลว่า "ยอมแพ้":</p>
           <select class="select-input" name="p5">
             <option value="">-- เลือกคำตอบ --</option>
@@ -931,14 +697,14 @@
         </div>
 
         <div class="practice-card pc-vocab" data-type="fill" data-answer="un">
-          <span class="practice-tag">🧩 Vocabulary • Prefixes and Suffixes</span>
+          <span class="practice-tag">🧩 Prefixes and Suffixes</span>
           <p>6. เติม Prefix ที่ทำให้ "happy" มีความหมายตรงข้าม: ____happy</p>
           <input type="text" class="fill-input" name="p6" placeholder="พิมพ์ un" />
           <div class="q-feedback"></div>
         </div>
 
         <div class="practice-card pc-reading" data-type="mcq" data-answer="a">
-          <span class="practice-tag">📖 Reading • Short Stories</span>
+          <span class="practice-tag">📖 Short Stories</span>
           <p>7. ในเรื่องสั้น Mia พบอะไรในห้องใต้หลังคา?</p>
           <div class="options-row">
             <label><input type="radio" name="p7" value="a" /> เข็มทิศเรืองแสง (glowing compass)</label>
@@ -949,7 +715,7 @@
         </div>
 
         <div class="practice-card pc-reading" data-type="tf" data-answer="true">
-          <span class="practice-tag">🔬 Reading • Science Shorts</span>
+          <span class="practice-tag">🔬 Science Shorts</span>
           <p>8. ถูกหรือผิด: พืชใช้แสงอาทิตย์สร้างกลูโคสและออกซิเจน</p>
           <div class="tf-group">
             <label><input type="radio" name="p8" value="true" /> ถูก (True)</label>
@@ -959,7 +725,7 @@
         </div>
 
         <div class="practice-card pc-reading" data-type="mcq" data-answer="b">
-          <span class="practice-tag">📰 Reading • Modern Articles</span>
+          <span class="practice-tag">📰 Modern Articles</span>
           <p>9. ประโยชน์หลักของแอปทบทวนคำศัพท์ยุคใหม่คืออะไร?</p>
           <div class="options-row">
             <label><input type="radio" name="p9" value="a" /> ไม่ต้องฝึกฟังเลย</label>
@@ -992,204 +758,249 @@
       window.speechSynthesis.speak(utter);
     }
 
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.cat;
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('[data-domain]').forEach((block) => {
-          block.style.display = (cat === 'all' || block.dataset.domain === cat) ? 'block' : 'none';
-        });
-      });
-    });
-
-    const games = {
-      'tenses-1': { title: 'Tense Time Dash', topic: '12 Tenses', mode: 'Grammar Challenge', tip: 'สังเกตคำว่า since + ปี ค.ศ.', type: 'mcq', prompt: 'Tom ______ football since 2020.', clue: 'เหตุการณ์เริ่มในอดีตและยังต่อเนื่องถึงปัจจุบัน', choices: [['plays', false], ['has played', true], ['will play', false]], explain: 'Present Perfect (has played)' },
-      'tenses-2': { title: 'Tense Dialogue Listen', topic: '12 Tenses', mode: 'Listening Game', tip: 'ฟังว่าตารางเรียนเกิดขึ้นซ้ำๆ ทุกวัน', type: 'listening', audioTitle: 'บทสนทนา: ตารางเรียนภาษาอังกฤษ', audio: 'Ploy: Do you practice English every evening? Ken: Yes, I read short articles at seven.', transcript: 'Ploy: "Do you practice English every evening?" Ken: "Yes, I read short articles at seven."', question: 'Ken ทำอะไรเวลา 1 ทุ่มตามบทสนทนา?', choices: [['อ่านบทความสั้น', true], ['ดูหนังตลก', false], ['เขียนจดหมาย', false]], explain: 'Ken บอกว่า "I read short articles at seven."' },
-      'tenses-3': { title: 'Timeline Mission', topic: '12 Tenses', mode: 'Mission Game', tip: 'ผ่านด่านให้ครบ 3 ช่วงเวลา', type: 'mission', steps: [
-        { q: 'ด่าน 1 (Past): Yesterday we ___ a quiz.', options: ['took', 'take', 'will take'], ans: 0 },
-        { q: 'ด่าน 2 (Present): Look! It ___ outside.', options: ['rained', 'is raining', 'had rained'], ans: 1 },
-        { q: 'ด่าน 3 (Future): Tomorrow they ___ to Chiang Mai.', options: ['go', 'went', 'will go'], ans: 2 }
-      ], explain: 'ผ่านภารกิจไทม์ไลน์ 12 Tenses ครบทั้ง 3 ด่าน!' },
-
-      'if-1': { title: 'Condition Ladder', topic: 'If Clause', mode: 'Mission Game', tip: 'ไล่ระดับเงื่อนไข Type 0 → 1 → 2', type: 'mission', steps: [
-        { q: 'ด่าน 1 (Type 0): If you heat ice, it ___.', options: ['melts', 'melted', 'would melt'], ans: 0 },
-        { q: 'ด่าน 2 (Type 1): If it rains, I ___ my umbrella.', options: ['bring', 'will bring', 'brought'], ans: 1 },
-        { q: 'ด่าน 3 (Type 2): If I ___ rich, I would travel.', options: ['am', 'were', 'will be'], ans: 1 }
-      ], explain: 'ผ่านครบ 3 ระดับของ If Clause แล้ว!' },
-      'if-2': { title: 'Clause Clue Hunt', topic: 'If Clause', mode: 'Detective Game', tip: 'ตรวจดูคำกริยาหลัง If', type: 'mcq', prompt: 'เบาะแส: "If she studied more, she would get A."', clue: 'ประโยคนี้เป็น If Clause แบบใด?', choices: [['Type 2 (สมมติสิ่งที่ไม่เป็นจริงในปัจจุบัน)', true], ['Type 0 (ความจริงทั่วไป)', false], ['Type 3 (อดีตที่แก้ไขไม่ได้)', false]], explain: 'If + V.2, would + V.1 คือ Type 2' },
-      'if-3': { title: 'What-If Camp Chat', topic: 'If Clause', mode: 'Role-play Game', tip: 'เลือกคำตอบที่เข้ากับแผนเข้าค่าย', type: 'roleplay', lines: ['Nicha: "If we finish packing early, what will we do?"', 'oat: "If the sky is clear, we will stargaze."'], choices: [['วางแผนดูดาวในคืนที่ฟ้าโปร่ง', true], ['ยกเลิกการเข้าค่ายทันที', false], ['ลืมเอาเต็นท์ไป', false]], explain: 'เข้ากับบริบท Type 1 ในบทสนทนา' },
-
-      'voice-1': { title: 'Subject vs Object Sleuth', topic: 'Active & Passive Voice', mode: 'Detective Game', tip: 'ดูว่าประธานรับการกระทำหรือไม่', type: 'mcq', prompt: 'หลักฐาน: "The robot was built by students."', clue: 'หุ่นยนต์ไม่ได้สร้างตัวเอง', choices: [['Passive Voice', true], ['Active Voice', false]], explain: 'was built + by เป็น Passive Voice' },
-      'voice-2': { title: 'Voice Pair Match', topic: 'Active & Passive Voice', mode: 'Matching Game', tip: 'จับคู่ประโยคที่มีความหมายเดียวกัน', type: 'match', pairs: [
-        { id: 'v1', left: 'Chef cooks rice.', right: 'Rice is cooked by chef.' },
-        { id: 'v2', left: 'Tom wrote a poem.', right: 'A poem was written by Tom.' },
-        { id: 'v3', left: 'Kids plant trees.', right: 'Trees are planted by kids.' }
-      ], explain: 'จับคู่ Active–Passive ครบแล้ว!' },
-      'voice-3': { title: 'Radio Report Listen', topic: 'Active & Passive Voice', mode: 'Listening Game', tip: 'ฟังรายงานข่าวเรื่องนิทรรศการ', type: 'listening', audioTitle: 'รายงานข่าววิทยุโรงเรียน', audio: 'Announcer: The science fair is held in the main hall every November.', transcript: 'Announcer: "The science fair is held in the main hall every November."', question: 'ประโยคที่ได้ยินใช้โครงสร้างใด?', choices: [['Passive Voice (is held)', true], ['Active Voice (held)', false], ['Future Continuous', false]], explain: 'is held เป็น Present Simple Passive' },
-
-      'idioms-1': { title: 'Idiom Pair Arena', topic: 'Idioms', mode: 'Matching Game', tip: 'จับคู่สำนวนกับความหมาย', type: 'match', pairs: [
-        { id: 'i1', left: 'a piece of cake', right: 'ง่ายมาก / หมูๆ' },
-        { id: 'i2', left: 'under the weather', right: 'รู้สึกไม่ค่อยสบาย' },
-        { id: 'i3', left: 'once in a blue moon', right: 'นานๆ ครั้ง' }
-      ], explain: 'จับคู่สำนวนครบทั้ง 3 คู่!' },
-      'idioms-2': { title: 'Cafe Idiom Chat', topic: 'Idioms', mode: 'Role-play Game', tip: 'เลือกสำนวนให้เหมาะกับเพื่อนที่กำลังทักทาย', type: 'roleplay', lines: ['Beam: "Hi! We haven’t met for months. Let’s break the ice with a game."', 'Fern: "Great idea! That will help us relax."'], choices: [['เริ่มทักทายให้บรรยากาศผ่อนคลาย', true], ['ทำแก้วน้ำแตก', false], ['รีบกลับบ้าน', false]], explain: 'break the ice ใช้เริ่มเปิดบทสนทนาอย่างเป็นกันเอง' },
-      'idioms-3': { title: 'Idiom Story Listen', topic: 'Idioms', mode: 'Listening Game', tip: 'ฟังเรื่องสั้นก่อนสอบของ May', type: 'listening', audioTitle: 'เรื่องสั้น: ก่อนสอบคณิตศาสตร์', audio: 'May studied all week. When she saw the math test, she smiled and whispered, It is a piece of cake.', transcript: 'May studied all week. When she saw the math test, she smiled and whispered, "It is a piece of cake."', question: 'May รู้สึกอย่างไรกับข้อสอบคณิตศาสตร์?', choices: [['คิดว่ามันง่ายมาก', true], ['กังวลจนทำไม่ได้', false], ['ลืมเอาดินสอมา', false]], explain: 'a piece of cake แปลว่า ง่ายมาก' },
-
-      'phrasal-1': { title: 'Classroom Role-play', topic: 'Phrasal Verbs', mode: 'Role-play Game', tip: 'หาสมุดที่หายไป', type: 'roleplay', lines: ['Min: "I cannot find my notebook. Can you help me look for it?"', 'Boss: "Let’s check under your bag."'], choices: [['look for (มองหา)', true], ['give up (ยอมแพ้)', false], ['put off (เลื่อน)', false]], explain: 'look for แปลว่า มองหา' },
-      'phrasal-2': { title: 'Particle Rescue', topic: 'Phrasal Verbs', mode: 'Mission Game', tip: 'ผ่าน 2 ด่าน Phrasal Verb', type: 'mission', steps: [
-        { q: 'ด่าน 1: Please turn ___ the light before sleeping.', options: ['off', 'up', 'away'], ans: 0 },
-        { q: 'ด่าน 2: Never give ___ on your dreams.', options: ['in', 'up', 'over'], ans: 1 }
-      ], explain: 'ผ่านภารกิจ Particle Rescue แล้ว!' },
-      'phrasal-3': { title: 'Verb + Up/Off Match', topic: 'Phrasal Verbs', mode: 'Matching Game', tip: 'จับคู่คำกริยาวลีกับความหมาย', type: 'match', pairs: [
-        { id: 'ph1', left: 'look up', right: 'ค้นหาคำในพจนานุกรม' },
-        { id: 'ph2', left: 'take off', right: 'ถอดออก / เครื่องบินขึ้น' },
-        { id: 'ph3', left: 'wake up', right: 'ตื่นนอน' }
-      ], explain: 'จับคู่ Phrasal Verbs ครบแล้ว!' },
-
-      'affix-1': { title: 'Prefix Lab', topic: 'Prefixes and Suffixes', mode: 'Word Detective', tip: 'un- เปลี่ยนเป็นตรงข้าม', type: 'mcq', prompt: 'คำศัพท์: "unfair" (un- + fair)', clue: 'unfair หมายถึงอะไร?', choices: [['ไม่ยุติธรรม', true], ['ยุติธรรมมาก', false], ['สวยงาม', false]], explain: 'un- แปลว่า ไม่' },
-      'affix-2': { title: 'Suffix Builder', topic: 'Prefixes and Suffixes', mode: 'Grammar Challenge', tip: 'เติม Suffix ให้เป็นคำนาม', type: 'mcq', prompt: 'คำว่า "kind" เมื่อเติม -ness จะเป็นคำใด?', clue: 'kindness แปลว่า ความใจดี', choices: [['kindness', true], ['kindly', false], ['unkind', false]], explain: '-ness ทำให้เป็นคำนาม' },
-      'affix-3': { title: 'Affix Meaning Match', topic: 'Prefixes and Suffixes', mode: 'Matching Game', tip: 'จับคู่ Prefix/Suffix กับความหมาย', type: 'match', pairs: [
-        { id: 'af1', left: 're-', right: 'ทำอีกครั้ง' },
-        { id: 'af2', left: '-ful', right: 'เต็มไปด้วย' },
-        { id: 'af3', left: '-less', right: 'ปราศจาก / ไม่มี' }
-      ], explain: 'จับคู่ส่วนประกอบคำครบแล้ว!' },
-
-      'story-1': { title: 'Attic Story Audio', topic: 'Short Stories', mode: 'Listening Game', tip: 'ฟังเรื่องสั้นของ Mia ในห้องใต้หลังคา', type: 'listening', audioTitle: 'เรื่องสั้น: เข็มทิศในห้องใต้หลังคา', audio: 'Mia climbed up to the attic and found a glowing compass inside a wooden box.', transcript: 'Mia climbed up to the attic and found a glowing compass inside a wooden box.', question: 'Mia เจอสิ่งใดในกล่องไม้?', choices: [['เข็มทิศเรืองแสง', true], ['แผนที่เกาะ', false], ['กุญแจทอง', false]], explain: 'เธอพบ a glowing compass' },
-      'story-2': { title: 'Character Motive Clue', topic: 'Short Stories', mode: 'Detective Game', tip: 'สังเกตเหตุผลที่ตัวละครช่วยเพื่อน', type: 'mcq', prompt: 'เบาะแส: Leo แบ่งร่มให้เพื่อนที่เปียกฝน', clue: 'นิสัยของ Leo คืออะไร?', choices: [['มีน้ำใจและห่วงใยเพื่อน', true], ['ขี้ลืม', false], ['ไม่อยากกลับบ้าน', false]], explain: 'การแบ่งปันแสดงถึงน้ำใจ' },
-      'story-3': { title: 'Plot Order Quest', topic: 'Short Stories', mode: 'Mission Game', tip: 'เรียงลำดับเหตุการณ์', type: 'mission', steps: [
-        { q: 'เหตุการณ์แรก: Sam ___ a lost puppy in the park.', options: ['found', 'cooked', 'sold'], ans: 0 },
-        { q: 'เหตุการณ์ถัดมา: Sam ___ the puppy to the shelter.', options: ['took', 'forgot', 'hid'], ans: 0 }
-      ], explain: 'เรียงลำดับโครงเรื่องสำเร็จ!' },
-
-      'sci-1': { title: 'Solar Lab Clue', topic: 'Science Shorts', mode: 'Detective Game', tip: 'สืบหาพลังงานต้นทาง', type: 'mcq', prompt: 'หลักฐาน: แผงโซลาร์เซลล์รับแสงอาทิตย์', clue: 'พลังงานที่ถูกแปลงออกมาคืออะไร?', choices: [['พลังงานไฟฟ้า', true], ['พลังงานเสียง', false], ['พลังงานความร้อนจากหิน', false]], explain: 'แปลงแสงอาทิตย์เป็นไฟฟ้า' },
-      'sci-2': { title: 'Podcast Science Listen', topic: 'Science Shorts', mode: 'Listening Game', tip: 'ฟังพอดแคสต์สั้นเรื่องต้นไม้', type: 'listening', audioTitle: 'พอดแคสต์วิทย์: ต้นไม้กับอากาศ', audio: 'During daytime, green leaves absorb sunlight and release fresh oxygen for us to breathe.', transcript: 'During daytime, green leaves absorb sunlight and release fresh oxygen for us to breathe.', question: 'ใบไม้สีเขียวปล่อยก๊าซใดในตอนกลางวัน?', choices: [['ออกซิเจน (oxygen)', true], ['ไนโตรเจน', false], ['ฮีเลียม', false]], explain: 'ใบไม้ปล่อย oxygen ในตอนกลางวัน' },
-      'sci-3': { title: 'Term & Fact Match', topic: 'Science Shorts', mode: 'Matching Game', tip: 'จับคู่คำศัพท์วิทย์', type: 'match', pairs: [
-        { id: 'sc1', left: 'gravity', right: 'แรงดึงดูดของโลก' },
-        { id: 'sc2', left: 'evaporation', right: 'การระเหยของน้ำ' },
-        { id: 'sc3', left: 'photosynthesis', right: 'การสังเคราะห์แสง' }
-      ], explain: 'จับคู่คำศัพท์วิทย์ครบแล้ว!' },
-
-      'mod-1': { title: 'Headline Mission', topic: 'Modern Articles', mode: 'Mission Game', tip: 'เลือกใจความหลักของบทความ', type: 'mcq', prompt: 'หัวข้อข่าว: "Short Daily Study Beats Cramming"', clue: 'ข้อใดสรุปได้ตรงที่สุด?', choices: [['ฝึกสั้นๆ ทุกวันได้ผลดีกว่าอัดทีเดียว', true], ['ควรอ่านเฉพาะวันสอบ', false], ['ไม่ต้องทบทวนคำศัพท์', false]], explain: 'การฝึกสม่ำเสมอช่วยให้จำได้ดีกว่า' },
-      'mod-2': { title: 'Tech Brief Listen', topic: 'Modern Articles', mode: 'Listening Game', tip: 'ฟังบทสนทนาเรื่องแอปเรียนออนไลน์', type: 'listening', audioTitle: 'บทสนทนา: แอปเรียนภาษา', audio: 'Teacher: Audio flashcards help learners remember pronunciation faster than silent reading.', transcript: 'Teacher: "Audio flashcards help learners remember pronunciation faster than silent reading."', question: 'Audio flashcards ช่วยผู้เรียนด้านใดตามคำกล่าวของครู?', choices: [['จำการออกเสียงได้เร็วขึ้น', true], ['ไม่ต้องอ่านหนังสืออีกเลย', false], ['ลดเวลาพักผ่อน', false]], explain: 'ครูบอกว่าช่วยจำการออกเสียงได้เร็วขึ้น' },
-      'mod-3': { title: 'Debate Club Chat', topic: 'Modern Articles', mode: 'Role-play Game', tip: 'เลือกมุมมองที่สอดคล้องกับบทความ', type: 'roleplay', lines: ['Host: "Should students use AI tools to check grammar?"', 'Guest: "Yes, as long as they understand the explanation."'], choices: [['ใช้ AI ช่วยตรวจและเข้าใจเหตุผล', true], ['คัดลอกคำตอบโดยไม่อ่าน', false], ['ห้ามใช้เทคโนโลยีทุกชนิด', false]], explain: 'ใช้เครื่องมืออย่างเข้าใจคือแนวคิดหลักของบทความ' }
+    const typeMeta = {
+      all: {
+        label: 'All',
+        title: 'All Game Types (รวมทุกหัวข้อจาก Grammar, Vocabulary และ Reading)',
+        desc: 'เลือกเล่นเกมแยกตามรูปแบบการเล่นได้ครบทั้ง 9 รูปแบบ และสลับดูเฉพาะรูปแบบที่ต้องการได้ด้านบน'
+      },
+      detective: {
+        label: 'Detective Game',
+        title: '🕵️ Detective Game — สืบหาหลักฐานและจุดผิด',
+        desc: 'ตรวจสอบเบาะแสในประโยคหรือเรื่องสั้น แล้วระบุข้อผิดพลาดหรือเจตนาที่ซ่อนอยู่'
+      },
+      roleplay: {
+        label: 'Role-play Game',
+        title: '🎭 Role-play Game — สวมบทบาทในสถานการณ์จริง',
+        desc: 'อ่านบทสนทนา 2 ฝ่าย แล้วเลือกคำตอบหรือสำนวนที่ตอบกลับได้เหมาะสมที่สุด'
+      },
+      listening: {
+        label: 'Listening Game',
+        title: '🎧 Listening Game — ฟังเรื่องสั้น/บทสนทนาแล้วตอบคำถาม',
+        desc: 'กดฟังเสียงภาษาอังกฤษจริง มี Transcript ให้ตรวจทาน และตอบคำถามจับใจความ'
+      },
+      matching: {
+        label: 'Matching Game',
+        title: '🧩 Matching Game — จับคู่ 2 คอลัมน์',
+        desc: 'จับคู่ฝั่งซ้ายและฝั่งขวาให้สัมพันธ์กันครบทุกคู่'
+      },
+      mission: {
+        label: 'Mission Game',
+        title: '🎯 Mission Game — ผ่านภารกิจทีละด่าน',
+        desc: 'พิชิตด่านย่อยตามลำดับจนครบภารกิจ'
+      },
+      'word-detective': {
+        label: 'Word Detective',
+        title: '🔍 Word Detective — ถอดรหัสโครงสร้างคำ',
+        desc: 'แยกส่วน Prefix, Root และ Suffix เพื่อไขความหมายของคำศัพท์'
+      },
+      'grammar-challenge': {
+        label: 'Grammar Challenge',
+        title: '⚡ Grammar Challenge — แข่งกับเวลา',
+        desc: 'มีตัวจับเวลาถอยหลัง ให้ตัดสินใจเลือกโครงสร้างไวยากรณ์ให้ทันเวลา'
+      },
+      quiz: {
+        label: 'Quiz Game',
+        title: '❓ Quiz Game — แบบทดสอบสั้นเฉพาะจุด',
+        desc: 'คำถามสั้นตรงประเด็นพร้อมคำอธิบายเหตุผลทันที'
+      },
+      puzzle: {
+        label: 'Puzzle Game',
+        title: '🧱 Puzzle Game — ต่อชิ้นส่วนคำให้เป็นประโยค',
+        desc: 'กดเลือกชิ้นส่วนคำตามลำดับเพื่อประกอบประโยคหรือโครงสร้างให้ถูกต้อง'
+      }
     };
 
-    const gameKeys = Object.keys(games);
-    const doneSet = new Set();
+    const games = [
+      { id: 'det-voice', type: 'detective', domain: 'grammar', domainLabel: 'Grammar', topic: 'Active & Passive Voice', name: 'Passive Crime Scene', summary: 'สืบหาว่าประโยคใดใช้ Passive Voice ผิดไวยากรณ์', clue: 'เบาะแส: Passive Voice ต้องมี verb to be + V.3', prompt: 'ประโยคใดมีข้อผิดพลาด?', choices: [['The letter was write by Tom.', true], ['The cake is baked daily.', false], ['The song was sung well.', false]], explain: 'ต้องใช้ written ไม่ใช่ write' },
+      { id: 'det-if', type: 'detective', domain: 'grammar', domainLabel: 'Grammar', topic: 'If Clause', name: 'Timeline Contradiction', summary: 'จับผิดเงื่อนไข If Clause ที่ขัดแย้งกัน', clue: 'เบาะแส: If + Past Simple มักคู่กับ would + V.1', prompt: 'ข้อใดใช้โครงสร้างขัดแย้งกัน?', choices: [['If I had wings, I will fly.', true], ['If it rains, we stay home.', false], ['If she studied, she would pass.', false]], explain: 'Type 2 ควรใช้ would fly ไม่ใช่ will fly' },
+      { id: 'det-story', type: 'detective', domain: 'reading', domainLabel: 'Reading', topic: 'Short Stories', name: 'Motive Inspector', summary: 'สืบหาเหตุผลเบื้องหลังการกระทำของตัวละคร', clue: 'เบาะแส: Leo ทิ้งร่มไว้ที่โต๊ะเพื่อนก่อนฝนตก', prompt: 'เจตนาของ Leo คืออะไร?', choices: [['ตั้งใจให้เพื่อนมีร่มใช้กลับบ้าน', true], ['ลืมร่มไว้โดยบังเอิญ', false], ['ต้องการย้ายโต๊ะ', false]], explain: 'รายละเอียดบ่งชี้ความตั้งใจช่วยเหลือเพื่อน' },
+
+      { id: 'rp-idiom', type: 'roleplay', domain: 'vocabulary', domainLabel: 'Vocabulary', topic: 'Idioms', name: 'Coffee Shop Icebreaker', summary: 'สวมบทบาททักทายเพื่อนเก่าในคาเฟ่', lines: ['Nadia: "We haven’t talked since graduation!"', 'Tae: "Let’s ____ to make everyone feel relaxed."'], choices: [['break the ice', true], ['spill the beans', false], ['bite the bullet', false]], explain: 'break the ice ใช้เปิดบทสนทนาให้ผ่อนคลาย' },
+      { id: 'rp-phrasal', type: 'roleplay', domain: 'vocabulary', domainLabel: 'Vocabulary', topic: 'Phrasal Verbs', name: 'Study Group Chat', summary: 'ตอบกลับเพื่อนที่กำลังหาข้อมูลทำรายงาน', lines: ['Mew: "I don’t know what this word means."', 'Pete: "You can ____ in the dictionary."'], choices: [['look it up', true], ['give it up', false], ['put it off', false]], explain: 'look up แปลว่า ค้นหาคำศัพท์' },
+      { id: 'rp-modern', type: 'roleplay', domain: 'reading', domainLabel: 'Reading', topic: 'Modern Articles', name: 'Tech Panel Q&A', summary: 'ตอบคำถามในวงเสวนาเรื่อง AI กับการเรียน', lines: ['Host: "How should students use AI tools?"', 'Speaker: "Use them to ____, not to copy."'], choices: [['check understanding', true], ['skip reading', false], ['hide homework', false]], explain: 'สอดคล้องกับแนวคิดการใช้ AI อย่างสร้างสรรค์' },
+
+      { id: 'lis-tenses', type: 'listening', domain: 'grammar', domainLabel: 'Grammar', topic: '12 Tenses', name: 'Schedule Audio Check', summary: 'ฟังบทสนทนาเรื่องตารางเรียนแล้วตอบคำถาม', audioTitle: 'บทสนทนา: ตารางอ่านหนังสือ', audio: 'Ploy: By eight tonight, I will have finished my English notes.', transcript: 'Ploy: "By eight tonight, I will have finished my English notes."', question: 'Ploy จะทำสิ่งใดเสร็จภายใน 2 ทุ่ม?', choices: [['จดโน้ตภาษาอังกฤษ', true], ['ทำอาหารเย็น', false], ['ซักผ้า', false]], explain: 'will have finished หมายถึงทำเสร็จก่อนเวลาที่กำหนด' },
+      { id: 'lis-idiom', type: 'listening', domain: 'vocabulary', domainLabel: 'Vocabulary', topic: 'Idioms', name: 'Exam Day Story Audio', summary: 'ฟังเรื่องสั้นก่อนสอบแล้วทายความหมายสำนวน', audioTitle: 'เรื่องสั้น: ก่อนเข้าห้องสอบ', audio: 'May smiled and said, This quiz is a piece of cake after practicing every day.', transcript: 'May smiled and said, "This quiz is a piece of cake after practicing every day."', question: 'May รู้สึกอย่างไรกับแบบทดสอบ?', choices: [['ง่ายมาก', true], ['ยากเกินไป', false], ['น่ากลัว', false]], explain: 'a piece of cake = ง่ายมาก' },
+      { id: 'lis-sci', type: 'listening', domain: 'reading', domainLabel: 'Reading', topic: 'Science Shorts', name: 'Leaf Podcast Listen', summary: 'ฟังพอดแคสต์สั้นเรื่องการสังเคราะห์แสง', audioTitle: 'พอดแคสต์วิทย์: ใบไม้และแสงแดด', audio: 'Green leaves use sunlight to produce food and release oxygen.', transcript: 'Green leaves use sunlight to produce food and release oxygen.', question: 'ใบไม้ปล่อยก๊าซใดออกมา?', choices: [['ออกซิเจน', true], ['คาร์บอนมอนอกไซด์', false], ['ฮีเลียม', false]], explain: 'พืชปล่อย oxygen ในกระบวนการสังเคราะห์แสง' },
+
+      { id: 'mat-voice', type: 'matching', domain: 'grammar', domainLabel: 'Grammar', topic: 'Active & Passive Voice', name: 'Active–Passive Link', summary: 'จับคู่ประโยค Active กับ Passive', pairs: [
+        { id: '1', left: 'Chef cooks rice.', right: 'Rice is cooked by chef.' },
+        { id: '2', left: 'Tom wrote a book.', right: 'A book was written by Tom.' }
+      ], explain: 'จับคู่ Active–Passive สำเร็จ!' },
+      { id: 'mat-idiom', type: 'matching', domain: 'vocabulary', domainLabel: 'Vocabulary', topic: 'Idioms', name: 'Idiom Meaning Match', summary: 'จับคู่สำนวนกับความหมาย', pairs: [
+        { id: '1', left: 'under the weather', right: 'ไม่ค่อยสบาย' },
+        { id: '2', left: 'once in a blue moon', right: 'นานๆ ครั้ง' }
+      ], explain: 'จับคู่สำนวนครบแล้ว!' },
+      { id: 'mat-sci', type: 'matching', domain: 'reading', domainLabel: 'Reading', topic: 'Science Shorts', name: 'Science Term Match', summary: 'จับคู่คำศัพท์วิทย์กับคำอธิบาย', pairs: [
+        { id: '1', left: 'gravity', right: 'แรงดึงดูดของโลก' },
+        { id: '2', left: 'evaporation', right: 'การระเหยของน้ำ' }
+      ], explain: 'จับคู่คำศัพท์วิทย์ครบแล้ว!' },
+
+      { id: 'mis-tenses', type: 'mission', domain: 'grammar', domainLabel: 'Grammar', topic: '12 Tenses', name: 'Time Traveler Quest', summary: 'ผ่านด่านอดีต ปัจจุบัน และอนาคต', steps: [
+        { q: 'ด่าน 1 (Past): Yesterday we ___ a museum.', options: ['visited', 'visit', 'will visit'], ans: 0 },
+        { q: 'ด่าน 2 (Future): Next week they ___ a test.', options: ['took', 'will take', 'taking'], ans: 1 }
+      ], explain: 'ผ่านภารกิจไทม์ไลน์ครบทุกด่าน!' },
+      { id: 'mis-phrasal', type: 'mission', domain: 'vocabulary', domainLabel: 'Vocabulary', topic: 'Phrasal Verbs', name: 'Particle Rescue Ops', summary: 'เลือกคำบุพบทให้ตรงภารกิจ', steps: [
+        { q: 'ด่าน 1: Turn ___ the lamp.', options: ['off', 'up', 'into'], ans: 0 },
+        { q: 'ด่าน 2: Never give ___ .', options: ['up', 'out', 'down'], ans: 0 }
+      ], explain: 'กู้ภัยคำบุพบทสำเร็จ!' },
+      { id: 'mis-story', type: 'mission', domain: 'reading', domainLabel: 'Reading', topic: 'Short Stories', name: 'Plot Checkpoint', summary: 'เรียงลำดับเหตุการณ์ในเรื่องสั้น', steps: [
+        { q: 'ด่าน 1: Mia ___ a box in the attic.', options: ['opened', 'drove', 'cooked'], ans: 0 },
+        { q: 'ด่าน 2: She ___ a glowing compass.', options: ['found', 'sold', 'lost'], ans: 0 }
+      ], explain: 'ผ่านจุดตรวจโครงเรื่องครบแล้ว!' },
+
+      { id: 'wd-affix', type: 'word-detective', domain: 'vocabulary', domainLabel: 'Vocabulary', topic: 'Prefixes and Suffixes', name: 'Prefix & Suffix Decoder', summary: 'ถอดรหัสส่วนประกอบของคำว่า "unhelpful"', word: 'un - help - ful', choices: [['ไม่ให้ความช่วยเหลือ', true], ['ช่วยเหลือเก่งมาก', false], ['เป็นมิตรเสมอ', false]], explain: 'un- (ไม่) + help + -ful (เต็มไปด้วย)' },
+      { id: 'wd-phrasal', type: 'word-detective', domain: 'vocabulary', domainLabel: 'Vocabulary', topic: 'Phrasal Verbs', name: 'Root Verb Scanner', summary: 'วิเคราะห์ความหมายของ "carry out"', word: 'carry + out', choices: [['ดำเนินการ / ปฏิบัติตาม', true], ['หิ้วออกนอกห้อง', false], ['ยกเลิกทันที', false]], explain: 'carry out ในบริบททั่วไปแปลว่า ดำเนินการ' },
+
+      { id: 'gc-tenses', type: 'grammar-challenge', domain: 'grammar', domainLabel: 'Grammar', topic: '12 Tenses', name: 'Tense Blitz 15s', summary: 'แข่งจับเวลาเลือก Tense ให้ไว', seconds: 15, prompt: 'She ______ in Bangkok since 2021.', choices: [['has lived', true], ['lives', false], ['will live', false]], explain: 'since + ปี ใช้ Present Perfect' },
+      { id: 'gc-if', type: 'grammar-challenge', domain: 'grammar', domainLabel: 'Grammar', topic: 'If Clause', name: 'Conditional Dash 15s', summary: 'แข่งจับเวลาเลือกโครงสร้าง If Clause', seconds: 15, prompt: 'If you mix red and yellow, you ______ orange.', choices: [['get', true], ['got', false], ['would have gotten', false]], explain: 'Type 0 ใช้ Present Simple ทั้งสองข้าง' },
+
+      { id: 'qz-if', type: 'quiz', domain: 'grammar', domainLabel: 'Grammar', topic: 'If Clause', name: 'Quick If Check', summary: 'แบบทดสอบสั้นเรื่อง If Clause Type 1', prompt: 'If it rains, I ______ an umbrella.', choices: [['will take', true], ['took', false], ['had taken', false]], explain: 'If + Present, will + V.1' },
+      { id: 'qz-modern', type: 'quiz', domain: 'reading', domainLabel: 'Reading', topic: 'Modern Articles', name: 'Article Recap Quiz', summary: 'แบบทดสอบสั้นสรุปใจความบทความ', prompt: 'การทบทวนคำศัพท์สั้นๆ ทุกวันมีผลดีอย่างไร?', choices: [['ช่วยให้จำได้นานขึ้น', true], ['ทำให้ลืมเร็วขึ้น', false], ['ไม่ต้องอ่านอีก', false]], explain: 'Spaced repetition ช่วยให้จำได้แม่นขึ้น' },
+
+      { id: 'pz-tenses', type: 'puzzle', domain: 'grammar', domainLabel: 'Grammar', topic: '12 Tenses', name: 'Sentence Tile Builder', summary: 'ต่อชิ้นส่วนคำให้เป็นประโยค Present Continuous', tiles: ['They', 'are', 'reading', 'books.'], answer: 'They are reading books.', explain: 'ประกอบประโยคถูกต้อง!' },
+      { id: 'pz-affix', type: 'puzzle', domain: 'vocabulary', domainLabel: 'Vocabulary', topic: 'Prefixes and Suffixes', name: 'Word Assembly Block', summary: 'ต่อชิ้นส่วนให้เป็นคำว่า "happiness"', tiles: ['hap', 'pi', 'ness'], answer: 'happiness', explain: 'ต่อคำศัพท์สำเร็จ!' }
+    ];
+
+    let activeType = 'all';
+    let currentGameId = games[0].id;
     let xp = 0;
-    let currentKey = gameKeys[0];
+    let countdownTimer = null;
 
-    const stageTitle = document.getElementById('stage-title');
-    const stageSubtitle = document.getElementById('stage-subtitle');
-    const stageTopicChip = document.getElementById('stage-topic-chip');
-    const stageContent = document.getElementById('stage-content');
-    const mascotTipTitle = document.getElementById('mascot-tip-title');
-    const mascotTipText = document.getElementById('mascot-tip-text');
+    const topicsGrid = document.getElementById('topics-grid');
+    const activeTypeChip = document.getElementById('active-type-chip');
+    const libraryHeading = document.getElementById('library-heading');
+    const mechanicTitle = document.getElementById('mechanic-title');
+    const mechanicDesc = document.getElementById('mechanic-desc');
+    const shownTopicsCount = document.getElementById('shown-topics-count');
 
-    function reward(key) {
-      if (!doneSet.has(key)) { doneSet.add(key); xp += 30; } else { xp += 5; }
-      document.getElementById('completed-count').textContent = `เกมที่ผ่าน: ${doneSet.size} / ${gameKeys.length}`;
-      document.getElementById('xp-count').textContent = `คะแนนสะสม: ${xp} XP`;
+    function renderLibrary() {
+      const meta = typeMeta[activeType];
+      activeTypeChip.textContent = meta.label;
+      libraryHeading.textContent = meta.label;
+      mechanicTitle.textContent = meta.title;
+      mechanicDesc.textContent = meta.desc;
+
+      const list = activeType === 'all' ? games : games.filter((g) => g.type === activeType);
+      shownTopicsCount.textContent = `หัวข้อที่แสดง: ${list.length}`;
+
+      topicsGrid.innerHTML = list.map((g) => `
+        <article class="topic-card domain-${g.domain}">
+          <div class="topic-card-top">
+            <span class="domain-pill">${g.domainLabel}</span>
+            <span class="type-pill">${typeMeta[g.type].label}</span>
+          </div>
+          <h3>${g.topic}</h3>
+          <div class="game-name">🎮 ${g.name}</div>
+          <p>${g.summary}</p>
+          <button type="button" class="btn btn-play" data-play="${g.id}">เริ่มเล่น</button>
+        </article>
+      `).join('');
+
+      topicsGrid.querySelectorAll('[data-play]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openGame(btn.dataset.play);
+          document.getElementById('game-stage').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
     }
 
-    function openGame(key) {
-      currentKey = key;
-      const g = games[key];
-      stageTitle.textContent = g.title;
-      stageSubtitle.textContent = `${g.topic} • ${g.mode}`;
-      stageTopicChip.textContent = g.topic;
-      mascotTipTitle.textContent = g.mode;
-      mascotTipText.textContent = g.tip;
+    function openGame(id) {
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      const g = games.find((x) => x.id === id) || games[0];
+      currentGameId = g.id;
 
+      document.getElementById('stage-title').textContent = g.name;
+      document.getElementById('stage-subtitle').textContent = `${typeMeta[g.type].label} • ${g.domainLabel} — ${g.topic}`;
+      document.getElementById('stage-type-chip').textContent = typeMeta[g.type].label;
+      document.getElementById('mascot-tip-title').textContent = typeMeta[g.type].label;
+      document.getElementById('mascot-tip-text').textContent = typeMeta[g.type].desc;
+
+      const panel = document.getElementById('stage-content');
       let html = '';
+
       if (g.type === 'listening') {
-        html += `
+        html = `
           <div class="audio-script-box">
             <h4>🎧 ${g.audioTitle}</h4>
             <div class="audio-script-controls">
-              <button type="button" class="btn btn-audio" id="play-listen-btn">🔊 ฟังเสียงภาษาอังกฤษ</button>
-              <button type="button" class="btn btn-soft" id="toggle-script-btn">📄 ดู Transcript</button>
+              <button type="button" class="btn btn-audio" id="play-audio-btn">🔊 ฟังเสียงภาษาอังกฤษ</button>
+              <button type="button" class="btn btn-soft" id="toggle-transcript-btn">📄 ดู Transcript</button>
             </div>
             <div class="transcript-box" id="transcript-box">${g.transcript}</div>
           </div>
           <h3>${g.question}</h3>
           <div class="choice-grid">${g.choices.map(([lbl, ok]) => `<button type="button" class="choice-btn" data-ok="${ok}">${lbl}</button>`).join('')}</div>
         `;
+      } else if (g.type === 'roleplay') {
+        html = `
+          ${g.lines.map((l) => `<div class="role-line">${l}</div>`).join('')}
+          <div class="choice-grid">${g.choices.map(([lbl, ok]) => `<button type="button" class="choice-btn" data-ok="${ok}">${lbl}</button>`).join('')}</div>
+        `;
+      } else if (g.type === 'matching') {
+        html = `<div class="match-columns"><div class="match-col" id="m-left"></div><div class="match-col" id="m-right"></div></div>`;
       } else if (g.type === 'mission') {
-        html += `<div class="mission-steps" id="m-steps"></div><div id="m-area"></div>`;
-      } else if (g.type === 'match') {
-        html += `<div class="match-columns"><div class="match-col" id="m-left"></div><div class="match-col" id="m-right"></div></div>`;
+        html = `<div class="mission-steps" id="m-steps"></div><div id="m-area"></div>`;
+      } else if (g.type === 'word-detective') {
+        html = `
+          <div class="clue-box">🔬 โครงสร้างคำ: <strong>${g.word}</strong></div>
+          <h3>${g.summary}</h3>
+          <div class="choice-grid">${g.choices.map(([lbl, ok]) => `<button type="button" class="choice-btn" data-ok="${ok}">${lbl}</button>`).join('')}</div>
+        `;
+      } else if (g.type === 'grammar-challenge') {
+        html = `
+          <div class="timer-pill" id="timer-pill">⏱️ เหลือเวลา: ${g.seconds} วินาที</div>
+          <h3>${g.prompt}</h3>
+          <div class="choice-grid">${g.choices.map(([lbl, ok]) => `<button type="button" class="choice-btn" data-ok="${ok}">${lbl}</button>`).join('')}</div>
+        `;
+      } else if (g.type === 'puzzle') {
+        html = `
+          <p>${g.summary}</p>
+          <div class="puzzle-slot" id="puzzle-slot">กดเลือกชิ้นส่วนด้านล่าง...</div>
+          <div class="tile-bank" id="tile-bank"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-play" id="check-puzzle-btn">ตรวจคำตอบ</button>
+            <button type="button" class="btn btn-soft" id="clear-puzzle-btn">ล้างชิ้นส่วน</button>
+          </div>
+        `;
       } else {
-        if (g.type === 'roleplay') {
-          html += g.lines.map((l) => `<div class="role-line">${l}</div>`).join('');
-        } else {
-          html += `<h3>${g.prompt}</h3><div class="clue-box">${g.clue}</div>`;
-        }
-        html += `<div class="choice-grid">${g.choices.map(([lbl, ok]) => `<button type="button" class="choice-btn" data-ok="${ok}">${lbl}</button>`).join('')}</div>`;
+        html = `
+          ${g.clue ? `<div class="clue-box">${g.clue}</div>` : ''}
+          <h3>${g.prompt}</h3>
+          <div class="choice-grid">${g.choices.map(([lbl, ok]) => `<button type="button" class="choice-btn" data-ok="${ok}">${lbl}</button>`).join('')}</div>
+        `;
       }
-      html += `<div class="stage-feedback" id="stage-feedback"></div>`;
-      stageContent.innerHTML = html;
 
+      html += `<div class="stage-feedback" id="stage-feedback"></div>`;
+      panel.innerHTML = html;
       const fb = document.getElementById('stage-feedback');
 
       if (g.type === 'listening') {
-        document.getElementById('play-listen-btn').addEventListener('click', () => speakEnglish(g.audio));
-        document.getElementById('toggle-script-btn').addEventListener('click', () => {
+        document.getElementById('play-audio-btn').addEventListener('click', () => speakEnglish(g.audio));
+        document.getElementById('toggle-transcript-btn').addEventListener('click', () => {
           const box = document.getElementById('transcript-box');
           box.style.display = box.style.display === 'block' ? 'none' : 'block';
         });
       }
 
-      if (g.type === 'mission') {
-        let idx = 0;
-        const stepsEl = document.getElementById('m-steps');
-        const area = document.getElementById('m-area');
-        function drawStep() {
-          stepsEl.innerHTML = g.steps.map((_, i) => `<span class="step-pill ${i < idx ? 'done' : i === idx ? 'current' : ''}">ด่าน ${i + 1}</span>`).join('');
-          if (idx >= g.steps.length) {
-            reward(key);
-            fb.className = 'stage-feedback ok';
-            fb.textContent = `✓ ${g.explain}`;
-            area.innerHTML = '';
-            return;
-          }
-          const s = g.steps[idx];
-          area.innerHTML = `<h3>${s.q}</h3><div class="choice-grid">${s.options.map((o, i) => `<button type="button" class="choice-btn" data-i="${i}">${o}</button>`).join('')}</div>`;
-          area.querySelectorAll('.choice-btn').forEach((b) => {
-            b.addEventListener('click', () => {
-              if (Number(b.dataset.i) === s.ans) {
-                idx += 1;
-                fb.className = 'stage-feedback ok';
-                fb.textContent = '✓ ผ่านด่านนี้แล้ว!';
-                drawStep();
-              } else {
-                b.classList.add('wrong');
-                fb.className = 'stage-feedback no';
-                fb.textContent = '✕ ลองอีกครั้งในด่านนี้';
-              }
-            });
-          });
-        }
-        drawStep();
-      } else if (g.type === 'match') {
-        const leftCol = document.getElementById('m-left');
-        const rightCol = document.getElementById('m-right');
+      if (g.type === 'matching') {
+        const left = document.getElementById('m-left');
+        const right = document.getElementById('m-right');
         const shuffled = [...g.pairs].sort(() => Math.random() - 0.5);
         let selL = null, selR = null, matched = 0;
-        function checkMatch() {
+        function checkPair() {
           if (!selL || !selR) return;
           if (selL.dataset.id === selR.dataset.id) {
             selL.classList.add('matched'); selR.classList.add('matched');
             selL.disabled = true; selR.disabled = true;
             matched += 1;
             if (matched === g.pairs.length) {
-              reward(key);
-              fb.className = 'stage-feedback ok';
-              fb.textContent = `✓ ${g.explain}`;
+              xp += 25; document.getElementById('xp-count').textContent = `คะแนนสะสม: ${xp} XP`;
+              fb.className = 'stage-feedback ok'; fb.textContent = `✓ ${g.explain}`;
             }
           } else {
-            fb.className = 'stage-feedback no';
-            fb.textContent = '✕ ยังไม่ตรงกัน ลองเลือกคู่อื่น';
+            fb.className = 'stage-feedback no'; fb.textContent = '✕ ยังไม่ตรงกัน ลองใหม่';
           }
           selL.classList.remove('selected'); selR.classList.remove('selected');
           selL = null; selR = null;
@@ -1197,55 +1008,123 @@
         g.pairs.forEach((p) => {
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'match-btn'; b.dataset.id = p.id; b.textContent = p.left;
-          b.addEventListener('click', () => { if (selL) selL.classList.remove('selected'); selL = b; b.classList.add('selected'); checkMatch(); });
-          leftCol.appendChild(b);
+          b.addEventListener('click', () => { if (selL) selL.classList.remove('selected'); selL = b; b.classList.add('selected'); checkPair(); });
+          left.appendChild(b);
         });
         shuffled.forEach((p) => {
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'match-btn'; b.dataset.id = p.id; b.textContent = p.right;
-          b.addEventListener('click', () => { if (selR) selR.classList.remove('selected'); selR = b; b.classList.add('selected'); checkMatch(); });
-          rightCol.appendChild(b);
+          b.addEventListener('click', () => { if (selR) selR.classList.remove('selected'); selR = b; b.classList.add('selected'); checkPair(); });
+          right.appendChild(b);
+        });
+      } else if (g.type === 'mission') {
+        let idx = 0;
+        const stepsEl = document.getElementById('m-steps');
+        const area = document.getElementById('m-area');
+        function drawMission() {
+          stepsEl.innerHTML = g.steps.map((_, i) => `<span class="step-pill ${i < idx ? 'done' : i === idx ? 'current' : ''}">ด่าน ${i + 1}</span>`).join('');
+          if (idx >= g.steps.length) {
+            xp += 25; document.getElementById('xp-count').textContent = `คะแนนสะสม: ${xp} XP`;
+            fb.className = 'stage-feedback ok'; fb.textContent = `✓ ${g.explain}`; area.innerHTML = ''; return;
+          }
+          const s = g.steps[idx];
+          area.innerHTML = `<h3>${s.q}</h3><div class="choice-grid">${s.options.map((o, i) => `<button type="button" class="choice-btn" data-i="${i}">${o}</button>`).join('')}</div>`;
+          area.querySelectorAll('.choice-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+              if (Number(b.dataset.i) === s.ans) {
+                idx += 1; fb.className = 'stage-feedback ok'; fb.textContent = '✓ ผ่านด่านนี้แล้ว!'; drawMission();
+              } else {
+                b.classList.add('wrong'); fb.className = 'stage-feedback no'; fb.textContent = '✕ ลองอีกครั้ง';
+              }
+            });
+          });
+        }
+        drawMission();
+      } else if (g.type === 'puzzle') {
+        const slot = document.getElementById('puzzle-slot');
+        const bank = document.getElementById('tile-bank');
+        const picked = [];
+        const mixed = [...g.tiles].sort(() => Math.random() - 0.5);
+        mixed.forEach((t) => {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'tile-btn'; btn.textContent = t;
+          btn.addEventListener('click', () => {
+            if (btn.classList.contains('used')) return;
+            btn.classList.add('used'); picked.push(t);
+            slot.textContent = picked.join(g.tiles.includes('hap') ? '' : ' ');
+          });
+          bank.appendChild(btn);
+        });
+        document.getElementById('clear-puzzle-btn').addEventListener('click', () => {
+          picked.length = 0; slot.textContent = 'กดเลือกชิ้นส่วนด้านล่าง...';
+          bank.querySelectorAll('.tile-btn').forEach((b) => b.classList.remove('used'));
+        });
+        document.getElementById('check-puzzle-btn').addEventListener('click', () => {
+          const built = picked.join(g.tiles.includes('hap') ? '' : ' ');
+          if (built === g.answer) {
+            xp += 25; document.getElementById('xp-count').textContent = `คะแนนสะสม: ${xp} XP`;
+            fb.className = 'stage-feedback ok'; fb.textContent = `✓ ${g.explain}`;
+          } else {
+            fb.className = 'stage-feedback no'; fb.textContent = `✕ ยังไม่ตรง — ลองเรียงเป็น "${g.answer}"`;
+          }
         });
       } else {
-        stageContent.querySelectorAll('.choice-btn').forEach((btn) => {
+        let leftSec = g.seconds || 0;
+        if (g.type === 'grammar-challenge') {
+          const tPill = document.getElementById('timer-pill');
+          countdownTimer = setInterval(() => {
+            leftSec -= 1;
+            tPill.textContent = `⏱️ เหลือเวลา: ${Math.max(0, leftSec)} วินาที`;
+            if (leftSec <= 0) {
+              clearInterval(countdownTimer);
+              fb.className = 'stage-feedback no';
+              fb.textContent = '⏰ หมดเวลา! กดเลือกเกมใหม่เพื่อลองอีกครั้ง';
+            }
+          }, 1000);
+        }
+        panel.querySelectorAll('.choice-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
+            if (countdownTimer) clearInterval(countdownTimer);
             const ok = btn.dataset.ok === 'true';
             btn.classList.add(ok ? 'correct' : 'wrong');
             if (ok) {
-              reward(key);
-              fb.className = 'stage-feedback ok';
-              fb.textContent = `✓ ถูกต้อง! ${g.explain}`;
+              xp += 20; document.getElementById('xp-count').textContent = `คะแนนสะสม: ${xp} XP`;
+              fb.className = 'stage-feedback ok'; fb.textContent = `✓ ถูกต้อง! ${g.explain}`;
             } else {
-              fb.className = 'stage-feedback no';
-              fb.textContent = '✕ ลองดูคำใบ้อีกครั้ง';
+              fb.className = 'stage-feedback no'; fb.textContent = '✕ ลองดูคำใบ้อีกครั้ง';
             }
           });
         });
       }
     }
 
-    document.querySelectorAll('[data-open-game]').forEach((btn) => {
+    document.querySelectorAll('#type-tabs .tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        openGame(btn.dataset.openGame);
-        document.getElementById('game-stage').scrollIntoView({ behavior: 'smooth' });
+        activeType = btn.dataset.type;
+        document.querySelectorAll('#type-tabs .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderLibrary();
+        const firstInType = games.find((g) => activeType === 'all' || g.type === activeType);
+        if (firstInType) openGame(firstInType.id);
       });
     });
 
     document.getElementById('prev-game-btn').addEventListener('click', () => {
-      const i = gameKeys.indexOf(currentKey);
-      openGame(gameKeys[(i - 1 + gameKeys.length) % gameKeys.length]);
+      const list = activeType === 'all' ? games : games.filter((g) => g.type === activeType);
+      const i = list.findIndex((g) => g.id === currentGameId);
+      openGame(list[(i - 1 + list.length) % list.length].id);
     });
 
     document.getElementById('next-game-btn').addEventListener('click', () => {
-      const i = gameKeys.indexOf(currentKey);
-      openGame(gameKeys[(i + 1) % gameKeys.length]);
+      const list = activeType === 'all' ? games : games.filter((g) => g.type === activeType);
+      const i = list.findIndex((g) => g.id === currentGameId);
+      openGame(list[(i + 1) % list.length].id);
     });
 
-    openGame(gameKeys[0]);
+    renderLibrary();
+    openGame(games[0].id);
 
     const practiceForm = document.getElementById('practice-form');
     const practiceScore = document.getElementById('practice-score');
-
     practiceForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const cards = practiceForm.querySelectorAll('.practice-card');
@@ -1267,14 +1146,8 @@
           val = sel ? sel.value.toLowerCase() : '';
         }
         fb.style.display = 'block';
-        if (val === expected) {
-          score += 1;
-          fb.style.color = '#15803d';
-          fb.textContent = '✓ ถูกต้อง!';
-        } else {
-          fb.style.color = '#be123c';
-          fb.textContent = `✕ ยังไม่ถูก — เฉลย: ${card.dataset.answer}`;
-        }
+        if (val === expected) { score += 1; fb.style.color = '#15803d'; fb.textContent = '✓ ถูกต้อง!'; }
+        else { fb.style.color = '#be123c'; fb.textContent = `✕ ยังไม่ถูก — เฉลย: ${card.dataset.answer}`; }
       });
       practiceScore.textContent = `คะแนนรวม: ${score} / ${cards.length} ข้อ`;
     });
