@@ -274,6 +274,27 @@
       border-radius: 0 8px 8px 0;
     }
 
+    /* ปุ่ม/สัญลักษณ์ท้ายการ์ด */
+    .card-link {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1.5px solid currentColor;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .tense-card:hover .card-link {
+      transform: translateX(4px);
+      background: #ffffff;
+    }
+
     /* ===== สีพื้นหลังเต็มกล่อง 12 Tenses ===== */
 
     /* 1. Present Simple — ฟ้า Teal */
@@ -282,6 +303,7 @@
     .tense-card.t1 .formula { background: #a9e8fa; color: #005f75; }
     .tense-card.t1 .usage { color: #0a4f61; }
     .tense-card.t1 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #00a6c7; }
+    .tense-card.t1 .card-link { color: #005f75; }
 
     /* 2. Present Continuous — เขียวมรกต Emerald */
     .tense-card.t2 { border-top-color: #10b981; background: linear-gradient(160deg, #c8f7e1 0%, #eafcf3 100%); }
@@ -289,6 +311,7 @@
     .tense-card.t2 .formula { background: #a6efd0; color: #045c3f; }
     .tense-card.t2 .usage { color: #0a4d39; }
     .tense-card.t2 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #10b981; }
+    .tense-card.t2 .card-link { color: #045c3f; }
 
     /* 3. Present Perfect — ม่วง Violet */
     .tense-card.t3 { border-top-color: #8b5cf6; background: linear-gradient(160deg, #ddd0ff 0%, #f3edff 100%); }
@@ -296,6 +319,7 @@
     .tense-card.t3 .formula { background: #c9b6ff; color: #45228f; }
     .tense-card.t3 .usage { color: #3d2a6b; }
     .tense-card.t3 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #8b5cf6; }
+    .tense-card.t3 .card-link { color: #45228f; }
 
     /* 4. Present Perfect Continuous — คราม Indigo */
     .tense-card.t4 { border-top-color: #6366f1; background: linear-gradient(160deg, #d3d7ff 0%, #eff1ff 100%); }
@@ -303,6 +327,7 @@
     .tense-card.t4 .formula { background: #bcc2ff; color: #2a278a; }
     .tense-card.t4 .usage { color: #2f2d6b; }
     .tense-card.t4 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #6366f1; }
+    .tense-card.t4 .card-link { color: #2a278a; }
 
     /* 5. Past Simple — ชมพู Rose */
     .tense-card.t5 { border-top-color: #f43f5e; background: linear-gradient(160deg, #ffc9d3 0%, #fff0f3 100%); }
@@ -310,6 +335,7 @@
     .tense-card.t5 .formula { background: #ffb3c2; color: #8a0f2c; }
     .tense-card.t5 .usage { color: #6e1b31; }
     .tense-card.t5 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #f43f5e; }
+    .tense-card.t5 .card-link { color: #8a0f2c; }
 
     /* 6. Past Continuous — ส้ม Orange */
     .tense-card.t6 { border-top-color: #f97316; background: linear-gradient(160deg, #ffd6ad 0%, #fff4e8 100%); }
@@ -317,6 +343,7 @@
     .tense-card.t6 .formula { background: #ffc085; color: #8a3a05; }
     .tense-card.t6 .usage { color: #6b3410; }
     .tense-card.t6 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #f97316; }
+    .tense-card.t6 .card-link { color: #8a3a05; }
 
     /* 7. Past Perfect — เหลืองอำพัน Amber */
     .tense-card.t7 { border-top-color: #d97706; background: linear-gradient(160deg, #ffe8a6 0%, #fff9e6 100%); }
@@ -324,6 +351,7 @@
     .tense-card.t7 .formula { background: #ffd97a; color: #6b3a00; }
     .tense-card.t7 .usage { color: #5c3a0a; }
     .tense-card.t7 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #d97706; }
+    .tense-card.t7 .card-link { color: #6b3a00; }
 
     /* 8. Past Perfect Continuous — บานเย็น Fuchsia */
     .tense-card.t8 { border-top-color: #d946ef; background: linear-gradient(160deg, #f5c8ff 0%, #fdf0ff 100%); }
@@ -331,6 +359,7 @@
     .tense-card.t8 .formula { background: #eba9ff; color: #6b1080; }
     .tense-card.t8 .usage { color: #5a1b6b; }
     .tense-card.t8 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #d946ef; }
+    .tense-card.t8 .card-link { color: #6b1080; }
 
     /* 9. Future Simple — ฟ้า Sky */
     .tense-card.t9 { border-top-color: #0ea5e9; background: linear-gradient(160deg, #c3e8ff 0%, #eef8ff 100%); }
@@ -338,6 +367,7 @@
     .tense-card.t9 .formula { background: #a6d9ff; color: #064e70; }
     .tense-card.t9 .usage { color: #124a63; }
     .tense-card.t9 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #0ea5e9; }
+    .tense-card.t9 .card-link { color: #064e70; }
 
     /* 10. Future Continuous — เขียวไลม์ Lime */
     .tense-card.t10 { border-top-color: #84cc16; background: linear-gradient(160deg, #e2f7b8 0%, #f5fce8 100%); }
@@ -345,6 +375,7 @@
     .tense-card.t10 .formula { background: #cdf09a; color: #3f6212; }
     .tense-card.t10 .usage { color: #3b5413; }
     .tense-card.t10 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #84cc16; }
+    .tense-card.t10 .card-link { color: #3f6212; }
 
     /* 11. Future Perfect — ชมพู Pink */
     .tense-card.t11 { border-top-color: #ec4899; background: linear-gradient(160deg, #ffc8e3 0%, #fff0f8 100%); }
@@ -352,6 +383,7 @@
     .tense-card.t11 .formula { background: #ffaed4; color: #8a1150; }
     .tense-card.t11 .usage { color: #6e1c45; }
     .tense-card.t11 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #ec4899; }
+    .tense-card.t11 .card-link { color: #8a1150; }
 
     /* 12. Future Perfect Continuous — ฟ้าไซแอน Cyan */
     .tense-card.t12 { border-top-color: #06b6d4; background: linear-gradient(160deg, #bdf4fc 0%, #eafcff 100%); }
@@ -359,6 +391,7 @@
     .tense-card.t12 .formula { background: #9eeaf6; color: #0b5668; }
     .tense-card.t12 .usage { color: #0e4b5a; }
     .tense-card.t12 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #06b6d4; }
+    .tense-card.t12 .card-link { color: #0b5668; }
 
     /* Quiz Section */
     .quiz-box {
@@ -650,6 +683,7 @@
           <div class="formula">S + V.1 (เติม s/es เมื่อ S เป็นเอกพจน์)</div>
           <p class="usage">บอกข้อเท็จจริงทั่วไป กิจวัตรประจำวัน หรือตารางเวลาที่แน่นอน</p>
           <div class="example">She <strong>drinks</strong> coffee every morning.</div>
+          <span class="card-link">View Details ▶</span>
         </article>
       </a>
 
@@ -660,6 +694,7 @@
           <div class="formula">S + is / am / are + V.ing</div>
           <p class="usage">บอกเหตุการณ์ที่กำลังเกิดขึ้นในขณะที่พูด หรือแผนที่วางไว้แน่นอนในอนาคตอันใกล้</p>
           <div class="example">They <strong>are studying</strong> for the exam right now.</div>
+          <span class="card-link">View Details ▶</span>
         </article>
       </a>
 
@@ -670,6 +705,7 @@
           <div class="formula">S + has / have + V.3</div>
           <p class="usage">บอกเหตุการณ์ที่เกิดในอดีตและดำเนินต่อเนื่องมาถึงปัจจุบัน หรือเพิ่งจบลงและยังมีผลอยู่</p>
           <div class="example">I <strong>have lived</strong> here since 2020.</div>
+          <span class="card-link">View Details ▶</span>
         </article>
       </a>
 
@@ -680,6 +716,7 @@
           <div class="formula">S + has / have + been + V.ing</div>
           <p class="usage">เน้นความต่อเนื่องยาวนานของเหตุการณ์ที่เริ่มในอดีตและยังคงทำอยู่จนถึงปัจจุบัน</p>
           <div class="example">He <strong>has been waiting</strong> for two hours.</div>
+          <span class="card-link">View Details ▶</span>
         </article>
       </a>
 
@@ -691,6 +728,7 @@
           <div class="formula">S + V.2</div>
           <p class="usage">บอกเหตุการณ์ที่เกิดขึ้นและจบลงไปแล้วในอดีต มีเวลาบอกชัดเจน</p>
           <div class="example">We <strong>visited</strong> Chiang Mai last weekend.</div>
+          <span class="card-link">View Details ▶</span>
         </article>
       </a>
 
@@ -701,6 +739,7 @@
           <div class="formula">S + was / were + V.ing</div>
           <p class="usage">บอกเหตุการณ์ที่กำลังเกิดขึ้นในอดีต ณ เวลาใดเวลาหนึ่ง หรือกำลังเกิดอยู่เมื่ออีกเหตุการณ์แทรกเข้ามา</p>
           <div class="example">I <strong>was reading</strong> when the phone rang.</div>
+          <span class="card-link">View Details ▶</span>
         </article>
       </a>
 
@@ -711,6 +750,7 @@
           <div class="formula">S + had + V.3</div>
           <p class="usage">บอกเหตุการณ์ที่เกิดและจบลงก่อนอีกเหตุการณ์หนึ่งในอดีต (เกิดก่อนใช้ had + V.3)</p>
           <div class="example">The train <strong>had left</strong> before we arrived.</div>
+          <span class="card-link">View Details ▶</span>
         </article>
       </a>
 
@@ -721,6 +761,7 @@
           <div class="formula">S + had + been + V.ing</div>
           <p class="usage">เน้นความต่อเนื่องของเหตุการณ์หนึ่งในอดีตที่ดำเนินมาก่อนอีกเหตุการณ์หนึ่งในอดีต</p>
           <div class="example">She <strong>had been practicing</strong> for months before the show.</div>
+          <span class="card-link">View Details ▶</span>
         </article>
       </a>
 
@@ -732,6 +773,7 @@
           <div class="formula">S + will + V.1 (inf.)</div>
           <p class="usage">บอกเหตุการณ์ในอนาคต การคาดเดา การให้สัญญา หรือการตัดสินใจทันทีขณะพูด</p>
           <div class="example">I <strong>will call</strong> you tonight.</div>
+          <span class="card-link">View Details ▶</span>
         </article>
       </a>
 
@@ -742,6 +784,7 @@
           <div class="formula">S + will + be + V.ing</div>
           <p class="usage">บอกเหตุการณ์ที่จะกำลังเกิดขึ้น ณ เวลาใดเวลาหนึ่งในอนาคต</p>
           <div class="example">At 10 AM tomorrow, I <strong>will be taking</strong> a test.</div>
+          <span class="card-link">View Details ▶</span>
         </article>
       </a>
 
@@ -752,6 +795,7 @@
           <div class="formula">S + will + have + V.3</div>
           <p class="usage">บอกเหตุการณ์ที่จะเสร็จสมบูรณ์ก่อนเวลาหรือก่อนอีกเหตุการณ์หนึ่งในอนาคต</p>
           <div class="example">By next June, she <strong>will have graduated</strong>.</div>
+          <span class="card-link">View Details ▶</span>
         </article>
       </a>
 
@@ -762,6 +806,7 @@
           <div class="formula">S + will + have + been + V.ing</div>
           <p class="usage">เน้นระยะเวลาต่อเนื่องของเหตุการณ์ที่จะดำเนินไปจนถึงจุดหนึ่งในอนาคต</p>
           <div class="example">By December, they <strong>will have been working</strong> here for 5 years.</div>
+          <span class="card-link">View Details ▶</span>
         </article>
       </a>
     </div>
