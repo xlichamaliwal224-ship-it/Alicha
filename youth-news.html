@@ -9,17 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8f7ff;
+      --bg: #8a4b00;
       --surface: #ffffff;
-      --ink: #1b1834;
-      --muted: #5c577a;
-      --primary: #5b46f6;
+      --ink: #2c1a00;
+      --muted: #6b4e16;
+      --primary: #d97706;
       --education: #00a896;
       --community: #ff5d8f;
-      --innovation: #ff9f1c;
+      --innovation: #f97316;
       --radius-lg: 22px;
       --radius-md: 16px;
-      --shadow: 0 12px 30px rgba(27, 24, 52, 0.08);
+      --shadow: 0 12px 30px rgba(74, 40, 0, 0.12);
     }
 
     * {
@@ -30,7 +30,8 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      background: var(--bg);
+      background: linear-gradient(135deg, #8a4b00 0%, #d97706 35%, #fbbf24 68%, #fef3c7 100%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.6;
     }
@@ -39,14 +40,18 @@
       font-family: 'Fredoka', 'Sarabun', sans-serif;
     }
 
-    /* Header */
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
     header {
       position: sticky;
       top: 0;
       z-index: 50;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(27, 24, 52, 0.07);
+      border-bottom: 1px solid rgba(138, 75, 0, 0.12);
     }
 
     .nav-wrap {
@@ -65,16 +70,31 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      background: #efeaff;
-      color: var(--primary);
+      background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%);
+      color: #ffffff;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
-      transition: background 0.2s ease;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
     .back-btn:hover {
-      background: #e1d7ff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(217, 119, 6, 0.45);
+      filter: brightness(1.04);
+    }
+
+    .back-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.35);
+    }
+
+    .back-btn:focus-visible {
+      outline: 3px solid #fde68a;
+      outline-offset: 2px;
     }
 
     .nav-links {
@@ -92,11 +112,10 @@
     }
 
     .nav-links a:hover {
-      background: #f0edff;
-      color: var(--primary);
+      background: #fef3c7;
+      color: #b45309;
     }
 
-    /* Banner */
     .hero {
       max-width: 1180px;
       margin: 24px auto 0;
@@ -104,15 +123,15 @@
     }
 
     .banner {
-      background: linear-gradient(125deg, #5b46f6 0%, #3a86ff 55%, #00a896 100%);
-      color: #fff;
+      background: linear-gradient(125deg, #78350f 0%, #d97706 52%, #fde68a 100%);
+      color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 36px 28px;
+      padding: 32px 28px;
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 24px;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 20px;
       align-items: center;
-      box-shadow: 0 18px 40px rgba(91, 70, 246, 0.22);
+      box-shadow: 0 18px 40px rgba(120, 53, 15, 0.35);
     }
 
     .banner-badge {
@@ -128,29 +147,42 @@
     .banner h1 {
       font-size: clamp(1.8rem, 3.6vw, 2.6rem);
       margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(120, 53, 15, 0.25);
     }
 
     .banner p {
-      opacity: 0.95;
+      opacity: 0.96;
       font-size: 1.02rem;
     }
 
-    .banner img {
+    .banner-illustration {
       width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 3px solid rgba(255, 255, 255, 0.45);
+      max-width: 280px;
+      height: 210px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow: visible;
     }
 
-    /* Main */
+    .banner-illustration svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      margin: 0 auto;
+      overflow: visible;
+    }
+
     main {
       max-width: 1180px;
       margin: 0 auto;
       padding: 32px 20px 72px;
     }
 
-    /* Filter Tabs */
     .tabs {
       display: flex;
       gap: 10px;
@@ -159,7 +191,7 @@
     }
 
     .tab-btn {
-      border: 2px solid #e4e0fa;
+      border: 2px solid #fde68a;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
@@ -171,28 +203,28 @@
       transition: all 0.2s ease;
     }
 
-    .tab-btn.active[data-cat="all"]        { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .tab-btn.active[data-cat="education"]  { background: var(--education); border-color: var(--education); color: #fff; }
-    .tab-btn.active[data-cat="community"]  { background: var(--community); border-color: var(--community); color: #fff; }
-    .tab-btn.active[data-cat="innovation"] { background: var(--innovation); border-color: var(--innovation); color: #fff; }
+    .tab-btn.active[data-cat="all"]        { background: #d97706; border-color: #d97706; color: #fff; }
+    .tab-btn.active[data-cat="education"]  { background: #10b981; border-color: #10b981; color: #fff; }
+    .tab-btn.active[data-cat="community"]  { background: #f43f5e; border-color: #f43f5e; color: #fff; }
+    .tab-btn.active[data-cat="innovation"] { background: #f97316; border-color: #f97316; color: #fff; }
 
-    /* Cards Grid */
     .news-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-      gap: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
       margin-bottom: 52px;
     }
 
     .news-card {
-      background: var(--surface);
+      width: 100%;
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 26px;
       box-shadow: var(--shadow);
       border-top: 6px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: 1.6fr 0.85fr;
+      gap: 24px;
+      align-items: center;
       transition: transform 0.2s ease;
     }
 
@@ -200,9 +232,29 @@
       transform: translateY(-4px);
     }
 
-    .news-card.education  { border-top-color: var(--education); }
-    .news-card.community  { border-top-color: var(--community); }
-    .news-card.innovation { border-top-color: var(--innovation); }
+    .news-card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .news-card-art {
+      width: 100%;
+      max-width: 230px;
+      height: 185px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .news-card-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
 
     .news-tag {
       align-self: flex-start;
@@ -212,70 +264,165 @@
       border-radius: 999px;
     }
 
-    .education .news-tag  { background: #e0f7f4; color: #00796b; }
-    .community .news-tag  { background: #ffe4ee; color: #c2185b; }
-    .innovation .news-tag { background: #fff0db; color: #c76b00; }
-
     .news-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.28rem;
+      color: var(--ink);
     }
 
     .excerpt {
-      background: #f4f2ff;
-      color: #261d78;
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 0.92rem;
       line-height: 1.55;
     }
 
-    .summary-th {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
+    .summary-th { font-size: 0.92rem; }
+    .vocab-box { padding: 8px 10px; font-size: 0.88rem; border-radius: 0 8px 8px 0; }
+    .key-fact { font-size: 0.85rem; }
+    .extra-list { margin: 2px 0 0 18px; padding: 0; font-size: 0.9rem; }
+    .extra-list li { margin-bottom: 4px; }
 
-    .vocab-box {
-      background: #fafafa;
-      border-left: 3px solid #d5d1f5;
-      padding: 8px 10px;
-      font-size: 0.88rem;
-      border-radius: 0 8px 8px 0;
-    }
+    .news-card.c1 { border-top-color: #10b981; background: linear-gradient(160deg, #c8f7e1 0%, #eafcf3 100%); }
+    .news-card.c1 .news-tag { background: #0d9a6c; color: #fff; }
+    .news-card.c1 .excerpt { background: rgba(255,255,255,0.72); color: #045c3f; border-left: 3px solid #10b981; }
+    .news-card.c1 .summary-th, .news-card.c1 .key-fact, .news-card.c1 .extra-list { color: #0a4d39; }
+    .news-card.c1 .vocab-box { background: rgba(255,255,255,0.72); border-left: 3px solid #10b981; color: #0a4d39; }
 
-    .takeaway {
-      margin-top: auto;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .news-card.c2 { border-top-color: #0ea5e9; background: linear-gradient(160deg, #c3e8ff 0%, #eef8ff 100%); }
+    .news-card.c2 .news-tag { background: #0284c7; color: #fff; }
+    .news-card.c2 .excerpt { background: rgba(255,255,255,0.72); color: #064e70; border-left: 3px solid #0ea5e9; }
+    .news-card.c2 .summary-th, .news-card.c2 .key-fact, .news-card.c2 .extra-list { color: #124a63; }
+    .news-card.c2 .vocab-box { background: rgba(255,255,255,0.72); border-left: 3px solid #0ea5e9; color: #124a63; }
 
-    .takeaway strong {
-      color: var(--ink);
-    }
+    .news-card.c3 { border-top-color: #f43f5e; background: linear-gradient(160deg, #ffc9d3 0%, #fff0f3 100%); }
+    .news-card.c3 .news-tag { background: #e11d48; color: #fff; }
+    .news-card.c3 .excerpt { background: rgba(255,255,255,0.72); color: #8a0f2c; border-left: 3px solid #f43f5e; }
+    .news-card.c3 .summary-th, .news-card.c3 .key-fact, .news-card.c3 .extra-list { color: #6e1b31; }
+    .news-card.c3 .vocab-box { background: rgba(255,255,255,0.72); border-left: 3px solid #f43f5e; color: #6e1b31; }
 
-    /* Quiz Section */
+    .news-card.c4 { border-top-color: #8b5cf6; background: linear-gradient(160deg, #ddd0ff 0%, #f3edff 100%); }
+    .news-card.c4 .news-tag { background: #7c3aed; color: #fff; }
+    .news-card.c4 .excerpt { background: rgba(255,255,255,0.72); color: #45228f; border-left: 3px solid #8b5cf6; }
+    .news-card.c4 .summary-th, .news-card.c4 .key-fact, .news-card.c4 .extra-list { color: #3d2a6b; }
+    .news-card.c4 .vocab-box { background: rgba(255,255,255,0.72); border-left: 3px solid #8b5cf6; color: #3d2a6b; }
+
+    .news-card.c5 { border-top-color: #f97316; background: linear-gradient(160deg, #ffd6ad 0%, #fff4e8 100%); }
+    .news-card.c5 .news-tag { background: #ea580c; color: #fff; }
+    .news-card.c5 .excerpt { background: rgba(255,255,255,0.72); color: #8a3a05; border-left: 3px solid #f97316; }
+    .news-card.c5 .summary-th, .news-card.c5 .key-fact, .news-card.c5 .extra-list { color: #6b3410; }
+    .news-card.c5 .vocab-box { background: rgba(255,255,255,0.72); border-left: 3px solid #f97316; color: #6b3410; }
+
+    .news-card.c6 { border-top-color: #d97706; background: linear-gradient(160deg, #ffe8a6 0%, #fff9e6 100%); }
+    .news-card.c6 .news-tag { background: #b45309; color: #fff; }
+    .news-card.c6 .excerpt { background: rgba(255,255,255,0.72); color: #6b3a00; border-left: 3px solid #d97706; }
+    .news-card.c6 .summary-th, .news-card.c6 .key-fact, .news-card.c6 .extra-list { color: #5c3a0a; }
+    .news-card.c6 .vocab-box { background: rgba(255,255,255,0.72); border-left: 3px solid #d97706; color: #5c3a0a; }
+
     .quiz-box {
       background: #fff;
       border-radius: var(--radius-lg);
       padding: 30px 26px;
       box-shadow: var(--shadow);
-      border: 2px solid #ebe7ff;
+      border: 2px solid #fde68a;
     }
 
-    .quiz-header {
-      margin-bottom: 22px;
-    }
+    .quiz-header { margin-bottom: 22px; }
+    .quiz-header h2 { font-size: 1.55rem; margin-bottom: 6px; }
 
-    .quiz-header h2 {
-      font-size: 1.55rem;
-      margin-bottom: 6px;
+    .question-card.q1 {
+      background: linear-gradient(135deg, #eafcf3 0%, #ffffff 100%);
+      border: 2px solid #86efac;
+      border-left: 8px solid #10b981;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
     }
+    .question-card.q1 p { color: #045c3f; }
+    .question-card.q1 .options label:hover { background: #d9fbe9; border-color: #86efac; }
+
+    .question-card.q2 {
+      background: linear-gradient(135deg, #eef8ff 0%, #ffffff 100%);
+      border: 2px solid #7dd3fc;
+      border-left: 8px solid #0ea5e9;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.12);
+    }
+    .question-card.q2 p { color: #064e70; }
+    .question-card.q2 .options label:hover { background: #d9f1ff; border-color: #7dd3fc; }
+
+    .question-card.q3 {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
+      border: 2px solid #fda4af;
+      border-left: 8px solid #f43f5e;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.12);
+    }
+    .question-card.q3 p { color: #8a0f2c; }
+    .question-card.q3 .options label:hover { background: #ffe1e6; border-color: #fda4af; }
+
+    .question-card.q4 {
+      background: linear-gradient(135deg, #f3edff 0%, #ffffff 100%);
+      border: 2px solid #c4b5fd;
+      border-left: 8px solid #8b5cf6;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.12);
+    }
+    .question-card.q4 p { color: #45228f; }
+    .question-card.q4 .options label:hover { background: #ede5ff; border-color: #c4b5fd; }
+
+    .question-card.q5 {
+      background: linear-gradient(135deg, #fff4e8 0%, #ffffff 100%);
+      border: 2px solid #fdba74;
+      border-left: 8px solid #f97316;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.12);
+    }
+    .question-card.q5 p { color: #8a3a05; }
+    .question-card.q5 .options label:hover { background: #ffe9d4; border-color: #fdba74; }
+
+    .question-card.q6 {
+      background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+      border: 2px solid #fcd34d;
+      border-left: 8px solid #d97706;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.12);
+    }
+    .question-card.q6 p { color: #6b3a00; }
+    .question-card.q6 .options label:hover { background: #fff0c2; border-color: #fcd34d; }
+
+    .question-card.q7 {
+      background: linear-gradient(135deg, #eff1ff 0%, #ffffff 100%);
+      border: 2px solid #a5b4fc;
+      border-left: 8px solid #6366f1;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.12);
+    }
+    .question-card.q7 p { color: #2a278a; }
+    .question-card.q7 .options label:hover { background: #e0e4ff; border-color: #a5b4fc; }
+
+    .question-card.q8 {
+      background: linear-gradient(135deg, #fdf0ff 0%, #ffffff 100%);
+      border: 2px solid #e879f9;
+      border-left: 8px solid #c026d3;
+      box-shadow: 0 6px 18px rgba(192, 38, 211, 0.12);
+    }
+    .question-card.q8 p { color: #6b1080; }
+    .question-card.q8 .options label:hover { background: #f7dcff; border-color: #e879f9; }
+
+    .question-card.q9 {
+      background: linear-gradient(135deg, #f5fce8 0%, #ffffff 100%);
+      border: 2px solid #bef264;
+      border-left: 8px solid #65a30d;
+      box-shadow: 0 6px 18px rgba(101, 163, 13, 0.12);
+    }
+    .question-card.q9 p { color: #3f6212; }
+    .question-card.q9 .options label:hover { background: #e8f9c8; border-color: #bef264; }
+
+    .question-card.q10 {
+      background: linear-gradient(135deg, #eafcff 0%, #ffffff 100%);
+      border: 2px solid #67e8f9;
+      border-left: 8px solid #06b6d4;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.12);
+    }
+    .question-card.q10 p { color: #0b5668; }
+    .question-card.q10 .options label:hover { background: #d4f8fd; border-color: #67e8f9; }
 
     .question-card {
-      background: #faf9ff;
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
-      border: 1px solid #ebe7ff;
     }
 
     .question-card p {
@@ -285,7 +432,7 @@
 
     .options {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
 
@@ -296,14 +443,14 @@
       background: #fff;
       padding: 10px 14px;
       border-radius: 10px;
-      border: 1px solid #dcd7fa;
+      border: 1px solid #fde68a;
       cursor: pointer;
       font-size: 0.95rem;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .options label:hover {
-      background: #f1eeff;
+      background: #fef3c7;
     }
 
     .quiz-actions {
@@ -316,7 +463,7 @@
 
     .submit-btn {
       border: none;
-      background: var(--primary);
+      background: #d97706;
       color: #fff;
       font-family: inherit;
       font-weight: 700;
@@ -327,7 +474,7 @@
     }
 
     .reset-btn {
-      border: 2px solid #dcd7fa;
+      border: 2px solid #fde68a;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
@@ -341,7 +488,7 @@
     .score-result {
       font-weight: 700;
       font-size: 1.08rem;
-      color: var(--primary);
+      color: #b45309;
     }
 
     .feedback {
@@ -352,18 +499,69 @@
     }
 
     footer {
-      background: #1b1834;
-      color: #dcd8f5;
+      background: #78350f;
+      color: #fef3c7;
       text-align: center;
       padding: 26px 20px;
       font-size: 0.92rem;
     }
 
     @media (max-width: 820px) {
-      .banner {
-        grid-template-columns: 1fr;
-      }
+      .banner { grid-template-columns: 1fr; }
+      .banner-illustration { height: 190px; max-width: 250px; }
+      .news-card { grid-template-columns: 1fr; }
+      .news-card-art { max-width: 220px; height: 170px; }
+      body { background-attachment: scroll; }
     }
+
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    @keyframes wordFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-5px) scale(1.04); }
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-16deg); }
+    }
+
+    .banner-illustration svg .boy {
+      animation: floatUpDown 2.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .banner-illustration svg .news-word {
+      animation: wordFloat 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .banner-illustration svg .arm-wave {
+      animation: waveHand 1.4s ease-in-out infinite;
+      transform-origin: 122px 118px;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+
+    .news-card-art svg .float { animation: floatCard 2.8s ease-in-out infinite; transform-origin: center; }
+    .news-card-art svg .spin  { animation: spinSlow 6s linear infinite; transform-origin: center; }
+    .news-card-art svg .pulse { animation: pulseScale 2s ease-in-out infinite; transform-origin: center; }
   </style>
 </head>
 <body>
@@ -383,9 +581,39 @@
       <div>
         <span class="banner-badge">📰 หมวดการอ่านข่าว (News Reading)</span>
         <h1>Youth News ข่าววัยรุ่นและเยาวชน</h1>
-        <p>ฝึกอ่านข่าวภาษาอังกฤษสไตล์ข่าวเยาวชนระดับมัธยม แบ่งตามหมวดการศึกษา จิตอาสาและสิ่งแวดล้อม และนวัตกรรมเยาวชน พร้อมศัพท์ข่าวออกสอบบ่อย</p>
+        <p>ฝึกอ่านข่าวภาษาอังกฤษสไตล์ข่าวเยาวชนระดับมัธยม แบ่งตามหมวดการศึกษา จิตอาสาและชุมชน และนวัตกรรมเยาวชน พร้อมสรุปใจความ ศัพท์ข่าว และประเด็นสำคัญ</p>
       </div>
-      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="ข่าวเยาวชนและการเรียนรู้" />
+
+      <div class="banner-illustration">
+        <svg viewBox="0 0 280 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนและคำว่า YOUTH NEWS">
+          <circle cx="140" cy="105" r="95" fill="rgba(255,255,255,0.18)"/>
+          <circle cx="140" cy="105" r="68" fill="rgba(255,255,255,0.2)"/>
+
+          <g class="news-word">
+            <rect x="44" y="10" width="192" height="34" rx="12" fill="#78350f"/>
+            <text x="140" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2" fill="#fef3c7">YOUTH NEWS</text>
+          </g>
+
+          <g class="boy" transform="translate(94 60)">
+            <path d="M16 128 Q16 86 46 82 Q76 86 76 128 Z" fill="#d97706"/>
+            <path d="M18 92 Q4 102 8 122" stroke="#d97706" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="8" cy="124" r="7" fill="#f5c9a0"/>
+            <path class="arm-wave" d="M72 88 Q92 76 88 56" stroke="#d97706" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="88" cy="53" r="7" fill="#f5c9a0"/>
+            <rect x="40" y="70" width="12" height="14" fill="#f5c9a0"/>
+            <circle cx="46" cy="52" r="24" fill="#f5c9a0"/>
+            <circle cx="22" cy="54" r="4.5" fill="#f5c9a0"/>
+            <circle cx="70" cy="54" r="4.5" fill="#f5c9a0"/>
+            <path d="M24 40 Q24 14 46 12 Q68 14 68 40 Z" fill="#78350f"/>
+            <rect x="24" y="38" width="44" height="6" rx="3" fill="#78350f"/>
+            <circle cx="38" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="54" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="32" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <circle cx="60" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <path d="M40 62 Q46 68 52 62" stroke="#3a2500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </section>
 
@@ -398,68 +626,378 @@
     </div>
 
     <div class="news-grid">
-      <!-- EDUCATION (2) -->
-      <article class="news-card education" data-cat="education">
-        <span class="news-tag">Education • การศึกษา</span>
-        <h3>1. High Schools Launch Peer Coding Clubs</h3>
-        <div class="excerpt">
-          Several secondary schools have started student-led coding clubs to help beginners build basic websites and mobile apps. Senior students mentor younger classmates every Friday afternoon, turning complex programming concepts into hands-on team challenges.
+      <!-- 1. Peer Coding Clubs -->
+      <article class="news-card c1" data-cat="education">
+        <div class="news-card-content">
+          <span class="news-tag">Education • การศึกษา</span>
+          <h3>1. High Schools Launch Peer Coding Clubs</h3>
+          <div class="excerpt">
+            Several secondary schools have started student-led coding clubs to help beginners build basic websites and mobile apps. Senior students mentor younger classmates every Friday afternoon, turning complex programming concepts into hands-on team challenges.
+          </div>
+          <p class="summary-th"><strong>สรุปข่าว:</strong> โรงเรียนมัธยมหลายแห่งเปิดชมรมเขียนโค้ดที่บริหารโดยนักเรียน โดยรุ่นพี่ช่วยสอนรุ่นน้องสร้างเว็บไซต์และแอปพื้นฐานทุกบ่ายวันศุกร์</p>
+          <div class="vocab-box"><strong>คำศัพท์ข่าว:</strong> launch (เปิดตัว/เริ่มต้น), mentor (ให้คำปรึกษา/พี่เลี้ยง), hands-on (ลงมือปฏิบัติจริง)</div>
+          <p class="key-fact"><strong>ประเด็นข่าว:</strong> การเรียนรู้แบบเพื่อนช่วยเพื่อนช่วยให้ทักษะดิจิทัลเข้าถึงง่ายขึ้น</p>
+          <ul class="extra-list">
+            <li>Student-led clubs teach websites and mobile apps.</li>
+            <li>Senior students mentor younger classmates on Fridays.</li>
+            <li>Complex coding becomes hands-on team challenges.</li>
+          </ul>
         </div>
-        <p class="summary-th"><strong>สรุปข่าว:</strong> โรงเรียนมัธยมหลายแห่งเปิดชมรมเขียนโค้ดที่บริหารโดยนักเรียน โดยรุ่นพี่ช่วยสอนรุ่นน้องสร้างเว็บไซต์และแอปพื้นฐานทุกบ่ายวันศุกร์</p>
-        <div class="vocab-box"><strong>คำศัพท์ข่าว:</strong> launch (เปิดตัว/เริ่มต้น), mentor (ให้คำปรึกษา/พี่เลี้ยง), hands-on (ลงมือปฏิบัติจริง)</div>
-        <div class="takeaway"><strong>ประเด็นข่าว:</strong> การเรียนรู้แบบเพื่อนช่วยเพื่อนช่วยให้ทักษะดิจิทัลเข้าถึงง่ายขึ้น</div>
+        <div class="news-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนแล็ปท็อปเขียนโค้ด">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="64" y="64" width="112" height="72" rx="10" fill="#a7f3d0" stroke="#0d9a6c" stroke-width="4"/>
+              <rect x="74" y="74" width="92" height="52" rx="6" fill="#ffffff"/>
+              <path d="M52 142 L188 142 L176 154 L64 154 Z" fill="#0d9a6c"/>
+              <text x="120" y="106" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" font-weight="700" fill="#045c3f">&lt;/&gt;</text>
+            </g>
+            <g class="pulse">
+              <text x="120" y="38" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#045c3f">CODING</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="news-card education" data-cat="education">
-        <span class="news-tag">Education • การศึกษา</span>
-        <h3>2. Bilingual Book Swaps Boost Reading Habits</h3>
-        <div class="excerpt">
-          To encourage recreational reading, student councils organized monthly book swap corners in school libraries. Teens bring finished Thai or English novels to trade for new titles, reducing costs while discovering diverse genres from mystery to science fiction.
+      <!-- 2. Bilingual Book Swaps -->
+      <article class="news-card c2" data-cat="education">
+        <div class="news-card-content">
+          <span class="news-tag">Education • การศึกษา</span>
+          <h3>2. Bilingual Book Swaps Boost Reading Habits</h3>
+          <div class="excerpt">
+            To encourage recreational reading, student councils organized monthly book swap corners in school libraries. Teens bring finished Thai or English novels to trade for new titles, reducing costs while discovering diverse genres from mystery to science fiction.
+          </div>
+          <p class="summary-th"><strong>สรุปข่าว:</strong> สภานักเรียนจัดมุมแลกเปลี่ยนหนังสือรายเดือนในห้องสมุด ให้วัยรุ่นนำนิยายไทยหรืออังกฤษที่อ่านจบแล้วมาแลกเรื่องใหม่ ลดค่าใช้จ่ายและเพิ่มความหลากหลาย</p>
+          <div class="vocab-box"><strong>คำศัพท์ข่าว:</strong> recreational (เพื่อความเพลิดเพลิน/ยามว่าง), swap (แลกเปลี่ยน), diverse (หลากหลาย)</div>
+          <p class="key-fact"><strong>ประเด็นข่าว:</strong> การแลกเปลี่ยนหนังสือช่วยกระตุ้นนิสัยรักการอ่านโดยไม่ต้องซื้อใหม่</p>
+          <ul class="extra-list">
+            <li>Student councils run monthly book swap corners.</li>
+            <li>Teens trade Thai or English novels for new titles.</li>
+            <li>It cuts costs and introduces diverse genres.</li>
+          </ul>
         </div>
-        <p class="summary-th"><strong>สรุปข่าว:</strong> สภานักเรียนจัดมุมแลกเปลี่ยนหนังสือรายเดือนในห้องสมุด ให้วัยรุ่นนำนิยายไทยหรืออังกฤษที่อ่านจบแล้วมาแลกเรื่องใหม่ ลดค่าใช้จ่ายและเพิ่มความหลากหลาย</p>
-        <div class="vocab-box"><strong>คำศัพท์ข่าว:</strong> recreational (เพื่อความเพลิดเพลิน/ยามว่าง), swap (แลกเปลี่ยน), diverse (หลากหลาย)</div>
-        <div class="takeaway"><strong>ประเด็นข่าว:</strong> การแลกเปลี่ยนหนังสือช่วยกระตุ้นนิสัยรักการอ่านโดยไม่ต้องซื้อใหม่</div>
+        <div class="news-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนแลกเปลี่ยนหนังสือ">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="66" y="76" width="48" height="64" rx="6" fill="#7dd3fc" stroke="#0284c7" stroke-width="3.5"/>
+              <line x1="76" y1="92" x2="104" y2="92" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+              <line x1="76" y1="106" x2="100" y2="106" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+              <rect x="126" y="84" width="48" height="64" rx="6" fill="#c3e8ff" stroke="#0284c7" stroke-width="3.5"/>
+              <line x1="136" y1="100" x2="164" y2="100" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+              <line x1="136" y1="114" x2="160" y2="114" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="pulse">
+              <path d="M104 60 L136 60 M128 52 L138 60 L128 68" fill="none" stroke="#064e70" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <!-- COMMUNITY (2) -->
-      <article class="news-card community" data-cat="community">
-        <span class="news-tag">Community • จิตอาสา</span>
-        <h3>3. Teen Volunteers Restore Local Canal Parks</h3>
-        <div class="excerpt">
-          More than eighty youth volunteers gathered last weekend to clear plastic waste and plant native trees along a community canal. Organizers also installed recycling bins and colorful signs reminding visitors to keep public waterways clean.
+      <!-- 3. Teen Volunteers Restore Canal Parks -->
+      <article class="news-card c3" data-cat="community">
+        <div class="news-card-content">
+          <span class="news-tag">Community • จิตอาสา</span>
+          <h3>3. Teen Volunteers Restore Local Canal Parks</h3>
+          <div class="excerpt">
+            More than eighty youth volunteers gathered last weekend to clear plastic waste and plant native trees along a community canal. Organizers also installed recycling bins and colorful signs reminding visitors to keep public waterways clean.
+          </div>
+          <p class="summary-th"><strong>สรุปข่าว:</strong> เยาวชนจิตอาสากว่า 80 คนร่วมกันเก็บขยะพลาสติกและปลูกต้นไม้พื้นถิ่นริมคลองในชุมชน พร้อมติดตั้งถังแยกขยะและป้ายรณรงค์</p>
+          <div class="vocab-box"><strong>คำศัพท์ข่าว:</strong> volunteer (อาสาสมัคร), restore (ฟื้นฟู), waterway (ทางน้ำ/ลำคลอง)</div>
+          <p class="key-fact"><strong>ประเด็นข่าว:</strong> พลังเยาวชนช่วยฟื้นฟูสิ่งแวดล้อมและสร้างจิตสำนึกสาธารณะ</p>
+          <ul class="extra-list">
+            <li>Over 80 youth volunteers joined the weekend cleanup.</li>
+            <li>They removed plastic waste and planted native trees.</li>
+            <li>Recycling bins and signs were added near the canal.</li>
+          </ul>
         </div>
-        <p class="summary-th"><strong>สรุปข่าว:</strong> เยาวชนจิตอาสากว่า 80 คนร่วมกันเก็บขยะพลาสติกและปลูกต้นไม้พื้นถิ่นริมคลองในชุมชน พร้อมติดตั้งถังแยกขยะและป้ายรณรงค์</p>
-        <div class="vocab-box"><strong>คำศัพท์ข่าว:</strong> volunteer (อาสาสมัคร), restore (ฟื้นฟู), waterway (ทางน้ำ/ลำคลอง)</div>
-        <div class="takeaway"><strong>ประเด็นข่าว:</strong> พลังเยาวชนช่วยฟื้นฟูสิ่งแวดล้อมและสร้างจิตสำนึกสาธารณะ</div>
+        <div class="news-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนต้นไม้และลำคลองสะอาด">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="112" y="96" width="16" height="44" rx="5" fill="#fb7185" stroke="#e11d48" stroke-width="3"/>
+              <circle cx="120" cy="76" r="28" fill="#fda4af" stroke="#e11d48" stroke-width="3.5"/>
+              <path d="M52 142 Q86 128 120 142 Q154 156 188 142" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+              <path d="M62 156 Q96 142 130 156 Q158 166 180 156" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#8a0f2c">CLEAN PARK</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="news-card community" data-cat="community">
-        <span class="news-tag">Community • จิตอาสา</span>
-        <h3>4. Youth Workshops Teach Seniors Smartphone Safety</h3>
-        <div class="excerpt">
-          High school students hosted weekend digital literacy workshops for elderly residents in their neighborhood. Teens demonstrated how to spot suspicious links, adjust privacy settings, and recognize common online scams with patience and clear step-by-step guides.
+      <!-- 4. Youth Workshops Teach Seniors Smartphone Safety -->
+      <article class="news-card c4" data-cat="community">
+        <div class="news-card-content">
+          <span class="news-tag">Community • จิตอาสา</span>
+          <h3>4. Youth Workshops Teach Seniors Smartphone Safety</h3>
+          <div class="excerpt">
+            High school students hosted weekend digital literacy workshops for elderly residents in their neighborhood. Teens demonstrated how to spot suspicious links, adjust privacy settings, and recognize common online scams with patience and clear step-by-step guides.
+          </div>
+          <p class="summary-th"><strong>สรุปข่าว:</strong> นักเรียนมัธยมปลายจัดเวิร์กชอปสอนผู้สูงอายุในชุมชนรู้เท่าทันภัยออนไลน์ ทั้งวิธีสังเกตลิงก์อันตราย ตั้งค่าความเป็นส่วนตัว และป้องกันกลโกง</p>
+          <div class="vocab-box"><strong>คำศัพท์ข่าว:</strong> literacy (ความรอบรู้/ทักษะ), suspicious (น่าสงสัย), scam (กลโกง/การหลอกลวง)</div>
+          <p class="key-fact"><strong>ประเด็นข่าว:</strong> เยาวชนช่วยลดช่องว่างทางดิจิทัลและปกป้องผู้สูงอายุจากภัยไซเบอร์</p>
+          <ul class="extra-list">
+            <li>Teens hosted weekend digital literacy workshops.</li>
+            <li>Seniors learned to spot suspicious links and scams.</li>
+            <li>Privacy settings were taught step by step.</li>
+          </ul>
         </div>
-        <p class="summary-th"><strong>สรุปข่าว:</strong> นักเรียนมัธยมปลายจัดเวิร์กชอปสอนผู้สูงอายุในชุมชนรู้เท่าทันภัยออนไลน์ ทั้งวิธีสังเกตลิงก์อันตราย ตั้งค่าความเป็นส่วนตัว และป้องกันกลโกง</p>
-        <div class="vocab-box"><strong>คำศัพท์ข่าว:</strong> literacy (ความรอบรู้/ทักษะ), suspicious (น่าสงสัย), scam (กลโกง/การหลอกลวง)</div>
-        <div class="takeaway"><strong>ประเด็นข่าว:</strong> เยาวชนช่วยลดช่องว่างทางดิจิทัลและปกป้องผู้สูงอายุจากภัยไซเบอร์</div>
+        <div class="news-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนสมาร์ตโฟนและโล่ป้องกันภัยออนไลน์">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="86" y="46" width="68" height="108" rx="14" fill="#ddd0ff" stroke="#7c3aed" stroke-width="4"/>
+              <rect x="96" y="60" width="48" height="72" rx="6" fill="#ffffff"/>
+              <circle cx="120" cy="143" r="4" fill="#7c3aed"/>
+              <path d="M120 74 L138 82 V98 C138 110 128 118 120 122 C112 118 102 110 102 98 V82 Z" fill="#c4b5fd" stroke="#7c3aed" stroke-width="3"/>
+              <path d="M113 98 L118 103 L128 91" fill="none" stroke="#45228f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <!-- INNOVATION (2) -->
-      <article class="news-card innovation" data-cat="innovation">
-        <span class="news-tag">Innovation • นวัตกรรม</span>
-        <h3>5. Student Team Builds Solar-Powered Water Filter</h3>
-        <div class="excerpt">
-          A four-member high school science team designed a portable water filtration unit powered by a compact solar panel. Built from affordable local materials, the prototype removes sediment and bacteria to provide clean drinking water during floods or outdoor camps.
+      <!-- 5. Solar-Powered Water Filter -->
+      <article class="news-card c5" data-cat="innovation">
+        <div class="news-card-content">
+          <span class="news-tag">Innovation • นวัตกรรม</span>
+          <h3>5. Student Team Builds Solar-Powered Water Filter</h3>
+          <div class="excerpt">
+            A four-member high school science team designed a portable water filtration unit powered by a compact solar panel. Built from affordable local materials, the prototype removes sediment and bacteria to provide clean drinking water during floods or outdoor camps.
+          </div>
+          <p class="summary-th"><strong>สรุปข่าว:</strong> ทีมนักเรียนมัธยมปลาย 4 คนออกแบบเครื่องกรองน้ำพกพาพลังงานแสงอาทิตย์จากวัสดุท้องถิ่นราคาย่อมเยา ช่วยกรองตะกอนและแบคทีเรียในยามน้ำท่วมหรือเข้าค่าย</p>
+          <div class="vocab-box"><strong>คำศัพท์ข่าว:</strong> portable (พกพาได้), affordable (ราคาย่อมเยา), prototype (ต้นแบบ)</div>
+          <p class="key-fact"><strong>ประเด็นข่าว:</strong> นวัตกรรมขนาดเล็กจากวัสดุใกล้ตัวสามารถแก้ปัญหาจริงในชีวิตประจำวันได้</p>
+          <ul class="extra-list">
+            <li>A four-student team built a portable water filter.</li>
+            <li>It runs on a compact solar panel and local materials.</li>
+            <li>It removes sediment and bacteria for clean water.</li>
+          </ul>
         </div>
-        <p class="summary-th"><strong>สรุปข่าว:</strong> ทีมนักเรียนมัธยมปลาย 4 คนออกแบบเครื่องกรองน้ำพกพาพลังงานแสงอาทิตย์จากวัสดุท้องถิ่นราคาย่อมเยา ช่วยกรองตะกอนและแบคทีเรียในยามน้ำท่วมหรือเข้าค่าย</p>
-        <div class="vocab-box"><strong>คำศัพท์ข่าว:</strong> portable (พกพาได้), affordable (ราคาย่อมเยา), prototype (ต้นแบบ)</div>
-        <div class="takeaway"><strong>ประเด็นข่าว:</strong> นวัตกรรมขนาดเล็กจากวัสดุใกล้ตัวสามารถแก้ปัญหาจริงในชีวิตประจำวันได้</div>
+        <div class="news-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนเครื่องกรองน้ำพลังงานแสงอาทิตย์">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="pulse">
+              <circle cx="168" cy="56" r="18" fill="#fde047" stroke="#ea580c" stroke-width="3"/>
+              <line x1="168" y1="30" x2="168" y2="40" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+              <line x1="192" y1="56" x2="182" y2="56" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="float">
+              <rect x="86" y="76" width="60" height="72" rx="10" fill="#fed7aa" stroke="#ea580c" stroke-width="4"/>
+              <path d="M116 92 C116 92 102 110 102 122 A14 14 0 0 0 130 122 C130 110 116 92 116 92 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
+              <rect x="78" y="64" width="76" height="14" rx="5" fill="#ea580c"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="news-card innovation" data-cat="innovation">
-        <span class="news-tag">Innovation • นวัตกรรม</span>
-        <h3>6. Young Makers Turn Food Scraps into Bio-Packaging</h3>
-        <div class="excerpt">
-          Inspired by agricultural waste in their province, teen inventors experimented with corn husks and cassava starch to create biodegradable food trays. The sturdy containers decompose naturally within weeks, offering an eco-friendly alternative to single-use foam boxes.
+      <!-- 6. Food Scraps into Bio-Packaging -->
+      <article class="news-card c6" data-cat="innovation">
+        <div class="news-card-content">
+          <span class="news-tag">Innovation • นวัตกรรม</span>
+          <h3>6. Young Makers Turn Food Scraps into Bio-Packaging</h3>
+          <div class="excerpt">
+            Inspired by agricultural waste in their province, teen inventors experimented with corn husks and cassava starch to create biodegradable food trays. The sturdy containers decompose naturally within weeks, offering an eco-friendly alternative to single-use foam boxes.
+          </div>
+          <p class="summary-th"><strong>สรุปข่าว:</strong> นักประดิษฐ์วัยรุ่นนำเศษวัสดุการเกษตรอย่างเปลือกข้าวโพดและแป้งมันสำปะหลังมาผลิตถาดอาหารย่อยสลายได้ตามธรรมชาติ ใช้แทนกล่องโฟมแบบใช้ครั้งเดียว</p>
+          <div class="vocab-box"><strong>คำศัพท์ข่าว:</strong> biodegradable (ย่อยสลายได้ทางชีวภาพ), decompose (ย่อยสลาย), alternative (ทางเลือก)</div>
+          <p class="key-fact"><strong>ประเด็นข่าว:</strong> การนำวัสดุเหลือใช้ทางการเกษตรมาพัฒนาเป็นบรรจุภัณฑ์ช่วยลดขยะโฟมและพลาสติกได้</p>
+          <ul class="extra-list">
+            <li>Teens used corn husks and cassava starch.</li>
+            <li>The biodegradable trays decompose within weeks.</li>
+            <li>They offer an eco-friendly alternative to foam boxes.</li>
+          </ul>
         </div>
-        <p class="summary-
+        <div class="news-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนบรรจุภัณฑ์รักษ์โลกและใบไม้">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <path d="M62 118 L178 118 L164 150 L76 150 Z" fill="#fef08a" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M76 118 L92 98 L148 98 L164 118" fill="#fde68a" stroke="#b45309" stroke-width="3.5" stroke-linejoin="round"/>
+            </g>
+            <g class="pulse">
+              <path d="M120 96 C120 68 148 60 156 60 C156 84 140 96 120 96 Z" fill="#86efac" stroke="#15803d" stroke-width="3"/>
+              <path d="M120 96 L142 74" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </article>
+    </div>
+
+    <section id="mini-quiz" class="quiz-box">
+      <div class="quiz-header">
+        <h2>📝 แบบฝึกหัดจับใจความ (Youth News Quiz)</h2>
+        <p>เลือกคำตอบที่ถูกต้องจากข่าวทั้ง 6 เรื่อง แล้วกดตรวจคะแนน</p>
+      </div>
+
+      <form id="quiz-form">
+        <div class="question-card q1" data-answer="b">
+          <p>1. Who teaches younger students in the peer coding clubs?</p>
+          <div class="options">
+            <label><input type="radio" name="q1" value="a" /> External tech engineers</label>
+            <label><input type="radio" name="q1" value="b" /> Senior students</label>
+            <label><input type="radio" name="q1" value="c" /> Library staff</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q2" data-answer="a">
+          <p>2. How often do the bilingual book swap corners take place?</p>
+          <div class="options">
+            <label><input type="radio" name="q2" value="a" /> Monthly</label>
+            <label><input type="radio" name="q2" value="b" /> Once a year</label>
+            <label><input type="radio" name="q2" value="c" /> Every morning</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q3" data-answer="c">
+          <p>3. What did the teen volunteers plant along the local canal?</p>
+          <div class="options">
+            <label><input type="radio" name="q3" value="a" /> Corn crops</label>
+            <label><input type="radio" name="q3" value="b" /> Artificial flowers</label>
+            <label><input type="radio" name="q3" value="c" /> Native trees</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q4" data-answer="b">
+          <p>4. What is the main goal of the smartphone safety workshops for seniors?</p>
+          <div class="options">
+            <label><input type="radio" name="q4" value="a" /> Teaching seniors to code apps</label>
+            <label><input type="radio" name="q4" value="b" /> Helping seniors avoid online scams and suspicious links</label>
+            <label><input type="radio" name="q4" value="c" /> Replacing old smartphones for free</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q5" data-answer="a">
+          <p>5. What powers the portable water filter built by the student team?</p>
+          <div class="options">
+            <label><input type="radio" name="q5" value="a" /> A compact solar panel</label>
+            <label><input type="radio" name="q5" value="b" /> Diesel fuel</label>
+            <label><input type="radio" name="q5" value="c" /> Wind turbines</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q6" data-answer="c">
+          <p>6. Which materials were used to make the biodegradable food trays?</p>
+          <div class="options">
+            <label><input type="radio" name="q6" value="a" /> Recycled glass and metal</label>
+            <label><input type="radio" name="q6" value="b" /> Plastic bags and foam</label>
+            <label><input type="radio" name="q6" value="c" /> Corn husks and cassava starch</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q7" data-answer="b">
+          <p>7. In news #1, what does "mentor" mean?</p>
+          <div class="options">
+            <label><input type="radio" name="q7" value="a" /> To compete against</label>
+            <label><input type="radio" name="q7" value="b" /> To advise and guide</label>
+            <label><input type="radio" name="q7" value="c" /> To cancel an event</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q8" data-answer="a">
+          <p>8. In news #4, what does "suspicious" mean?</p>
+          <div class="options">
+            <label><input type="radio" name="q8" value="a" /> Likely to be dishonest or unsafe</label>
+            <label><input type="radio" name="q8" value="b" /> Fast and convenient</label>
+            <label><input type="radio" name="q8" value="c" /> Official and verified</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q9" data-answer="c">
+          <p>9. In news #5, what does "portable" mean?</p>
+          <div class="options">
+            <label><input type="radio" name="q9" value="a" /> Very expensive</label>
+            <label><input type="radio" name="q9" value="b" /> Fixed to one place</label>
+            <label><input type="radio" name="q9" value="c" /> Easy to carry around</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q10" data-answer="b">
+          <p>10. What happens to the bio-packaging trays after a few weeks?</p>
+          <div class="options">
+            <label><input type="radio" name="q10" value="a" /> They harden into plastic</label>
+            <label><input type="radio" name="q10" value="b" /> They decompose naturally</label>
+            <label><input type="radio" name="q10" value="c" /> They must be burned</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="submit" class="submit-btn">ตรวจคะแนน</button>
+          <button type="button" id="reset-quiz" class="reset-btn">ล้างคำตอบ</button>
+          <span id="score-result" class="score-result" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    English Hub ม.ต้น–ม.ปลาย • Youth News ข่าววัยรุ่นและเยาวชนภาษาอังกฤษ
+  </footer>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const newsCards = document.querySelectorAll('.news-card');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        tabButtons.forEach((b) => b.classList.toggle('active', b === btn));
+
+        newsCards.forEach((card) => {
+          const show = cat === 'all' || card.dataset.cat === cat;
+          card.style.display = show ? 'grid' : 'none';
+        });
+      });
+    });
+
+    const quizForm = document.getElementById('quiz-form');
+    const scoreResult = document.getElementById('score-result');
+    const resetBtn = document.getElementById('reset-quiz');
+
+    quizForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const questions = quizForm.querySelectorAll('.question-card');
+      let score = 0;
+
+      questions.forEach((card, idx) => {
+        const name = `q${idx + 1}`;
+        const answer = card.dataset.answer;
+        const selected = quizForm.querySelector(`input[name="${name}"]:checked`);
+        const feedback = card.querySelector('.feedback');
+
+        feedback.style.display = 'block';
+        if (selected && selected.value === answer) {
+          score += 1;
+          feedback.textContent = '✓ ถูกต้อง!';
+          feedback.style.color = '#0d9a6c';
+        } else {
+          feedback.textContent = `✕ ยังไม่ถูก — เฉลยคือข้อ ${answer.toUpperCase()}`;
+          feedback.style.color = '#e11d48';
+        }
+      });
+
+      scoreResult.textContent = `ได้คะแนน ${score} / ${questions.length}`;
+    });
+
+    resetBtn.addEventListener('click', () => {
+      quizForm.reset();
+      scoreResult.textContent = '';
+      quizForm.querySelectorAll('.feedback').forEach((fb) => {
+        fb.textContent = '';
+        fb.style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>
