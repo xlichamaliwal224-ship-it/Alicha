@@ -9,11 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8f7ff;
+      --bg: #0b3d2e;
       --surface: #ffffff;
       --ink: #1b1834;
       --muted: #5c577a;
-      --primary: #5b46f6;
+      --primary: #1f8a5b;
       --teal: #00a896;
       --pink: #ff5d8f;
       --amber: #ff9f1c;
@@ -31,7 +31,8 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      background: var(--bg);
+      background: linear-gradient(135deg, #0b3d2e 0%, #14654a 35%, #2f9e6b 65%, #b8f2d0 100%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.6;
     }
@@ -40,6 +41,12 @@
       font-family: 'Fredoka', 'Sarabun', sans-serif;
     }
 
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -60,21 +67,37 @@
       flex-wrap: wrap;
     }
 
+    /* ปุ่มกลับหน้าหลัก — โทนเขียว + เอฟเฟกต์เหมือนกดได้ */
     .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      background: #efeaff;
-      color: var(--primary);
+      background: linear-gradient(135deg, #14654a 0%, #b8f2d0 100%);
+      color: #ffffff;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
-      transition: background 0.2s ease;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 16px rgba(20, 101, 74, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
     .back-btn:hover {
-      background: #e1d7ff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(20, 101, 74, 0.45);
+      filter: brightness(1.04);
+    }
+
+    .back-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 3px 10px rgba(20, 101, 74, 0.35);
+    }
+
+    .back-btn:focus-visible {
+      outline: 3px solid #b8f2d0;
+      outline-offset: 2px;
     }
 
     .nav-links {
@@ -92,10 +115,11 @@
     }
 
     .nav-links a:hover {
-      background: #f0edff;
-      color: var(--primary);
+      background: #e3f7ec;
+      color: #14654a;
     }
 
+    /* Banner */
     .hero {
       max-width: 1180px;
       margin: 24px auto 0;
@@ -103,15 +127,15 @@
     }
 
     .banner {
-      background: linear-gradient(125deg, #4f3df5 0%, #00a896 60%, #2ec4b6 100%);
-      color: #fff;
+      background: linear-gradient(125deg, #0b3d2e 0%, #1f8a5b 50%, #b8f2d0 100%);
+      color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 36px 28px;
+      padding: 32px 28px;
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 24px;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 20px;
       align-items: center;
-      box-shadow: 0 18px 40px rgba(91, 70, 246, 0.22);
+      box-shadow: 0 18px 40px rgba(11, 61, 46, 0.35);
     }
 
     .banner-badge {
@@ -134,12 +158,27 @@
       font-size: 1.02rem;
     }
 
-    .banner img {
+    /* กล่องการ์ตูน */
+    .banner-illustration {
       width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 3px solid rgba(255, 255, 255, 0.45);
+      max-width: 280px;
+      height: 210px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .banner-illustration svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      margin: 0 auto;
+      overflow: visible;
     }
 
     main {
@@ -148,12 +187,13 @@
       padding: 32px 20px 72px;
     }
 
-    /* Steps Section */
     .section-title {
       font-size: 1.5rem;
       margin-bottom: 16px;
+      color: #ffffff;
     }
 
+    /* Steps Section — แต่ละขั้นสีต่างกันชัดเจน */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -162,28 +202,46 @@
     }
 
     .step-card {
-      background: #fff;
       border-radius: var(--radius-md);
       padding: 20px;
       box-shadow: var(--shadow);
-      border-left: 5px solid var(--primary);
+      border-left: 8px solid var(--primary);
+    }
+
+    .step-card.step1 {
+      background: linear-gradient(160deg, #d9f7e6 0%, #f0fdf5 100%);
+      border-left-color: #10b981;
+    }
+    .step-card.step2 {
+      background: linear-gradient(160deg, #d6ecff 0%, #eef7ff 100%);
+      border-left-color: #0ea5e9;
+    }
+    .step-card.step3 {
+      background: linear-gradient(160deg, #ffe8c7 0%, #fff7ea 100%);
+      border-left-color: #f59e0b;
     }
 
     .step-num {
       display: inline-block;
-      background: #efeaff;
-      color: var(--primary);
       font-weight: 700;
       font-size: 0.82rem;
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
+      color: #ffffff;
     }
+    .step1 .step-num { background: #10b981; }
+    .step2 .step-num { background: #0ea5e9; }
+    .step3 .step-num { background: #f59e0b; }
 
     .step-card h3 {
       font-size: 1.12rem;
       margin-bottom: 6px;
     }
+
+    .step1 h3 { color: #065f46; }
+    .step2 h3 { color: #075985; }
+    .step3 h3 { color: #92400e; }
 
     .step-card p {
       font-size: 0.93rem;
@@ -216,23 +274,24 @@
     .tab-btn.active[data-group="past"]    { background: var(--pink); border-color: var(--pink); color: #fff; }
     .tab-btn.active[data-group="modal"]   { background: var(--amber); border-color: var(--amber); color: #fff; }
 
-    /* Structure Cards */
+    /* Structure Cards — เต็มความกว้าง เรียงแนวตั้ง */
     .voice-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
       margin-bottom: 48px;
     }
 
     .voice-card {
-      background: var(--surface);
+      width: 100%;
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 26px;
       box-shadow: var(--shadow);
       border-top: 6px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: 1.6fr 0.85fr;
+      gap: 24px;
+      align-items: center;
       transition: transform 0.2s ease;
     }
 
@@ -240,9 +299,29 @@
       transform: translateY(-4px);
     }
 
-    .voice-card.present { border-top-color: var(--teal); }
-    .voice-card.past    { border-top-color: var(--pink); }
-    .voice-card.modal   { border-top-color: var(--amber); }
+    .voice-card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .voice-card-art {
+      width: 100%;
+      max-width: 230px;
+      height: 185px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .voice-card-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
 
     .group-pill {
       align-self: flex-start;
@@ -252,17 +331,12 @@
       border-radius: 999px;
     }
 
-    .present .group-pill { background: #e0f7f4; color: #00796b; }
-    .past .group-pill    { background: #ffe4ee; color: #c2185b; }
-    .modal .group-pill   { background: #fff0db; color: #c76b00; }
-
     .voice-card h3 {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
+      color: var(--ink);
     }
 
     .formula-box {
-      background: #f4f2ff;
-      color: #3628b5;
       font-weight: 700;
       padding: 9px 12px;
       border-radius: 10px;
@@ -270,9 +344,7 @@
     }
 
     .compare-box {
-      background: #fafafa;
-      border-left: 3px solid #d5d1f5;
-      padding: 9px 12px;
+      padding: 10px 12px;
       font-size: 0.91rem;
       border-radius: 0 8px 8px 0;
       display: flex;
@@ -280,13 +352,83 @@
       gap: 4px;
     }
 
+    .extra-list {
+      margin: 2px 0 0 18px;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+
+    .extra-list li { margin-bottom: 4px; }
+
+    /* ===== สีพื้นหลังเต็มกล่อง Passive Voice 6 รูปแบบ ===== */
+
+    /* Present Simple — เขียวมรกต */
+    .voice-card.present-simple {
+      border-top-color: #10b981;
+      background: linear-gradient(160deg, #c8f7e1 0%, #eafcf3 100%);
+    }
+    .voice-card.present-simple .group-pill { background: #0d9a6c; color: #fff; }
+    .voice-card.present-simple .formula-box { background: #a6efd0; color: #045c3f; }
+    .voice-card.present-simple .compare-box { background: rgba(255,255,255,0.72); border-left: 3px solid #10b981; color: #0a4d39; }
+    .voice-card.present-simple .extra-list { color: #0a4d39; }
+
+    /* Present Continuous — ฟ้า */
+    .voice-card.present-cont {
+      border-top-color: #0ea5e9;
+      background: linear-gradient(160deg, #c3e8ff 0%, #eef8ff 100%);
+    }
+    .voice-card.present-cont .group-pill { background: #0284c7; color: #fff; }
+    .voice-card.present-cont .formula-box { background: #a6d9ff; color: #064e70; }
+    .voice-card.present-cont .compare-box { background: rgba(255,255,255,0.72); border-left: 3px solid #0ea5e9; color: #124a63; }
+    .voice-card.present-cont .extra-list { color: #124a63; }
+
+    /* Present Perfect — ม่วง */
+    .voice-card.present-perfect {
+      border-top-color: #8b5cf6;
+      background: linear-gradient(160deg, #ddd0ff 0%, #f3edff 100%);
+    }
+    .voice-card.present-perfect .group-pill { background: #7c3aed; color: #fff; }
+    .voice-card.present-perfect .formula-box { background: #c9b6ff; color: #45228f; }
+    .voice-card.present-perfect .compare-box { background: rgba(255,255,255,0.72); border-left: 3px solid #8b5cf6; color: #3d2a6b; }
+    .voice-card.present-perfect .extra-list { color: #3d2a6b; }
+
+    /* Past Simple — ชมพู */
+    .voice-card.past-simple {
+      border-top-color: #f43f5e;
+      background: linear-gradient(160deg, #ffc9d3 0%, #fff0f3 100%);
+    }
+    .voice-card.past-simple .group-pill { background: #e11d48; color: #fff; }
+    .voice-card.past-simple .formula-box { background: #ffb3c2; color: #8a0f2c; }
+    .voice-card.past-simple .compare-box { background: rgba(255,255,255,0.72); border-left: 3px solid #f43f5e; color: #6e1b31; }
+    .voice-card.past-simple .extra-list { color: #6e1b31; }
+
+    /* Past Continuous — ส้ม */
+    .voice-card.past-cont {
+      border-top-color: #f97316;
+      background: linear-gradient(160deg, #ffd6ad 0%, #fff4e8 100%);
+    }
+    .voice-card.past-cont .group-pill { background: #ea580c; color: #fff; }
+    .voice-card.past-cont .formula-box { background: #ffc085; color: #8a3a05; }
+    .voice-card.past-cont .compare-box { background: rgba(255,255,255,0.72); border-left: 3px solid #f97316; color: #6b3410; }
+    .voice-card.past-cont .extra-list { color: #6b3410; }
+
+    /* Future & Modals — เหลืองอำพัน */
+    .voice-card.modal-card {
+      border-top-color: #d97706;
+      background: linear-gradient(160deg, #ffe8a6 0%, #fff9e6 100%);
+    }
+    .voice-card.modal-card .group-pill { background: #b45309; color: #fff; }
+    .voice-card.modal-card .formula-box { background: #ffd97a; color: #6b3a00; }
+    .voice-card.modal-card .compare-box { background: rgba(255,255,255,0.72); border-left: 3px solid #d97706; color: #5c3a0a; }
+    .voice-card.modal-card .extra-list { color: #5c3a0a; }
+
     /* Quiz Section */
     .quiz-box {
       background: #fff;
       border-radius: var(--radius-lg);
       padding: 30px 26px;
       box-shadow: var(--shadow);
-      border: 2px solid #ebe7ff;
+      border: 2px solid #c8f2dd;
     }
 
     .quiz-header {
@@ -298,12 +440,112 @@
       margin-bottom: 6px;
     }
 
+    /* ===== สีสันของแต่ละข้อในแบบฝึกหัด (10 ข้อ) ===== */
+
+    /* ข้อ 1 — เขียวมรกต */
+    .question-card.q1 {
+      background: linear-gradient(135deg, #eafcf3 0%, #ffffff 100%);
+      border: 2px solid #86efac;
+      border-left: 8px solid #10b981;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+    }
+    .question-card.q1 p { color: #045c3f; }
+    .question-card.q1 .options label:hover { background: #d9fbe9; border-color: #86efac; }
+
+    /* ข้อ 2 — ฟ้า */
+    .question-card.q2 {
+      background: linear-gradient(135deg, #eef8ff 0%, #ffffff 100%);
+      border: 2px solid #7dd3fc;
+      border-left: 8px solid #0ea5e9;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.12);
+    }
+    .question-card.q2 p { color: #064e70; }
+    .question-card.q2 .options label:hover { background: #d9f1ff; border-color: #7dd3fc; }
+
+    /* ข้อ 3 — ส้ม */
+    .question-card.q3 {
+      background: linear-gradient(135deg, #fff4e8 0%, #ffffff 100%);
+      border: 2px solid #fdba74;
+      border-left: 8px solid #f97316;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.12);
+    }
+    .question-card.q3 p { color: #8a3a05; }
+    .question-card.q3 .options label:hover { background: #ffe9d4; border-color: #fdba74; }
+
+    /* ข้อ 4 — ชมพู */
+    .question-card.q4 {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
+      border: 2px solid #fda4af;
+      border-left: 8px solid #f43f5e;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.12);
+    }
+    .question-card.q4 p { color: #8a0f2c; }
+    .question-card.q4 .options label:hover { background: #ffe1e6; border-color: #fda4af; }
+
+    /* ข้อ 5 — ม่วง */
+    .question-card.q5 {
+      background: linear-gradient(135deg, #f3edff 0%, #ffffff 100%);
+      border: 2px solid #c4b5fd;
+      border-left: 8px solid #8b5cf6;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.12);
+    }
+    .question-card.q5 p { color: #45228f; }
+    .question-card.q5 .options label:hover { background: #ede5ff; border-color: #c4b5fd; }
+
+    /* ข้อ 6 — คราม */
+    .question-card.q6 {
+      background: linear-gradient(135deg, #eff1ff 0%, #ffffff 100%);
+      border: 2px solid #a5b4fc;
+      border-left: 8px solid #6366f1;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.12);
+    }
+    .question-card.q6 p { color: #2a278a; }
+    .question-card.q6 .options label:hover { background: #e0e4ff; border-color: #a5b4fc; }
+
+    /* ข้อ 7 — เหลืองอำพัน */
+    .question-card.q7 {
+      background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+      border: 2px solid #fcd34d;
+      border-left: 8px solid #d97706;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.12);
+    }
+    .question-card.q7 p { color: #6b3a00; }
+    .question-card.q7 .options label:hover { background: #fff0c2; border-color: #fcd34d; }
+
+    /* ข้อ 8 — บานเย็น */
+    .question-card.q8 {
+      background: linear-gradient(135deg, #fdf0ff 0%, #ffffff 100%);
+      border: 2px solid #e879f9;
+      border-left: 8px solid #c026d3;
+      box-shadow: 0 6px 18px rgba(192, 38, 211, 0.12);
+    }
+    .question-card.q8 p { color: #6b1080; }
+    .question-card.q8 .options label:hover { background: #f7dcff; border-color: #e879f9; }
+
+    /* ข้อ 9 — เขียวไลม์ */
+    .question-card.q9 {
+      background: linear-gradient(135deg, #f5fce8 0%, #ffffff 100%);
+      border: 2px solid #bef264;
+      border-left: 8px solid #65a30d;
+      box-shadow: 0 6px 18px rgba(101, 163, 13, 0.12);
+    }
+    .question-card.q9 p { color: #3f6212; }
+    .question-card.q9 .options label:hover { background: #e8f9c8; border-color: #bef264; }
+
+    /* ข้อ 10 — ฟ้าไซแอน */
+    .question-card.q10 {
+      background: linear-gradient(135deg, #eafcff 0%, #ffffff 100%);
+      border: 2px solid #67e8f9;
+      border-left: 8px solid #06b6d4;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.12);
+    }
+    .question-card.q10 p { color: #0b5668; }
+    .question-card.q10 .options label:hover { background: #d4f8fd; border-color: #67e8f9; }
+
     .question-card {
-      background: #faf9ff;
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
-      border: 1px solid #ebe7ff;
     }
 
     .question-card p {
@@ -324,14 +566,14 @@
       background: #fff;
       padding: 10px 14px;
       border-radius: 10px;
-      border: 1px solid #dcd7fa;
+      border: 1px solid #cfe6ff;
       cursor: pointer;
       font-size: 0.95rem;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .options label:hover {
-      background: #f1eeff;
+      background: #e6f2ff;
     }
 
     .quiz-actions {
@@ -355,7 +597,7 @@
     }
 
     .reset-btn {
-      border: 2px solid #dcd7fa;
+      border: 2px solid #c8f2dd;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
@@ -380,8 +622,8 @@
     }
 
     footer {
-      background: #1b1834;
-      color: #dcd8f5;
+      background: #0b3d2e;
+      color: #d7f5e6;
       text-align: center;
       padding: 26px 20px;
       font-size: 0.92rem;
@@ -391,14 +633,83 @@
       .banner {
         grid-template-columns: 1fr;
       }
+
+      .banner-illustration {
+        height: 190px;
+        max-width: 250px;
+      }
+
+      .voice-card {
+        grid-template-columns: 1fr;
+      }
+
+      .voice-card-art {
+        max-width: 220px;
+        height: 170px;
+      }
+
+      body {
+        background-attachment: scroll;
+      }
     }
+
+    /* === Animation for banner cartoon === */
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    @keyframes wordFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-5px) scale(1.04); }
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-16deg); }
+    }
+
+    .banner-illustration svg .boy {
+      animation: floatUpDown 2.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .banner-illustration svg .tense-word {
+      animation: wordFloat 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .banner-illustration svg .arm-wave {
+      animation: waveHand 1.4s ease-in-out infinite;
+      transform-origin: 122px 118px;
+    }
+
+    /* === Animation for card cartoons === */
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+
+    .voice-card-art svg .float { animation: floatCard 2.8s ease-in-out infinite; transform-origin: center; }
+    .voice-card-art svg .spin  { animation: spinSlow 6s linear infinite; transform-origin: center; }
+    .voice-card-art svg .pulse { animation: pulseScale 2s ease-in-out infinite; transform-origin: center; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="nav-wrap">
-      <a href="../index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
+      <a href="index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
       <nav class="nav-links">
         <a href="#steps">3 ขั้นตอนเปลี่ยนประโยค</a>
         <a href="#structures">โครงสร้างตาม Tense</a>
@@ -414,7 +725,38 @@
         <h1>Active & Passive Voice</h1>
         <p>หัวใจหลักคือ <strong>Verb to be + V.3</strong> เรียนรู้วิธีเปลี่ยนประโยคผู้กระทำเป็นประโยคผู้ถูกกระทำครบทุกกาลที่ออกสอบบ่อย</p>
       </div>
-      <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" alt="การเขียนประโยค Active และ Passive Voice" />
+
+      <div class="banner-illustration">
+        <svg viewBox="0 0 280 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนและคำว่า PASSIVE VOICE">
+          <circle cx="140" cy="105" r="95" fill="rgba(255,255,255,0.16)"/>
+          <circle cx="140" cy="105" r="68" fill="rgba(255,255,255,0.18)"/>
+
+          <!-- ป้ายคำว่า PASSIVE VOICE -->
+          <g class="tense-word">
+            <rect x="42" y="10" width="196" height="34" rx="12" fill="#0b3d2e"/>
+            <text x="140" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5" fill="#b8f2d0">PASSIVE VOICE</text>
+          </g>
+
+          <g class="boy" transform="translate(94 60)">
+            <path d="M16 128 Q16 86 46 82 Q76 86 76 128 Z" fill="#1f8a5b"/>
+            <path d="M18 92 Q4 102 8 122" stroke="#1f8a5b" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="8" cy="124" r="7" fill="#f5c9a0"/>
+            <path class="arm-wave" d="M72 88 Q92 76 88 56" stroke="#1f8a5b" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="88" cy="53" r="7" fill="#f5c9a0"/>
+            <rect x="40" y="70" width="12" height="14" fill="#f5c9a0"/>
+            <circle cx="46" cy="52" r="24" fill="#f5c9a0"/>
+            <circle cx="22" cy="54" r="4.5" fill="#f5c9a0"/>
+            <circle cx="70" cy="54" r="4.5" fill="#f5c9a0"/>
+            <path d="M24 40 Q24 14 46 12 Q68 14 68 40 Z" fill="#0b3d2e"/>
+            <rect x="24" y="38" width="44" height="6" rx="3" fill="#0b3d2e"/>
+            <circle cx="38" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="54" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="32" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <circle cx="60" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <path d="M40 62 Q46 68 52 62" stroke="#3a2500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </section>
 
@@ -423,17 +765,17 @@
     <section id="steps">
       <h2 class="section-title">🔄 3 ขั้นตอนเปลี่ยน Active เป็น Passive</h2>
       <div class="steps-grid">
-        <div class="step-card">
+        <div class="step-card step1">
           <span class="step-num">ขั้นที่ 1</span>
           <h3>ย้ายกรรม (Object) มาเป็นประธาน</h3>
           <p>นำกรรมของประโยค Active มาวางหน้าประโยคใหม่ (เช่น <em>The cake</em> was eaten...)</p>
         </div>
-        <div class="step-card">
+        <div class="step-card step2">
           <span class="step-num">ขั้นที่ 2</span>
           <h3>ใส่ Verb to be + V.3</h3>
           <p>ผัน <strong>Verb to be</strong> ให้ตรงกับ Tense เดิมของประโยค แล้วตามด้วยกริยาช่องที่ 3 เสมอ</p>
         </div>
-        <div class="step-card">
+        <div class="step-card step3">
           <span class="step-num">ขั้นที่ 3</span>
           <h3>เติม by + ผู้กระทำ (ถ้าจำเป็น)</h3>
           <p>ใส่ <code>by + ผู้กระทำ</code> ท้ายประโยค หากไม่สำคัญหรือไม่ทราบผู้กระทำ (เช่น someone, people) สามารถละได้</p>
@@ -443,7 +785,7 @@
 
     <!-- Filter & Cards -->
     <section id="structures">
-      <h2 class="section-title">🧩 โครงสร้าง Passive Voice ที่ออกสอบบ่อย</h2>
+      <h2 class="section-title">🧩 โครงสร้าง Passive Voice</h2>
       <div class="tabs">
         <button class="tab-btn active" data-group="all">ทั้งหมด (6 รูปแบบ)</button>
         <button class="tab-btn" data-group="present">🟢 กลุ่ม Present</button>
@@ -453,68 +795,197 @@
 
       <div class="voice-grid">
         <!-- Present Simple -->
-        <article class="voice-card present" data-group="present">
-          <span class="group-pill">Present Simple</span>
-          <h3>เหตุการณ์ทั่วไป / กิจวัตร</h3>
-          <div class="formula-box">S + is / am / are + V.3</div>
-          <div class="compare-box">
-            <span><strong>Active:</strong> People speak English worldwide.</span>
-            <span><strong>Passive:</strong> English <u>is spoken</u> worldwide.</span>
+        <article class="voice-card present-simple" data-group="present">
+          <div class="voice-card-content">
+            <span class="group-pill">Present Simple</span>
+            <h3>เหตุการณ์ทั่วไป / กิจวัตร</h3>
+            <div class="formula-box">S + is / am / are + V.3</div>
+            <div class="compare-box">
+              <span><strong>Active:</strong> People speak English worldwide.</span>
+              <span><strong>Passive:</strong> English is spoken worldwide.</span>
+            </div>
+            <ul class="extra-list">
+              <li>ใช้กับข้อเท็จจริงทั่วไป: Rice is grown in Thailand.</li>
+              <li>ใช้กับกิจวัตรประจำวัน: The classroom is cleaned every day.</li>
+              <li>ประธานเอกพจน์ใช้ is, ประธานพหูพจน์ใช้ are</li>
+            </ul>
+          </div>
+          <div class="voice-card-art">
+            <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนหนังสือและโลก">
+              <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+              <g class="float">
+                <circle cx="120" cy="100" r="46" fill="#a6efd0" stroke="#0d9a6c" stroke-width="4"/>
+                <path d="M80 100 Q120 76 160 100 Q120 124 80 100 Z" fill="#c8f7e1" stroke="#0d9a6c" stroke-width="2"/>
+                <line x1="120" y1="54" x2="120" y2="146" stroke="#0d9a6c" stroke-width="2"/>
+              </g>
+              <g class="pulse">
+                <text x="120" y="30" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#045c3f">IS / AM / ARE</text>
+              </g>
+            </svg>
           </div>
         </article>
 
         <!-- Present Continuous -->
-        <article class="voice-card present" data-group="present">
-          <span class="group-pill">Present Continuous</span>
-          <h3>กำลังถูกกระทำในขณะนี้</h3>
-          <div class="formula-box">S + is / am / are + being + V.3</div>
-          <div class="compare-box">
-            <span><strong>Active:</strong> The chef is cooking dinner.</span>
-            <span><strong>Passive:</strong> Dinner <u>is being cooked</u> by the chef.</span>
+        <article class="voice-card present-cont" data-group="present">
+          <div class="voice-card-content">
+            <span class="group-pill">Present Continuous</span>
+            <h3>กำลังถูกกระทำในขณะนี้</h3>
+            <div class="formula-box">S + is / am / are + being + V.3</div>
+            <div class="compare-box">
+              <span><strong>Active:</strong> The chef is cooking dinner.</span>
+              <span><strong>Passive:</strong> Dinner is being cooked by the chef.</span>
+            </div>
+            <ul class="extra-list">
+              <li>ใช้กับเหตุการณ์ที่กำลังเกิดขึ้นตอนนี้: The bridge is being repaired.</li>
+              <li>มีคำว่า now, right now, at the moment มักใช้ Tense นี้</li>
+              <li>อย่าลืมคำว่า being ก่อน V.3 เสมอ</li>
+            </ul>
+          </div>
+          <div class="voice-card-art">
+            <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนหม้อปรุงอาหาร">
+              <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+              <g class="float">
+                <rect x="78" y="96" width="84" height="40" rx="10" fill="#a6d9ff" stroke="#0284c7" stroke-width="3"/>
+                <ellipse cx="120" cy="96" rx="42" ry="10" fill="#d6f0ff" stroke="#0284c7" stroke-width="3"/>
+                <path d="M100 84 Q104 70 100 60" stroke="#0284c7" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M120 82 Q124 68 120 58" stroke="#0284c7" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M140 84 Q144 70 140 60" stroke="#0284c7" stroke-width="4" fill="none" stroke-linecap="round"/>
+              </g>
+              <g class="spin">
+                <circle cx="170" cy="130" r="14" fill="#7dd3fc" stroke="#0284c7" stroke-width="3"/>
+                <line x1="170" y1="130" x2="170" y2="120" stroke="#064e70" stroke-width="3" stroke-linecap="round"/>
+                <line x1="170" y1="130" x2="178" y2="134" stroke="#064e70" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </svg>
           </div>
         </article>
 
         <!-- Present Perfect -->
-        <article class="voice-card present" data-group="present">
-          <span class="group-pill">Present Perfect</span>
-          <h3>ถูกทำเสร็จเรียบร้อยแล้ว</h3>
-          <div class="formula-box">S + has / have + been + V.3</div>
-          <div class="compare-box">
-            <span><strong>Active:</strong> Someone has stolen my bike.</span>
-            <span><strong>Passive:</strong> My bike <u>has been stolen</u>.</span>
+        <article class="voice-card present-perfect" data-group="present">
+          <div class="voice-card-content">
+            <span class="group-pill">Present Perfect</span>
+            <h3>ถูกทำเสร็จเรียบร้อยแล้ว</h3>
+            <div class="formula-box">S + has / have + been + V.3</div>
+            <div class="compare-box">
+              <span><strong>Active:</strong> Someone has stolen my bike.</span>
+              <span><strong>Passive:</strong> My bike has been stolen.</span>
+            </div>
+            <ul class="extra-list">
+              <li>ใช้กับเหตุการณ์ที่เพิ่งจบลงและเห็นผล: The letter has been sent.</li>
+              <li>ใช้กับสิ่งที่ทำเสร็จแล้ว: My homework has been finished.</li>
+              <li>has ใช้กับเอกพจน์, have ใช้กับพหูพจน์</li>
+            </ul>
+          </div>
+          <div class="voice-card-art">
+            <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนจดหมายพร้อมเครื่องหมายถูก">
+              <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+              <g class="float">
+                <rect x="76" y="70" width="88" height="60" rx="8" fill="#ddd0ff" stroke="#7c3aed" stroke-width="3"/>
+                <path d="M76 70 L120 104 L164 70" fill="none" stroke="#7c3aed" stroke-width="3"/>
+              </g>
+              <g class="pulse">
+                <circle cx="166" cy="60" r="18" fill="#c9b6ff" stroke="#7c3aed" stroke-width="3"/>
+                <path d="M158 60 l6 7 12 -14" fill="none" stroke="#45228f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
           </div>
         </article>
 
         <!-- Past Simple -->
-        <article class="voice-card past" data-group="past">
-          <span class="group-pill">Past Simple</span>
-          <h3>ถูกกระทำจบไปแล้วในอดีต</h3>
-          <div class="formula-box">S + was / were + V.3</div>
-          <div class="compare-box">
-            <span><strong>Active:</strong> Bell invented the telephone.</span>
-            <span><strong>Passive:</strong> The telephone <u>was invented</u> by Bell.</span>
+        <article class="voice-card past-simple" data-group="past">
+          <div class="voice-card-content">
+            <span class="group-pill">Past Simple</span>
+            <h3>ถูกกระทำจบไปแล้วในอดีต</h3>
+            <div class="formula-box">S + was / were + V.3</div>
+            <div class="compare-box">
+              <span><strong>Active:</strong> Bell invented the telephone.</span>
+              <span><strong>Passive:</strong> The telephone was invented by Bell.</span>
+            </div>
+            <ul class="extra-list">
+              <li>ใช้กับเหตุการณ์ในอดีตที่มีเวลาชัดเจน: The temple was built in 1782.</li>
+              <li>ประธานเอกพจน์ใช้ was, ประธานพหูพจน์ใช้ were</li>
+              <li>มักมี by + ผู้กระทำต่อท้าย</li>
+            </ul>
+          </div>
+          <div class="voice-card-art">
+            <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนโทรศัพท์โบราณ">
+              <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+              <g class="float">
+                <rect x="82" y="86" width="76" height="48" rx="10" fill="#ffb3c2" stroke="#e11d48" stroke-width="3"/>
+                <path d="M82 92 Q120 60 158 92" fill="none" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="120" cy="112" r="10" fill="#ffe4ee" stroke="#e11d48" stroke-width="2"/>
+              </g>
+              <g class="pulse">
+                <text x="120" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#8a0f2c">WAS / WERE</text>
+              </g>
+            </svg>
           </div>
         </article>
 
         <!-- Past Continuous -->
-        <article class="voice-card past" data-group="past">
-          <span class="group-pill">Past Continuous</span>
-          <h3>กำลังถูกกระทำอยู่ในอดีต</h3>
-          <div class="formula-box">S + was / were + being + V.3</div>
-          <div class="compare-box">
-            <span><strong>Active:</strong> They were repairing the road.</span>
-            <span><strong>Passive:</strong> The road <u>was being repaired</u>.</span>
+        <article class="voice-card past-cont" data-group="past">
+          <div class="voice-card-content">
+            <span class="group-pill">Past Continuous</span>
+            <h3>กำลังถูกกระทำอยู่ในอดีต</h3>
+            <div class="formula-box">S + was / were + being + V.3</div>
+            <div class="compare-box">
+              <span><strong>Active:</strong> They were repairing the road.</span>
+              <span><strong>Passive:</strong> The road was being repaired.</span>
+            </div>
+            <ul class="extra-list">
+              <li>ใช้กับเหตุการณ์ที่กำลังดำเนินอยู่ในอดีต: The house was being painted.</li>
+              <li>มักมี while, when, at that time เชื่อมประโยค</li>
+              <li>โครงสร้างต้องมี being ก่อน V.3</li>
+            </ul>
+          </div>
+          <div class="voice-card-art">
+            <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนถนนและรถก่อสร้าง">
+              <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+              <g class="float">
+                <rect x="66" y="110" width="108" height="26" rx="8" fill="#ffc085" stroke="#ea580c" stroke-width="3"/>
+                <line x1="80" y1="123" x2="160" y2="123" stroke="#8a3a05" stroke-width="3" stroke-dasharray="10 8"/>
+                <rect x="92" y="72" width="56" height="34" rx="8" fill="#ffd6ad" stroke="#ea580c" stroke-width="3"/>
+                <circle cx="104" cy="110" r="8" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+                <circle cx="136" cy="110" r="8" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+              </g>
+              <g class="spin">
+                <path d="M170 80 a20 20 0 1 1 -8 -16" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+                <path d="M162 64 l12 2 -6 10 z" fill="#ea580c"/>
+              </g>
+            </svg>
           </div>
         </article>
 
         <!-- Future & Modals -->
-        <article class="voice-card modal" data-group="modal">
-          <span class="group-pill">Future & Modal Verbs</span>
-          <h3>will / can / should / must + be + V.3</h3>
-          <div class="formula-box">S + Modal + be + V.3</div>
-          <div class="compare-box">
-            <span><strong>Active:</strong> Students must submit the report.</span>
-            <span><strong>Passive:</strong> The report <u>must be submitted</u>.</span>
+        <article class="voice-card modal-card" data-group="modal">
+          <div class="voice-card-content">
+            <span class="group-pill">Future & Modal Verbs</span>
+            <h3>will / can / should / must + be + V.3</h3>
+            <div class="formula-box">S + Modal + be + V.3</div>
+            <div class="compare-box">
+              <span><strong>Active:</strong> Students must submit the report.</span>
+              <span><strong>Passive:</strong> The report must be submitted.</span>
+            </div>
+            <ul class="extra-list">
+              <li>ใช้กับอนาคต: The meeting will be held tomorrow.</li>
+              <li>ใช้กับกฎ/คำแนะนำ: Helmets must be worn.</li>
+              <li>ใช้กับความสามารถ: This task can be done easily.</li>
+            </ul>
+          </div>
+          <div class="voice-card-art">
+            <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนปฏิทินและดาว">
+              <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+              <g class="float">
+                <rect x="82" y="72" width="76" height="70" rx="10" fill="#ffd97a" stroke="#b45309" stroke-width="3"/>
+                <rect x="82" y="72" width="76" height="20" rx="10" fill="#b45309"/>
+                <circle cx="102" cy="66" r="5" fill="#6b3a00"/>
+                <circle cx="138" cy="66" r="5" fill="#6b3a00"/>
+                <text x="120" y="122" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="24" font-weight="700" fill="#6b3a00">WILL</text>
+              </g>
+              <g class="pulse">
+                <path d="M170 56 l5 10 11 2 -8 8 2 11 -10 -5 -10 5 2 -11 -8 -8 11 -2 z" fill="#ffd97a" stroke="#b45309" stroke-width="2"/>
+              </g>
+            </svg>
           </div>
         </article>
       </div>
@@ -523,12 +994,12 @@
     <!-- Quiz -->
     <section id="mini-quiz" class="quiz-box">
       <div class="quiz-header">
-        <h2>📝 แบบฝึกหัด Active & Passive Voice (4 ข้อ)</h2>
+        <h2>📝 แบบฝึกหัด Active & Passive Voice (10 ข้อ)</h2>
         <p>เลือกโครงสร้าง Passive Voice ที่ถูกต้องแล้วกดปุ่ม "ตรวจคำตอบ"</p>
       </div>
 
       <form id="quizForm">
-        <div class="question-card" data-answer="b" data-explain="มีคำว่า every day บอกความเป็นปัจจุบัน (Present Simple Passive) ประธานเอกพจน์ ใช้ is cleaned">
+        <div class="question-card q1" data-answer="b" data-explain="มีคำว่า every day บอกความเป็นปัจจุบัน (Present Simple Passive) ประธานเอกพจน์ ใช้ is cleaned">
           <p>1. The classroom ________ every day after school.</p>
           <div class="options">
             <label><input type="radio" name="q1" value="a" /> cleans</label>
@@ -538,7 +1009,7 @@
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="a" data-explain="มีคำว่า in 1928 บอกอดีต (Past Simple Passive) ประธาน penicillin เป็นเอกพจน์ ใช้ was discovered">
+        <div class="question-card q2" data-answer="a" data-explain="มีคำว่า in 1928 บอกอดีต (Past Simple Passive) ประธาน penicillin เป็นเอกพจน์ ใช้ was discovered">
           <p>2. Penicillin ________ by Alexander Fleming in 1928.</p>
           <div class="options">
             <label><input type="radio" name="q2" value="a" /> was discovered</label>
@@ -548,7 +1019,7 @@
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="c" data-explain="หลัง Modal Verb (must) ในรูป Passive Voice ต้องตามด้วย be + V.3 (must be worn)">
+        <div class="question-card q3" data-answer="c" data-explain="หลัง Modal Verb (must) ในรูป Passive Voice ต้องตามด้วย be + V.3 (must be worn)">
           <p>3. Helmets must ________ when riding a motorbike.</p>
           <div class="options">
             <label><input type="radio" name="q3" value="a" /> wear</label>
@@ -558,12 +1029,72 @@
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="b" data-explain="มีคำว่า right now แสดงว่ากำลังถูกซ่อมในขณะนี้ ใช้ Present Continuous Passive (is being repaired)">
+        <div class="question-card q4" data-answer="b" data-explain="มีคำว่า right now แสดงว่ากำลังถูกซ่อมในขณะนี้ ใช้ Present Continuous Passive (is being repaired)">
           <p>4. Look! Our school bridge ________ right now.</p>
           <div class="options">
             <label><input type="radio" name="q4" value="a" /> is repaired</label>
             <label><input type="radio" name="q4" value="b" /> is being repaired</label>
             <label><input type="radio" name="q4" value="c" /> has repaired</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q5" data-answer="a" data-explain="Present Perfect Passive (has/have + been + V.3) ประธานเอกพจน์ใช้ has been sent">
+          <p>5. The letter ________ to the manager already.</p>
+          <div class="options">
+            <label><input type="radio" name="q5" value="a" /> has been sent</label>
+            <label><input type="radio" name="q5" value="b" /> was sent</label>
+            <label><input type="radio" name="q5" value="c" /> is sent</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q6" data-answer="c" data-explain="Future Passive ใช้ will + be + V.3 (will be held)">
+          <p>6. The meeting ________ tomorrow morning.</p>
+          <div class="options">
+            <label><input type="radio" name="q6" value="a" /> held</label>
+            <label><input type="radio" name="q6" value="b" /> is holding</label>
+            <label><input type="radio" name="q6" value="c" /> will be held</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q7" data-answer="b" data-explain="Past Continuous Passive ใช้ was/were + being + V.3 (was being painted)">
+          <p>7. When I arrived, the house ________.</p>
+          <div class="options">
+            <label><input type="radio" name="q7" value="a" /> painted</label>
+            <label><input type="radio" name="q7" value="b" /> was being painted</label>
+            <label><input type="radio" name="q7" value="c" /> is painted</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q8" data-answer="a" data-explain="Present Simple Passive ใช้ is/am/are + V.3 (is grown) ประธาน rice เอกพจน์">
+          <p>8. Rice ________ in many countries in Asia.</p>
+          <div class="options">
+            <label><input type="radio" name="q8" value="a" /> is grown</label>
+            <label><input type="radio" name="q8" value="b" /> grows</label>
+            <label><input type="radio" name="q8" value="c" /> was grown</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q9" data-answer="c" data-explain="Modal Verb (can) + be + V.3 (can be done)">
+          <p>9. This task ________ easily by anyone.</p>
+          <div class="options">
+            <label><input type="radio" name="q9" value="a" /> can do</label>
+            <label><input type="radio" name="q9" value="b" /> can doing</label>
+            <label><input type="radio" name="q9" value="c" /> can be done</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q10" data-answer="b" data-explain="Past Simple Passive ใช้ was/were + V.3 (was built) ประธาน temple เอกพจน์">
+          <p>10. The temple ________ in 1782.</p>
+          <div class="options">
+            <label><input type="radio" name="q10" value="a" /> built</label>
+            <label><input type="radio" name="q10" value="b" /> was built</label>
+            <label><input type="radio" name="q10" value="c" /> is built</label>
           </div>
           <div class="feedback"></div>
         </div>
@@ -592,7 +1123,8 @@
         const group = btn.dataset.group;
 
         voiceCards.forEach(card => {
-          card.style.display = (group === 'all' || card.dataset.group === group) ? 'flex' : 'none';
+          const matches = group === 'all' || card.dataset.group === group;
+          card.style.display = matches ? 'grid' : 'none';
         });
       });
     });
