@@ -10,7 +10,7 @@
 
   <style>
     :root {
-      --bg: #f8f7ff;
+      --bg: #0b1e4a;
       --surface: #ffffff;
       --ink: #1b1834;
       --muted: #5c577a;
@@ -32,7 +32,8 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      background: var(--bg);
+      background: linear-gradient(135deg, #0b1e4a 0%, #123a7a 35%, #1e5fa8 65%, #7ec8f5 100%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.6;
     }
@@ -41,6 +42,12 @@
       font-family: 'Fredoka', 'Sarabun', sans-serif;
     }
 
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -61,21 +68,37 @@
       flex-wrap: wrap;
     }
 
+    /* ปุ่มกลับหน้าหลัก — โทนน้ำเงินฟ้า + เอฟเฟกต์เหมือนกดได้ */
     .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      background: #efeaff;
-      color: var(--primary);
+      background: linear-gradient(135deg, #1e5fa8 0%, #7ec8f5 100%);
+      color: #ffffff;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
-      transition: background 0.2s ease;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 16px rgba(30, 95, 168, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
     .back-btn:hover {
-      background: #e1d7ff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(30, 95, 168, 0.45);
+      filter: brightness(1.04);
+    }
+
+    .back-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 3px 10px rgba(30, 95, 168, 0.35);
+    }
+
+    .back-btn:focus-visible {
+      outline: 3px solid #7ec8f5;
+      outline-offset: 2px;
     }
 
     .nav-links {
@@ -93,10 +116,11 @@
     }
 
     .nav-links a:hover {
-      background: #f0edff;
-      color: var(--primary);
+      background: #e6f2ff;
+      color: #1e5fa8;
     }
 
+    /* Banner */
     .hero {
       max-width: 1180px;
       margin: 24px auto 0;
@@ -104,15 +128,15 @@
     }
 
     .banner {
-      background: linear-gradient(125deg, #5b46f6 0%, #7b4dff 48%, #ff5d8f 100%);
-      color: #fff;
+      background: linear-gradient(125deg, #0b1e4a 0%, #1e5fa8 50%, #7ec8f5 100%);
+      color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 36px 28px;
+      padding: 32px 28px;
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 24px;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 20px;
       align-items: center;
-      box-shadow: 0 18px 40px rgba(91, 70, 246, 0.22);
+      box-shadow: 0 18px 40px rgba(11, 30, 74, 0.35);
     }
 
     .banner-badge {
@@ -135,20 +159,37 @@
       font-size: 1.02rem;
     }
 
-    .banner img {
+    /* กล่องการ์ตูน: เล็กลง + จัดกึ่งกลางแนวตั้งแนวนอน */
+    .banner-illustration {
       width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 3px solid rgba(255, 255, 255, 0.45);
+      max-width: 280px;
+      height: 210px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow: visible;
     }
 
+    .banner-illustration svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      margin: 0 auto;
+      overflow: visible;
+    }
+
+    /* Main */
     main {
       max-width: 1180px;
       margin: 0 auto;
       padding: 32px 20px 72px;
     }
 
+    /* Filter Tabs */
     .tabs {
       display: flex;
       gap: 10px;
@@ -175,6 +216,7 @@
     .tab-btn.active[data-type="second"] { background: var(--second); border-color: var(--second); color: #fff; }
     .tab-btn.active[data-type="third"]  { background: var(--third); border-color: var(--third); color: #fff; }
 
+    /* If Grid */
     .if-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -182,8 +224,14 @@
       margin-bottom: 44px;
     }
 
+    .if-grid > a {
+      display: block;
+      color: inherit;
+      height: 100%;
+      text-decoration: none;
+    }
+
     .if-card {
-      background: var(--surface);
       border-radius: var(--radius-md);
       padding: 22px;
       box-shadow: var(--shadow);
@@ -191,17 +239,13 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
+      height: 100%;
       transition: transform 0.2s ease;
     }
 
     .if-card:hover {
       transform: translateY(-4px);
     }
-
-    .if-card.zero   { border-top-color: var(--zero); }
-    .if-card.first  { border-top-color: var(--first); }
-    .if-card.second { border-top-color: var(--second); }
-    .if-card.third  { border-top-color: var(--third); }
 
     .type-pill {
       align-self: flex-start;
@@ -211,18 +255,12 @@
       border-radius: 999px;
     }
 
-    .zero .type-pill   { background: #e0f7f4; color: #00796b; }
-    .first .type-pill  { background: #e6f0ff; color: #1d5fd6; }
-    .second .type-pill { background: #fff0db; color: #c76b00; }
-    .third .type-pill  { background: #ffe4ee; color: #c2185b; }
-
     .if-card h3 {
       font-size: 1.2rem;
+      color: var(--ink);
     }
 
     .formula-box {
-      background: #f4f2ff;
-      color: #3628b5;
       font-weight: 700;
       padding: 10px 12px;
       border-radius: 10px;
@@ -231,59 +269,86 @@
 
     .desc {
       font-size: 0.94rem;
-      color: var(--muted);
     }
 
     .example-box {
-      background: #fafafa;
-      border-left: 3px solid #d5d1f5;
       padding: 9px 12px;
       font-size: 0.92rem;
       border-radius: 0 8px 8px 0;
     }
 
+    .example-box u,
+    .example-box strong {
+      text-decoration: none;
+    }
+
     .tip-note {
       margin-top: auto;
       font-size: 0.86rem;
-      color: var(--muted);
     }
 
     .tip-note strong {
       color: var(--ink);
     }
 
-    /* Exam Tips Cards */
-    .tips-section {
-      margin-bottom: 48px;
+    /* ===== สีพื้นหลังเต็มกล่อง If-Clause 4 แบบ ===== */
+
+    /* Type 0 — เขียวมรกต Emerald */
+    .if-card.zero { border-top-color: #10b981; background: linear-gradient(160deg, #c8f7e1 0%, #eafcf3 100%); }
+    .if-card.zero .type-pill { background: #0d9a6c; color: #ffffff; }
+    .if-card.zero .formula-box { background: #a6efd0; color: #045c3f; }
+    .if-card.zero .desc { color: #0a4d39; }
+    .if-card.zero .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #10b981; }
+    .if-card.zero .tip-note { color: #0a4d39; }
+    .if-card.zero .card-link { color: #045c3f; }
+
+    /* Type 1 — ฟ้า Sky */
+    .if-card.first { border-top-color: #0ea5e9; background: linear-gradient(160deg, #c3e8ff 0%, #eef8ff 100%); }
+    .if-card.first .type-pill { background: #0284c7; color: #ffffff; }
+    .if-card.first .formula-box { background: #a6d9ff; color: #064e70; }
+    .if-card.first .desc { color: #124a63; }
+    .if-card.first .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #0ea5e9; }
+    .if-card.first .tip-note { color: #124a63; }
+    .if-card.first .card-link { color: #064e70; }
+
+    /* Type 2 — ส้ม Orange */
+    .if-card.second { border-top-color: #f97316; background: linear-gradient(160deg, #ffd6ad 0%, #fff4e8 100%); }
+    .if-card.second .type-pill { background: #ea580c; color: #ffffff; }
+    .if-card.second .formula-box { background: #ffc085; color: #8a3a05; }
+    .if-card.second .desc { color: #6b3410; }
+    .if-card.second .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #f97316; }
+    .if-card.second .tip-note { color: #6b3410; }
+    .if-card.second .card-link { color: #8a3a05; }
+
+    /* Type 3 — ชมพู Rose */
+    .if-card.third { border-top-color: #f43f5e; background: linear-gradient(160deg, #ffc9d3 0%, #fff0f3 100%); }
+    .if-card.third .type-pill { background: #e11d48; color: #ffffff; }
+    .if-card.third .formula-box { background: #ffb3c2; color: #8a0f2c; }
+    .if-card.third .desc { color: #6e1b31; }
+    .if-card.third .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #f43f5e; }
+    .if-card.third .tip-note { color: #6e1b31; }
+    .if-card.third .card-link { color: #8a0f2c; }
+
+    /* ปุ่ม/สัญลักษณ์ท้ายการ์ด */
+    .card-link {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1.5px solid currentColor;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .tips-section h2 {
-      font-size: 1.45rem;
-      margin-bottom: 16px;
-    }
-
-    .tips-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .tip-card {
-      background: #fff;
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      border-left: 5px solid var(--primary);
-    }
-
-    .tip-card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 6px;
-    }
-
-    .tip-card p {
-      font-size: 0.93rem;
-      color: var(--muted);
+    .if-card:hover .card-link {
+      transform: translateX(4px);
+      background: #ffffff;
     }
 
     /* Quiz Section */
@@ -292,7 +357,7 @@
       border-radius: var(--radius-lg);
       padding: 30px 26px;
       box-shadow: var(--shadow);
-      border: 2px solid #ebe7ff;
+      border: 2px solid #cfe6ff;
     }
 
     .quiz-header {
@@ -304,12 +369,112 @@
       margin-bottom: 6px;
     }
 
+    /* ===== สีสันของแต่ละข้อในแบบฝึกหัด (10 ข้อ) ===== */
+
+    /* ข้อ 1 — เขียวมรกต Emerald */
+    .question-card.q1 {
+      background: linear-gradient(135deg, #eafcf3 0%, #ffffff 100%);
+      border: 2px solid #86efac;
+      border-left: 8px solid #10b981;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+    }
+    .question-card.q1 p { color: #045c3f; }
+    .question-card.q1 .options label:hover { background: #d9fbe9; border-color: #86efac; }
+
+    /* ข้อ 2 — ฟ้า Sky */
+    .question-card.q2 {
+      background: linear-gradient(135deg, #eef8ff 0%, #ffffff 100%);
+      border: 2px solid #7dd3fc;
+      border-left: 8px solid #0ea5e9;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.12);
+    }
+    .question-card.q2 p { color: #064e70; }
+    .question-card.q2 .options label:hover { background: #d9f1ff; border-color: #7dd3fc; }
+
+    /* ข้อ 3 — ส้ม Orange */
+    .question-card.q3 {
+      background: linear-gradient(135deg, #fff4e8 0%, #ffffff 100%);
+      border: 2px solid #fdba74;
+      border-left: 8px solid #f97316;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.12);
+    }
+    .question-card.q3 p { color: #8a3a05; }
+    .question-card.q3 .options label:hover { background: #ffe9d4; border-color: #fdba74; }
+
+    /* ข้อ 4 — ชมพู Rose */
+    .question-card.q4 {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
+      border: 2px solid #fda4af;
+      border-left: 8px solid #f43f5e;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.12);
+    }
+    .question-card.q4 p { color: #8a0f2c; }
+    .question-card.q4 .options label:hover { background: #ffe1e6; border-color: #fda4af; }
+
+    /* ข้อ 5 — ม่วง Violet */
+    .question-card.q5 {
+      background: linear-gradient(135deg, #f3edff 0%, #ffffff 100%);
+      border: 2px solid #c4b5fd;
+      border-left: 8px solid #8b5cf6;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.12);
+    }
+    .question-card.q5 p { color: #45228f; }
+    .question-card.q5 .options label:hover { background: #ede5ff; border-color: #c4b5fd; }
+
+    /* ข้อ 6 — คราม Indigo */
+    .question-card.q6 {
+      background: linear-gradient(135deg, #eff1ff 0%, #ffffff 100%);
+      border: 2px solid #a5b4fc;
+      border-left: 8px solid #6366f1;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.12);
+    }
+    .question-card.q6 p { color: #2a278a; }
+    .question-card.q6 .options label:hover { background: #e0e4ff; border-color: #a5b4fc; }
+
+    /* ข้อ 7 — เหลืองอำพัน Amber */
+    .question-card.q7 {
+      background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+      border: 2px solid #fcd34d;
+      border-left: 8px solid #d97706;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.12);
+    }
+    .question-card.q7 p { color: #6b3a00; }
+    .question-card.q7 .options label:hover { background: #fff0c2; border-color: #fcd34d; }
+
+    /* ข้อ 8 — บานเย็น Fuchsia */
+    .question-card.q8 {
+      background: linear-gradient(135deg, #fdf0ff 0%, #ffffff 100%);
+      border: 2px solid #e879f9;
+      border-left: 8px solid #c026d3;
+      box-shadow: 0 6px 18px rgba(192, 38, 211, 0.12);
+    }
+    .question-card.q8 p { color: #6b1080; }
+    .question-card.q8 .options label:hover { background: #f7dcff; border-color: #e879f9; }
+
+    /* ข้อ 9 — เขียวไลม์ Lime */
+    .question-card.q9 {
+      background: linear-gradient(135deg, #f5fce8 0%, #ffffff 100%);
+      border: 2px solid #bef264;
+      border-left: 8px solid #65a30d;
+      box-shadow: 0 6px 18px rgba(101, 163, 13, 0.12);
+    }
+    .question-card.q9 p { color: #3f6212; }
+    .question-card.q9 .options label:hover { background: #e8f9c8; border-color: #bef264; }
+
+    /* ข้อ 10 — ฟ้าไซแอน Cyan */
+    .question-card.q10 {
+      background: linear-gradient(135deg, #eafcff 0%, #ffffff 100%);
+      border: 2px solid #67e8f9;
+      border-left: 8px solid #06b6d4;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.12);
+    }
+    .question-card.q10 p { color: #0b5668; }
+    .question-card.q10 .options label:hover { background: #d4f8fd; border-color: #67e8f9; }
+
     .question-card {
-      background: #faf9ff;
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
-      border: 1px solid #ebe7ff;
     }
 
     .question-card p {
@@ -330,14 +495,14 @@
       background: #fff;
       padding: 10px 14px;
       border-radius: 10px;
-      border: 1px solid #dcd7fa;
+      border: 1px solid #cfe6ff;
       cursor: pointer;
       font-size: 0.95rem;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .options label:hover {
-      background: #f1eeff;
+      background: #e6f2ff;
     }
 
     .quiz-actions {
@@ -350,7 +515,7 @@
 
     .submit-btn {
       border: none;
-      background: var(--primary);
+      background: #1e5fa8;
       color: #fff;
       font-family: inherit;
       font-weight: 700;
@@ -361,7 +526,7 @@
     }
 
     .reset-btn {
-      border: 2px solid #dcd7fa;
+      border: 2px solid #cfe6ff;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
@@ -375,7 +540,7 @@
     .score-result {
       font-weight: 700;
       font-size: 1.08rem;
-      color: var(--primary);
+      color: #1e5fa8;
     }
 
     .feedback {
@@ -386,7 +551,7 @@
     }
 
     footer {
-      background: #1b1834;
+      background: #0b1e4a;
       color: #dcd8f5;
       text-align: center;
       padding: 26px 20px;
@@ -397,21 +562,56 @@
       .banner {
         grid-template-columns: 1fr;
       }
+
+      .banner-illustration {
+        height: 190px;
+        max-width: 250px;
+      }
+
+      body {
+        background-attachment: scroll;
+      }
     }
-    a {
-  text-decoration: none;
-  color: #1b1834;
-}
+
+    /* === Animation for banner cartoon === */
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    @keyframes wordFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-5px) scale(1.04); }
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-16deg); }
+    }
+
+    .banner-illustration svg .boy {
+      animation: floatUpDown 2.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .banner-illustration svg .tense-word {
+      animation: wordFloat 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .banner-illustration svg .arm-wave {
+      animation: waveHand 1.4s ease-in-out infinite;
+      transform-origin: 122px 118px;
+    }
   </style>
 </head>
 <body>
 
   <header>
     <div class="nav-wrap">
-      <a href="../index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
+      <a href="index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
       <nav class="nav-links">
         <a href="#if-cards">สรุป 4 ประเภท</a>
-        <a href="#exam-tips">ทริคทำข้อสอบ</a>
         <a href="#mini-quiz">แบบฝึกหัด</a>
       </nav>
     </div>
@@ -422,9 +622,40 @@
       <div>
         <span class="banner-badge">📘 หมวดไวยากรณ์ (Grammar)</span>
         <h1>If-Clauses (Conditional Sentences)</h1>
-        <p>เข้าใจโครงสร้างประโยคเงื่อนไขทั้ง 4 แบบ แยกความจริง โอกาสที่เป็นไปได้ และสมมติในอดีต พร้อมทริคทำข้อสอบและแบบฝึกหัด</p>
+        <p>เข้าใจโครงสร้างประโยคเงื่อนไขทั้ง 4 แบบ แยกความจริง โอกาสที่เป็นไปได้ และสมมติในอดีต พร้อมแบบฝึกหัดทบทวน</p>
       </div>
-      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="การเรียนรู้โครงสร้างประโยคเงื่อนไข If-Clauses" />
+
+      <div class="banner-illustration">
+        <svg viewBox="0 0 280 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนและคำว่า IF CLAUSE">
+          <circle cx="140" cy="105" r="95" fill="rgba(255,255,255,0.16)"/>
+          <circle cx="140" cy="105" r="68" fill="rgba(255,255,255,0.18)"/>
+
+          <!-- คำว่า IF CLAUSE อยู่ด้านบน เหนือหัวการ์ตูน -->
+          <g class="tense-word">
+            <rect x="58" y="10" width="164" height="34" rx="12" fill="#0b1e4a"/>
+            <text x="140" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="#7ec8f5">IF CLAUSE</text>
+          </g>
+
+          <g class="boy" transform="translate(94 60)">
+            <path d="M16 128 Q16 86 46 82 Q76 86 76 128 Z" fill="#3a86ff"/>
+            <path d="M18 92 Q4 102 8 122" stroke="#3a86ff" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="8" cy="124" r="7" fill="#f5c9a0"/>
+            <path class="arm-wave" d="M72 88 Q92 76 88 56" stroke="#3a86ff" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="88" cy="53" r="7" fill="#f5c9a0"/>
+            <rect x="40" y="70" width="12" height="14" fill="#f5c9a0"/>
+            <circle cx="46" cy="52" r="24" fill="#f5c9a0"/>
+            <circle cx="22" cy="54" r="4.5" fill="#f5c9a0"/>
+            <circle cx="70" cy="54" r="4.5" fill="#f5c9a0"/>
+            <path d="M24 40 Q24 14 46 12 Q68 14 68 40 Z" fill="#0b1e4a"/>
+            <rect x="24" y="38" width="44" height="6" rx="3" fill="#0b1e4a"/>
+            <circle cx="38" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="54" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="32" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <circle cx="60" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <path d="M40 62 Q46 68 52 62" stroke="#3a2500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </section>
 
@@ -439,78 +670,67 @@
 
     <div class="if-grid">
       <!-- Type 0 -->
-      <a href="ZeroConditional.html" class="tense-card-link">
-      <article class="if-card zero" data-type="zero">
-        <span class="type-pill">Type 0 • Zero Conditional</span>
-        <h3>เหตุการณ์ที่เป็นความจริงเสมอ</h3>
-        <div class="formula-box">If + Present Simple, Present Simple</div>
-        <p class="desc">ใช้กับกฎธรรมชาติ ข้อเท็จจริงทางวิทยาศาสตร์ หรือผลลัพธ์ที่เกิดขึ้นแน่นอนเสมอเมื่อทำสิ่งนั้น</p>
-        <div class="example-box"><strong>Ex:</strong> If you <u>heat</u> ice, it <u>melts</u>.</div>
-        <p class="tip-note"><strong>จุดสังเกต:</strong> แทนคำว่า "If" ด้วย "When" ได้โดยความหมายแทบไม่เปลี่ยน</p>
-      </article></a>
+      <a href="ZeroConditional.html">
+        <article class="if-card zero" data-type="zero">
+          <span class="type-pill">Type 0 • Zero Conditional</span>
+          <h3>เหตุการณ์ที่เป็นความจริงเสมอ</h3>
+          <div class="formula-box">If + Present Simple, Present Simple</div>
+          <p class="desc">ใช้กับกฎธรรมชาติ ข้อเท็จจริงทางวิทยาศาสตร์ หรือผลลัพธ์ที่เกิดขึ้นแน่นอนเสมอเมื่อทำสิ่งนั้น</p>
+          <div class="example-box"><strong>Ex:</strong> If you heat ice, it melts.</div>
+          <p class="tip-note"><strong>จุดสังเกต:</strong> แทนคำว่า "If" ด้วย "When" ได้โดยความหมายแทบไม่เปลี่ยน</p>
+          <span class="card-link">View Details ▶</span>
+        </article>
+      </a>
 
       <!-- Type 1 -->
-      <a href="FirstConditional.html" class="tense-card-link">
-      <article class="if-card first" data-type="first">
-        <span class="type-pill">Type 1 • First Conditional</span>
-        <h3>เงื่อนไขที่เป็นไปได้ในอนาคต</h3>
-        <div class="formula-box">If + Present Simple, will + V.inf</div>
-        <p class="desc">ใช้พูดถึงเหตุการณ์ที่คาดว่าน่าจะเกิดขึ้นจริงในอนาคตหากเงื่อนไขเป็นจริง</p>
-        <div class="example-box"><strong>Ex:</strong> If it <u>rains</u> tomorrow, we <u>will stay</u> home.</div>
-        <p class="tip-note"><strong>จุดสังเกต:</strong> ใน If-clause ห้ามใช้ will แม้จะหมายถึงอนาคต</p>
-      </article></a>
+      <a href="FirstConditional.html">
+        <article class="if-card first" data-type="first">
+          <span class="type-pill">Type 1 • First Conditional</span>
+          <h3>เงื่อนไขที่เป็นไปได้ในอนาคต</h3>
+          <div class="formula-box">If + Present Simple, will + V.inf</div>
+          <p class="desc">ใช้พูดถึงเหตุการณ์ที่คาดว่าน่าจะเกิดขึ้นจริงในอนาคตหากเงื่อนไขเป็นจริง</p>
+          <div class="example-box"><strong>Ex:</strong> If it rains tomorrow, we will stay home.</div>
+          <p class="tip-note"><strong>จุดสังเกต:</strong> ใน If-clause ห้ามใช้ will แม้จะหมายถึงอนาคต</p>
+          <span class="card-link">View Details ▶</span>
+        </article>
+      </a>
 
       <!-- Type 2 -->
-      <a href="SecondConditional.html" class="tense-card-link">
-      <article class="if-card second" data-type="second">
-        <span class="type-pill">Type 2 • Second Conditional</span>
-        <h3>สมมติสิ่งที่ไม่เป็นจริงในปัจจุบัน</h3>
-        <div class="formula-box">If + Past Simple, would + V.inf</div>
-        <p class="desc">ใช้จินตนาการหรือสมมติเรื่องที่ตรงข้ามกับความเป็นจริงในตอนนี้ หรือเป็นไปได้ยากมาก</p>
-        <div class="example-box"><strong>Ex:</strong> If I <u>were</u> rich, I <u>would travel</u> around the world.</div>
-        <p class="tip-note"><strong>จุดสังเกต:</strong> ประโยคสมมติมักใช้ <strong>were</strong> กับทุกประธาน</p>
-      </article></a>
+      <a href="SecondConditional.html">
+        <article class="if-card second" data-type="second">
+          <span class="type-pill">Type 2 • Second Conditional</span>
+          <h3>สมมติสิ่งที่ไม่เป็นจริงในปัจจุบัน</h3>
+          <div class="formula-box">If + Past Simple, would + V.inf</div>
+          <p class="desc">ใช้จินตนาการหรือสมมติเรื่องที่ตรงข้ามกับความเป็นจริงในตอนนี้ หรือเป็นไปได้ยากมาก</p>
+          <div class="example-box"><strong>Ex:</strong> If I were rich, I would travel around the world.</div>
+          <p class="tip-note"><strong>จุดสังเกต:</strong> ประโยคสมมติมักใช้ <strong>were</strong> กับทุกประธาน</p>
+          <span class="card-link">View Details ▶</span>
+        </article>
+      </a>
 
       <!-- Type 3 -->
-      <a href="ThirdConditional.html" class="tense-card-link">
-      <article class="if-card third" data-type="third">
-        <span class="type-pill">Type 3 • Third Conditional</span>
-        <h3>สมมติย้อนหลังในอดีต (แก้ไขไม่ได้)</h3>
-        <div class="formula-box">If + Past Perfect, would have + V.3</div>
-        <p class="desc">ใช้เสียดายหรือสมมติผลลัพธ์ในอดีตที่เกิดขึ้นไปแล้วและย้อนกลับไปแก้ไขไม่ได้</p>
-        <div class="example-box"><strong>Ex:</strong> If she <u>had studied</u> harder, she <u>would have passed</u> the exam.</div>
-        <p class="tip-note"><strong>จุดสังเกต:</strong> เจอ <code>had + V.3</code> คู่กับ <code>would have + V.3</code> เสมอ</p>
-      </article></a>
+      <a href="ThirdConditional.html">
+        <article class="if-card third" data-type="third">
+          <span class="type-pill">Type 3 • Third Conditional</span>
+          <h3>สมมติย้อนหลังในอดีต (แก้ไขไม่ได้)</h3>
+          <div class="formula-box">If + Past Perfect, would have + V.3</div>
+          <p class="desc">ใช้เสียดายหรือสมมติผลลัพธ์ในอดีตที่เกิดขึ้นไปแล้วและย้อนกลับไปแก้ไขไม่ได้</p>
+          <div class="example-box"><strong>Ex:</strong> If she had studied harder, she would have passed the exam.</div>
+          <p class="tip-note"><strong>จุดสังเกต:</strong> เจอ <code>had + V.3</code> คู่กับ <code>would have + V.3</code> เสมอ</p>
+          <span class="card-link">View Details ▶</span>
+        </article>
+      </a>
     </div>
-
-    <!-- Exam Tips -->
-    <section id="exam-tips" class="tips-section">
-      <h2>💡 ทริคทำข้อสอบ If-Clause ให้เร็วขึ้น</h2>
-      <div class="tips-grid">
-        <div class="tip-card">
-          <h3>1. ดูคู่กริยาเป็นหลัก</h3>
-          <p>เห็น <code>will + V.inf</code> ในประโยคหลัก ให้มองหา Present Simple ในฝั่ง If; เห็น <code>would have + V.3</code> ให้มองหา <code>had + V.3</code></p>
-        </div>
-        <div class="tip-card">
-          <h3>2. สลับตำแหน่งประโยคได้</h3>
-          <p><code>If + ... , Main clause</code> (มีจุลภาคคั่น) สามารถสลับเป็น <code>Main clause if + ...</code> (ไม่ต้องใส่จุลภาค)</p>
-        </div>
-        <div class="tip-card">
-          <h3>3. Unless = If ... not</h3>
-          <p><code>Unless you hurry, you will miss the bus.</code> มีความหมายเดียวกับ <code>If you don't hurry, ...</code></p>
-        </div>
-      </div>
-    </section>
 
     <!-- Mini Quiz -->
     <section id="mini-quiz" class="quiz-box">
       <div class="quiz-header">
-        <h2>📝 แบบฝึกหัด If-Clauses (4 ข้อ)</h2>
+        <h2>📝 แบบฝึกหัด If-Clauses (10 ข้อ)</h2>
         <p>เลือกคำตอบที่ถูกต้องแล้วกดปุ่ม "ตรวจคำตอบ"</p>
       </div>
 
       <form id="quizForm">
-        <div class="question-card" data-answer="b" data-explain="Type 1 (If + Present Simple, will + V.inf) ประโยคหลักใช้ will go ฝั่ง If จึงใช้ study">
+        <div class="question-card q1" data-answer="b" data-explain="Type 1 (If + Present Simple, will + V.inf) ประโยคหลักใช้ will pass ฝั่ง If จึงใช้ study">
           <p>1. If you ________ hard, you will pass the test.</p>
           <div class="options">
             <label><input type="radio" name="q1" value="a" /> studied</label>
@@ -520,7 +740,7 @@
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="c" data-explain="Type 2 สมมติเรื่องที่ไม่เป็นจริงในปัจจุบัน ใช้ If + Past Simple (were), would + V.inf (buy)">
+        <div class="question-card q2" data-answer="c" data-explain="Type 2 สมมติเรื่องที่ไม่เป็นจริงในปัจจุบัน ใช้ If + Past Simple, would + V.inf (buy)">
           <p>2. If I had enough money, I ________ a new laptop.</p>
           <div class="options">
             <label><input type="radio" name="q2" value="a" /> will buy</label>
@@ -530,7 +750,7 @@
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="a" data-explain="Type 3 สมมติในอดีต โครงสร้างคือ If + had + V.3, would have + V.3 (would have brought)">
+        <div class="question-card q3" data-answer="a" data-explain="Type 3 สมมติในอดีต โครงสร้างคือ If + had + V.3, would have + V.3 (would have brought)">
           <p>3. If I had known you were coming, I ________ my camera.</p>
           <div class="options">
             <label><input type="radio" name="q3" value="a" /> would have brought</label>
@@ -540,12 +760,72 @@
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="b" data-explain="Type 0 เป็นข้อเท็จจริงทั่วไป (If + Present Simple, Present Simple) ประธาน water ใช้ boils">
+        <div class="question-card q4" data-answer="b" data-explain="Type 0 เป็นข้อเท็จจริงทั่วไป (If + Present Simple, Present Simple) ประธาน water ใช้ boils">
           <p>4. If you heat water to 100°C, it ________.</p>
           <div class="options">
             <label><input type="radio" name="q4" value="a" /> boiled</label>
             <label><input type="radio" name="q4" value="b" /> boils</label>
             <label><input type="radio" name="q4" value="c" /> would boil</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q5" data-answer="a" data-explain="Type 1 (If + Present Simple, will + V.inf) ประโยคหลักใช้ will call ฝั่ง If จึงใช้ arrives">
+          <p>5. If she ________ late, we will call the teacher.</p>
+          <div class="options">
+            <label><input type="radio" name="q5" value="a" /> arrives</label>
+            <label><input type="radio" name="q5" value="b" /> arrived</label>
+            <label><input type="radio" name="q5" value="c" /> had arrived</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q6" data-answer="c" data-explain="Type 2 สมมติปัจจุบัน ใช้ If + Past Simple (were), would + V.inf">
+          <p>6. If I ________ you, I would accept the offer.</p>
+          <div class="options">
+            <label><input type="radio" name="q6" value="a" /> am</label>
+            <label><input type="radio" name="q6" value="b" /> was</label>
+            <label><input type="radio" name="q6" value="c" /> were</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q7" data-answer="b" data-explain="Type 3 สมมติในอดีต If + had + V.3, would have + V.3 (would have won)">
+          <p>7. If we had played better, we ________ the match.</p>
+          <div class="options">
+            <label><input type="radio" name="q7" value="a" /> will win</label>
+            <label><input type="radio" name="q7" value="b" /> would have won</label>
+            <label><input type="radio" name="q7" value="c" /> won</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q8" data-answer="a" data-explain="Type 0 ข้อเท็จจริงทั่วไป If + Present Simple, Present Simple (becomes)">
+          <p>8. If you freeze water, it ________ solid.</p>
+          <div class="options">
+            <label><input type="radio" name="q8" value="a" /> becomes</label>
+            <label><input type="radio" name="q8" value="b" /> became</label>
+            <label><input type="radio" name="q8" value="c" /> would become</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q9" data-answer="c" data-explain="Type 1 (If + Present Simple, will + V.inf) ประโยคหลักใช้ will go ฝั่ง If จึงใช้ finishes">
+          <p>9. If he ________ his homework, he will go out to play.</p>
+          <div class="options">
+            <label><input type="radio" name="q9" value="a" /> finished</label>
+            <label><input type="radio" name="q9" value="b" /> had finished</label>
+            <label><input type="radio" name="q9" value="c" /> finishes</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q10" data-answer="b" data-explain="Type 3 สมมติในอดีต If + had + V.3, would have + V.3 (would have caught)">
+          <p>10. If they had left earlier, they ________ the train.</p>
+          <div class="options">
+            <label><input type="radio" name="q10" value="a" /> will catch</label>
+            <label><input type="radio" name="q10" value="b" /> would have caught</label>
+            <label><input type="radio" name="q10" value="c" /> caught</label>
           </div>
           <div class="feedback"></div>
         </div>
@@ -560,7 +840,7 @@
   </main>
 
   <footer>
-    <p>English Hub — บทเรียน If-Clauses ระดับมัธยมศึกษา | บันทึกไฟล์นี้ไว้ที่ <code>pages/if-clause.html</code></p>
+    English Hub — บทเรียน If-Clauses ระดับมัธยมศึกษา | บันทึกไฟล์นี้ไว้ที่ <code>pages/if-clause.html</code>
   </footer>
 
   <script>
@@ -574,7 +854,13 @@
         const type = btn.dataset.type;
 
         ifCards.forEach(card => {
-          card.style.display = (type === 'all' || card.dataset.type === type) ? 'flex' : 'none';
+          const matches = type === 'all' || card.dataset.type === type;
+          const wrapper = card.closest('.if-grid > a');
+          if (wrapper) {
+            wrapper.style.display = matches ? 'block' : 'none';
+          } else {
+            card.style.display = matches ? 'flex' : 'none';
+          }
         });
       });
     });
