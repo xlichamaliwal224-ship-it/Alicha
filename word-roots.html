@@ -9,11 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8f7ff;
+      --bg: #7fb8e6;
       --surface: #ffffff;
       --ink: #1b1834;
       --muted: #5c577a;
-      --primary: #5b46f6;
+      --primary: #3a6fb0;
       --roots: #00a896;
       --prefixes: #ff5d8f;
       --suffixes: #ff9f1c;
@@ -30,13 +30,19 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      background: var(--bg);
+      background: linear-gradient(135deg, #7fb8e6 0%, #a8d0f0 35%, #d9c2e8 65%, #ffd6e8 100%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.6;
     }
 
     h1, h2, h3, .brand-font {
       font-family: 'Fredoka', 'Sarabun', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
     }
 
     /* Header */
@@ -65,16 +71,31 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      background: #efeaff;
-      color: var(--primary);
+      background: linear-gradient(135deg, #3a6fb0 0%, #ffd6e8 100%);
+      color: #ffffff;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
-      transition: background 0.2s ease;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 16px rgba(58, 111, 176, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
     .back-btn:hover {
-      background: #e1d7ff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(58, 111, 176, 0.45);
+      filter: brightness(1.04);
+    }
+
+    .back-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 3px 10px rgba(58, 111, 176, 0.35);
+    }
+
+    .back-btn:focus-visible {
+      outline: 3px solid #ffd6e8;
+      outline-offset: 2px;
     }
 
     .nav-links {
@@ -92,8 +113,8 @@
     }
 
     .nav-links a:hover {
-      background: #f0edff;
-      color: var(--primary);
+      background: #e6f2ff;
+      color: #3a6fb0;
     }
 
     /* Banner */
@@ -104,15 +125,15 @@
     }
 
     .banner {
-      background: linear-gradient(125deg, #5b46f6 0%, #3a86ff 55%, #00a896 100%);
-      color: #fff;
+      background: linear-gradient(125deg, #3a6fb0 0%, #7fb8e6 50%, #ffd6e8 100%);
+      color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 36px 28px;
+      padding: 32px 28px;
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 24px;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 20px;
       align-items: center;
-      box-shadow: 0 18px 40px rgba(91, 70, 246, 0.22);
+      box-shadow: 0 18px 40px rgba(58, 111, 176, 0.28);
     }
 
     .banner-badge {
@@ -135,12 +156,26 @@
       font-size: 1.02rem;
     }
 
-    .banner img {
+    .banner-illustration {
       width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 3px solid rgba(255, 255, 255, 0.45);
+      max-width: 280px;
+      height: 210px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .banner-illustration svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      margin: 0 auto;
+      overflow: visible;
     }
 
     /* Main */
@@ -159,7 +194,7 @@
     }
 
     .tab-btn {
-      border: 2px solid #e4e0fa;
+      border: 2px solid #cfe6ff;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
@@ -171,28 +206,29 @@
       transition: all 0.2s ease;
     }
 
-    .tab-btn.active[data-cat="all"]      { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .tab-btn.active[data-cat="roots"]    { background: var(--roots); border-color: var(--roots); color: #fff; }
-    .tab-btn.active[data-cat="prefixes"] { background: var(--prefixes); border-color: var(--prefixes); color: #fff; }
-    .tab-btn.active[data-cat="suffixes"] { background: var(--suffixes); border-color: var(--suffixes); color: #fff; }
+    .tab-btn.active[data-cat="all"]      { background: #3a6fb0; border-color: #3a6fb0; color: #fff; }
+    .tab-btn.active[data-cat="roots"]    { background: #10b981; border-color: #10b981; color: #fff; }
+    .tab-btn.active[data-cat="prefixes"] { background: #f43f5e; border-color: #f43f5e; color: #fff; }
+    .tab-btn.active[data-cat="suffixes"] { background: #f97316; border-color: #f97316; color: #fff; }
 
-    /* Cards Grid */
+    /* Cards — เต็มความกว้าง เรียงแนวตั้ง */
     .root-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
       margin-bottom: 52px;
     }
 
     .root-card {
-      background: var(--surface);
+      width: 100%;
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 26px;
       box-shadow: var(--shadow);
       border-top: 6px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: 1.6fr 0.85fr;
+      gap: 24px;
+      align-items: center;
       transition: transform 0.2s ease;
     }
 
@@ -200,9 +236,29 @@
       transform: translateY(-4px);
     }
 
-    .root-card.roots    { border-top-color: var(--roots); }
-    .root-card.prefixes { border-top-color: var(--prefixes); }
-    .root-card.suffixes { border-top-color: var(--suffixes); }
+    .root-card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .root-card-art {
+      width: 100%;
+      max-width: 230px;
+      height: 185px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .root-card-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
 
     .root-tag {
       align-self: flex-start;
@@ -212,45 +268,125 @@
       border-radius: 999px;
     }
 
-    .roots .root-tag    { background: #e0f7f4; color: #00796b; }
-    .prefixes .root-tag { background: #ffe4ee; color: #c2185b; }
-    .suffixes .root-tag { background: #fff0db; color: #c76b00; }
-
     .root-card h3 {
-      font-size: 1.24rem;
+      font-size: 1.28rem;
+      color: var(--ink);
     }
 
     .meaning {
-      background: #f4f2ff;
-      color: #3628b5;
       font-weight: 700;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .usage {
       font-size: 0.93rem;
-      color: var(--muted);
     }
 
     .example {
-      background: #fafafa;
-      border-left: 3px solid #d5d1f5;
-      padding: 8px 10px;
+      padding: 9px 12px;
       font-size: 0.92rem;
       border-radius: 0 8px 8px 0;
     }
 
     .word-list {
-      margin-top: auto;
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-size: 0.86rem;
     }
 
-    .word-list strong {
-      color: var(--ink);
+    .extra-list {
+      margin: 2px 0 0 18px;
+      padding: 0;
+      font-size: 0.9rem;
     }
+
+    .extra-list li { margin-bottom: 4px; }
+
+    /* ===== สีพื้นหลังเต็มกล่อง Roots/Prefixes/Suffixes 12 รายการ ===== */
+
+    /* 1. bio — เขียวมรกต */
+    .root-card.c1 { border-top-color: #10b981; background: linear-gradient(160deg, #c8f7e1 0%, #eafcf3 100%); }
+    .root-card.c1 .root-tag { background: #0d9a6c; color: #fff; }
+    .root-card.c1 .meaning { background: #a6efd0; color: #045c3f; }
+    .root-card.c1 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #10b981; color: #0a4d39; }
+    .root-card.c1 .usage, .root-card.c1 .word-list, .root-card.c1 .extra-list { color: #0a4d39; }
+
+    /* 2. tele — ฟ้า */
+    .root-card.c2 { border-top-color: #0ea5e9; background: linear-gradient(160deg, #c3e8ff 0%, #eef8ff 100%); }
+    .root-card.c2 .root-tag { background: #0284c7; color: #fff; }
+    .root-card.c2 .meaning { background: #a6d9ff; color: #064e70; }
+    .root-card.c2 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #0ea5e9; color: #124a63; }
+    .root-card.c2 .usage, .root-card.c2 .word-list, .root-card.c2 .extra-list { color: #124a63; }
+
+    /* 3. dict — ม่วง */
+    .root-card.c3 { border-top-color: #8b5cf6; background: linear-gradient(160deg, #ddd0ff 0%, #f3edff 100%); }
+    .root-card.c3 .root-tag { background: #7c3aed; color: #fff; }
+    .root-card.c3 .meaning { background: #c9b6ff; color: #45228f; }
+    .root-card.c3 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #8b5cf6; color: #3d2a6b; }
+    .root-card.c3 .usage, .root-card.c3 .word-list, .root-card.c3 .extra-list { color: #3d2a6b; }
+
+    /* 4. struct — ส้ม */
+    .root-card.c4 { border-top-color: #f97316; background: linear-gradient(160deg, #ffd6ad 0%, #fff4e8 100%); }
+    .root-card.c4 .root-tag { background: #ea580c; color: #fff; }
+    .root-card.c4 .meaning { background: #ffc085; color: #8a3a05; }
+    .root-card.c4 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #f97316; color: #6b3410; }
+    .root-card.c4 .usage, .root-card.c4 .word-list, .root-card.c4 .extra-list { color: #6b3410; }
+
+    /* 5. un- — ชมพู */
+    .root-card.c5 { border-top-color: #f43f5e; background: linear-gradient(160deg, #ffc9d3 0%, #fff0f3 100%); }
+    .root-card.c5 .root-tag { background: #e11d48; color: #fff; }
+    .root-card.c5 .meaning { background: #ffb3c2; color: #8a0f2c; }
+    .root-card.c5 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #f43f5e; color: #6e1b31; }
+    .root-card.c5 .usage, .root-card.c5 .word-list, .root-card.c5 .extra-list { color: #6e1b31; }
+
+    /* 6. re- — คราม */
+    .root-card.c6 { border-top-color: #6366f1; background: linear-gradient(160deg, #d3d7ff 0%, #eff1ff 100%); }
+    .root-card.c6 .root-tag { background: #4f46e5; color: #fff; }
+    .root-card.c6 .meaning { background: #bcc2ff; color: #2a278a; }
+    .root-card.c6 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #6366f1; color: #2f2d6b; }
+    .root-card.c6 .usage, .root-card.c6 .word-list, .root-card.c6 .extra-list { color: #2f2d6b; }
+
+    /* 7. mis- — เหลืองอำพัน */
+    .root-card.c7 { border-top-color: #d97706; background: linear-gradient(160deg, #ffe8a6 0%, #fff9e6 100%); }
+    .root-card.c7 .root-tag { background: #b45309; color: #fff; }
+    .root-card.c7 .meaning { background: #ffd97a; color: #6b3a00; }
+    .root-card.c7 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #d97706; color: #5c3a0a; }
+    .root-card.c7 .usage, .root-card.c7 .word-list, .root-card.c7 .extra-list { color: #5c3a0a; }
+
+    /* 8. pre- — บานเย็น */
+    .root-card.c8 { border-top-color: #c026d3; background: linear-gradient(160deg, #f5c8ff 0%, #fdf0ff 100%); }
+    .root-card.c8 .root-tag { background: #a21caf; color: #fff; }
+    .root-card.c8 .meaning { background: #eba9ff; color: #6b1080; }
+    .root-card.c8 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #c026d3; color: #5a1b6b; }
+    .root-card.c8 .usage, .root-card.c8 .word-list, .root-card.c8 .extra-list { color: #5a1b6b; }
+
+    /* 9. -tion/-sion — เขียวไลม์ */
+    .root-card.c9 { border-top-color: #65a30d; background: linear-gradient(160deg, #e2f7b8 0%, #f5fce8 100%); }
+    .root-card.c9 .root-tag { background: #4d7c0f; color: #fff; }
+    .root-card.c9 .meaning { background: #cdf09a; color: #3f6212; }
+    .root-card.c9 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #84cc16; color: #3b5413; }
+    .root-card.c9 .usage, .root-card.c9 .word-list, .root-card.c9 .extra-list { color: #3b5413; }
+
+    /* 10. -ful — ฟ้าไซแอน */
+    .root-card.c10 { border-top-color: #06b6d4; background: linear-gradient(160deg, #bdf4fc 0%, #eafcff 100%); }
+    .root-card.c10 .root-tag { background: #0891b2; color: #fff; }
+    .root-card.c10 .meaning { background: #9eeaf6; color: #0b5668; }
+    .root-card.c10 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #06b6d4; color: #0e4b5a; }
+    .root-card.c10 .usage, .root-card.c10 .word-list, .root-card.c10 .extra-list { color: #0e4b5a; }
+
+    /* 11. -less — แดงกุหลาบ */
+    .root-card.c11 { border-top-color: #e11d48; background: linear-gradient(160deg, #ffd0d8 0%, #fff0f2 100%); }
+    .root-card.c11 .root-tag { background: #be123c; color: #fff; }
+    .root-card.c11 .meaning { background: #ffb8c4; color: #7f1024; }
+    .root-card.c11 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #e11d48; color: #6b1526; }
+    .root-card.c11 .usage, .root-card.c11 .word-list, .root-card.c11 .extra-list { color: #6b1526; }
+
+    /* 12. -ly — เขียวมิ้นต์ */
+    .root-card.c12 { border-top-color: #14b8a6; background: linear-gradient(160deg, #c2f5ee 0%, #effcfa 100%); }
+    .root-card.c12 .root-tag { background: #0d9488; color: #fff; }
+    .root-card.c12 .meaning { background: #9deee4; color: #0a5a52; }
+    .root-card.c12 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #14b8a6; color: #0c4f49; }
+    .root-card.c12 .usage, .root-card.c12 .word-list, .root-card.c12 .extra-list { color: #0c4f49; }
 
     /* Quiz Section */
     .quiz-box {
@@ -258,7 +394,7 @@
       border-radius: var(--radius-lg);
       padding: 30px 26px;
       box-shadow: var(--shadow);
-      border: 2px solid #ebe7ff;
+      border: 2px solid #cfe6ff;
     }
 
     .quiz-header {
@@ -270,12 +406,102 @@
       margin-bottom: 6px;
     }
 
+    /* ===== สีสันของแต่ละข้อในแบบฝึกหัด (10 ข้อ) ===== */
+
+    .question-card.q1 {
+      background: linear-gradient(135deg, #eafcf3 0%, #ffffff 100%);
+      border: 2px solid #86efac;
+      border-left: 8px solid #10b981;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+    }
+    .question-card.q1 p { color: #045c3f; }
+    .question-card.q1 .options label:hover { background: #d9fbe9; border-color: #86efac; }
+
+    .question-card.q2 {
+      background: linear-gradient(135deg, #eef8ff 0%, #ffffff 100%);
+      border: 2px solid #7dd3fc;
+      border-left: 8px solid #0ea5e9;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.12);
+    }
+    .question-card.q2 p { color: #064e70; }
+    .question-card.q2 .options label:hover { background: #d9f1ff; border-color: #7dd3fc; }
+
+    .question-card.q3 {
+      background: linear-gradient(135deg, #fff4e8 0%, #ffffff 100%);
+      border: 2px solid #fdba74;
+      border-left: 8px solid #f97316;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.12);
+    }
+    .question-card.q3 p { color: #8a3a05; }
+    .question-card.q3 .options label:hover { background: #ffe9d4; border-color: #fdba74; }
+
+    .question-card.q4 {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
+      border: 2px solid #fda4af;
+      border-left: 8px solid #f43f5e;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.12);
+    }
+    .question-card.q4 p { color: #8a0f2c; }
+    .question-card.q4 .options label:hover { background: #ffe1e6; border-color: #fda4af; }
+
+    .question-card.q5 {
+      background: linear-gradient(135deg, #f3edff 0%, #ffffff 100%);
+      border: 2px solid #c4b5fd;
+      border-left: 8px solid #8b5cf6;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.12);
+    }
+    .question-card.q5 p { color: #45228f; }
+    .question-card.q5 .options label:hover { background: #ede5ff; border-color: #c4b5fd; }
+
+    .question-card.q6 {
+      background: linear-gradient(135deg, #eff1ff 0%, #ffffff 100%);
+      border: 2px solid #a5b4fc;
+      border-left: 8px solid #6366f1;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.12);
+    }
+    .question-card.q6 p { color: #2a278a; }
+    .question-card.q6 .options label:hover { background: #e0e4ff; border-color: #a5b4fc; }
+
+    .question-card.q7 {
+      background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+      border: 2px solid #fcd34d;
+      border-left: 8px solid #d97706;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.12);
+    }
+    .question-card.q7 p { color: #6b3a00; }
+    .question-card.q7 .options label:hover { background: #fff0c2; border-color: #fcd34d; }
+
+    .question-card.q8 {
+      background: linear-gradient(135deg, #fdf0ff 0%, #ffffff 100%);
+      border: 2px solid #e879f9;
+      border-left: 8px solid #c026d3;
+      box-shadow: 0 6px 18px rgba(192, 38, 211, 0.12);
+    }
+    .question-card.q8 p { color: #6b1080; }
+    .question-card.q8 .options label:hover { background: #f7dcff; border-color: #e879f9; }
+
+    .question-card.q9 {
+      background: linear-gradient(135deg, #f5fce8 0%, #ffffff 100%);
+      border: 2px solid #bef264;
+      border-left: 8px solid #65a30d;
+      box-shadow: 0 6px 18px rgba(101, 163, 13, 0.12);
+    }
+    .question-card.q9 p { color: #3f6212; }
+    .question-card.q9 .options label:hover { background: #e8f9c8; border-color: #bef264; }
+
+    .question-card.q10 {
+      background: linear-gradient(135deg, #eafcff 0%, #ffffff 100%);
+      border: 2px solid #67e8f9;
+      border-left: 8px solid #06b6d4;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.12);
+    }
+    .question-card.q10 p { color: #0b5668; }
+    .question-card.q10 .options label:hover { background: #d4f8fd; border-color: #67e8f9; }
+
     .question-card {
-      background: #faf9ff;
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
-      border: 1px solid #ebe7ff;
     }
 
     .question-card p {
@@ -285,7 +511,7 @@
 
     .options {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
 
@@ -296,14 +522,14 @@
       background: #fff;
       padding: 10px 14px;
       border-radius: 10px;
-      border: 1px solid #dcd7fa;
+      border: 1px solid #cfe6ff;
       cursor: pointer;
       font-size: 0.95rem;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .options label:hover {
-      background: #f1eeff;
+      background: #e6f2ff;
     }
 
     .quiz-actions {
@@ -316,7 +542,7 @@
 
     .submit-btn {
       border: none;
-      background: var(--primary);
+      background: #3a6fb0;
       color: #fff;
       font-family: inherit;
       font-weight: 700;
@@ -327,7 +553,7 @@
     }
 
     .reset-btn {
-      border: 2px solid #dcd7fa;
+      border: 2px solid #cfe6ff;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
@@ -341,7 +567,7 @@
     .score-result {
       font-weight: 700;
       font-size: 1.08rem;
-      color: var(--primary);
+      color: #3a6fb0;
     }
 
     .feedback {
@@ -352,8 +578,8 @@
     }
 
     footer {
-      background: #1b1834;
-      color: #dcd8f5;
+      background: #3a6fb0;
+      color: #ffd6e8;
       text-align: center;
       padding: 26px 20px;
       font-size: 0.92rem;
@@ -363,14 +589,83 @@
       .banner {
         grid-template-columns: 1fr;
       }
+
+      .banner-illustration {
+        height: 190px;
+        max-width: 250px;
+      }
+
+      .root-card {
+        grid-template-columns: 1fr;
+      }
+
+      .root-card-art {
+        max-width: 220px;
+        height: 170px;
+      }
+
+      body {
+        background-attachment: scroll;
+      }
     }
+
+    /* === Animation for banner cartoon === */
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    @keyframes wordFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-5px) scale(1.04); }
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-16deg); }
+    }
+
+    .banner-illustration svg .boy {
+      animation: floatUpDown 2.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .banner-illustration svg .tense-word {
+      animation: wordFloat 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .banner-illustration svg .arm-wave {
+      animation: waveHand 1.4s ease-in-out infinite;
+      transform-origin: 122px 118px;
+    }
+
+    /* === Animation for card cartoons === */
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+
+    .root-card-art svg .float { animation: floatCard 2.8s ease-in-out infinite; transform-origin: center; }
+    .root-card-art svg .spin  { animation: spinSlow 6s linear infinite; transform-origin: center; }
+    .root-card-art svg .pulse { animation: pulseScale 2s ease-in-out infinite; transform-origin: center; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="nav-wrap">
-      <a href="../index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
+      <a href="index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
       <nav class="nav-links">
         <a href="#roots-cards">รากศัพท์ &amp; อุปสรรค/ปัจจัย</a>
         <a href="#mini-quiz">แบบฝึกหัดท้ายบท</a>
@@ -385,7 +680,37 @@
         <h1>Word Roots &amp; Prefixes / Suffixes</h1>
         <p>เดาความหมายศัพท์ยากในห้องสอบได้ไวขึ้น แยกส่วนประกอบคำทั้งรากศัพท์ (Root) คำนำหน้า (Prefix) และคำลงท้าย (Suffix) พร้อมตัวอย่าง</p>
       </div>
-      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="สรุปรากศัพท์ Word Roots" />
+
+      <div class="banner-illustration">
+        <svg viewBox="0 0 280 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนและคำว่า WORD ROOTS">
+          <circle cx="140" cy="105" r="95" fill="rgba(255,255,255,0.16)"/>
+          <circle cx="140" cy="105" r="68" fill="rgba(255,255,255,0.18)"/>
+
+          <g class="tense-word">
+            <rect x="52" y="10" width="176" height="34" rx="12" fill="#3a6fb0"/>
+            <text x="140" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5" fill="#ffd6e8">WORD ROOTS</text>
+          </g>
+
+          <g class="boy" transform="translate(94 60)">
+            <path d="M16 128 Q16 86 46 82 Q76 86 76 128 Z" fill="#3a6fb0"/>
+            <path d="M18 92 Q4 102 8 122" stroke="#3a6fb0" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="8" cy="124" r="7" fill="#f5c9a0"/>
+            <path class="arm-wave" d="M72 88 Q92 76 88 56" stroke="#3a6fb0" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="88" cy="53" r="7" fill="#f5c9a0"/>
+            <rect x="40" y="70" width="12" height="14" fill="#f5c9a0"/>
+            <circle cx="46" cy="52" r="24" fill="#f5c9a0"/>
+            <circle cx="22" cy="54" r="4.5" fill="#f5c9a0"/>
+            <circle cx="70" cy="54" r="4.5" fill="#f5c9a0"/>
+            <path d="M24 40 Q24 14 46 12 Q68 14 68 40 Z" fill="#3a6fb0"/>
+            <rect x="24" y="38" width="44" height="6" rx="3" fill="#3a6fb0"/>
+            <circle cx="38" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="54" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="32" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <circle cx="60" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <path d="M40 62 Q46 68 52 62" stroke="#3a2500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </section>
 
@@ -398,177 +723,487 @@
     </div>
 
     <div class="root-grid">
-      <!-- WORD ROOTS (4) -->
-      <article class="root-card roots" data-cat="roots">
-        <span class="root-tag">Word Root</span>
-        <h3>1. bio</h3>
-        <div class="meaning">ชีวิต (life)</div>
-        <p class="usage">รากศัพท์จากภาษากรีกที่เกี่ยวกับสิ่งมีชีวิต ชีววิทยา และระบบนิเวศ</p>
-        <div class="example"><strong>Biology</strong> is the study of living organisms.</div>
-        <div class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> biology, biography, antibiotic</div>
+      <!-- 1. bio -->
+      <article class="root-card c1" data-cat="roots">
+        <div class="root-card-content">
+          <span class="root-tag">Word Root</span>
+          <h3>1. bio</h3>
+          <div class="meaning">ชีวิต (life)</div>
+          <p class="usage">รากศัพท์จากภาษากรีกที่เกี่ยวกับสิ่งมีชีวิต ชีววิทยา และระบบนิเวศ</p>
+          <div class="example">Biology is the study of living organisms.</div>
+          <p class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> biology, biography, antibiotic</p>
+          <ul class="extra-list">
+            <li>ใช้ในคำเกี่ยวกับสิ่งมีชีวิต: biology, biosphere</li>
+            <li>ใช้ในคำเกี่ยวกับประวัติชีวิต: biography, autobiography</li>
+            <li>ใช้ในทางการแพทย์: antibiotic, biohazard</li>
+          </ul>
+        </div>
+        <div class="root-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนดีเอ็นเอ">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <path d="M96 46 Q140 80 96 114 Q52 148 96 182" fill="none" stroke="#0d9a6c" stroke-width="5" stroke-linecap="round"/>
+              <path d="M144 46 Q100 80 144 114 Q188 148 144 182" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+              <line x1="100" y1="64" x2="140" y2="64" stroke="#0d9a6c" stroke-width="4"/>
+              <line x1="100" y1="96" x2="140" y2="96" stroke="#0d9a6c" stroke-width="4"/>
+              <line x1="100" y1="128" x2="140" y2="128" stroke="#0d9a6c" stroke-width="4"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#045c3f">LIFE</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="root-card roots" data-cat="roots">
-        <span class="root-tag">Word Root</span>
-        <h3>2. tele</h3>
-        <div class="meaning">ไกล, จากระยะไกล (distant, far)</div>
-        <p class="usage">มักใช้กับคำที่เกี่ยวกับการสื่อสารหรือการมองเห็นจากระยะไกล</p>
-        <div class="example">We can send messages quickly using a <strong>telephone</strong>.</div>
-        <div class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> telephone, television, telescope</div>
+      <!-- 2. tele -->
+      <article class="root-card c2" data-cat="roots">
+        <div class="root-card-content">
+          <span class="root-tag">Word Root</span>
+          <h3>2. tele</h3>
+          <div class="meaning">ไกล, จากระยะไกล (distant, far)</div>
+          <p class="usage">มักใช้กับคำที่เกี่ยวกับการสื่อสารหรือการมองเห็นจากระยะไกล</p>
+          <div class="example">We can send messages quickly using a telephone.</div>
+          <p class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> telephone, television, telescope</p>
+          <ul class="extra-list">
+            <li>ใช้กับการสื่อสาร: telephone, telegram</li>
+            <li>ใช้กับการมองเห็น: telescope, television</li>
+            <li>ใช้กับเทคโนโลยี: teleconference, telemedicine</li>
+          </ul>
+        </div>
+        <div class="root-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนกล้องโทรทรรศน์">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="78" y="86" width="84" height="26" rx="8" fill="#a6d9ff" stroke="#0284c7" stroke-width="3" transform="rotate(-18 120 99)"/>
+              <rect x="92" y="118" width="18" height="36" rx="6" fill="#c3e8ff" stroke="#0284c7" stroke-width="3"/>
+              <line x1="101" y1="154" x2="101" y2="170" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+              <line x1="84" y1="170" x2="118" y2="170" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="pulse">
+              <circle cx="168" cy="62" r="8" fill="#ffe066" stroke="#0284c7" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="root-card roots" data-cat="roots">
-        <span class="root-tag">Word Root</span>
-        <h3>3. dict</h3>
-        <div class="meaning">พูด, บอกกล่าว (say, speak)</div>
-        <p class="usage">รากศัพท์ภาษาละตินที่เกี่ยวกับการพูด การออกเสียง หรือการประกาศ</p>
-        <div class="example">Always check the meaning in a <strong>dictionary</strong>.</div>
-        <div class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> dictionary, predict, dictate</div>
+      <!-- 3. dict -->
+      <article class="root-card c3" data-cat="roots">
+        <div class="root-card-content">
+          <span class="root-tag">Word Root</span>
+          <h3>3. dict</h3>
+          <div class="meaning">พูด, บอกกล่าว (say, speak)</div>
+          <p class="usage">รากศัพท์ภาษาละตินที่เกี่ยวกับการพูด การออกเสียง หรือการประกาศ</p>
+          <div class="example">Always check the meaning in a dictionary.</div>
+          <p class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> dictionary, predict, dictate</p>
+          <ul class="extra-list">
+            <li>ใช้เกี่ยวกับการพูด: dictate, diction</li>
+            <li>ใช้เกี่ยวกับการทำนาย: predict, prediction</li>
+            <li>ใช้เกี่ยวกับหนังสือคำศัพท์: dictionary</li>
+          </ul>
+        </div>
+        <div class="root-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนพจนานุกรม">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="74" y="66" width="92" height="84" rx="8" fill="#ddd0ff" stroke="#7c3aed" stroke-width="3"/>
+              <line x1="120" y1="66" x2="120" y2="150" stroke="#7c3aed" stroke-width="2"/>
+              <line x1="86" y1="90" x2="112" y2="90" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+              <line x1="86" y1="108" x2="112" y2="108" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+              <line x1="128" y1="90" x2="154" y2="90" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+              <line x1="128" y1="108" x2="154" y2="108" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="48" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#45228f">DICT</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="root-card roots" data-cat="roots">
-        <span class="root-tag">Word Root</span>
-        <h3>4. struct</h3>
-        <div class="meaning">สร้าง, ก่อสร้าง (build, construct)</div>
-        <p class="usage">เกี่ยวกับการสร้าง โครงสร้าง หรือการทำลายสิ่งก่อสร้าง</p>
-        <div class="example">The engineers designed a strong bridge <strong>structure</strong>.</div>
-        <div class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> construct, structure, destroy</div>
+      <!-- 4. struct -->
+      <article class="root-card c4" data-cat="roots">
+        <div class="root-card-content">
+          <span class="root-tag">Word Root</span>
+          <h3>4. struct</h3>
+          <div class="meaning">สร้าง, ก่อสร้าง (build, construct)</div>
+          <p class="usage">เกี่ยวกับการสร้าง โครงสร้าง หรือการทำลายสิ่งก่อสร้าง</p>
+          <div class="example">The engineers designed a strong bridge structure.</div>
+          <p class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> construct, structure, destroy</p>
+          <ul class="extra-list">
+            <li>ใช้เกี่ยวกับการสร้าง: construct, construction</li>
+            <li>ใช้เกี่ยวกับโครงสร้าง: structure, structural</li>
+            <li>ใช้เกี่ยวกับการทำลาย: destroy, destruct</li>
+          </ul>
+        </div>
+        <div class="root-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนสะพานและตึก">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="70" y="96" width="40" height="60" rx="6" fill="#ffc085" stroke="#ea580c" stroke-width="3"/>
+              <rect x="120" y="76" width="46" height="80" rx="6" fill="#ffd6ad" stroke="#ea580c" stroke-width="3"/>
+              <line x1="78" y1="112" x2="102" y2="112" stroke="#ea580c" stroke-width="3"/>
+              <line x1="78" y1="130" x2="102" y2="130" stroke="#ea580c" stroke-width="3"/>
+              <line x1="130" y1="94" x2="156" y2="94" stroke="#ea580c" stroke-width="3"/>
+              <line x1="130" y1="112" x2="156" y2="112" stroke="#ea580c" stroke-width="3"/>
+              <line x1="130" y1="130" x2="156" y2="130" stroke="#ea580c" stroke-width="3"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="48" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#8a3a05">BUILD</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <!-- PREFIXES (4) -->
-      <article class="root-card prefixes" data-cat="prefixes">
-        <span class="root-tag">Prefix</span>
-        <h3>5. un-</h3>
-        <div class="meaning">ไม่, ตรงกันข้าม (not, opposite of)</div>
-        <p class="usage">เติมหน้าคำคุณศัพท์หรือคำกริยาเพื่อเปลี่ยนเป็นความหมายตรงข้าม</p>
-        <div class="example">This math problem is <strong>unbelievable</strong>!</div>
-        <div class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> unhappy, unfair, unlock</div>
+      <!-- 5. un- -->
+      <article class="root-card c5" data-cat="prefixes">
+        <div class="root-card-content">
+          <span class="root-tag">Prefix</span>
+          <h3>5. un-</h3>
+          <div class="meaning">ไม่, ตรงกันข้าม (not, opposite of)</div>
+          <p class="usage">เติมหน้าคำคุณศัพท์หรือคำกริยาเพื่อเปลี่ยนเป็นความหมายตรงข้าม</p>
+          <div class="example">This math problem is unbelievable!</div>
+          <p class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> unhappy, unfair, unlock</p>
+          <ul class="extra-list">
+            <li>เปลี่ยนคำคุณศัพท์เป็นความหมายตรงข้าม: happy → unhappy</li>
+            <li>ใช้กับคำกริยา: lock → unlock</li>
+            <li>ใช้กับคำนามบางคำ: rest → unrest</li>
+          </ul>
+        </div>
+        <div class="root-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนหน้ายิ้มและหน้ายิ้มคว่ำ">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <circle cx="96" cy="100" r="30" fill="#ffb3c2" stroke="#e11d48" stroke-width="3"/>
+              <path d="M84 90 Q90 84 96 90" fill="none" stroke="#8a0f2c" stroke-width="3" stroke-linecap="round"/>
+              <path d="M96 90 Q102 84 108 90" fill="none" stroke="#8a0f2c" stroke-width="3" stroke-linecap="round"/>
+              <path d="M84 112 Q96 104 108 112" fill="none" stroke="#8a0f2c" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="pulse">
+              <text x="160" y="106" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="26" font-weight="700" fill="#8a0f2c">UN</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="root-card prefixes" data-cat="prefixes">
-        <span class="root-tag">Prefix</span>
-        <h3>6. re-</h3>
-        <div class="meaning">อีกครั้ง, กลับมาทำใหม่ (again, back)</div>
-        <p class="usage">เติมหน้าคำกริยาเพื่อบอกว่าทำซ้ำหรือทำใหม่อีกครั้ง</p>
-        <div class="example">Please <strong>rewrite</strong> your answer neatly on the sheet.</div>
-        <div class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> rewrite, return, review</div>
+      <!-- 6. re- -->
+      <article class="root-card c6" data-cat="prefixes">
+        <div class="root-card-content">
+          <span class="root-tag">Prefix</span>
+          <h3>6. re-</h3>
+          <div class="meaning">อีกครั้ง, กลับมาทำใหม่ (again, back)</div>
+          <p class="usage">เติมหน้าคำกริยาเพื่อบอกว่าทำซ้ำหรือทำใหม่อีกครั้ง</p>
+          <div class="example">Please rewrite your answer neatly on the sheet.</div>
+          <p class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> rewrite, return, review</p>
+          <ul class="extra-list">
+            <li>ทำซ้ำ: rewrite, redo, replay</li>
+            <li>กลับมา: return, revisit</li>
+            <li>ทบทวน: review, reread</li>
+          </ul>
+        </div>
+        <div class="root-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนลูกศรวนซ้ำ">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="spin">
+              <path d="M120 56 a40 40 0 1 1 -28 12" fill="none" stroke="#4f46e5" stroke-width="6" stroke-linecap="round"/>
+              <path d="M88 64 l14 8 -12 12 z" fill="#4f46e5"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="106" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="26" font-weight="700" fill="#2a278a">RE</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="root-card prefixes" data-cat="prefixes">
-        <span class="root-tag">Prefix</span>
-        <h3>7. mis-</h3>
-        <div class="meaning">ผิด, คลาดเคลื่อน (wrongly, badly)</div>
-        <p class="usage">เติมหน้าคำกริยาหรือคำนามเพื่อสื่อว่าทำผิดพลาดหรือเข้าใจคลาดเคลื่อน</p>
-        <div class="example">Sorry, I <strong>misunderstood</strong> what you meant.</div>
-        <div class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> misunderstand, mistake, misspell</div>
+      <!-- 7. mis- -->
+      <article class="root-card c7" data-cat="prefixes">
+        <div class="root-card-content">
+          <span class="root-tag">Prefix</span>
+          <h3>7. mis-</h3>
+          <div class="meaning">ผิด, คลาดเคลื่อน (wrongly, badly)</div>
+          <p class="usage">เติมหน้าคำกริยาหรือคำนามเพื่อสื่อว่าทำผิดพลาดหรือเข้าใจคลาดเคลื่อน</p>
+          <div class="example">Sorry, I misunderstood what you meant.</div>
+          <p class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> misunderstand, mistake, misspell</p>
+          <ul class="extra-list">
+            <li>เข้าใจผิด: misunderstand, misinterpret</li>
+            <li>ทำผิด: mistake, mislead</li>
+            <li>สะกดผิด: misspell, misprint</li>
+          </ul>
+        </div>
+        <div class="root-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนเครื่องหมายผิด">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <circle cx="120" cy="100" r="46" fill="#ffd97a" stroke="#b45309" stroke-width="4"/>
+              <line x1="102" y1="82" x2="138" y2="118" stroke="#6b3a00" stroke-width="7" stroke-linecap="round"/>
+              <line x1="138" y1="82" x2="102" y2="118" stroke="#6b3a00" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="38" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#6b3a00">WRONG</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="root-card prefixes" data-cat="prefixes">
-        <span class="root-tag">Prefix</span>
-        <h3>8. pre-</h3>
-        <div class="meaning">ก่อน, ล่วงหน้า (before)</div>
-        <p class="usage">บอกเวลาหรือลำดับที่เกิดขึ้นก่อนเหตุการณ์หลัก</p>
-        <div class="example">You should <strong>preview</strong> the slides before the presentation.</div>
-        <div class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> preview, prepare, pretest</div>
+      <!-- 8. pre- -->
+      <article class="root-card c8" data-cat="prefixes">
+        <div class="root-card-content">
+          <span class="root-tag">Prefix</span>
+          <h3>8. pre-</h3>
+          <div class="meaning">ก่อน, ล่วงหน้า (before)</div>
+          <p class="usage">บอกเวลาหรือลำดับที่เกิดขึ้นก่อนเหตุการณ์หลัก</p>
+          <div class="example">You should preview the slides before the presentation.</div>
+          <p class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> preview, prepare, pretest</p>
+          <ul class="extra-list">
+            <li>ดูก่อน: preview, preread</li>
+            <li>เตรียมตัวก่อน: prepare, preheat</li>
+            <li>สอบก่อน: pretest, pre-exam</li>
+          </ul>
+        </div>
+        <div class="root-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนปฏิทินก่อนเวลา">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="82" y="72" width="76" height="70" rx="10" fill="#f5c8ff" stroke="#a21caf" stroke-width="3"/>
+              <rect x="82" y="72" width="76" height="20" rx="10" fill="#a21caf"/>
+              <circle cx="102" cy="66" r="5" fill="#6b1080"/>
+              <circle cx="138" cy="66" r="5" fill="#6b1080"/>
+              <text x="120" y="122" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#6b1080">PRE</text>
+            </g>
+            <g class="spin">
+              <path d="M170 120 a20 20 0 1 1 -8 -16" fill="none" stroke="#a21caf" stroke-width="4" stroke-linecap="round"/>
+              <path d="M162 104 l12 2 -6 10 z" fill="#a21caf"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <!-- SUFFIXES (4) -->
-      <article class="root-card suffixes" data-cat="suffixes">
-        <span class="root-tag">Suffix</span>
-        <h3>9. -tion / -sion</h3>
-        <div class="meaning">เปลี่ยนกริยาเป็นคำนาม (state/act of)</div>
-        <p class="usage">พบบ่อยมากในข้อสอบ Part of Speech มักแปลว่า "การ..." หรือ "ภาวะ..."</p>
-        <div class="example">Good <strong>communication</strong> helps prevent misunderstandings.</div>
-        <div class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> education, decision, information</div>
+      <!-- 9. -tion/-sion -->
+      <article class="root-card c9" data-cat="suffixes">
+        <div class="root-card-content">
+          <span class="root-tag">Suffix</span>
+          <h3>9. -tion / -sion</h3>
+          <div class="meaning">เปลี่ยนกริยาเป็นคำนาม (state/act of)</div>
+          <p class="usage">พบบ่อยมากในข้อสอบ Part of Speech มักแปลว่า "การ..." หรือ "ภาวะ..."</p>
+          <div class="example">Good communication helps prevent misunderstandings.</div>
+          <p class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> education, decision, information</p>
+          <ul class="extra-list">
+            <li>inform → information (ข้อมูล)</li>
+            <li>educate → education (การศึกษา)</li>
+            <li>decide → decision (การตัดสินใจ)</li>
+          </ul>
+        </div>
+        <div class="root-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนกระดาษและตัวอักษร">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="84" y="66" width="72" height="88" rx="8" fill="#cdf09a" stroke="#4d7c0f" stroke-width="3"/>
+              <line x1="96" y1="88" x2="144" y2="88" stroke="#4d7c0f" stroke-width="3" stroke-linecap="round"/>
+              <line x1="96" y1="106" x2="144" y2="106" stroke="#4d7c0f" stroke-width="3" stroke-linecap="round"/>
+              <line x1="96" y1="124" x2="128" y2="124" stroke="#4d7c0f" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="48" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#3f6212">-TION</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="root-card suffixes" data-cat="suffixes">
-        <span class="root-tag">Suffix</span>
-        <h3>10. -ful</h3>
-        <div class="meaning">เต็มไปด้วย, มีคุณสมบัติตามนั้น (full of)</div>
-        <p class="usage">เติมท้ายคำนามเพื่อสร้างคำคุณศัพท์ (สังเกต: เมื่อเติม -ful จะเหลือ l ตัวเดียว)</p>
-        <div class="example">Thank you so much for your <strong>helpful</strong> advice.</div>
-        <div class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> helpful, careful, successful</div>
+      <!-- 10. -ful -->
+      <article class="root-card c10" data-cat="suffixes">
+        <div class="root-card-content">
+          <span class="root-tag">Suffix</span>
+          <h3>10. -ful</h3>
+          <div class="meaning">เต็มไปด้วย, มีคุณสมบัติตามนั้น (full of)</div>
+          <p class="usage">เติมท้ายคำนามเพื่อสร้างคำคุณศัพท์ (สังเกต: เมื่อเติม -ful จะเหลือ l ตัวเดียว)</p>
+          <div class="example">Thank you so much for your helpful advice.</div>
+          <p class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> helpful, careful, successful</p>
+          <ul class="extra-list">
+            <li>help → helpful (มีประโยชน์)</li>
+            <li>care → careful (ระมัดระวัง)</li>
+            <li>success → successful (ประสบความสำเร็จ)</li>
+          </ul>
+        </div>
+        <div class="root-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนแก้วเต็ม">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <path d="M92 70 L148 70 L140 132 Q120 142 100 132 Z" fill="#9eeaf6" stroke="#0891b2" stroke-width="3"/>
+              <ellipse cx="120" cy="70" rx="28" ry="8" fill="#eafcff" stroke="#0891b2" stroke-width="3"/>
+              <circle cx="120" cy="152" r="8" fill="#bdf4fc" stroke="#0891b2" stroke-width="2"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="40" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#0b5668">FULL</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="root-card suffixes" data-cat="suffixes">
-        <span class="root-tag">Suffix</span>
-        <h3>11. -less</h3>
-        <div class="meaning">ปราศจาก, ไม่มี (without)</div>
-        <p class="usage">เติมท้ายคำนามเพื่อสร้างคำคุณศัพท์ที่มีความหมายตรงข้ามกับ -ful</p>
-        <div class="example">Don't worry, this new medicine is <strong>painless</strong>.</div>
-        <div class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> careless, hopeless, endless</div>
+      <!-- 11. -less -->
+      <article class="root-card c11" data-cat="suffixes">
+        <div class="root-card-content">
+          <span class="root-tag">Suffix</span>
+          <h3>11. -less</h3>
+          <div class="meaning">ปราศจาก, ไม่มี (without)</div>
+          <p class="usage">เติมท้ายคำนามเพื่อสร้างคำคุณศัพท์ที่มีความหมายตรงข้ามกับ -ful</p>
+          <div class="example">Don't worry, this new medicine is painless.</div>
+          <p class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> careless, hopeless, endless</p>
+          <ul class="extra-list">
+            <li>care → careless (ไม่ระวัง)</li>
+            <li>hope → hopeless (สิ้นหวัง)</li>
+            <li>end → endless (ไม่มีที่สิ้นสุด)</li>
+          </ul>
+        </div>
+        <div class="root-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนแก้วเปล่า">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <path d="M92 70 L148 70 L140 132 Q120 142 100 132 Z" fill="none" stroke="#be123c" stroke-width="4"/>
+              <ellipse cx="120" cy="70" rx="28" ry="8" fill="none" stroke="#be123c" stroke-width="4"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="40" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#7f1024">WITHOUT</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="root-card suffixes" data-cat="suffixes">
-        <span class="root-tag">Suffix</span>
-        <h3>12. -ly</h3>
-        <div class="meaning">อย่าง..., เป็น... (in a ... manner)</div>
-        <p class="usage">เติมท้ายคำคุณศัพท์เพื่อเปลี่ยนเป็นคำกริยาวิเศษณ์ (Adverb) ขยายกริยาหรือทั้งประโยค</p>
-        <div class="example">She spoke <strong>politely</strong> to everyone at the meeting.</div>
-        <div class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> quickly, carefully, finally</div>
+      <!-- 12. -ly -->
+      <article class="root-card c12" data-cat="suffixes">
+        <div class="root-card-content">
+          <span class="root-tag">Suffix</span>
+          <h3>12. -ly</h3>
+          <div class="meaning">อย่าง..., เป็น... (in a ... manner)</div>
+          <p class="usage">เติมท้ายคำคุณศัพท์เพื่อเปลี่ยนเป็นคำกริยาวิเศษณ์ (Adverb) ขยายกริยาหรือทั้งประโยค</p>
+          <div class="example">She spoke politely to everyone at the meeting.</div>
+          <p class="word-list"><strong>คำศัพท์ที่พบบ่อย:</strong> quickly, carefully, finally</p>
+          <ul class="extra-list">
+            <li>quick → quickly (อย่างรวดเร็ว)</li>
+            <li>careful → carefully (อย่างระมัดระวัง)</li>
+            <li>final → finally (ในที่สุด)</li>
+          </ul>
+        </div>
+        <div class="root-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนวิ่งเร็ว">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <circle cx="108" cy="72" r="16" fill="#f5c9a0" stroke="#0d9488" stroke-width="3"/>
+              <path d="M96 88 Q108 100 120 88 L124 132 L92 132 Z" fill="#9deee4" stroke="#0d9488" stroke-width="3"/>
+              <line x1="92" y1="140" x2="84" y2="158" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+              <line x1="124" y1="140" x2="134" y2="158" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="spin">
+              <line x1="150" y1="80" x2="176" y2="80" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+              <line x1="150" y1="96" x2="170" y2="96" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+              <line x1="150" y1="112" x2="176" y2="112" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
       </article>
     </div>
 
     <!-- Mini Quiz Section -->
     <section id="mini-quiz" class="quiz-box">
       <div class="quiz-header">
-        <h2>✍️ แบบฝึกหัดทบทวน Word Roots &amp; Affixes</h2>
+        <h2>✍️ แบบฝึกหัดทบทวน Word Roots &amp; Affixes (10 ข้อ)</h2>
         <p>เลือกคำตอบที่ถูกต้องที่สุด แล้วกด "ตรวจคำตอบ" เพื่อดูคะแนนและคำอธิบาย</p>
       </div>
 
       <form id="quiz-form">
-        <div class="question-card" data-answer="c">
+        <div class="question-card q1" data-answer="c" data-explain="รากศัพท์ bio แปลว่า ชีวิต (life) เช่น biology (ชีววิทยา), biography (ชีวประวัติ)">
           <p>1. What does the root "bio-" mean in words like biology and biography?</p>
           <div class="options">
             <label><input type="radio" name="q1" value="a" /> time (เวลา)</label>
             <label><input type="radio" name="q1" value="b" /> build (สร้าง)</label>
             <label><input type="radio" name="q1" value="c" /> life (ชีวิต)</label>
-            <label><input type="radio" name="q1" value="d" /> write (เขียน)</label>
           </div>
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="b">
+        <div class="question-card q2" data-answer="b" data-explain="คำนำหน้า re- แปลว่า อีกครั้ง / ใหม่ (redecorate = ตกแต่งใหม่อีกครั้ง)">
           <p>2. Which prefix means "do again" in the word "redecorate"?</p>
           <div class="options">
             <label><input type="radio" name="q2" value="a" /> un-</label>
             <label><input type="radio" name="q2" value="b" /> re-</label>
             <label><input type="radio" name="q2" value="c" /> pre-</label>
-            <label><input type="radio" name="q2" value="d" /> -less</label>
           </div>
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="d">
+        <div class="question-card q3" data-answer="c" data-explain="careless แปลว่า ไม่ระวัง / สะเพร่า (เกิดจาก care + ปัจจัย -less ที่แปลว่า ไม่มี)">
           <p>3. A person who makes many mistakes without paying attention is ______.</p>
           <div class="options">
             <label><input type="radio" name="q3" value="a" /> helpful</label>
             <label><input type="radio" name="q3" value="b" /> hopeful</label>
-            <label><input type="radio" name="q3" value="c" /> prediction</label>
-            <label><input type="radio" name="q3" value="d" /> careless</label>
+            <label><input type="radio" name="q3" value="c" /> careless</label>
           </div>
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="a">
+        <div class="question-card q4" data-answer="a" data-explain="predict แปลว่า ทำนาย / คาดการณ์ล่วงหน้า (pre- แปลว่า ก่อน + dict แปลว่า พูด/บอก)">
           <p>4. Weather forecasters try to ______ whether it will rain tomorrow.</p>
           <div class="options">
             <label><input type="radio" name="q4" value="a" /> predict</label>
             <label><input type="radio" name="q4" value="b" /> structure</label>
             <label><input type="radio" name="q4" value="c" /> unlock</label>
-            <label><input type="radio" name="q4" value="d" /> endless</label>
           </div>
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="c">
+        <div class="question-card q5" data-answer="c" data-explain="information แปลว่า ข้อมูล / การแจ้งข่าวสาร (เปลี่ยนกริยา inform เป็นคำนามด้วย -tion)">
           <p>5. Adding the suffix "-tion" to "inform" turns it into a noun meaning ______.</p>
           <div class="options">
             <label><input type="radio" name="q5" value="a" /> ข้อมูลที่ไม่ถูกต้อง</label>
             <label><input type="radio" name="q5" value="b" /> ทำซ้ำอีกครั้ง</label>
             <label><input type="radio" name="q5" value="c" /> ข้อมูล / การแจ้งข่าวสาร</label>
-            <label><input type="radio" name="q5" value="d" /> ปราศจากข้อมูล</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q6" data-answer="a" data-explain="รากศัพท์ tele แปลว่า ไกล (distant) เช่น telephone, television, telescope">
+          <p>6. What does the root "tele-" mean in words like telephone and telescope?</p>
+          <div class="options">
+            <label><input type="radio" name="q6" value="a" /> far / distant</label>
+            <label><input type="radio" name="q6" value="b" /> small</label>
+            <label><input type="radio" name="q6" value="c" /> fast</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q7" data-answer="b" data-explain="คำนำหน้า mis- แปลว่า ผิด / คลาดเคลื่อน (misunderstand = เข้าใจผิด)">
+          <p>7. Which prefix means "wrongly" in the word "misunderstand"?</p>
+          <div class="options">
+            <label><input type="radio" name="q7" value="a" /> re-</label>
+            <label><input type="radio" name="q7" value="b" /> mis-</label>
+            <label><input type="radio" name="q7" value="c" /> pre-</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q8" data-answer="c" data-explain="คำนำหน้า pre- แปลว่า ก่อน / ล่วงหน้า (preview = ดูก่อน)">
+          <p>8. Which prefix means "before" in the word "preview"?</p>
+          <div class="options">
+            <label><input type="radio" name="q8" value="a" /> un-</label>
+            <label><input type="radio" name="q8" value="b" /> re-</label>
+            <label><input type="radio" name="q8" value="c" /> pre-</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q9" data-answer="a" data-explain="ปัจจัย -ful แปลว่า เต็มไปด้วย (helpful = มีประโยชน์)">
+          <p>9. The suffix "-ful" in "helpful" means ______.</p>
+          <div class="options">
+            <label><input type="radio" name="q9" value="a" /> full of</label>
+            <label><input type="radio" name="q9" value="b" /> without</label>
+            <label><input type="radio" name="q9" value="c" /> in a manner</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q10" data-answer="b" data-explain="ปัจจัย -ly เปลี่ยนคำคุณศัพท์เป็นคำกริยาวิเศษณ์ (quick → quickly = อย่างรวดเร็ว)">
+          <p>10. The suffix "-ly" in "quickly" changes the word into ______.</p>
+          <div class="options">
+            <label><input type="radio" name="q10" value="a" /> a noun</label>
+            <label><input type="radio" name="q10" value="b" /> an adverb</label>
+            <label><input type="radio" name="q10" value="c" /> a verb</label>
           </div>
           <div class="feedback"></div>
         </div>
@@ -600,7 +1235,7 @@
 
         rootCards.forEach((card) => {
           const matches = selectedCat === 'all' || card.dataset.cat === selectedCat;
-          card.style.display = matches ? 'flex' : 'none';
+          card.style.display = matches ? 'grid' : 'none';
         });
       });
     });
@@ -615,7 +1250,12 @@
       q2: 'คำนำหน้า re- แปลว่า อีกครั้ง / ใหม่ (redecorate = ตกแต่งใหม่อีกครั้ง)',
       q3: 'careless แปลว่า ไม่ระวัง / สะเพร่า (เกิดจาก care + ปัจจัย -less ที่แปลว่า ไม่มี)',
       q4: 'predict แปลว่า ทำนาย / คาดการณ์ล่วงหน้า (pre- แปลว่า ก่อน + dict แปลว่า พูด/บอก)',
-      q5: 'information แปลว่า ข้อมูล / การแจ้งข่าวสาร (เปลี่ยนกริยา inform เป็นคำนามด้วย -tion)'
+      q5: 'information แปลว่า ข้อมูล / การแจ้งข่าวสาร (เปลี่ยนกริยา inform เป็นคำนามด้วย -tion)',
+      q6: 'รากศัพท์ tele แปลว่า ไกล (distant) เช่น telephone, television, telescope',
+      q7: 'คำนำหน้า mis- แปลว่า ผิด / คลาดเคลื่อน (misunderstand = เข้าใจผิด)',
+      q8: 'คำนำหน้า pre- แปลว่า ก่อน / ล่วงหน้า (preview = ดูก่อน)',
+      q9: 'ปัจจัย -ful แปลว่า เต็มไปด้วย (helpful = มีประโยชน์)',
+      q10: 'ปัจจัย -ly เปลี่ยนคำคุณศัพท์เป็นคำกริยาวิเศษณ์ (quick → quickly = อย่างรวดเร็ว)'
     };
 
     quizForm.addEventListener('submit', (e) => {

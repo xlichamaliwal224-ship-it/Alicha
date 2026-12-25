@@ -9,14 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8f7ff;
+      --bg: #4a0d24;
       --surface: #ffffff;
       --ink: #1b1834;
       --muted: #5c577a;
-      --primary: #5b46f6;
-      --daily: #00a896;
-      --study: #ff5d8f;
-      --emotion: #ff9f1c;
+      --primary: #c2185b;
       --radius-lg: 22px;
       --radius-md: 16px;
       --shadow: 0 12px 30px rgba(27, 24, 52, 0.08);
@@ -30,13 +27,19 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      background: var(--bg);
+      background: linear-gradient(135deg, #4a0d24 0%, #8a1c4a 35%, #d94f7a 65%, #ffd6e4 100%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.6;
     }
 
     h1, h2, h3, .brand-font {
       font-family: 'Fredoka', 'Sarabun', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
     }
 
     /* Header */
@@ -65,16 +68,31 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      background: #efeaff;
-      color: var(--primary);
+      background: linear-gradient(135deg, #8a1c4a 0%, #ffd6e4 100%);
+      color: #ffffff;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
-      transition: background 0.2s ease;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 16px rgba(138, 28, 74, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
     .back-btn:hover {
-      background: #e1d7ff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(138, 28, 74, 0.45);
+      filter: brightness(1.04);
+    }
+
+    .back-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 3px 10px rgba(138, 28, 74, 0.35);
+    }
+
+    .back-btn:focus-visible {
+      outline: 3px solid #ffd6e4;
+      outline-offset: 2px;
     }
 
     .nav-links {
@@ -92,8 +110,8 @@
     }
 
     .nav-links a:hover {
-      background: #f0edff;
-      color: var(--primary);
+      background: #ffe1ec;
+      color: #8a1c4a;
     }
 
     /* Banner */
@@ -104,15 +122,15 @@
     }
 
     .banner {
-      background: linear-gradient(125deg, #5b46f6 0%, #3a86ff 55%, #00a896 100%);
-      color: #fff;
+      background: linear-gradient(125deg, #4a0d24 0%, #c2185b 50%, #ffd6e4 100%);
+      color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 36px 28px;
+      padding: 32px 28px;
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 24px;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 20px;
       align-items: center;
-      box-shadow: 0 18px 40px rgba(91, 70, 246, 0.22);
+      box-shadow: 0 18px 40px rgba(74, 13, 36, 0.35);
     }
 
     .banner-badge {
@@ -135,12 +153,26 @@
       font-size: 1.02rem;
     }
 
-    .banner img {
+    .banner-illustration {
       width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 3px solid rgba(255, 255, 255, 0.45);
+      max-width: 280px;
+      height: 210px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .banner-illustration svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      margin: 0 auto;
+      overflow: visible;
     }
 
     /* Main */
@@ -159,7 +191,7 @@
     }
 
     .tab-btn {
-      border: 2px solid #e4e0fa;
+      border: 2px solid #f5c2d6;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
@@ -171,28 +203,29 @@
       transition: all 0.2s ease;
     }
 
-    .tab-btn.active[data-cat="all"]     { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .tab-btn.active[data-cat="daily"]   { background: var(--daily); border-color: var(--daily); color: #fff; }
-    .tab-btn.active[data-cat="study"]   { background: var(--study); border-color: var(--study); color: #fff; }
-    .tab-btn.active[data-cat="emotion"] { background: var(--emotion); border-color: var(--emotion); color: #fff; }
+    .tab-btn.active[data-cat="all"]     { background: #c2185b; border-color: #c2185b; color: #fff; }
+    .tab-btn.active[data-cat="daily"]   { background: #10b981; border-color: #10b981; color: #fff; }
+    .tab-btn.active[data-cat="study"]   { background: #8b5cf6; border-color: #8b5cf6; color: #fff; }
+    .tab-btn.active[data-cat="emotion"] { background: #f97316; border-color: #f97316; color: #fff; }
 
-    /* Cards Grid */
+    /* Cards — เต็มความกว้าง เรียงแนวตั้ง */
     .pv-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
       margin-bottom: 52px;
     }
 
     .pv-card {
-      background: var(--surface);
+      width: 100%;
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 26px;
       box-shadow: var(--shadow);
       border-top: 6px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: 1.6fr 0.85fr;
+      gap: 24px;
+      align-items: center;
       transition: transform 0.2s ease;
     }
 
@@ -200,9 +233,29 @@
       transform: translateY(-4px);
     }
 
-    .pv-card.daily   { border-top-color: var(--daily); }
-    .pv-card.study   { border-top-color: var(--study); }
-    .pv-card.emotion { border-top-color: var(--emotion); }
+    .pv-card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pv-card-art {
+      width: 100%;
+      max-width: 230px;
+      height: 185px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .pv-card-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
 
     .pv-tag {
       align-self: flex-start;
@@ -212,45 +265,125 @@
       border-radius: 999px;
     }
 
-    .daily .pv-tag   { background: #e0f7f4; color: #00796b; }
-    .study .pv-tag   { background: #ffe4ee; color: #c2185b; }
-    .emotion .pv-tag { background: #fff0db; color: #c76b00; }
-
     .pv-card h3 {
-      font-size: 1.24rem;
+      font-size: 1.28rem;
+      color: var(--ink);
     }
 
     .meaning {
-      background: #f4f2ff;
-      color: #3628b5;
       font-weight: 700;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .usage {
       font-size: 0.93rem;
-      color: var(--muted);
     }
 
     .example {
-      background: #fafafa;
-      border-left: 3px solid #d5d1f5;
-      padding: 8px 10px;
+      padding: 9px 12px;
       font-size: 0.92rem;
       border-radius: 0 8px 8px 0;
     }
 
     .synonym {
-      margin-top: auto;
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-size: 0.86rem;
     }
 
-    .synonym strong {
-      color: var(--ink);
+    .extra-list {
+      margin: 2px 0 0 18px;
+      padding: 0;
+      font-size: 0.9rem;
     }
+
+    .extra-list li { margin-bottom: 4px; }
+
+    /* ===== สีพื้นหลังเต็มกล่อง Phrasal Verbs 12 คำ ===== */
+
+    /* 1. Run out of — เขียวมรกต */
+    .pv-card.c1 { border-top-color: #10b981; background: linear-gradient(160deg, #c8f7e1 0%, #eafcf3 100%); }
+    .pv-card.c1 .pv-tag { background: #0d9a6c; color: #fff; }
+    .pv-card.c1 .meaning { background: #a6efd0; color: #045c3f; }
+    .pv-card.c1 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #10b981; color: #0a4d39; }
+    .pv-card.c1 .usage, .pv-card.c1 .synonym, .pv-card.c1 .extra-list { color: #0a4d39; }
+
+    /* 2. Turn down — ฟ้า */
+    .pv-card.c2 { border-top-color: #0ea5e9; background: linear-gradient(160deg, #c3e8ff 0%, #eef8ff 100%); }
+    .pv-card.c2 .pv-tag { background: #0284c7; color: #fff; }
+    .pv-card.c2 .meaning { background: #a6d9ff; color: #064e70; }
+    .pv-card.c2 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #0ea5e9; color: #124a63; }
+    .pv-card.c2 .usage, .pv-card.c2 .synonym, .pv-card.c2 .extra-list { color: #124a63; }
+
+    /* 3. Pick up — ม่วง */
+    .pv-card.c3 { border-top-color: #8b5cf6; background: linear-gradient(160deg, #ddd0ff 0%, #f3edff 100%); }
+    .pv-card.c3 .pv-tag { background: #7c3aed; color: #fff; }
+    .pv-card.c3 .meaning { background: #c9b6ff; color: #45228f; }
+    .pv-card.c3 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #8b5cf6; color: #3d2a6b; }
+    .pv-card.c3 .usage, .pv-card.c3 .synonym, .pv-card.c3 .extra-list { color: #3d2a6b; }
+
+    /* 4. Put off — ส้ม */
+    .pv-card.c4 { border-top-color: #f97316; background: linear-gradient(160deg, #ffd6ad 0%, #fff4e8 100%); }
+    .pv-card.c4 .pv-tag { background: #ea580c; color: #fff; }
+    .pv-card.c4 .meaning { background: #ffc085; color: #8a3a05; }
+    .pv-card.c4 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #f97316; color: #6b3410; }
+    .pv-card.c4 .usage, .pv-card.c4 .synonym, .pv-card.c4 .extra-list { color: #6b3410; }
+
+    /* 5. Look up — คราม */
+    .pv-card.c5 { border-top-color: #6366f1; background: linear-gradient(160deg, #d3d7ff 0%, #eff1ff 100%); }
+    .pv-card.c5 .pv-tag { background: #4f46e5; color: #fff; }
+    .pv-card.c5 .meaning { background: #bcc2ff; color: #2a278a; }
+    .pv-card.c5 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #6366f1; color: #2f2d6b; }
+    .pv-card.c5 .usage, .pv-card.c5 .synonym, .pv-card.c5 .extra-list { color: #2f2d6b; }
+
+    /* 6. Hand in — ชมพู */
+    .pv-card.c6 { border-top-color: #f43f5e; background: linear-gradient(160deg, #ffc9d3 0%, #fff0f3 100%); }
+    .pv-card.c6 .pv-tag { background: #e11d48; color: #fff; }
+    .pv-card.c6 .meaning { background: #ffb3c2; color: #8a0f2c; }
+    .pv-card.c6 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #f43f5e; color: #6e1b31; }
+    .pv-card.c6 .usage, .pv-card.c6 .synonym, .pv-card.c6 .extra-list { color: #6e1b31; }
+
+    /* 7. Figure out — เหลืองอำพัน */
+    .pv-card.c7 { border-top-color: #d97706; background: linear-gradient(160deg, #ffe8a6 0%, #fff9e6 100%); }
+    .pv-card.c7 .pv-tag { background: #b45309; color: #fff; }
+    .pv-card.c7 .meaning { background: #ffd97a; color: #6b3a00; }
+    .pv-card.c7 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #d97706; color: #5c3a0a; }
+    .pv-card.c7 .usage, .pv-card.c7 .synonym, .pv-card.c7 .extra-list { color: #5c3a0a; }
+
+    /* 8. Catch up on — บานเย็น */
+    .pv-card.c8 { border-top-color: #c026d3; background: linear-gradient(160deg, #f5c8ff 0%, #fdf0ff 100%); }
+    .pv-card.c8 .pv-tag { background: #a21caf; color: #fff; }
+    .pv-card.c8 .meaning { background: #eba9ff; color: #6b1080; }
+    .pv-card.c8 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #c026d3; color: #5a1b6b; }
+    .pv-card.c8 .usage, .pv-card.c8 .synonym, .pv-card.c8 .extra-list { color: #5a1b6b; }
+
+    /* 9. Get along with — เขียวไลม์ */
+    .pv-card.c9 { border-top-color: #65a30d; background: linear-gradient(160deg, #e2f7b8 0%, #f5fce8 100%); }
+    .pv-card.c9 .pv-tag { background: #4d7c0f; color: #fff; }
+    .pv-card.c9 .meaning { background: #cdf09a; color: #3f6212; }
+    .pv-card.c9 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #84cc16; color: #3b5413; }
+    .pv-card.c9 .usage, .pv-card.c9 .synonym, .pv-card.c9 .extra-list { color: #3b5413; }
+
+    /* 10. Look forward to — ฟ้าไซแอน */
+    .pv-card.c10 { border-top-color: #06b6d4; background: linear-gradient(160deg, #bdf4fc 0%, #eafcff 100%); }
+    .pv-card.c10 .pv-tag { background: #0891b2; color: #fff; }
+    .pv-card.c10 .meaning { background: #9eeaf6; color: #0b5668; }
+    .pv-card.c10 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #06b6d4; color: #0e4b5a; }
+    .pv-card.c10 .usage, .pv-card.c10 .synonym, .pv-card.c10 .extra-list { color: #0e4b5a; }
+
+    /* 11. Give up — แดงกุหลาบ */
+    .pv-card.c11 { border-top-color: #e11d48; background: linear-gradient(160deg, #ffd0d8 0%, #fff0f2 100%); }
+    .pv-card.c11 .pv-tag { background: #be123c; color: #fff; }
+    .pv-card.c11 .meaning { background: #ffb8c4; color: #7f1024; }
+    .pv-card.c11 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #e11d48; color: #6b1526; }
+    .pv-card.c11 .usage, .pv-card.c11 .synonym, .pv-card.c11 .extra-list { color: #6b1526; }
+
+    /* 12. Calm down — เขียวมิ้นต์ */
+    .pv-card.c12 { border-top-color: #14b8a6; background: linear-gradient(160deg, #c2f5ee 0%, #effcfa 100%); }
+    .pv-card.c12 .pv-tag { background: #0d9488; color: #fff; }
+    .pv-card.c12 .meaning { background: #9deee4; color: #0a5a52; }
+    .pv-card.c12 .example { background: rgba(255,255,255,0.72); border-left: 3px solid #14b8a6; color: #0c4f49; }
+    .pv-card.c12 .usage, .pv-card.c12 .synonym, .pv-card.c12 .extra-list { color: #0c4f49; }
 
     /* Quiz Section */
     .quiz-box {
@@ -258,7 +391,7 @@
       border-radius: var(--radius-lg);
       padding: 30px 26px;
       box-shadow: var(--shadow);
-      border: 2px solid #ebe7ff;
+      border: 2px solid #f5c2d6;
     }
 
     .quiz-header {
@@ -270,12 +403,102 @@
       margin-bottom: 6px;
     }
 
+    /* ===== สีสันของแต่ละข้อในแบบฝึกหัด (10 ข้อ) ===== */
+
+    .question-card.q1 {
+      background: linear-gradient(135deg, #eafcf3 0%, #ffffff 100%);
+      border: 2px solid #86efac;
+      border-left: 8px solid #10b981;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+    }
+    .question-card.q1 p { color: #045c3f; }
+    .question-card.q1 .options label:hover { background: #d9fbe9; border-color: #86efac; }
+
+    .question-card.q2 {
+      background: linear-gradient(135deg, #eef8ff 0%, #ffffff 100%);
+      border: 2px solid #7dd3fc;
+      border-left: 8px solid #0ea5e9;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.12);
+    }
+    .question-card.q2 p { color: #064e70; }
+    .question-card.q2 .options label:hover { background: #d9f1ff; border-color: #7dd3fc; }
+
+    .question-card.q3 {
+      background: linear-gradient(135deg, #fff4e8 0%, #ffffff 100%);
+      border: 2px solid #fdba74;
+      border-left: 8px solid #f97316;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.12);
+    }
+    .question-card.q3 p { color: #8a3a05; }
+    .question-card.q3 .options label:hover { background: #ffe9d4; border-color: #fdba74; }
+
+    .question-card.q4 {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
+      border: 2px solid #fda4af;
+      border-left: 8px solid #f43f5e;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.12);
+    }
+    .question-card.q4 p { color: #8a0f2c; }
+    .question-card.q4 .options label:hover { background: #ffe1e6; border-color: #fda4af; }
+
+    .question-card.q5 {
+      background: linear-gradient(135deg, #f3edff 0%, #ffffff 100%);
+      border: 2px solid #c4b5fd;
+      border-left: 8px solid #8b5cf6;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.12);
+    }
+    .question-card.q5 p { color: #45228f; }
+    .question-card.q5 .options label:hover { background: #ede5ff; border-color: #c4b5fd; }
+
+    .question-card.q6 {
+      background: linear-gradient(135deg, #eff1ff 0%, #ffffff 100%);
+      border: 2px solid #a5b4fc;
+      border-left: 8px solid #6366f1;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.12);
+    }
+    .question-card.q6 p { color: #2a278a; }
+    .question-card.q6 .options label:hover { background: #e0e4ff; border-color: #a5b4fc; }
+
+    .question-card.q7 {
+      background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+      border: 2px solid #fcd34d;
+      border-left: 8px solid #d97706;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.12);
+    }
+    .question-card.q7 p { color: #6b3a00; }
+    .question-card.q7 .options label:hover { background: #fff0c2; border-color: #fcd34d; }
+
+    .question-card.q8 {
+      background: linear-gradient(135deg, #fdf0ff 0%, #ffffff 100%);
+      border: 2px solid #e879f9;
+      border-left: 8px solid #c026d3;
+      box-shadow: 0 6px 18px rgba(192, 38, 211, 0.12);
+    }
+    .question-card.q8 p { color: #6b1080; }
+    .question-card.q8 .options label:hover { background: #f7dcff; border-color: #e879f9; }
+
+    .question-card.q9 {
+      background: linear-gradient(135deg, #f5fce8 0%, #ffffff 100%);
+      border: 2px solid #bef264;
+      border-left: 8px solid #65a30d;
+      box-shadow: 0 6px 18px rgba(101, 163, 13, 0.12);
+    }
+    .question-card.q9 p { color: #3f6212; }
+    .question-card.q9 .options label:hover { background: #e8f9c8; border-color: #bef264; }
+
+    .question-card.q10 {
+      background: linear-gradient(135deg, #eafcff 0%, #ffffff 100%);
+      border: 2px solid #67e8f9;
+      border-left: 8px solid #06b6d4;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.12);
+    }
+    .question-card.q10 p { color: #0b5668; }
+    .question-card.q10 .options label:hover { background: #d4f8fd; border-color: #67e8f9; }
+
     .question-card {
-      background: #faf9ff;
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
-      border: 1px solid #ebe7ff;
     }
 
     .question-card p {
@@ -285,7 +508,7 @@
 
     .options {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
 
@@ -296,14 +519,14 @@
       background: #fff;
       padding: 10px 14px;
       border-radius: 10px;
-      border: 1px solid #dcd7fa;
+      border: 1px solid #f5c2d6;
       cursor: pointer;
       font-size: 0.95rem;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .options label:hover {
-      background: #f1eeff;
+      background: #ffe1ec;
     }
 
     .quiz-actions {
@@ -316,7 +539,7 @@
 
     .submit-btn {
       border: none;
-      background: var(--primary);
+      background: #c2185b;
       color: #fff;
       font-family: inherit;
       font-weight: 700;
@@ -327,7 +550,7 @@
     }
 
     .reset-btn {
-      border: 2px solid #dcd7fa;
+      border: 2px solid #f5c2d6;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
@@ -341,7 +564,7 @@
     .score-result {
       font-weight: 700;
       font-size: 1.08rem;
-      color: var(--primary);
+      color: #c2185b;
     }
 
     .feedback {
@@ -352,8 +575,8 @@
     }
 
     footer {
-      background: #1b1834;
-      color: #dcd8f5;
+      background: #4a0d24;
+      color: #ffd6e4;
       text-align: center;
       padding: 26px 20px;
       font-size: 0.92rem;
@@ -363,14 +586,83 @@
       .banner {
         grid-template-columns: 1fr;
       }
+
+      .banner-illustration {
+        height: 190px;
+        max-width: 250px;
+      }
+
+      .pv-card {
+        grid-template-columns: 1fr;
+      }
+
+      .pv-card-art {
+        max-width: 220px;
+        height: 170px;
+      }
+
+      body {
+        background-attachment: scroll;
+      }
     }
+
+    /* === Animation for banner cartoon === */
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    @keyframes wordFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-5px) scale(1.04); }
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-16deg); }
+    }
+
+    .banner-illustration svg .boy {
+      animation: floatUpDown 2.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .banner-illustration svg .tense-word {
+      animation: wordFloat 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .banner-illustration svg .arm-wave {
+      animation: waveHand 1.4s ease-in-out infinite;
+      transform-origin: 122px 118px;
+    }
+
+    /* === Animation for card cartoons === */
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+
+    .pv-card-art svg .float { animation: floatCard 2.8s ease-in-out infinite; transform-origin: center; }
+    .pv-card-art svg .spin  { animation: spinSlow 6s linear infinite; transform-origin: center; }
+    .pv-card-art svg .pulse { animation: pulseScale 2s ease-in-out infinite; transform-origin: center; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="nav-wrap">
-      <a href="../index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
+      <a href="index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
       <nav class="nav-links">
         <a href="#pv-cards">รวม Phrasal Verbs</a>
         <a href="#mini-quiz">แบบฝึกหัดท้ายบท</a>
@@ -385,7 +677,37 @@
         <h1>Phrasal Verbs ออกสอบบ่อย เข้าใจง่าย</h1>
         <p>รวมกริยาวลียอดฮิต แบ่งตามหมวดการใช้งานจริง ทั้งชีวิตประจำวัน การเรียนและการทำงาน พร้อมความหมาย ตัวอย่างประโยค และคำศัพท์ใกล้เคียง</p>
       </div>
-      <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80" alt="สรุปคำศัพท์ Phrasal Verbs" />
+
+      <div class="banner-illustration">
+        <svg viewBox="0 0 280 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนและคำว่า PHRASAL VERBS">
+          <circle cx="140" cy="105" r="95" fill="rgba(255,255,255,0.16)"/>
+          <circle cx="140" cy="105" r="68" fill="rgba(255,255,255,0.18)"/>
+
+          <g class="tense-word">
+            <rect x="36" y="10" width="208" height="34" rx="12" fill="#4a0d24"/>
+            <text x="140" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" letter-spacing="1" fill="#ffd6e4">PHRASAL VERBS</text>
+          </g>
+
+          <g class="boy" transform="translate(94 60)">
+            <path d="M16 128 Q16 86 46 82 Q76 86 76 128 Z" fill="#c2185b"/>
+            <path d="M18 92 Q4 102 8 122" stroke="#c2185b" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="8" cy="124" r="7" fill="#f5c9a0"/>
+            <path class="arm-wave" d="M72 88 Q92 76 88 56" stroke="#c2185b" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="88" cy="53" r="7" fill="#f5c9a0"/>
+            <rect x="40" y="70" width="12" height="14" fill="#f5c9a0"/>
+            <circle cx="46" cy="52" r="24" fill="#f5c9a0"/>
+            <circle cx="22" cy="54" r="4.5" fill="#f5c9a0"/>
+            <circle cx="70" cy="54" r="4.5" fill="#f5c9a0"/>
+            <path d="M24 40 Q24 14 46 12 Q68 14 68 40 Z" fill="#4a0d24"/>
+            <rect x="24" y="38" width="44" height="6" rx="3" fill="#4a0d24"/>
+            <circle cx="38" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="54" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="32" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <circle cx="60" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <path d="M40 62 Q46 68 52 62" stroke="#3a2500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </section>
 
@@ -398,160 +720,421 @@
     </div>
 
     <div class="pv-grid">
-      <!-- DAILY LIFE (4) -->
-      <article class="pv-card daily" data-cat="daily">
-        <span class="pv-tag">ชีวิตประจำวัน</span>
-        <h3>1. Run out of</h3>
-        <div class="meaning">หมด, ใช้จนหมดเกลี้ยง</div>
-        <p class="usage">ใช้เมื่อของใช้ อาหาร เวลา หรือพลังงานหมดลงไม่เหลือ</p>
-        <div class="example">We <strong>ran out of</strong> milk, so I need to buy some.</div>
-        <div class="synonym"><strong>คำใกล้เคียง:</strong> finish, use up, be depleted</div>
+      <!-- 1. Run out of -->
+      <article class="pv-card c1" data-cat="daily">
+        <div class="pv-card-content">
+          <span class="pv-tag">ชีวิตประจำวัน</span>
+          <h3>1. Run out of</h3>
+          <div class="meaning">หมด, ใช้จนหมดเกลี้ยง</div>
+          <p class="usage">ใช้เมื่อของใช้ อาหาร เวลา หรือพลังงานหมดลงไม่เหลือ</p>
+          <div class="example">We ran out of milk, so I need to buy some.</div>
+          <p class="synonym"><strong>คำใกล้เคียง:</strong> finish, use up, be depleted</p>
+          <ul class="extra-list">
+            <li>ใช้กับของที่ใช้หมดแล้ว: We ran out of sugar.</li>
+            <li>ใช้กับเวลา: We ran out of time before finishing the test.</li>
+            <li>มักตามด้วย of + สิ่งที่หมด</li>
+          </ul>
+        </div>
+        <div class="pv-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนแก้วนมหมด">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <path d="M92 70 L148 70 L140 132 Q120 142 100 132 Z" fill="#a6efd0" stroke="#0d9a6c" stroke-width="3"/>
+              <ellipse cx="120" cy="70" rx="28" ry="8" fill="#eafcf3" stroke="#0d9a6c" stroke-width="3"/>
+              <circle cx="120" cy="152" r="8" fill="#c8f7e1" stroke="#0d9a6c" stroke-width="2"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="40" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#045c3f">EMPTY!</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="pv-card daily" data-cat="daily">
-        <span class="pv-tag">ชีวิตประจำวัน</span>
-        <h3>2. Turn down</h3>
-        <div class="meaning">ปฏิเสธ / ลดเสียงลง</div>
-        <p class="usage">มี 2 ความหมายหลัก คือ ปฏิเสธข้อเสนอ หรือลดระดับเสียง/ความดัง</p>
-        <div class="example">She <strong>turned down</strong> the job offer because it was too far.</div>
-        <div class="synonym"><strong>คำใกล้เคียง:</strong> refuse, reject / lower</div>
+      <!-- 2. Turn down -->
+      <article class="pv-card c2" data-cat="daily">
+        <div class="pv-card-content">
+          <span class="pv-tag">ชีวิตประจำวัน</span>
+          <h3>2. Turn down</h3>
+          <div class="meaning">ปฏิเสธ / ลดเสียงลง</div>
+          <p class="usage">มี 2 ความหมายหลัก คือ ปฏิเสธข้อเสนอ หรือลดระดับเสียง/ความดัง</p>
+          <div class="example">She turned down the job offer because it was too far.</div>
+          <p class="synonym"><strong>คำใกล้เคียง:</strong> refuse, reject / lower</p>
+          <ul class="extra-list">
+            <li>ปฏิเสธข้อเสนอ: He turned down the invitation.</li>
+            <li>ลดเสียง: Please turn down the music.</li>
+            <li>ใช้ได้ทั้งกับคนและสิ่งของ</li>
+          </ul>
+        </div>
+        <div class="pv-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนลำโพงลดเสียง">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="84" y="76" width="34" height="40" rx="8" fill="#a6d9ff" stroke="#0284c7" stroke-width="3"/>
+              <path d="M118 84 L146 66 L146 126 L118 108 Z" fill="#c3e8ff" stroke="#0284c7" stroke-width="3"/>
+              <path d="M156 82 Q166 96 156 110" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="spin">
+              <circle cx="176" cy="56" r="16" fill="#a6d9ff" stroke="#0284c7" stroke-width="3"/>
+              <line x1="176" y1="56" x2="176" y2="46" stroke="#064e70" stroke-width="3" stroke-linecap="round"/>
+              <line x1="176" y1="56" x2="184" y2="60" stroke="#064e70" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="pv-card daily" data-cat="daily">
-        <span class="pv-tag">ชีวิตประจำวัน</span>
-        <h3>3. Pick up</h3>
-        <div class="meaning">ไปรับ / หยิบขึ้น / เรียนรู้ได้ไว</div>
-        <p class="usage">ใช้บ่อยมาก ทั้งขับรถไปรับคน หยิบของ หรือซึมซับทักษะใหม่ๆ</p>
-        <div class="example">Can you <strong>pick</strong> me <strong>up</strong> at the station at 5 PM?</div>
-        <div class="synonym"><strong>คำใกล้เคียง:</strong> collect, lift, learn</div>
+      <!-- 3. Pick up -->
+      <article class="pv-card c3" data-cat="daily">
+        <div class="pv-card-content">
+          <span class="pv-tag">ชีวิตประจำวัน</span>
+          <h3>3. Pick up</h3>
+          <div class="meaning">ไปรับ / หยิบขึ้น / เรียนรู้ได้ไว</div>
+          <p class="usage">ใช้บ่อยมาก ทั้งขับรถไปรับคน หยิบของ หรือซึมซับทักษะใหม่ๆ</p>
+          <div class="example">Can you pick me up at the station at 5 PM?</div>
+          <p class="synonym"><strong>คำใกล้เคียง:</strong> collect, lift, learn</p>
+          <ul class="extra-list">
+            <li>ไปรับคน: I'll pick you up at the airport.</li>
+            <li>หยิบของ: She picked up the book from the table.</li>
+            <li>เรียนรู้ได้ไว: Children pick up languages quickly.</li>
+          </ul>
+        </div>
+        <div class="pv-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนรถไปรับคน">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="66" y="104" width="108" height="36" rx="10" fill="#c9b6ff" stroke="#7c3aed" stroke-width="3"/>
+              <path d="M86 104 L96 82 L144 82 L154 104 Z" fill="#ddd0ff" stroke="#7c3aed" stroke-width="3"/>
+              <circle cx="88" cy="142" r="10" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+              <circle cx="152" cy="142" r="10" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+              <circle cx="120" cy="94" r="10" fill="#f5c9a0" stroke="#7c3aed" stroke-width="2"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="44" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#45228f">PICK UP</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="pv-card daily" data-cat="daily">
-        <span class="pv-tag">ชีวิตประจำวัน</span>
-        <h3>4. Put off</h3>
-        <div class="meaning">เลื่อนออกไป, ผัดวันประกันพรุ่ง</div>
-        <p class="usage">ใช้เมื่อเลื่อนกำหนดการ นัดหมาย หรือกิจกรรมออกไปเป็นเวลาอื่น</p>
-        <div class="example">They decided to <strong>put off</strong> the match due to heavy rain.</div>
-        <div class="synonym"><strong>คำใกล้เคียง:</strong> postpone, delay</div>
+      <!-- 4. Put off -->
+      <article class="pv-card c4" data-cat="daily">
+        <div class="pv-card-content">
+          <span class="pv-tag">ชีวิตประจำวัน</span>
+          <h3>4. Put off</h3>
+          <div class="meaning">เลื่อนออกไป, ผัดวันประกันพรุ่ง</div>
+          <p class="usage">ใช้เมื่อเลื่อนกำหนดการ นัดหมาย หรือกิจกรรมออกไปเป็นเวลาอื่น</p>
+          <div class="example">They decided to put off the match due to heavy rain.</div>
+          <p class="synonym"><strong>คำใกล้เคียง:</strong> postpone, delay</p>
+          <ul class="extra-list">
+            <li>เลื่อนการนัดหมาย: We had to put off the meeting.</li>
+            <li>ผัดวัน: Don't put off your homework until tomorrow.</li>
+            <li>มักใช้กับกิจกรรมหรือแผนการ</li>
+          </ul>
+        </div>
+        <div class="pv-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนปฏิทินเลื่อนวัน">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="82" y="72" width="76" height="70" rx="10" fill="#ffc085" stroke="#ea580c" stroke-width="3"/>
+              <rect x="82" y="72" width="76" height="20" rx="10" fill="#ea580c"/>
+              <circle cx="102" cy="66" r="5" fill="#8a3a05"/>
+              <circle cx="138" cy="66" r="5" fill="#8a3a05"/>
+              <text x="120" y="122" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" font-weight="700" fill="#8a3a05">LATER</text>
+            </g>
+            <g class="spin">
+              <path d="M170 120 a20 20 0 1 1 -8 -16" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+              <path d="M162 104 l12 2 -6 10 z" fill="#ea580c"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <!-- STUDY & WORK (4) -->
-      <article class="pv-card study" data-cat="study">
-        <span class="pv-tag">การเรียน &amp; การทำงาน</span>
-        <h3>5. Look up</h3>
-        <div class="meaning">ค้นหาข้อมูล (ในพจนานุกรม/อินเทอร์เน็ต)</div>
-        <p class="usage">ใช้เมื่อเปิดหาความหมายคำศัพท์ เบอร์โทร หรือข้อมูลเฉพาะเจาะจง</p>
-        <div class="example">If you don't know this word, <strong>look</strong> it <strong>up</strong> in the dictionary.</div>
-        <div class="synonym"><strong>คำใกล้เคียง:</strong> search for, check</div>
+      <!-- 5. Look up -->
+      <article class="pv-card c5" data-cat="study">
+        <div class="pv-card-content">
+          <span class="pv-tag">การเรียน &amp; การทำงาน</span>
+          <h3>5. Look up</h3>
+          <div class="meaning">ค้นหาข้อมูล (ในพจนานุกรม/อินเทอร์เน็ต)</div>
+          <p class="usage">ใช้เมื่อเปิดหาความหมายคำศัพท์ เบอร์โทร หรือข้อมูลเฉพาะเจาะจง</p>
+          <div class="example">If you don't know this word, look it up in the dictionary.</div>
+          <p class="synonym"><strong>คำใกล้เคียง:</strong> search for, check</p>
+          <ul class="extra-list">
+            <li>ค้นหาคำศัพท์: Look up the word in a dictionary.</li>
+            <li>ค้นหาข้อมูลออนไลน์: I looked up the recipe online.</li>
+            <li>กริยามีสองส่วน แยกกันได้เมื่อมีกรรมเป็นสรรพนาม</li>
+          </ul>
+        </div>
+        <div class="pv-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนแว่นขยายและหนังสือ">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="76" y="100" width="88" height="46" rx="8" fill="#bcc2ff" stroke="#4f46e5" stroke-width="3"/>
+              <line x1="120" y1="100" x2="120" y2="146" stroke="#4f46e5" stroke-width="2"/>
+            </g>
+            <g class="pulse">
+              <circle cx="150" cy="76" r="22" fill="rgba(255,255,255,0.75)" stroke="#4f46e5" stroke-width="4"/>
+              <line x1="166" y1="92" x2="182" y2="108" stroke="#4f46e5" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="pv-card study" data-cat="study">
-        <span class="pv-tag">การเรียน &amp; การทำงาน</span>
-        <h3>6. Hand in</h3>
-        <div class="meaning">ส่งงาน, ส่งการบ้าน</div>
-        <p class="usage">ใช้เมื่อส่งรายงาน ข้อสอบ หรือเอกสารให้ครูหรือหัวหน้างาน</p>
-        <div class="example">Please <strong>hand in</strong> your essays before Friday.</div>
-        <div class="synonym"><strong>คำใกล้เคียง:</strong> submit, turn in</div>
+      <!-- 6. Hand in -->
+      <article class="pv-card c6" data-cat="study">
+        <div class="pv-card-content">
+          <span class="pv-tag">การเรียน &amp; การทำงาน</span>
+          <h3>6. Hand in</h3>
+          <div class="meaning">ส่งงาน, ส่งการบ้าน</div>
+          <p class="usage">ใช้เมื่อส่งรายงาน ข้อสอบ หรือเอกสารให้ครูหรือหัวหน้างาน</p>
+          <div class="example">Please hand in your essays before Friday.</div>
+          <p class="synonym"><strong>คำใกล้เคียง:</strong> submit, turn in</p>
+          <ul class="extra-list">
+            <li>ส่งการบ้าน: Hand in your homework tomorrow.</li>
+            <li>ส่งรายงาน: The report must be handed in by Friday.</li>
+            <li>ใช้ในบริบทการเรียนและการทำงาน</li>
+          </ul>
+        </div>
+        <div class="pv-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนกระดาษส่งงาน">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="86" y="66" width="68" height="84" rx="8" fill="#ffb3c2" stroke="#e11d48" stroke-width="3"/>
+              <line x1="100" y1="88" x2="140" y2="88" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+              <line x1="100" y1="104" x2="140" y2="104" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+              <line x1="100" y1="120" x2="128" y2="120" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="pulse">
+              <path d="M154 122 l8 9 16 -20" fill="none" stroke="#8a0f2c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="pv-card study" data-cat="study">
-        <span class="pv-tag">การเรียน &amp; การทำงาน</span>
-        <h3>7. Figure out</h3>
-        <div class="meaning">คิดออก, หาคำตอบได้, เข้าใจ</div>
-        <p class="usage">ใช้เมื่อพยายามแก้ปัญหาหรือทำความเข้าใจเรื่องที่ซับซ้อนจนสำเร็จ</p>
-        <div class="example">I finally <strong>figured out</strong> how to solve this math problem.</div>
-        <div class="synonym"><strong>คำใกล้เคียง:</strong> solve, understand, work out</div>
+      <!-- 7. Figure out -->
+      <article class="pv-card c7" data-cat="study">
+        <div class="pv-card-content">
+          <span class="pv-tag">การเรียน &amp; การทำงาน</span>
+          <h3>7. Figure out</h3>
+          <div class="meaning">คิดออก, หาคำตอบได้, เข้าใจ</div>
+          <p class="usage">ใช้เมื่อพยายามแก้ปัญหาหรือทำความเข้าใจเรื่องที่ซับซ้อนจนสำเร็จ</p>
+          <div class="example">I finally figured out how to solve this math problem.</div>
+          <p class="synonym"><strong>คำใกล้เคียง:</strong> solve, understand, work out</p>
+          <ul class="extra-list">
+            <li>แก้ปัญหาได้: She figured out the answer.</li>
+            <li>เข้าใจเรื่องยาก: I can't figure out this map.</li>
+            <li>ใช้กับทั้งปัญหาง่ายและซับซ้อน</li>
+          </ul>
+        </div>
+        <div class="pv-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนหลอดไฟความคิด">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <path d="M120 54 a36 36 0 0 1 20 66 v14 h-40 v-14 a36 36 0 0 1 20 -66 z" fill="#ffd97a" stroke="#b45309" stroke-width="3"/>
+              <rect x="102" y="136" width="36" height="12" rx="4" fill="#b45309"/>
+              <rect x="106" y="150" width="28" height="8" rx="4" fill="#8a3a05"/>
+            </g>
+            <g class="pulse">
+              <line x1="120" y1="24" x2="120" y2="40" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+              <line x1="78" y1="46" x2="90" y2="58" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+              <line x1="162" y1="46" x2="150" y2="58" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="pv-card study" data-cat="study">
-        <span class="pv-tag">การเรียน &amp; การทำงาน</span>
-        <h3>8. Catch up on</h3>
-        <div class="meaning">ตามให้ทัน, ทบทวนส่วนที่ขาดไป</div>
-        <p class="usage">ใช้เมื่อตามเรียนบทเรียนที่ขาด หรือตามเก็บงานที่ค้างไว้ให้ทัน</p>
-        <div class="example">I stayed home to <strong>catch up on</strong> my homework.</div>
-        <div class="synonym"><strong>คำใกล้เคียง:</strong> make up for, keep up with</div>
+      <!-- 8. Catch up on -->
+      <article class="pv-card c8" data-cat="study">
+        <div class="pv-card-content">
+          <span class="pv-tag">การเรียน &amp; การทำงาน</span>
+          <h3>8. Catch up on</h3>
+          <div class="meaning">ตามให้ทัน, ทบทวนส่วนที่ขาดไป</div>
+          <p class="usage">ใช้เมื่อตามเรียนบทเรียนที่ขาด หรือตามเก็บงานที่ค้างไว้ให้ทัน</p>
+          <div class="example">I stayed home to catch up on my homework.</div>
+          <p class="synonym"><strong>คำใกล้เคียง:</strong> make up for, keep up with</p>
+          <ul class="extra-list">
+            <li>ตามบทเรียน: I need to catch up on my math lessons.</li>
+            <li>ตามงานที่ค้าง: She stayed up late to catch up on work.</li>
+            <li>มักตามด้วย on + สิ่งที่ตามให้ทัน</li>
+          </ul>
+        </div>
+        <div class="pv-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนวิ่งตามให้ทัน">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <circle cx="108" cy="72" r="16" fill="#f5c9a0" stroke="#a21caf" stroke-width="3"/>
+              <path d="M96 88 Q108 100 120 88 L124 132 L92 132 Z" fill="#eba9ff" stroke="#a21caf" stroke-width="3"/>
+              <line x1="92" y1="140" x2="84" y2="158" stroke="#a21caf" stroke-width="4" stroke-linecap="round"/>
+              <line x1="124" y1="140" x2="134" y2="158" stroke="#a21caf" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="spin">
+              <path d="M158 90 a22 22 0 1 1 -10 -18" fill="none" stroke="#a21caf" stroke-width="4" stroke-linecap="round"/>
+              <path d="M148 72 l14 2 -6 12 z" fill="#a21caf"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <!-- FEELINGS & PEOPLE (4) -->
-      <article class="pv-card emotion" data-cat="emotion">
-        <span class="pv-tag">ความรู้สึก &amp; ความสัมพันธ์</span>
-        <h3>9. Get along with</h3>
-        <div class="meaning">เข้ากันได้ดีกับ, มีความสัมพันธ์ที่ดี</div>
-        <p class="usage">ใช้บอกความสนิทสนมหรือการอยู่ร่วมกันได้อย่างราบรื่น</p>
-        <div class="example">Mint <strong>gets along well with</strong> all her classmates.</div>
-        <div class="synonym"><strong>คำใกล้เคียง:</strong> be friendly with, harmonize</div>
+      <!-- 9. Get along with -->
+      <article class="pv-card c9" data-cat="emotion">
+        <div class="pv-card-content">
+          <span class="pv-tag">ความรู้สึก &amp; ความสัมพันธ์</span>
+          <h3>9. Get along with</h3>
+          <div class="meaning">เข้ากันได้ดีกับ, มีความสัมพันธ์ที่ดี</div>
+          <p class="usage">ใช้บอกความสนิทสนมหรือการอยู่ร่วมกันได้อย่างราบรื่น</p>
+          <div class="example">Mint gets along well with all her classmates.</div>
+          <p class="synonym"><strong>คำใกล้เคียง:</strong> be friendly with, harmonize</p>
+          <ul class="extra-list">
+            <li>เข้ากับเพื่อนได้: She gets along with everyone.</li>
+            <li>มีความสัมพันธ์ที่ดี: They get along well with their neighbors.</li>
+            <li>มักตามด้วย with + คน</li>
+          </ul>
+        </div>
+        <div class="pv-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนคนสองคนเข้ากันได้">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <circle cx="96" cy="86" r="18" fill="#f5c9a0" stroke="#4d7c0f" stroke-width="3"/>
+              <circle cx="144" cy="86" r="18" fill="#f5c9a0" stroke="#4d7c0f" stroke-width="3"/>
+              <path d="M78 146 Q96 112 114 146 Z" fill="#cdf09a" stroke="#4d7c0f" stroke-width="3"/>
+              <path d="M126 146 Q144 112 162 146 Z" fill="#cdf09a" stroke="#4d7c0f" stroke-width="3"/>
+            </g>
+            <g class="pulse">
+              <path d="M120 128 c-8 -10 -22 -4 -22 8 c0 10 22 22 22 22 c0 0 22 -12 22 -22 c0 -12 -14 -18 -22 -8 z" fill="#ffb3c2" stroke="#4d7c0f" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="pv-card emotion" data-cat="emotion">
-        <span class="pv-tag">ความรู้สึก &amp; ความสัมพันธ์</span>
-        <h3>10. Look forward to</h3>
-        <div class="meaning">ตั้งตารอคอยอย่างใจจดใจจ่อ</div>
-        <p class="usage">ข้อสอบออกบ่อยมาก! หลัง to ต้องตามด้วย <strong>V.ing</strong> หรือคำนามเสมอ</p>
-        <div class="example">I <strong>look forward to seeing</strong> you next month.</div>
-        <div class="synonym"><strong>คำใกล้เคียง:</strong> anticipate, await eagerly</div>
+      <!-- 10. Look forward to -->
+      <article class="pv-card c10" data-cat="emotion">
+        <div class="pv-card-content">
+          <span class="pv-tag">ความรู้สึก &amp; ความสัมพันธ์</span>
+          <h3>10. Look forward to</h3>
+          <div class="meaning">ตั้งตารอคอยอย่างใจจดใจจ่อ</div>
+          <p class="usage">ข้อสอบออกบ่อยมาก! หลัง to ต้องตามด้วย V.ing หรือคำนามเสมอ</p>
+          <div class="example">I look forward to seeing you next month.</div>
+          <p class="synonym"><strong>คำใกล้เคียง:</strong> anticipate, await eagerly</p>
+          <ul class="extra-list">
+            <li>ตั้งตารอ: I look forward to the holidays.</li>
+            <li>หลัง to ต้องตามด้วย V.ing: I look forward to meeting you.</li>
+            <li>เป็นสำนวนสุภาพที่ใช้ในอีเมลและจดหมาย</li>
+          </ul>
+        </div>
+        <div class="pv-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนปฏิทินและหัวใจ">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="82" y="74" width="76" height="70" rx="10" fill="#9eeaf6" stroke="#0891b2" stroke-width="3"/>
+              <rect x="82" y="74" width="76" height="20" rx="10" fill="#0891b2"/>
+              <circle cx="102" cy="68" r="5" fill="#0b5668"/>
+              <circle cx="138" cy="68" r="5" fill="#0b5668"/>
+            </g>
+            <g class="pulse">
+              <path d="M168 120 c-8 -10 -22 -4 -22 8 c0 10 22 22 22 22 c0 0 22 -12 22 -22 c0 -12 -14 -18 -22 -8 z" fill="#ff8fb0" stroke="#0891b2" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="pv-card emotion" data-cat="emotion">
-        <span class="pv-tag">ความรู้สึก &amp; ความสัมพันธ์</span>
-        <h3>11. Give up</h3>
-        <div class="meaning">ยอมแพ้ / เลิกทำบางสิ่ง</div>
-        <p class="usage">ใช้ได้ทั้งการถอดใจยอมแพ้ และการเลิกนิสัยหรือพฤติกรรมบางอย่าง</p>
-        <div class="example">Don't <strong>give up</strong>! Keep practicing and you will succeed.</div>
-        <div class="synonym"><strong>คำใกล้เคียง:</strong> quit, surrender, stop</div>
+      <!-- 11. Give up -->
+      <article class="pv-card c11" data-cat="emotion">
+        <div class="pv-card-content">
+          <span class="pv-tag">ความรู้สึก &amp; ความสัมพันธ์</span>
+          <h3>11. Give up</h3>
+          <div class="meaning">ยอมแพ้ / เลิกทำบางสิ่ง</div>
+          <p class="usage">ใช้ได้ทั้งการถอดใจยอมแพ้ และการเลิกนิสัยหรือพฤติกรรมบางอย่าง</p>
+          <div class="example">Don't give up! Keep practicing and you will succeed.</div>
+          <p class="synonym"><strong>คำใกล้เคียง:</strong> quit, surrender, stop</p>
+          <ul class="extra-list">
+            <li>ยอมแพ้: Never give up on your dreams.</li>
+            <li>เลิกนิสัย: He gave up smoking last year.</li>
+            <li>ใช้ได้ทั้งความหมายลบและบวก</li>
+          </ul>
+        </div>
+        <div class="pv-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนธงและบันได">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="92" y="60" width="12" height="90" rx="4" fill="#7f1024"/>
+              <path d="M104 66 L158 82 L104 98 Z" fill="#ffb8c4" stroke="#be123c" stroke-width="3"/>
+              <rect x="80" y="150" width="90" height="10" rx="4" fill="#ffd0d8" stroke="#be123c" stroke-width="2"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="44" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#7f1024">NEVER QUIT</text>
+            </g>
+          </svg>
+        </div>
       </article>
 
-      <article class="pv-card emotion" data-cat="emotion">
-        <span class="pv-tag">ความรู้สึก &amp; ความสัมพันธ์</span>
-        <h3>12. Calm down</h3>
-        <div class="meaning">ใจเย็นลง, สงบสติอารมณ์</div>
-        <p class="usage">ใช้ปลอบหรือบอกให้ตัวเองหรือผู้อื่นคลายความโกรธหรือความตื่นเต้น</p>
-        <div class="example">Take a deep breath and <strong>calm down</strong> before speaking.</div>
-        <div class="synonym"><strong>คำใกล้เคียง:</strong> relax, settle down</div>
+      <!-- 12. Calm down -->
+      <article class="pv-card c12" data-cat="emotion">
+        <div class="pv-card-content">
+          <span class="pv-tag">ความรู้สึก &amp; ความสัมพันธ์</span>
+          <h3>12. Calm down</h3>
+          <div class="meaning">ใจเย็นลง, สงบสติอารมณ์</div>
+          <p class="usage">ใช้ปลอบหรือบอกให้ตัวเองหรือผู้อื่นคลายความโกรธหรือความตื่นเต้น</p>
+          <div class="example">Take a deep breath and calm down before speaking.</div>
+          <p class="synonym"><strong>คำใกล้เคียง:</strong> relax, settle down</p>
+          <ul class="extra-list">
+            <li>ปลอบคนอื่น: Calm down, everything will be fine.</li>
+            <li>บอกตัวเอง: I need to calm down before the exam.</li>
+            <li>ใช้กับทั้งความโกรธและความตื่นเต้น</li>
+          </ul>
+        </div>
+        <div class="pv-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนใบหน้าใจเย็น">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <circle cx="120" cy="100" r="46" fill="#9deee4" stroke="#0d9488" stroke-width="4"/>
+              <path d="M100 94 Q108 88 116 94" fill="none" stroke="#0a5a52" stroke-width="3" stroke-linecap="round"/>
+              <path d="M124 94 Q132 88 140 94" fill="none" stroke="#0a5a52" stroke-width="3" stroke-linecap="round"/>
+              <path d="M108 118 Q120 128 132 118" fill="none" stroke="#0a5a52" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#0a5a52">BREATHE</text>
+            </g>
+          </svg>
+        </div>
       </article>
     </div>
 
     <!-- Mini Quiz Section -->
     <section id="mini-quiz" class="quiz-box">
       <div class="quiz-header">
-        <h2>✍️ แบบฝึกหัดทบทวน Phrasal Verbs</h2>
+        <h2>✍️ แบบฝึกหัดทบทวน Phrasal Verbs (10 ข้อ)</h2>
         <p>เลือกคำตอบที่ถูกต้องที่สุด แล้วกด "ตรวจคำตอบ" เพื่อดูคะแนนและคำอธิบาย</p>
       </div>
 
       <form id="quiz-form">
-        <div class="question-card" data-answer="b">
+        <div class="question-card q1" data-answer="b" data-explain="put off แปลว่า เลื่อนออกไป (ต้องเลื่อนคอนเสิร์ตกลางแจ้งเพราะพายุเข้า)">
           <p>1. We had to ______ the outdoor concert because of the storm.</p>
           <div class="options">
             <label><input type="radio" name="q1" value="a" /> pick up</label>
             <label><input type="radio" name="q1" value="b" /> put off</label>
             <label><input type="radio" name="q1" value="c" /> look up</label>
-            <label><input type="radio" name="q1" value="d" /> hand in</label>
           </div>
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="c">
+        <div class="question-card q2" data-answer="c" data-explain="หลัง look forward to ต้องตามด้วย V.ing เสมอ จึงตอบ visiting">
           <p>2. I am really looking forward to ______ my grandparents this weekend.</p>
           <div class="options">
             <label><input type="radio" name="q2" value="a" /> visit</label>
             <label><input type="radio" name="q2" value="b" /> visited</label>
             <label><input type="radio" name="q2" value="c" /> visiting</label>
-            <label><input type="radio" name="q2" value="d" /> visits</label>
           </div>
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="a">
+        <div class="question-card q3" data-answer="a" data-explain="run out แปลว่า หมด (แบตเตอรี่โทรศัพท์หมดเกลี้ยง)">
           <p>3. Oh no! My phone battery has ______ completely.</p>
           <div class="options">
             <label><input type="radio" name="q3" value="a" /> run out</label>
             <label><input type="radio" name="q3" value="b" /> turned down</label>
             <label><input type="radio" name="q3" value="c" /> calmed down</label>
-            <label><input type="radio" name="q3" value="d" /> given up</label>
           </div>
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="d">
+        <div class="question-card q4" data-answer="d" data-explain="hand in แปลว่า ส่งงาน/ส่งการบ้าน (นักเรียนต้องส่งโครงงานภายในเช้าวันจันทร์)">
           <p>4. All students must ______ their science projects by Monday morning.</p>
           <div class="options">
             <label><input type="radio" name="q4" value="a" /> figure out</label>
@@ -562,13 +1145,62 @@
           <div class="feedback"></div>
         </div>
 
-        <div class="question-card" data-answer="b">
+        <div class="question-card q5" data-answer="b" data-explain="give up แปลว่า ยอมแพ้ (แม้ข้อสอบจะยาก แต่เธอก็ไม่ยอมแพ้และทำจนครบทุกข้อ)">
           <p>5. Even though the exam was difficult, she didn't ______ and finished every question.</p>
           <div class="options">
             <label><input type="radio" name="q5" value="a" /> turn down</label>
             <label><input type="radio" name="q5" value="b" /> give up</label>
             <label><input type="radio" name="q5" value="c" /> look up</label>
-            <label><input type="radio" name="q5" value="d" /> put off</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q6" data-answer="a" data-explain="pick up แปลว่า ไปรับ (ไปรับที่สถานี)">
+          <p>6. Can you ______ me ______ at the station at 5 PM?</p>
+          <div class="options">
+            <label><input type="radio" name="q6" value="a" /> pick ... up</label>
+            <label><input type="radio" name="q6" value="b" /> turn ... down</label>
+            <label><input type="radio" name="q6" value="c" /> put ... off</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q7" data-answer="c" data-explain="look up แปลว่า ค้นหาข้อมูล (ค้นหาคำในพจนานุกรม)">
+          <p>7. If you don't know this word, ______ it ______ in the dictionary.</p>
+          <div class="options">
+            <label><input type="radio" name="q7" value="a" /> give ... up</label>
+            <label><input type="radio" name="q7" value="b" /> hand ... in</label>
+            <label><input type="radio" name="q7" value="c" /> look ... up</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q8" data-answer="b" data-explain="get along with แปลว่า เข้ากันได้ดีกับ (มิ้นท์เข้ากับเพื่อนร่วมชั้นได้ดี)">
+          <p>8. Mint ______ well ______ all her classmates.</p>
+          <div class="options">
+            <label><input type="radio" name="q8" value="a" /> runs ... out of</label>
+            <label><input type="radio" name="q8" value="b" /> gets ... along with</label>
+            <label><input type="radio" name="q8" value="c" /> looks ... forward to</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q9" data-answer="a" data-explain="figure out แปลว่า คิดออก / หาคำตอบได้ (แก้โจทย์คณิตศาสตร์ได้)">
+          <p>9. I finally ______ how to solve this math problem.</p>
+          <div class="options">
+            <label><input type="radio" name="q9" value="a" /> figured out</label>
+            <label><input type="radio" name="q9" value="b" /> calmed down</label>
+            <label><input type="radio" name="q9" value="c" /> turned down</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q10" data-answer="c" data-explain="catch up on แปลว่า ตามให้ทัน / ทบทวนส่วนที่ขาด (ทบทวนบทเรียนที่ขาด)">
+          <p>10. I stayed home to ______ my homework.</p>
+          <div class="options">
+            <label><input type="radio" name="q10" value="a" /> run out of</label>
+            <label><input type="radio" name="q10" value="b" /> put off</label>
+            <label><input type="radio" name="q10" value="c" /> catch up on</label>
           </div>
           <div class="feedback"></div>
         </div>
@@ -600,7 +1232,7 @@
 
         pvCards.forEach((card) => {
           const matches = selectedCat === 'all' || card.dataset.cat === selectedCat;
-          card.style.display = matches ? 'flex' : 'none';
+          card.style.display = matches ? 'grid' : 'none';
         });
       });
     });
@@ -615,7 +1247,12 @@
       q2: 'หลัง look forward to ต้องตามด้วย V.ing เสมอ จึงตอบ visiting',
       q3: 'run out แปลว่า หมด (แบตเตอรี่โทรศัพท์หมดเกลี้ยง)',
       q4: 'hand in แปลว่า ส่งงาน/ส่งการบ้าน (นักเรียนต้องส่งโครงงานภายในเช้าวันจันทร์)',
-      q5: 'give up แปลว่า ยอมแพ้ (แม้ข้อสอบจะยาก แต่เธอก็ไม่ยอมแพ้และทำจนครบทุกข้อ)'
+      q5: 'give up แปลว่า ยอมแพ้ (แม้ข้อสอบจะยาก แต่เธอก็ไม่ยอมแพ้และทำจนครบทุกข้อ)',
+      q6: 'pick up แปลว่า ไปรับ (ไปรับที่สถานี)',
+      q7: 'look up แปลว่า ค้นหาข้อมูล (ค้นหาคำในพจนานุกรม)',
+      q8: 'get along with แปลว่า เข้ากันได้ดีกับ (มิ้นท์เข้ากับเพื่อนร่วมชั้นได้ดี)',
+      q9: 'figure out แปลว่า คิดออก / หาคำตอบได้ (แก้โจทย์คณิตศาสตร์ได้)',
+      q10: 'catch up on แปลว่า ตามให้ทัน / ทบทวนส่วนที่ขาด (ทบทวนบทเรียนที่ขาด)'
     };
 
     quizForm.addEventListener('submit', (e) => {

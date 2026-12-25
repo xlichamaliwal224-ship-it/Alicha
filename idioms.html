@@ -9,15 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6fbfa;
+      --bg: #3b2416;
       --surface: #ffffff;
       --ink: #1b1834;
-      --muted: #555c6e;
-      --primary: #008f7f;
-      --primary-light: #e0f7f4;
-      --purple: #5b46f6;
-      --pink: #ff5d8f;
-      --amber: #ff9f1c;
+      --muted: #5c577a;
+      --primary: #8a5a2b;
       --radius-lg: 22px;
       --radius-md: 16px;
       --shadow: 0 12px 30px rgba(27, 24, 52, 0.08);
@@ -31,7 +27,8 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      background: var(--bg);
+      background: linear-gradient(135deg, #3b2416 0%, #6b4226 35%, #b07a3c 65%, #ffe9a8 100%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.6;
     }
@@ -40,6 +37,12 @@
       font-family: 'Fredoka', 'Sarabun', sans-serif;
     }
 
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -65,16 +68,31 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      background: var(--primary-light);
-      color: var(--primary);
+      background: linear-gradient(135deg, #6b4226 0%, #ffe9a8 100%);
+      color: #ffffff;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
-      transition: background 0.2s ease;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 16px rgba(107, 66, 38, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
     .back-btn:hover {
-      background: #c7f0ea;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(107, 66, 38, 0.45);
+      filter: brightness(1.04);
+    }
+
+    .back-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 3px 10px rgba(107, 66, 38, 0.35);
+    }
+
+    .back-btn:focus-visible {
+      outline: 3px solid #ffe9a8;
+      outline-offset: 2px;
     }
 
     .nav-links {
@@ -92,10 +110,11 @@
     }
 
     .nav-links a:hover {
-      background: var(--primary-light);
-      color: var(--primary);
+      background: #fff3d6;
+      color: #6b4226;
     }
 
+    /* Banner */
     .hero {
       max-width: 1180px;
       margin: 24px auto 0;
@@ -103,15 +122,15 @@
     }
 
     .banner {
-      background: linear-gradient(125deg, #008f7f 0%, #00b4d8 55%, #5b46f6 100%);
-      color: #fff;
+      background: linear-gradient(125deg, #3b2416 0%, #8a5a2b 50%, #ffe9a8 100%);
+      color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 36px 28px;
+      padding: 32px 28px;
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 24px;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 20px;
       align-items: center;
-      box-shadow: 0 18px 40px rgba(0, 143, 127, 0.22);
+      box-shadow: 0 18px 40px rgba(59, 36, 22, 0.35);
     }
 
     .banner-badge {
@@ -132,44 +151,28 @@
     .banner p {
       opacity: 0.95;
       font-size: 1.02rem;
-      margin-bottom: 18px;
     }
 
-    .search-box {
-      display: flex;
-      background: #fff;
-      border-radius: 999px;
-      padding: 6px 6px 6px 18px;
-      max-width: 440px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-    }
-
-    .search-box input {
-      flex: 1;
-      border: none;
-      outline: none;
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: var(--ink);
-      background: transparent;
-    }
-
-    .search-box button {
-      border: none;
-      background: var(--amber);
-      color: var(--ink);
-      font-weight: 700;
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .banner img {
+    .banner-illustration {
       width: 100%;
-      height: 195px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 3px solid rgba(255, 255, 255, 0.45);
+      max-width: 280px;
+      height: 210px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .banner-illustration svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      margin: 0 auto;
+      overflow: visible;
     }
 
     main {
@@ -178,75 +181,86 @@
       padding: 32px 20px 72px;
     }
 
-    .controls-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      color: #ffffff;
     }
 
+    /* Filter Tabs */
     .tabs {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      margin-bottom: 24px;
     }
 
     .tab-btn {
-      border: 2px solid #d4eee9;
+      border: 2px solid #f0d9a8;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.94rem;
-      padding: 8px 16px;
+      font-size: 0.95rem;
+      padding: 9px 18px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .tab-btn.active[data-cat="all"]     { background: #8a5a2b; border-color: #8a5a2b; color: #fff; }
+    .tab-btn.active[data-cat="daily"]   { background: #10b981; border-color: #10b981; color: #fff; }
+    .tab-btn.active[data-cat="study"]   { background: #8b5cf6; border-color: #8b5cf6; color: #fff; }
+    .tab-btn.active[data-cat="feeling"] { background: #f43f5e; border-color: #f43f5e; color: #fff; }
 
-    .flip-hint {
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* Idiom Cards Grid */
+    /* Idiom Cards — เต็มความกว้าง เรียงแนวตั้ง */
     .idioms-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
       margin-bottom: 48px;
     }
 
     .idiom-card {
-      background: var(--surface);
+      width: 100%;
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 26px;
       box-shadow: var(--shadow);
       border-top: 6px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
+      display: grid;
+      grid-template-columns: 1.6fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      transition: transform 0.2s ease;
     }
 
     .idiom-card:hover {
       transform: translateY(-4px);
     }
 
-    .idiom-card.daily   { border-top-color: #008f7f; }
-    .idiom-card.study   { border-top-color: #5b46f6; }
-    .idiom-card.feeling { border-top-color: #ff5d8f; }
+    .idiom-card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .idiom-card-art {
+      width: 100%;
+      max-width: 230px;
+      height: 185px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .idiom-card-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
 
     .cat-pill {
       align-self: flex-start;
@@ -256,56 +270,100 @@
       border-radius: 999px;
     }
 
-    .daily .cat-pill   { background: #e0f7f4; color: #00796b; }
-    .study .cat-pill   { background: #efeaff; color: #4a35d6; }
-    .feeling .cat-pill { background: #ffe4ee; color: #c2185b; }
-
     .idiom-phrase {
-      font-size: 1.24rem;
+      font-size: 1.3rem;
       color: var(--ink);
     }
 
     .literal-note {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .reveal-box {
-      background: #f2fbf9;
-      border-radius: 12px;
-      padding: 12px;
-      border: 1px dashed #9bd8cf;
-      margin-top: 4px;
-      transition: all 0.2s ease;
-    }
-
-    .idiom-card.hidden-meaning .meaning-content {
-      display: none;
-    }
-
-    .idiom-card:not(.hidden-meaning) .tap-prompt {
-      display: none;
-    }
-
-    .tap-prompt {
       font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--primary);
-      text-align: center;
-      padding: 6px 0;
     }
 
-    .meaning-th {
+    .meaning-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
       font-weight: 700;
-      color: #00695c;
-      font-size: 1rem;
-      margin-bottom: 6px;
     }
 
-    .example-en {
-      font-size: 0.91rem;
-      color: var(--ink);
+    .example-box {
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      border-radius: 0 8px 8px 0;
     }
+
+    .extra-list {
+      margin: 2px 0 0 18px;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+
+    .extra-list li { margin-bottom: 4px; }
+
+    /* ===== สีพื้นหลังเต็มกล่อง Idiom 9 สำนวน ===== */
+
+    /* 1. A piece of cake — เขียวมรกต */
+    .idiom-card.c1 { border-top-color: #10b981; background: linear-gradient(160deg, #c8f7e1 0%, #eafcf3 100%); }
+    .idiom-card.c1 .cat-pill { background: #0d9a6c; color: #fff; }
+    .idiom-card.c1 .meaning-box { background: #a6efd0; color: #045c3f; }
+    .idiom-card.c1 .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #10b981; color: #0a4d39; }
+    .idiom-card.c1 .literal-note, .idiom-card.c1 .extra-list { color: #0a4d39; }
+
+    /* 2. Break a leg — ฟ้า */
+    .idiom-card.c2 { border-top-color: #0ea5e9; background: linear-gradient(160deg, #c3e8ff 0%, #eef8ff 100%); }
+    .idiom-card.c2 .cat-pill { background: #0284c7; color: #fff; }
+    .idiom-card.c2 .meaning-box { background: #a6d9ff; color: #064e70; }
+    .idiom-card.c2 .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #0ea5e9; color: #124a63; }
+    .idiom-card.c2 .literal-note, .idiom-card.c2 .extra-list { color: #124a63; }
+
+    /* 3. Under the weather — ชมพู */
+    .idiom-card.c3 { border-top-color: #f43f5e; background: linear-gradient(160deg, #ffc9d3 0%, #fff0f3 100%); }
+    .idiom-card.c3 .cat-pill { background: #e11d48; color: #fff; }
+    .idiom-card.c3 .meaning-box { background: #ffb3c2; color: #8a0f2c; }
+    .idiom-card.c3 .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #f43f5e; color: #6e1b31; }
+    .idiom-card.c3 .literal-note, .idiom-card.c3 .extra-list { color: #6e1b31; }
+
+    /* 4. Hit the books — ม่วง */
+    .idiom-card.c4 { border-top-color: #8b5cf6; background: linear-gradient(160deg, #ddd0ff 0%, #f3edff 100%); }
+    .idiom-card.c4 .cat-pill { background: #7c3aed; color: #fff; }
+    .idiom-card.c4 .meaning-box { background: #c9b6ff; color: #45228f; }
+    .idiom-card.c4 .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #8b5cf6; color: #3d2a6b; }
+    .idiom-card.c4 .literal-note, .idiom-card.c4 .extra-list { color: #3d2a6b; }
+
+    /* 5. Once in a blue moon — คราม */
+    .idiom-card.c5 { border-top-color: #6366f1; background: linear-gradient(160deg, #d3d7ff 0%, #eff1ff 100%); }
+    .idiom-card.c5 .cat-pill { background: #4f46e5; color: #fff; }
+    .idiom-card.c5 .meaning-box { background: #bcc2ff; color: #2a278a; }
+    .idiom-card.c5 .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #6366f1; color: #2f2d6b; }
+    .idiom-card.c5 .literal-note, .idiom-card.c5 .extra-list { color: #2f2d6b; }
+
+    /* 6. Spill the beans — ส้ม */
+    .idiom-card.c6 { border-top-color: #f97316; background: linear-gradient(160deg, #ffd6ad 0%, #fff4e8 100%); }
+    .idiom-card.c6 .cat-pill { background: #ea580c; color: #fff; }
+    .idiom-card.c6 .meaning-box { background: #ffc085; color: #8a3a05; }
+    .idiom-card.c6 .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #f97316; color: #6b3410; }
+    .idiom-card.c6 .literal-note, .idiom-card.c6 .extra-list { color: #6b3410; }
+
+    /* 7. Cost an arm and a leg — เหลืองอำพัน */
+    .idiom-card.c7 { border-top-color: #d97706; background: linear-gradient(160deg, #ffe8a6 0%, #fff9e6 100%); }
+    .idiom-card.c7 .cat-pill { background: #b45309; color: #fff; }
+    .idiom-card.c7 .meaning-box { background: #ffd97a; color: #6b3a00; }
+    .idiom-card.c7 .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #d97706; color: #5c3a0a; }
+    .idiom-card.c7 .literal-note, .idiom-card.c7 .extra-list { color: #5c3a0a; }
+
+    /* 8. See eye to eye — บานเย็น */
+    .idiom-card.c8 { border-top-color: #c026d3; background: linear-gradient(160deg, #f5c8ff 0%, #fdf0ff 100%); }
+    .idiom-card.c8 .cat-pill { background: #a21caf; color: #fff; }
+    .idiom-card.c8 .meaning-box { background: #eba9ff; color: #6b1080; }
+    .idiom-card.c8 .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #c026d3; color: #5a1b6b; }
+    .idiom-card.c8 .literal-note, .idiom-card.c8 .extra-list { color: #5a1b6b; }
+
+    /* 9. Let the cat out of the bag — เขียวไลม์ */
+    .idiom-card.c9 { border-top-color: #65a30d; background: linear-gradient(160deg, #e2f7b8 0%, #f5fce8 100%); }
+    .idiom-card.c9 .cat-pill { background: #4d7c0f; color: #fff; }
+    .idiom-card.c9 .meaning-box { background: #cdf09a; color: #3f6212; }
+    .idiom-card.c9 .example-box { background: rgba(255,255,255,0.72); border-left: 3px solid #84cc16; color: #3b5413; }
+    .idiom-card.c9 .literal-note, .idiom-card.c9 .extra-list { color: #3b5413; }
 
     /* Quiz Section */
     .quiz-box {
@@ -313,7 +371,7 @@
       border-radius: var(--radius-lg);
       padding: 30px 26px;
       box-shadow: var(--shadow);
-      border: 2px solid #d9f2ee;
+      border: 2px solid #f0d9a8;
     }
 
     .quiz-header {
@@ -325,12 +383,102 @@
       margin-bottom: 6px;
     }
 
+    /* ===== สีสันของแต่ละข้อในแบบฝึกหัด (10 ข้อ) ===== */
+
+    .question-card.q1 {
+      background: linear-gradient(135deg, #eafcf3 0%, #ffffff 100%);
+      border: 2px solid #86efac;
+      border-left: 8px solid #10b981;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+    }
+    .question-card.q1 p { color: #045c3f; }
+    .question-card.q1 .options label:hover { background: #d9fbe9; border-color: #86efac; }
+
+    .question-card.q2 {
+      background: linear-gradient(135deg, #eef8ff 0%, #ffffff 100%);
+      border: 2px solid #7dd3fc;
+      border-left: 8px solid #0ea5e9;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.12);
+    }
+    .question-card.q2 p { color: #064e70; }
+    .question-card.q2 .options label:hover { background: #d9f1ff; border-color: #7dd3fc; }
+
+    .question-card.q3 {
+      background: linear-gradient(135deg, #fff4e8 0%, #ffffff 100%);
+      border: 2px solid #fdba74;
+      border-left: 8px solid #f97316;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.12);
+    }
+    .question-card.q3 p { color: #8a3a05; }
+    .question-card.q3 .options label:hover { background: #ffe9d4; border-color: #fdba74; }
+
+    .question-card.q4 {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
+      border: 2px solid #fda4af;
+      border-left: 8px solid #f43f5e;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.12);
+    }
+    .question-card.q4 p { color: #8a0f2c; }
+    .question-card.q4 .options label:hover { background: #ffe1e6; border-color: #fda4af; }
+
+    .question-card.q5 {
+      background: linear-gradient(135deg, #f3edff 0%, #ffffff 100%);
+      border: 2px solid #c4b5fd;
+      border-left: 8px solid #8b5cf6;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.12);
+    }
+    .question-card.q5 p { color: #45228f; }
+    .question-card.q5 .options label:hover { background: #ede5ff; border-color: #c4b5fd; }
+
+    .question-card.q6 {
+      background: linear-gradient(135deg, #eff1ff 0%, #ffffff 100%);
+      border: 2px solid #a5b4fc;
+      border-left: 8px solid #6366f1;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.12);
+    }
+    .question-card.q6 p { color: #2a278a; }
+    .question-card.q6 .options label:hover { background: #e0e4ff; border-color: #a5b4fc; }
+
+    .question-card.q7 {
+      background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+      border: 2px solid #fcd34d;
+      border-left: 8px solid #d97706;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.12);
+    }
+    .question-card.q7 p { color: #6b3a00; }
+    .question-card.q7 .options label:hover { background: #fff0c2; border-color: #fcd34d; }
+
+    .question-card.q8 {
+      background: linear-gradient(135deg, #fdf0ff 0%, #ffffff 100%);
+      border: 2px solid #e879f9;
+      border-left: 8px solid #c026d3;
+      box-shadow: 0 6px 18px rgba(192, 38, 211, 0.12);
+    }
+    .question-card.q8 p { color: #6b1080; }
+    .question-card.q8 .options label:hover { background: #f7dcff; border-color: #e879f9; }
+
+    .question-card.q9 {
+      background: linear-gradient(135deg, #f5fce8 0%, #ffffff 100%);
+      border: 2px solid #bef264;
+      border-left: 8px solid #65a30d;
+      box-shadow: 0 6px 18px rgba(101, 163, 13, 0.12);
+    }
+    .question-card.q9 p { color: #3f6212; }
+    .question-card.q9 .options label:hover { background: #e8f9c8; border-color: #bef264; }
+
+    .question-card.q10 {
+      background: linear-gradient(135deg, #eafcff 0%, #ffffff 100%);
+      border: 2px solid #67e8f9;
+      border-left: 8px solid #06b6d4;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.12);
+    }
+    .question-card.q10 p { color: #0b5668; }
+    .question-card.q10 .options label:hover { background: #d4f8fd; border-color: #67e8f9; }
+
     .question-card {
-      background: #f8fcfb;
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
-      border: 1px solid #dcf0ec;
     }
 
     .question-card p {
@@ -340,7 +488,7 @@
 
     .options {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
 
@@ -351,14 +499,14 @@
       background: #fff;
       padding: 10px 14px;
       border-radius: 10px;
-      border: 1px solid #cce6e1;
+      border: 1px solid #f0d9a8;
       cursor: pointer;
       font-size: 0.95rem;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .options label:hover {
-      background: #eaf8f6;
+      background: #fff3d6;
     }
 
     .quiz-actions {
@@ -371,7 +519,7 @@
 
     .submit-btn {
       border: none;
-      background: var(--primary);
+      background: #8a5a2b;
       color: #fff;
       font-family: inherit;
       font-weight: 700;
@@ -382,7 +530,7 @@
     }
 
     .reset-btn {
-      border: 2px solid #cce6e1;
+      border: 2px solid #f0d9a8;
       background: #fff;
       color: var(--ink);
       font-family: inherit;
@@ -396,7 +544,7 @@
     .score-result {
       font-weight: 700;
       font-size: 1.08rem;
-      color: var(--primary);
+      color: #8a5a2b;
     }
 
     .feedback {
@@ -407,8 +555,8 @@
     }
 
     footer {
-      background: #1b1834;
-      color: #dcd8f5;
+      background: #3b2416;
+      color: #ffe9a8;
       text-align: center;
       padding: 26px 20px;
       font-size: 0.92rem;
@@ -418,14 +566,83 @@
       .banner {
         grid-template-columns: 1fr;
       }
+
+      .banner-illustration {
+        height: 190px;
+        max-width: 250px;
+      }
+
+      .idiom-card {
+        grid-template-columns: 1fr;
+      }
+
+      .idiom-card-art {
+        max-width: 220px;
+        height: 170px;
+      }
+
+      body {
+        background-attachment: scroll;
+      }
     }
+
+    /* === Animation for banner cartoon === */
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    @keyframes wordFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-5px) scale(1.04); }
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-16deg); }
+    }
+
+    .banner-illustration svg .boy {
+      animation: floatUpDown 2.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .banner-illustration svg .tense-word {
+      animation: wordFloat 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .banner-illustration svg .arm-wave {
+      animation: waveHand 1.4s ease-in-out infinite;
+      transform-origin: 122px 118px;
+    }
+
+    /* === Animation for card cartoons === */
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+
+    .idiom-card-art svg .float { animation: floatCard 2.8s ease-in-out infinite; transform-origin: center; }
+    .idiom-card-art svg .spin  { animation: spinSlow 6s linear infinite; transform-origin: center; }
+    .idiom-card-art svg .pulse { animation: pulseScale 2s ease-in-out infinite; transform-origin: center; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="nav-wrap">
-      <a href="../index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
+      <a href="index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
       <nav class="nav-links">
         <a href="#idiom-cards">คลังสำนวน (Idioms)</a>
         <a href="#mini-quiz">แบบฝึกหัดท้ายบท</a>
@@ -438,105 +655,501 @@
       <div>
         <span class="banner-badge">🧩 หมวดคำศัพท์ & สำนวน (Vocabulary)</span>
         <h1>สำนวนภาษาอังกฤษใช้บ่อย (Idioms)</h1>
-        <p>สำนวนคือกลุ่มคำที่มีความหมายเฉพาะตัว ไม่สามารถแปลตรงตัวได้ คลิกที่การ์ดเพื่อทายความหมายหรือเปิดดูคำแปลและตัวอย่างประโยค</p>
-        <div class="search-box">
-          <input id="searchInput" type="text" placeholder="ค้นหาสำนวน เช่น piece of cake, break a leg..." />
-          <button type="button" id="toggleAllBtn">ซ่อน/แสดงทั้งหมด</button>
-        </div>
+        <p>สำนวนคือกลุ่มคำที่มีความหมายเฉพาะตัว ไม่สามารถแปลตรงตัวได้ เรียนรู้ความหมาย ตัวอย่างประโยค และวิธีใช้จากคลังสำนวนทั้ง 9 สำนวน</p>
       </div>
-      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="เพื่อนวัยรุ่นพูดคุยแลกเปลี่ยนสำนวนภาษาอังกฤษ" />
+
+      <div class="banner-illustration">
+        <svg viewBox="0 0 280 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนนักเรียนและคำว่า IDIOMS">
+          <circle cx="140" cy="105" r="95" fill="rgba(255,255,255,0.16)"/>
+          <circle cx="140" cy="105" r="68" fill="rgba(255,255,255,0.18)"/>
+
+          <g class="tense-word">
+            <rect x="70" y="10" width="140" height="34" rx="12" fill="#3b2416"/>
+            <text x="140" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="#ffe9a8">IDIOMS</text>
+          </g>
+
+          <g class="boy" transform="translate(94 60)">
+            <path d="M16 128 Q16 86 46 82 Q76 86 76 128 Z" fill="#8a5a2b"/>
+            <path d="M18 92 Q4 102 8 122" stroke="#8a5a2b" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="8" cy="124" r="7" fill="#f5c9a0"/>
+            <path class="arm-wave" d="M72 88 Q92 76 88 56" stroke="#8a5a2b" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="88" cy="53" r="7" fill="#f5c9a0"/>
+            <rect x="40" y="70" width="12" height="14" fill="#f5c9a0"/>
+            <circle cx="46" cy="52" r="24" fill="#f5c9a0"/>
+            <circle cx="22" cy="54" r="4.5" fill="#f5c9a0"/>
+            <circle cx="70" cy="54" r="4.5" fill="#f5c9a0"/>
+            <path d="M24 40 Q24 14 46 12 Q68 14 68 40 Z" fill="#3b2416"/>
+            <rect x="24" y="38" width="44" height="6" rx="3" fill="#3b2416"/>
+            <circle cx="38" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="54" cy="52" r="3" fill="#3a2500"/>
+            <circle cx="32" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <circle cx="60" cy="60" r="3" fill="#ffb3b3" opacity="0.8"/>
+            <path d="M40 62 Q46 68 52 62" stroke="#3a2500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </section>
 
   <main>
-    <div id="idiom-cards" class="controls-bar">
-      <div class="tabs">
-        <button class="tab-btn active" data-cat="all">ทั้งหมด (9 สำนวน)</button>
-        <button class="tab-btn" data-cat="daily">🟢 ชีวิตประจำวัน</button>
-        <button class="tab-btn" data-cat="study">🟣 การเรียน & ความพยายาม</button>
-        <button class="tab-btn" data-cat="feeling">🌸 อารมณ์ & สุขภาพ</button>
-      </div>
-      <span class="flip-hint">💡 คลิกที่การ์ดแต่ละใบเพื่อสลับเปิด/ปิดคำแปล</span>
+    <div id="idiom-cards" class="tabs">
+      <button class="tab-btn active" data-cat="all">ทั้งหมด (9 สำนวน)</button>
+      <button class="tab-btn" data-cat="daily">🟢 ชีวิตประจำวัน</button>
+      <button class="tab-btn" data-cat="study">🟣 การเรียน & ความพยายาม</button>
+      <button class="tab-btn" data-cat="feeling">🌸 อารมณ์ & สุขภาพ</button>
     </div>
 
     <div class="idioms-grid">
-      <!-- 1 -->
-      <article class="idiom-card study" data-cat="study">
-        <span class="cat-pill">การเรียน & ความพยายาม</span>
-        <h3 class="idiom-phrase">1. A piece of cake</h3>
-        <p class="literal-note">แปลตรงตัว: เค้กหนึ่งชิ้น</p>
-        <div class="reveal-box">
-          <div class="tap-prompt">👆 คลิกเพื่อดูความหมายจริง</div>
-          <div class="meaning-content">
-            <div class="meaning-th">ความหมาย: เรื่องง่ายมาก / กล้วยๆ</div>
-            <div class="example-en"><strong>Ex:</strong> The English quiz was <u>a piece of cake</u>!</div>
-          </div>
+      <!-- 1. A piece of cake -->
+      <article class="idiom-card c1" data-cat="study">
+        <div class="idiom-card-content">
+          <span class="cat-pill">การเรียน & ความพยายาม</span>
+          <h3 class="idiom-phrase">1. A piece of cake</h3>
+          <p class="literal-note">แปลตรงตัว: เค้กหนึ่งชิ้น</p>
+          <div class="meaning-box">ความหมาย: เรื่องง่ายมาก / กล้วยๆ</div>
+          <div class="example-box"><strong>Ex:</strong> The English quiz was a piece of cake!</div>
+          <ul class="extra-list">
+            <li>ใช้พูดถึงงานหรือข้อสอบที่ทำได้ง่ายมาก</li>
+            <li>มักใช้ในภาษาพูดแบบไม่เป็นทางการ</li>
+            <li>ความหมายเดียวกับ "easy" หรือ "very simple"</li>
+          </ul>
+        </div>
+        <div class="idiom-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนเค้กหนึ่งชิ้น">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <path d="M74 118 L120 96 L166 118 L120 140 Z" fill="#ffe4ee" stroke="#0d9a6c" stroke-width="3"/>
+              <path d="M74 118 L74 138 L120 160 L166 138 L166 118 L120 140 Z" fill="#ffd0dd" stroke="#0d9a6c" stroke-width="3"/>
+              <circle cx="120" cy="96" r="6" fill="#ff5d8f"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#045c3f">EASY!</text>
+            </g>
+          </svg>
         </div>
       </article>
 
-      <!-- 2 -->
-      <article class="idiom-card daily" data-cat="daily">
-        <span class="cat-pill">ชีวิตประจำวัน</span>
-        <h3 class="idiom-phrase">2. Break a leg!</h3>
-        <p class="literal-note">แปลตรงตัว: ขอให้ขาหัก</p>
-        <div class="reveal-box">
-          <div class="tap-prompt">👆 คลิกเพื่อดูความหมายจริง</div>
-          <div class="meaning-content">
-            <div class="meaning-th">ความหมาย: ขอให้โชคดีนะ (มักใช้ก่อนขึ้นเวทีหรือสอบ)</div>
-            <div class="example-en"><strong>Ex:</strong> You're going to be great in the school play. <u>Break a leg</u>!</div>
-          </div>
+      <!-- 2. Break a leg -->
+      <article class="idiom-card c2" data-cat="daily">
+        <div class="idiom-card-content">
+          <span class="cat-pill">ชีวิตประจำวัน</span>
+          <h3 class="idiom-phrase">2. Break a leg!</h3>
+          <p class="literal-note">แปลตรงตัว: ขอให้ขาหัก</p>
+          <div class="meaning-box">ความหมาย: ขอให้โชคดีนะ (มักใช้ก่อนขึ้นเวทีหรือสอบ)</div>
+          <div class="example-box"><strong>Ex:</strong> You're going to be great in the school play. Break a leg!</div>
+          <ul class="extra-list">
+            <li>ใช้เป็นคำอวยพรก่อนการแสดง การสอบ หรือการแข่งขัน</li>
+            <li>เป็นสำนวนที่ดูเหมือนพูดไม่ดี แต่จริงๆ เป็นคำอวยพร</li>
+            <li>ห้ามใช้ในสถานการณ์จริงที่เกี่ยวกับอุบัติเหตุ</li>
+          </ul>
+        </div>
+        <div class="idiom-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนดาวและเวที">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="68" y="110" width="104" height="40" rx="10" fill="#a6d9ff" stroke="#0284c7" stroke-width="3"/>
+              <path d="M68 110 Q120 70 172 110 Z" fill="#c3e8ff" stroke="#0284c7" stroke-width="3"/>
+              <circle cx="120" cy="92" r="8" fill="#ffe066"/>
+            </g>
+            <g class="pulse">
+              <path d="M168 58 l5 10 11 2 -8 8 2 11 -10 -5 -10 5 2 -11 -8 -8 11 -2 z" fill="#ffe066" stroke="#0284c7" stroke-width="2"/>
+            </g>
+          </svg>
         </div>
       </article>
 
-      <!-- 3 -->
-      <article class="idiom-card feeling" data-cat="feeling">
-        <span class="cat-pill">อารมณ์ & สุขภาพ</span>
-        <h3 class="idiom-phrase">3. Under the weather</h3>
-        <p class="literal-note">แปลตรงตัว: อยู่ใต้สภาพอากาศ</p>
-        <div class="reveal-box">
-          <div class="tap-prompt">👆 คลิกเพื่อดูความหมายจริง</div>
-          <div class="meaning-content">
-            <div class="meaning-th">ความหมาย: รู้สึกไม่สบาย / ครั่นเนื้อครั่นตัว</div>
-            <div class="example-en"><strong>Ex:</strong> I'm feeling a bit <u>under the weather</u> today.</div>
-          </div>
+      <!-- 3. Under the weather -->
+      <article class="idiom-card c3" data-cat="feeling">
+        <div class="idiom-card-content">
+          <span class="cat-pill">อารมณ์ & สุขภาพ</span>
+          <h3 class="idiom-phrase">3. Under the weather</h3>
+          <p class="literal-note">แปลตรงตัว: อยู่ใต้สภาพอากาศ</p>
+          <div class="meaning-box">ความหมาย: รู้สึกไม่สบาย / ครั่นเนื้อครั่นตัว</div>
+          <div class="example-box"><strong>Ex:</strong> I'm feeling a bit under the weather today.</div>
+          <ul class="extra-list">
+            <li>ใช้บอกว่าไม่สบายเล็กน้อย เช่น เป็นหวัดหรือปวดหัว</li>
+            <li>มักใช้กับอาการป่วยที่ไม่รุนแรง</li>
+            <li>มักใช้ในประโยค "feel under the weather"</li>
+          </ul>
+        </div>
+        <div class="idiom-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนเมฆฝนและร่ม">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <ellipse cx="96" cy="64" rx="32" ry="18" fill="#ffd0dd" stroke="#e11d48" stroke-width="3"/>
+              <ellipse cx="132" cy="58" rx="26" ry="16" fill="#ffe4ee" stroke="#e11d48" stroke-width="3"/>
+              <line x1="98" y1="88" x2="94" y2="106" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+              <line x1="118" y1="88" x2="114" y2="106" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+              <line x1="138" y1="88" x2="134" y2="106" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="spin">
+              <path d="M120 114 Q150 122 150 148 Q120 142 120 114 Z" fill="#ff5d8f"/>
+              <path d="M120 114 Q90 122 90 148 Q120 142 120 114 Z" fill="#ffb3c2"/>
+              <line x1="120" y1="114" x2="120" y2="164" stroke="#8a0f2c" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
         </div>
       </article>
 
-      <!-- 4 -->
-      <article class="idiom-card study" data-cat="study">
-        <span class="cat-pill">การเรียน & ความพยายาม</span>
-        <h3 class="idiom-phrase">4. Hit the books</h3>
-        <p class="literal-note">แปลตรงตัว: ตีหนังสือ</p>
-        <div class="reveal-box">
-          <div class="tap-prompt">👆 คลิกเพื่อดูความหมายจริง</div>
-          <div class="meaning-content">
-            <div class="meaning-th">ความหมาย: ตั้งใจอ่านหนังสือ / อ่านหนังสือเตรียมสอบ</div>
-            <div class="example-en"><strong>Ex:</strong> Final exams are next week, so I need to <u>hit the books</u>.</div>
-          </div>
+      <!-- 4. Hit the books -->
+      <article class="idiom-card c4" data-cat="study">
+        <div class="idiom-card-content">
+          <span class="cat-pill">การเรียน & ความพยายาม</span>
+          <h3 class="idiom-phrase">4. Hit the books</h3>
+          <p class="literal-note">แปลตรงตัว: ตีหนังสือ</p>
+          <div class="meaning-box">ความหมาย: ตั้งใจอ่านหนังสือ / อ่านหนังสือเตรียมสอบ</div>
+          <div class="example-box"><strong>Ex:</strong> Final exams are next week, so I need to hit the books.</div>
+          <ul class="extra-list">
+            <li>ใช้พูดถึงการเริ่มอ่านหนังสืออย่างจริงจัง</li>
+            <li>มักใช้ในช่วงสอบหรือก่อนส่งงาน</li>
+            <li>เป็นสำนวนไม่เป็นทางการ ใช้ในภาษาพูด</li>
+          </ul>
+        </div>
+        <div class="idiom-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนกองหนังสือ">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="76" y="118" width="88" height="18" rx="5" fill="#ddd0ff" stroke="#7c3aed" stroke-width="3"/>
+              <rect x="84" y="100" width="72" height="18" rx="5" fill="#c9b6ff" stroke="#7c3aed" stroke-width="3"/>
+              <rect x="92" y="82" width="56" height="18" rx="5" fill="#efe5ff" stroke="#7c3aed" stroke-width="3"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="44" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#45228f">STUDY TIME</text>
+            </g>
+          </svg>
         </div>
       </article>
 
-      <!-- 5 -->
-      <article class="idiom-card daily" data-cat="daily">
-        <span class="cat-pill">ชีวิตประจำวัน</span>
-        <h3 class="idiom-phrase">5. Once in a blue moon</h3>
-        <p class="literal-note">แปลตรงตัว: ครั้งหนึ่งในพระจันทร์สีน้ำเงิน</p>
-        <div class="reveal-box">
-          <div class="tap-prompt">👆 คลิกเพื่อดูความหมายจริง</div>
-          <div class="meaning-content">
-            <div class="meaning-th">ความหมาย: นานๆ ครั้ง / แทบจะไม่เกิดขึ้นเลย</div>
-            <div class="example-en"><strong>Ex:</strong> We only eat fast food <u>once in a blue moon</u>.</div>
-          </div>
+      <!-- 5. Once in a blue moon -->
+      <article class="idiom-card c5" data-cat="daily">
+        <div class="idiom-card-content">
+          <span class="cat-pill">ชีวิตประจำวัน</span>
+          <h3 class="idiom-phrase">5. Once in a blue moon</h3>
+          <p class="literal-note">แปลตรงตัว: ครั้งหนึ่งในพระจันทร์สีน้ำเงิน</p>
+          <div class="meaning-box">ความหมาย: นานๆ ครั้ง / แทบจะไม่เกิดขึ้นเลย</div>
+          <div class="example-box"><strong>Ex:</strong> We only eat fast food once in a blue moon.</div>
+          <ul class="extra-list">
+            <li>ใช้พูดถึงสิ่งที่เกิดขึ้นน้อยมาก</li>
+            <li>มักใช้กับกิจกรรมพิเศษหรือของหายาก</li>
+            <li>ความหมายใกล้เคียงกับ "rarely" หรือ "very seldom"</li>
+          </ul>
+        </div>
+        <div class="idiom-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนพระจันทร์สีน้ำเงิน">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <circle cx="120" cy="100" r="46" fill="#bcc2ff" stroke="#4f46e5" stroke-width="4"/>
+              <circle cx="104" cy="88" r="10" fill="#eff1ff" opacity="0.8"/>
+              <circle cx="136" cy="112" r="8" fill="#eff1ff" opacity="0.8"/>
+              <circle cx="112" cy="118" r="6" fill="#eff1ff" opacity="0.8"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#2a278a">RARE!</text>
+            </g>
+          </svg>
         </div>
       </article>
 
-      <!-- 6 -->
-      <article class="idiom-card daily" data-cat="daily">
-        <span class="cat-pill">ชีวิตประจำวัน</span>
-        <h3 class="idiom-phrase">6. Spill the beans</h3>
-        <p class="literal-note">แปลตรงตัว: ทำเมล็ดถั่วหก</p>
-        <div class="reveal-box">
-          <div class="tap-prompt">👆 คลิกเพื่อดูความหมายจริง</div>
-          <div class="meaning-content">
-            <div class="meaning-th">ความหมาย: เผลอบอกความลับ / คายความลับ</div>
-            <div class="example-en"><strong>Ex:</strong> Don't <u>spill the beans</u> about
+      <!-- 6. Spill the beans -->
+      <article class="idiom-card c6" data-cat="daily">
+        <div class="idiom-card-content">
+          <span class="cat-pill">ชีวิตประจำวัน</span>
+          <h3 class="idiom-phrase">6. Spill the beans</h3>
+          <p class="literal-note">แปลตรงตัว: ทำเมล็ดถั่วหก</p>
+          <div class="meaning-box">ความหมาย: เผลอบอกความลับ / คายความลับ</div>
+          <div class="example-box"><strong>Ex:</strong> Don't spill the beans about the surprise party!</div>
+          <ul class="extra-list">
+            <li>ใช้เมื่อมีคนเผลอเปิดเผยความลับ</li>
+            <li>มักใช้ในสถานการณ์خططเซอร์ไพรส์</li>
+            <li>ความหมายเดียวกับ "reveal a secret"</li>
+          </ul>
+        </div>
+        <div class="idiom-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนถั่วหกจากกระเป๋า">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <path d="M84 96 Q84 76 104 76 L136 76 Q156 76 156 96 L156 132 Q156 146 140 146 L100 146 Q84 146 84 132 Z" fill="#ffc085" stroke="#ea580c" stroke-width="3"/>
+              <ellipse cx="120" cy="76" rx="26" ry="8" fill="#ffd6ad" stroke="#ea580c" stroke-width="3"/>
+              <ellipse cx="100" cy="152" rx="7" ry="5" fill="#8a3a05"/>
+              <ellipse cx="120" cy="158" rx="7" ry="5" fill="#8a3a05"/>
+              <ellipse cx="140" cy="152" rx="7" ry="5" fill="#8a3a05"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#8a3a05">SECRET!</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- 7. Cost an arm and a leg -->
+      <article class="idiom-card c7" data-cat="daily">
+        <div class="idiom-card-content">
+          <span class="cat-pill">ชีวิตประจำวัน</span>
+          <h3 class="idiom-phrase">7. Cost an arm and a leg</h3>
+          <p class="literal-note">แปลตรงตัว: ราคาแขนและขา</p>
+          <div class="meaning-box">ความหมาย: แพงมาก / ราคาสูงลิ่ว</div>
+          <div class="example-box"><strong>Ex:</strong> That new phone costs an arm and a leg.</div>
+          <ul class="extra-list">
+            <li>ใช้พูดถึงสิ่งของที่มีราคาแพงมาก</li>
+            <li>มักใช้ในภาษาพูดแบบไม่เป็นทางการ</li>
+            <li>ความหมายเดียวกับ "very expensive"</li>
+          </ul>
+        </div>
+        <div class="idiom-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนป้ายราคาแพง">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <rect x="82" y="74" width="76" height="72" rx="12" fill="#ffd97a" stroke="#b45309" stroke-width="3"/>
+              <circle cx="104" cy="100" r="8" fill="#fff9e6" stroke="#b45309" stroke-width="2"/>
+              <circle cx="136" cy="100" r="8" fill="#fff9e6" stroke="#b45309" stroke-width="2"/>
+              <text x="120" y="132" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#6b3a00">$$$</text>
+            </g>
+            <g class="pulse">
+              <text x="120" y="44" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#6b3a00">SO EXPENSIVE</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- 8. See eye to eye -->
+      <article class="idiom-card c8" data-cat="daily">
+        <div class="idiom-card-content">
+          <span class="cat-pill">ชีวิตประจำวัน</span>
+          <h3 class="idiom-phrase">8. See eye to eye</h3>
+          <p class="literal-note">แปลตรงตัว: มองตาต่อตา</p>
+          <div class="meaning-box">ความหมาย: เห็นตรงกัน / มีความคิดเห็นตรงกัน</div>
+          <div class="example-box"><strong>Ex:</strong> My friend and I don't always see eye to eye, but we respect each other.</div>
+          <ul class="extra-list">
+            <li>ใช้พูดถึงการมีความคิดเห็นตรงกัน</li>
+            <li>มักใช้ในรูปปฏิเสธ "don't see eye to eye"</li>
+            <li>ใช้ได้ทั้งเรื่องงานและความสัมพันธ์</li>
+          </ul>
+        </div>
+        <div class="idiom-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนตาสองข้างมองตรงกัน">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <ellipse cx="96" cy="100" rx="22" ry="16" fill="#f5c8ff" stroke="#a21caf" stroke-width="3"/>
+              <circle cx="96" cy="100" r="7" fill="#6b1080"/>
+              <ellipse cx="144" cy="100" rx="22" ry="16" fill="#f5c8ff" stroke="#a21caf" stroke-width="3"/>
+              <circle cx="144" cy="100" r="7" fill="#6b1080"/>
+              <path d="M104 132 Q120 144 136 132" fill="none" stroke="#a21caf" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="48" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#6b1080">AGREE</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- 9. Let the cat out of the bag -->
+      <article class="idiom-card c9" data-cat="daily">
+        <div class="idiom-card-content">
+          <span class="cat-pill">ชีวิตประจำวัน</span>
+          <h3 class="idiom-phrase">9. Let the cat out of the bag</h3>
+          <p class="literal-note">แปลตรงตัว: ปล่อยแมวออกจากกระเป๋า</p>
+          <div class="meaning-box">ความหมาย: เผลอเปิดเผยความลับ</div>
+          <div class="example-box"><strong>Ex:</strong> He let the cat out of the bag about the surprise gift.</div>
+          <ul class="extra-list">
+            <li>ใช้เมื่อมีคนเผลอพูดความลับออกไป</li>
+            <li>คล้ายกับ "spill the beans" แต่เน้นการเผลอมากกว่า</li>
+            <li>มักใช้ในสถานการณ์ที่ความลับถูกเปิดเผยโดยไม่ตั้งใจ</li>
+          </ul>
+        </div>
+        <div class="idiom-card-art">
+          <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนแมวออกจากกระเป๋า">
+            <circle cx="120" cy="95" r="80" fill="rgba(255,255,255,0.35)"/>
+            <g class="float">
+              <path d="M78 116 Q78 96 98 96 L142 96 Q162 96 162 116 L162 146 Q162 158 148 158 L92 158 Q78 158 78 146 Z" fill="#cdf09a" stroke="#4d7c0f" stroke-width="3"/>
+              <circle cx="120" cy="86" r="20" fill="#f5fce8" stroke="#4d7c0f" stroke-width="3"/>
+              <path d="M104 72 L100 56 L114 66 Z" fill="#f5fce8" stroke="#4d7c0f" stroke-width="2"/>
+              <path d="M136 72 L140 56 L126 66 Z" fill="#f5fce8" stroke="#4d7c0f" stroke-width="2"/>
+              <circle cx="112" cy="84" r="3" fill="#3f6212"/>
+              <circle cx="128" cy="84" r="3" fill="#3f6212"/>
+            </g>
+            <g class="pulse">
+              <text x="120" y="40" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#3f6212">OOPS!</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+    </div>
+
+    <!-- Mini Quiz -->
+    <section id="mini-quiz" class="quiz-box">
+      <div class="quiz-header">
+        <h2>📝 แบบฝึกหัด Idioms (10 ข้อ)</h2>
+        <p>เลือกคำตอบที่ถูกต้องแล้วกดปุ่ม "ตรวจคำตอบ"</p>
+      </div>
+
+      <form id="quizForm">
+        <div class="question-card q1" data-answer="b" data-explain="A piece of cake = เรื่องง่ายมาก / กล้วยๆ">
+          <p>1. The math test was so easy. It was a ________.</p>
+          <div class="options">
+            <label><input type="radio" name="q1" value="a" /> piece of bread</label>
+            <label><input type="radio" name="q1" value="b" /> piece of cake</label>
+            <label><input type="radio" name="q1" value="c" /> cup of tea</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q2" data-answer="c" data-explain="Break a leg! = ขอให้โชคดีนะ ใช้ก่อนขึ้นเวทีหรือสอบ">
+          <p>2. You have a big performance tonight. ________!</p>
+          <div class="options">
+            <label><input type="radio" name="q2" value="a" /> Break a hand</label>
+            <label><input type="radio" name="q2" value="b" /> Break a foot</label>
+            <label><input type="radio" name="q2" value="c" /> Break a leg</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q3" data-answer="a" data-explain="Under the weather = รู้สึกไม่สบาย / ครั่นเนื้อครั่นตัว">
+          <p>3. I'm feeling a bit ________ today, so I'll stay home.</p>
+          <div class="options">
+            <label><input type="radio" name="q3" value="a" /> under the weather</label>
+            <label><input type="radio" name="q3" value="b" /> over the moon</label>
+            <label><input type="radio" name="q3" value="c" /> on cloud nine</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q4" data-answer="b" data-explain="Hit the books = ตั้งใจอ่านหนังสือ / อ่านหนังสือเตรียมสอบ">
+          <p>4. Final exams are next week, so I need to ________.</p>
+          <div class="options">
+            <label><input type="radio" name="q4" value="a" /> hit the road</label>
+            <label><input type="radio" name="q4" value="b" /> hit the books</label>
+            <label><input type="radio" name="q4" value="c" /> hit the sack</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q5" data-answer="c" data-explain="Once in a blue moon = นานๆ ครั้ง / แทบจะไม่เกิดขึ้นเลย">
+          <p>5. We only eat fast food ________, maybe twice a year.</p>
+          <div class="options">
+            <label><input type="radio" name="q5" value="a" /> once in a while</label>
+            <label><input type="radio" name="q5" value="b" /> every now and then</label>
+            <label><input type="radio" name="q5" value="c" /> once in a blue moon</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q6" data-answer="a" data-explain="Spill the beans = เผลอบอกความลับ / คายความลับ">
+          <p>6. Don't ________ about the surprise party!</p>
+          <div class="options">
+            <label><input type="radio" name="q6" value="a" /> spill the beans</label>
+            <label><input type="radio" name="q6" value="b" /> spill the water</label>
+            <label><input type="radio" name="q6" value="c" /> spill the tea</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q7" data-answer="b" data-explain="Cost an arm and a leg = แพงมาก / ราคาสูงลิ่ว">
+          <p>7. That new phone costs ________. I can't afford it.</p>
+          <div class="options">
+            <label><input type="radio" name="q7" value="a" /> an arm and a hand</label>
+            <label><input type="radio" name="q7" value="b" /> an arm and a leg</label>
+            <label><input type="radio" name="q7" value="c" /> a hand and a foot</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q8" data-answer="c" data-explain="See eye to eye = เห็นตรงกัน / มีความคิดเห็นตรงกัน">
+          <p>8. My friend and I don't always ________, but we respect each other.</p>
+          <div class="options">
+            <label><input type="radio" name="q8" value="a" /> see eye to hand</label>
+            <label><input type="radio" name="q8" value="b" /> see nose to nose</label>
+            <label><input type="radio" name="q8" value="c" /> see eye to eye</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q9" data-answer="a" data-explain="Let the cat out of the bag = เผลอเปิดเผยความลับ">
+          <p>9. He ________ about the surprise gift by accident.</p>
+          <div class="options">
+            <label><input type="radio" name="q9" value="a" /> let the cat out of the bag</label>
+            <label><input type="radio" name="q9" value="b" /> let the dog out of the box</label>
+            <label><input type="radio" name="q9" value="c" /> let the bird out of the cage</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question-card q10" data-answer="b" data-explain="A piece of cake = เรื่องง่ายมาก ใช้กับงานหรือข้อสอบที่ทำได้ง่าย">
+          <p>10. The English quiz was ________. I finished it in five minutes.</p>
+          <div class="options">
+            <label><input type="radio" name="q10" value="a" /> a piece of pie</label>
+            <label><input type="radio" name="q10" value="b" /> a piece of cake</label>
+            <label><input type="radio" name="q10" value="c" /> a piece of candy</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="submit" class="submit-btn">ตรวจคำตอบ</button>
+          <button type="button" id="resetQuiz" class="reset-btn">ทำใหม่อีกครั้ง</button>
+          <span id="scoreResult" class="score-result"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    English Hub — บทเรียน Idioms ระดับมัธยมศึกษา | บันทึกไฟล์นี้ไว้ที่ <code>pages/idioms.html</code>
+  </footer>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const idiomCards = document.querySelectorAll('.idiom-card');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+
+        idiomCards.forEach(card => {
+          const matches = cat === 'all' || card.dataset.cat === cat;
+          card.style.display = matches ? 'grid' : 'none';
+        });
+      });
+    });
+
+    const quizForm = document.getElementById('quizForm');
+    const scoreResult = document.getElementById('scoreResult');
+    const resetQuiz = document.getElementById('resetQuiz');
+
+    quizForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const questions = document.querySelectorAll('.question-card');
+      let score = 0;
+
+      questions.forEach((q, idx) => {
+        const chosen = q.querySelector(`input[name="q${idx + 1}"]:checked`);
+        const feedback = q.querySelector('.feedback');
+        const correct = q.dataset.answer;
+        const explain = q.dataset.explain;
+
+        feedback.style.display = 'block';
+        if (chosen && chosen.value === correct) {
+          score++;
+          feedback.style.color = '#008f7f';
+          feedback.textContent = `✅ ถูกต้อง! — ${explain}`;
+        } else {
+          feedback.style.color = '#d92662';
+          feedback.textContent = `❌ ยังไม่ถูก — ${explain}`;
+        }
+      });
+
+      scoreResult.textContent = `คะแนนของคุณ: ${score} / ${questions.length} คะแนน`;
+    });
+
+    resetQuiz.addEventListener('click', () => {
+      quizForm.reset();
+      scoreResult.textContent = '';
+      document.querySelectorAll('.feedback').forEach(fb => {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      });
+    });
+  </script>
+</body>
+</html>
