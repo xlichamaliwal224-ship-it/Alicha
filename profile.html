@@ -30,7 +30,6 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      /* === พื้นหลังพาสเทลหลากหลายสี สดใส เน้นฟ้า ม่วง ชมพู === */
       background:
         radial-gradient(circle at 8% 6%, #c4b5fd 0%, transparent 38%),
         radial-gradient(circle at 94% 10%, #f9a8d4 0%, transparent 36%),
@@ -128,7 +127,6 @@
       border: 3px solid rgba(255, 255, 255, 0.78);
     }
 
-    /* === Avatar: การ์ตูนผู้หญิงมุสลิมสวมฮิญาบ โบกมือ === */
     .avatar {
       width: 150px;
       height: 150px;
@@ -147,7 +145,6 @@
       overflow: visible;
     }
 
-    /* animation ตัวการ์ตูน */
     @keyframes girlBob {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-6px); }
@@ -156,10 +153,6 @@
       0%, 100% { transform: rotate(0deg); }
       25% { transform: rotate(-18deg); }
       75% { transform: rotate(18deg); }
-    }
-    @keyframes hijabShine {
-      0%, 100% { opacity: 0.9; }
-      50% { opacity: 1; }
     }
     @keyframes sparkle {
       0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
@@ -227,7 +220,6 @@
       overflow: hidden;
     }
 
-    /* === เพิ่มสีสันพื้นหลังการ์ดแต่ละใบ === */
     .card.card-about {
       background: linear-gradient(160deg, #ede9fe 0%, #ffffff 55%, #e0f2fe 100%);
       border-left: 6px solid #8b5cf6;
@@ -269,7 +261,6 @@
       border: 1px solid rgba(196, 181, 253, 0.35);
     }
 
-    /* === สีพื้นหลังแต่ละแถวต่างกันเล็กน้อย === */
     .info-list li:nth-child(1) { background: linear-gradient(135deg, #ede9fe 0%, #ffffff 100%); border-color: #c4b5fd; }
     .info-list li:nth-child(2) { background: linear-gradient(135deg, #fce7f3 0%, #ffffff 100%); border-color: #f9a8d4; }
     .info-list li:nth-child(3) { background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%); border-color: #7dd3fc; }
@@ -404,7 +395,8 @@
 
   <header>
     <div class="nav-wrap">
-      <a href="../index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
+      <!-- === ลิงก์กลับหน้าหลัก: ใช้ /media/index.html (absolute path จาก root ของ XAMPP) === -->
+      <a href="/media/index.html" class="back-btn" data-home-link>← กลับหน้าหลัก English Hub</a>
       <nav class="nav-links">
         <a href="#about">ข้อมูลการศึกษา</a>
         <a href="#role">บทบาทผู้จัดทำ</a>
@@ -415,13 +407,10 @@
 
   <section class="hero">
     <div class="banner">
-      <!-- === การ์ตูนผู้หญิงมุสลิมสวมฮิญาบ โบกมือ Animation === -->
       <div class="avatar" aria-hidden="true">
         <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนผู้หญิงมุสลิมสวมฮิญาบกำลังโบกมือทักทาย">
-          <!-- เงา -->
           <ellipse cx="75" cy="142" rx="42" ry="6" fill="rgba(124, 93, 250, 0.18)"/>
 
-          <!-- ประกายรอบๆ -->
           <g class="girl-sparkle">
             <text x="18" y="34" font-size="14" fill="#f472b6">✦</text>
           </g>
@@ -432,50 +421,36 @@
             <text x="128" y="112" font-size="12" fill="#fde047">★</text>
           </g>
 
-          <!-- ตัวการ์ตูน (ขยับขึ้นลง) -->
           <g class="girl-body">
-            <!-- ฮิญาบด้านหลัง/คลุมไหล่ -->
             <path d="M75 38 Q40 40 32 82 Q28 110 40 128 L110 128 Q122 110 118 82 Q110 40 75 38 Z" fill="#a78bfa"/>
-            <!-- ชุดคลุม -->
             <path d="M52 104 Q75 96 98 104 L104 138 Q75 146 46 138 Z" fill="#c4b5fd"/>
             <path d="M52 104 Q75 96 98 104 L100 118 Q75 110 50 118 Z" fill="#ddd6fe"/>
 
-            <!-- ใบหน้า -->
             <ellipse cx="75" cy="72" rx="22" ry="24" fill="#ffe0c2"/>
-            <!-- ฮิญาบส่วนหน้า (กรอบหน้า) -->
             <path d="M53 72 Q53 46 75 46 Q97 46 97 72 Q90 62 75 62 Q60 62 53 72 Z" fill="#8b5cf6"/>
             <path d="M55 66 Q57 48 75 48 Q93 48 95 66 Q86 58 75 58 Q64 58 55 66 Z" fill="#a78bfa"/>
-            <!-- แถบฮิญาบตกแต่ง -->
             <path d="M56 68 Q75 62 94 68" stroke="#fbcfe8" stroke-width="2" fill="none"/>
 
-            <!-- ดวงตา -->
             <circle cx="67" cy="74" r="3" fill="#1b1834"/>
             <circle cx="83" cy="74" r="3" fill="#1b1834"/>
             <circle cx="68" cy="73" r="1" fill="#fff"/>
             <circle cx="84" cy="73" r="1" fill="#fff"/>
-            <!-- คิ้ว -->
             <path d="M62 68 Q67 65 72 68" stroke="#4c1d95" stroke-width="1.6" fill="none" stroke-linecap="round"/>
             <path d="M78 68 Q83 65 88 68" stroke="#4c1d95" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-            <!-- แก้ม -->
             <circle cx="61" cy="82" r="4" fill="#f9a8d4" opacity="0.7"/>
             <circle cx="89" cy="82" r="4" fill="#f9a8d4" opacity="0.7"/>
-            <!-- ยิ้ม -->
             <path d="M69 84 Q75 90 81 84" stroke="#be185d" stroke-width="2" fill="none" stroke-linecap="round"/>
 
-            <!-- มือซ้าย (ไม่โบก) -->
             <ellipse cx="50" cy="116" rx="7" ry="9" fill="#ffe0c2"/>
 
-            <!-- มือขวา (โบก) -->
             <g class="girl-hand">
               <path d="M100 112 Q112 104 118 90" stroke="#c4b5fd" stroke-width="9" fill="none" stroke-linecap="round"/>
               <ellipse cx="120" cy="86" rx="8" ry="9" fill="#ffe0c2"/>
-              <!-- นิ้วมือ -->
               <path d="M114 82 Q114 76 118 76" stroke="#ffe0c2" stroke-width="4" fill="none" stroke-linecap="round"/>
               <path d="M120 80 Q122 75 125 76" stroke="#ffe0c2" stroke-width="4" fill="none" stroke-linecap="round"/>
               <path d="M125 84 Q128 80 130 82" stroke="#ffe0c2" stroke-width="4" fill="none" stroke-linecap="round"/>
             </g>
 
-            <!-- ดอกไม้ประดับ -->
             <g>
               <circle cx="95" cy="58" r="4" fill="#f472b6"/>
               <circle cx="99" cy="55" r="3" fill="#fbcfe8"/>
@@ -502,7 +477,6 @@
 
   <main>
     <div class="grid-2">
-      <!-- === กล่องข้อมูลส่วนตัว: เรียง สาขาเป็นลำดับ 2, คณะเป็นลำดับ 3 === -->
       <section id="about" class="card card-about">
         <h2>📌 ข้อมูลส่วนตัวและการศึกษา</h2>
         <ul class="info-list">
@@ -577,8 +551,22 @@
 
   <footer>
     English Hub ม.ต้น–ม.ปลาย • จัดทำโดย นางสาว อลิชา มะลิวัล คณะศึกษาศาสตร์ สาขาภาษาอังกฤษ มหาวิทยาลัยฟาฏอนี | บันทึกไว้ที่ <code>pages/profile.html</code><br />
-    <a href="index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
+    <!-- === ลิงก์กลับหน้าหลักใน footer === -->
+    <a href="/media/index.html" data-home-link>← กลับหน้าหลัก English Hub</a>
   </footer>
+
+  <!-- === สคริปต์ปรับลิงก์อัตโนมัติให้ทำงานได้ทั้ง file:/// และ http://localhost/ === -->
+  <script>
+    (function () {
+      // ตรวจสอบ protocol: ถ้าเปิดผ่าน file:/// ให้ใช้ relative path, ถ้า http/https ให้ใช้ absolute path
+      var isFile = window.location.protocol === 'file:';
+      var homeHref = isFile ? '../index.html' : '/media/index.html';
+
+      document.querySelectorAll('[data-home-link]').forEach(function (link) {
+        link.setAttribute('href', homeHref);
+      });
+    })();
+  </script>
 
 </body>
 </html>
