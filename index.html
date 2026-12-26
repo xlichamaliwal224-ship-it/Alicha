@@ -37,7 +37,6 @@
 
     body {
       font-family: 'Mali', sans-serif;
-      /* === พื้นหลังพาสเทสม่วง-ชมพู-ฟ้า ที่โดดเด่นและมองเห็นชัด === */
       background:
         radial-gradient(circle at 8% 6%, #c4b5fd 0%, transparent 38%),
         radial-gradient(circle at 94% 10%, #f9a8d4 0%, transparent 36%),
@@ -686,7 +685,6 @@
       border: 1.5px solid rgba(255, 255, 255, 0.75);
     }
 
-    /* ด้านซ้าย: การ์ตูน */
     .objectives-stack .card-img-wrap {
       width: 280px;
       min-width: 280px;
@@ -701,7 +699,6 @@
       min-height: 240px;
     }
 
-    /* ด้านขวา: เนื้อหา */
     .objectives-stack .card-body {
       padding: 26px 30px;
       justify-content: center;
@@ -741,13 +738,11 @@
       color: #5b21b6;
     }
 
-    /* ป้าย level pill ในโหมดการ์ดเต็มจอ */
     .objectives-stack .level-pill {
       top: 14px;
       right: 14px;
     }
 
-    /* responsive: จอเล็กให้การ์ดObjectives กลับเป็นแนวตั้ง */
     @media (max-width: 820px) {
       .objectives-stack .card {
         flex-direction: column;
@@ -766,7 +761,6 @@
       }
     }
 
-    /* การ์ตูนObjectives: animation */
     .obj-book { transform-origin: 100px 82px; animation: bookBounce 3s ease-in-out infinite; }
     .obj-star { animation: numFloat 2.6s ease-in-out infinite; }
     .obj-star.s2 { animation-delay: 0.4s; }
@@ -797,7 +791,6 @@
 
   <section class="hero">
   <div class="hero-card">
-    <!-- ด้านบน: ข้อความ + การ์ตูน (ซ้าย-ขวา) -->
     <div class="hero-top">
       <div class="hero-text">
         <span class="hero-tag">✨ สื่อการสอนภาษาอังกฤษระดับมัธยม</span>
@@ -826,26 +819,46 @@
             <rect x="150" y="185" width="46" height="34" rx="5" fill="#fff" stroke="#5b46f6" stroke-width="3"/>
             <text x="173" y="208" font-size="14" font-family="Fredoka, sans-serif" font-weight="700" fill="#5b46f6" text-anchor="middle">ENG</text>
           </g>
+
+          <!-- ============================================================
+               การ์ตูนผู้ชาย (แก้ไขใหม่ตามตัวอย่างในรูป)
+               - หมวกแก๊ปสีดำโค้งมนติดหัว
+               - ใบหน้าเรียบง่าย แก้มชมพู ยิ้มกว้าง
+               - เสื้อสีฟ้า
+               - มือขวายกโบกทักทาย / มือซ้ายลงข้างลำตัว
+               ============================================================ -->
           <g class="student boy">
-            <!-- ฐานหมวก (ติดกับหัว) -->
-            <ellipse cx="285" cy="126" rx="32" ry="9" fill="#f1f5f9"/>
-            <!-- ตัวหมวกโค้งคลุมหัว -->
-            <path d="M253 126 Q253 78 285 78 Q317 78 317 126 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-            <!-- แถบหมวก -->
-            <path d="M253 126 Q285 118 317 126" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+            <!-- ลำตัว/เสื้อสีฟ้า -->
+            <path d="M236 318 Q236 246 286 240 Q336 246 336 318 Z" fill="#2f7ff0"/>
+            <!-- คอ -->
+            <rect x="278" y="210" width="16" height="20" rx="6" fill="#ffe0c2"/>
+            <!-- แขนซ้าย (ลงข้างลำตัว) -->
+            <path d="M248 262 Q226 280 230 306" stroke="#2f7ff0" stroke-width="22" stroke-linecap="round" fill="none"/>
+            <circle cx="230" cy="308" r="12" fill="#ffe0c2"/>
+            <!-- แขนขวา (ยกโบก) -->
+            <path d="M324 262 Q350 244 348 212" stroke="#2f7ff0" stroke-width="22" stroke-linecap="round" fill="none"/>
+            <circle cx="348" cy="210" r="12" fill="#ffe0c2"/>
             <!-- ใบหน้า -->
-            <circle cx="285" cy="150" r="28" fill="#f5c9a0"/>
-            <circle cx="275" cy="148" r="3.5" fill="#1b1834"/>
-            <circle cx="295" cy="148" r="3.5" fill="#1b1834"/>
-            <path d="M277 160 Q285 168 293 160" stroke="#1b1834" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <path d="M255 200 Q285 180 315 200 L315 240 L255 240 Z" fill="#38bdf8"/>
-            <path d="M315 205 Q340 190 350 165" stroke="#f5c9a0" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <circle cx="286" cy="176" r="40" fill="#ffe0c2"/>
+            <!-- หู -->
+            <circle cx="246" cy="178" r="9" fill="#ffe0c2"/>
+            <circle cx="326" cy="178" r="9" fill="#ffe0c2"/>
+            <!-- หมวกแก๊ปสีดำ โค้งมนติดหัว -->
+            <path d="M246 160 Q246 116 286 116 Q326 116 326 160 Z" fill="#1b1b2b"/>
+            <rect x="244" y="158" width="84" height="10" rx="5" fill="#1b1b2b"/>
+            <!-- ตา -->
+            <circle cx="272" cy="176" r="5.5" fill="#2b1a12"/>
+            <circle cx="300" cy="176" r="5.5" fill="#2b1a12"/>
+            <!-- แก้มชมพู -->
+            <circle cx="262" cy="190" r="6.5" fill="#ff9fbf" opacity="0.85"/>
+            <circle cx="310" cy="190" r="6.5" fill="#ff9fbf" opacity="0.85"/>
+            <!-- ยิ้มกว้าง -->
+            <path d="M270 194 Q286 208 302 194" stroke="#2b1a12" stroke-width="4" fill="none" stroke-linecap="round"/>
           </g>
         </svg>
       </div>
     </div>
 
-    <!-- ด้านล่าง: 4 กล่องเมนู -->
     <div class="hero-menu">
 
       <a href="#objectives" class="menu-box objectives">
@@ -874,9 +887,7 @@
 
   <main>
 
-    <!-- ============================================================
-         หมวด 0: Objectives — การ์ดเต็มจอ เรียงต่อกันลงมา (ไม่มีปุ่ม)
-         ============================================================ -->
+    <!-- หมวด 0: Objectives -->
     <section id="objectives" class="category-section objectives" data-category="objectives">
       <div class="section-header objectives">
         <div>
@@ -887,13 +898,10 @@
 
       <div class="objectives-stack">
 
-        <!-- การ์ด 1: จุดประสงค์การเรียนรู้ (เต็มความกว้าง) -->
         <article class="card" data-keywords="objectives learning outcomes goals">
           <div class="card-img-wrap cartoon-wrap">
             <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหนังสือและดาวสำหรับจุดประสงค์การเรียนรู้">
               <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
-              <!-- หนังสือเปิด -->
               <g class="obj-book">
                 <path d="M100 44 Q68 34 38 44 L38 112 Q68 102 100 112 Z" fill="#8b5cf6" opacity="0.9"/>
                 <path d="M100 44 Q132 34 162 44 L162 112 Q132 102 100 112 Z" fill="#ff5d8f" opacity="0.9"/>
@@ -907,13 +915,9 @@
                 <line x1="110" y1="72" x2="146" y2="74" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
                 <line x1="114" y1="84" x2="142" y2="86" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
               </g>
-
-              <!-- ดาวเคลื่อนไหว -->
               <g class="obj-star"><text x="22" y="40" font-size="20" fill="#fff">🌟</text></g>
               <g class="obj-star s2"><text x="156" y="36" font-size="18" fill="#fff">✨</text></g>
               <g class="obj-star s3"><text x="18" y="110" font-size="16" fill="#fff">✦</text></g>
-
-              <!-- ป้ายชื่อ -->
               <g class="badge-tenses">
                 <rect x="36" y="118" width="128" height="26" rx="13" fill="#fff"/>
                 <text x="100" y="136" font-size="12" font-weight="700" fill="#8b5cf6" text-anchor="middle" font-family="Fredoka, sans-serif">Learning Goals</text>
@@ -933,13 +937,10 @@
           </div>
         </article>
 
-        <!-- การ์ด 2: กลุ่มเป้าหมาย (เต็มความกว้าง) -->
         <article class="card" data-keywords="target group audience students">
           <div class="card-img-wrap cartoon-wrap">
             <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนเป้าหมายสำหรับกลุ่มเป้าหมาย">
               <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
-              <!-- เป้าหมาย -->
               <g class="obj-target">
                 <circle cx="100" cy="76" r="40" fill="#fff" opacity="0.95"/>
                 <circle cx="100" cy="76" r="30" fill="#ffd6e7"/>
@@ -947,17 +948,11 @@
                 <circle cx="100" cy="76" r="10" fill="#fff"/>
                 <circle cx="100" cy="76" r="4" fill="#8b5cf6"/>
               </g>
-
-              <!-- ลูกศร -->
               <path d="M154 44 Q166 60 156 80" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" class="obj-arrow"/>
               <path d="M150 74 L158 82 L146 84" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-
-              <!-- ดาว -->
               <g class="obj-star"><text x="24" y="42" font-size="18" fill="#fff">🎯</text></g>
               <g class="obj-star s2"><text x="162" y="118" font-size="16" fill="#fff">⭐</text></g>
               <g class="obj-star s3"><text x="30" y="112" font-size="14" fill="#fff">✦</text></g>
-
-              <!-- ป้ายชื่อ -->
               <g class="badge-tenses">
                 <rect x="40" y="118" width="120" height="26" rx="13" fill="#fff"/>
                 <text x="100" y="136" font-size="12" font-weight="700" fill="#8b5cf6" text-anchor="middle" font-family="Fredoka, sans-serif">Target Group</text>
@@ -977,13 +972,10 @@
           </div>
         </article>
 
-        <!-- การ์ด 3: ตัวชี้วัด/สาระการเรียนรู้แกนกลาง (เต็มความกว้าง) -->
         <article class="card" data-keywords="indicators curriculum standards core content">
           <div class="card-img-wrap cartoon-wrap">
             <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหลอดไฟสำหรับตัวชี้วัดและสาระการเรียนรู้">
               <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
-              <!-- หลอดไฟ -->
               <g class="obj-bulb">
                 <path d="M100 28 Q72 28 72 62 Q72 84 86 94 L86 108 L114 108 L114 94 Q128 84 128 62 Q128 28 100 28 Z" fill="#fff"/>
                 <circle cx="100" cy="58" r="14" fill="#ffd6e7"/>
@@ -991,16 +983,10 @@
                 <rect x="88" y="108" width="24" height="8" rx="3" fill="#8b5cf6"/>
                 <rect x="90" y="118" width="20" height="6" rx="3" fill="#c4b5fd"/>
               </g>
-
-              <!-- รังสี -->
               <g class="obj-star"><text x="52" y="36" font-size="16" fill="#fff">⚡</text></g>
               <g class="obj-star s2"><text x="140" y="34" font-size="14" fill="#fff">✨</text></g>
-
-              <!-- ใบไม้ -->
               <g class="obj-leaf"><text x="22" y="104" font-size="16" fill="#fff">🌿</text></g>
               <g class="obj-leaf l2"><text x="160" y="104" font-size="16" fill="#fff">🍃</text></g>
-
-              <!-- ป้ายชื่อ -->
               <g class="badge-tenses">
                 <rect x="26" y="126" width="148" height="24" rx="12" fill="#fff"/>
                 <text x="100" y="143" font-size="11" font-weight="700" fill="#8b5cf6" text-anchor="middle" font-family="Fredoka, sans-serif">Indicators &amp; Core Content</text>
@@ -1035,14 +1021,10 @@
   </div>
 
   <div class="cards-grid">
-   <!-- การ์ด 1: 12 Tenses — การ์ตูนหนังสือ + เลข 12 ขยับ -->
 <article class="card" data-keywords="tenses present past future grammar">
   <div class="card-img-wrap cartoon-wrap">
     <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหนังสือเปิดและเลข 12 Tenses ขยับ">
-      <!-- เงา -->
       <ellipse cx="100" cy="120" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
-      <!-- หนังสือเปิด -->
       <g class="book">
         <path d="M100 36 Q68 26 38 36 L38 108 Q68 98 100 108 Z" fill="#5b46f6" opacity="0.9"/>
         <path d="M100 36 Q132 26 162 36 L162 108 Q132 98 100 108 Z" fill="#ff5d8f" opacity="0.9"/>
@@ -1056,16 +1038,12 @@
         <line x1="110" y1="64" x2="146" y2="66" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
         <line x1="114" y1="76" x2="142" y2="78" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
       </g>
-
-      <!-- ตัวเลขลอย -->
       <g class="num num1"><text x="22" y="34" font-size="20" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">1</text></g>
       <g class="num num2"><text x="162" y="30" font-size="20" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">2</text></g>
       <g class="num num3"><text x="170" y="70" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">3</text></g>
       <g class="num num4"><text x="10" y="74" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">4</text></g>
       <g class="num num5"><text x="26" y="118" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">5</text></g>
       <g class="num num6"><text x="156" y="120" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">6</text></g>
-
-      <!-- ป้าย 12 Tenses (ขยับขึ้นมาอยู่ในกรอบ) -->
       <g class="badge-tenses">
         <rect x="52" y="112" width="96" height="28" rx="14" fill="#fff"/>
         <text x="100" y="131" font-size="15" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">12 Tenses</text>
@@ -1081,35 +1059,23 @@
   </div>
 </article>
      
-<!-- การ์ด 2: If-Clauses — การ์ตูนแผนภาพเงื่อนไข If → Then -->
 <article class="card" data-keywords="if clause conditional sentences grammar">
   <div class="card-img-wrap cartoon-wrap">
     <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนแผนภาพเงื่อนไข If Then">
-      <!-- เงา -->
       <ellipse cx="100" cy="130" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
-      <!-- ป้าย IF (ซ้ายบน) -->
       <g class="bubble bubble-if">
         <rect x="22" y="34" width="70" height="36" rx="18" fill="#fff"/>
         <text x="57" y="58" font-size="18" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">IF</text>
       </g>
-
-      <!-- ป้าย THEN (ขวาล่าง) -->
       <g class="bubble bubble-then">
         <rect x="108" y="86" width="70" height="36" rx="18" fill="#ffd6e7"/>
         <text x="143" y="110" font-size="16" font-weight="700" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">THEN</text>
       </g>
-
-      <!-- ลูกศรโค้งไหลจาก IF → THEN -->
       <path d="M92 70 Q120 70 128 88" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" class="flow-arrow"/>
       <path d="M122 80 L130 90 L118 92" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-
-      <!-- ตัวอักษรลอยรอบๆ -->
       <g class="num num1"><text x="18" y="110" font-size="16" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">if</text></g>
       <g class="num num2"><text x="160" y="40" font-size="16" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">?</text></g>
       <g class="num num3"><text x="150" y="140" font-size="16" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">!</text></g>
-
-      <!-- ป้ายชื่อการ์ด -->
       <g class="badge-tenses">
         <rect x="46" y="124" width="108" height="26" rx="13" fill="#fff"/>
         <text x="100" y="142" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">If-Clauses</text>
@@ -1124,35 +1090,24 @@
     </a>
   </div>
 </article>
-    <!-- การ์ด 3: Active & Passive Voice -->
+
 <article class="card" data-keywords="passive voice active grammar">
   <div class="card-img-wrap cartoon-wrap">
     <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูน Active และ Passive Voice">
-      <!-- เงา -->
       <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
-      <!-- กล่อง Active -->
       <g class="box-active">
         <rect x="22" y="38" width="72" height="36" rx="12" fill="#fff"/>
         <text x="58" y="62" font-size="14" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Active</text>
       </g>
-
-      <!-- กล่อง Passive -->
       <g class="box-passive">
         <rect x="106" y="80" width="74" height="36" rx="12" fill="#ffd6e7"/>
         <text x="143" y="104" font-size="14" font-weight="700" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">Passive</text>
       </g>
-
-      <!-- ลูกศรโค้ง Active → Passive -->
       <path d="M94 68 Q114 68 122 84" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" class="flow-arrow"/>
       <path d="M116 76 L124 86 L112 88" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-
-      <!-- จุดสีเด้ง -->
       <circle cx="40" cy="118" r="8" fill="#38bdf8" class="pulse"/>
       <circle cx="68" cy="118" r="8" fill="#5b46f6" class="pulse d2"/>
       <circle cx="96" cy="118" r="8" fill="#ff5d8f" class="pulse d3"/>
-
-      <!-- ป้ายชื่อ -->
       <g class="badge-tenses">
         <rect x="40" y="126" width="120" height="24" rx="12" fill="#fff"/>
         <text x="100" y="143" font-size="12" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Active → Passive</text>
@@ -1181,32 +1136,23 @@
 
   <div class="cards-grid">
 
-    <!-- การ์ด 1: Idioms — การ์ตูนบับเบิลคำพูด + ประกาย -->
     <article class="card" data-keywords="idioms phrasal verbs slang vocabulary">
       <div class="card-img-wrap cartoon-wrap">
         <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนบับเบิลคำพูดสำหรับ Idioms">
           <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
-          <!-- บับเบิลคำพูดหลัก -->
           <g class="bubble bubble-if">
             <path d="M42 36 Q42 22 60 22 L128 22 Q146 22 146 40 L146 74 Q146 92 128 92 L92 92 L74 108 L78 92 L60 92 Q42 92 42 74 Z" fill="#fff"/>
             <text x="94" y="52" font-size="15" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Idioms</text>
             <text x="94" y="72" font-size="11" font-weight="600" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">break a leg!</text>
           </g>
-
-          <!-- บับเบิลเล็ก -->
           <g class="bubble bubble-then">
             <path d="M138 70 Q138 60 150 60 L176 60 Q188 60 188 72 L188 92 Q188 104 176 104 L160 104 L152 114 L154 104 L150 104 Q138 104 138 92 Z" fill="#ffd6e7"/>
             <text x="163" y="86" font-size="11" font-weight="700" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">?</text>
           </g>
-
-          <!-- ประกาย -->
           <g class="num num1"><text x="18" y="50" font-size="18" fill="#fff">✨</text></g>
           <g class="num num2"><text x="160" y="34" font-size="16" fill="#fff">✨</text></g>
           <g class="num num3"><text x="24" y="112" font-size="14" fill="#fff">✦</text></g>
           <g class="num num4"><text x="150" y="126" font-size="14" fill="#fff">✦</text></g>
-
-          <!-- ป้ายชื่อ -->
           <g class="badge-tenses">
             <rect x="46" y="122" width="108" height="26" rx="13" fill="#fff"/>
             <text x="100" y="140" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Idioms</text>
@@ -1222,40 +1168,27 @@
       </div>
     </article>
 
-    <!-- การ์ด 2: Phrasal Verbs — การ์ตูนลูกศรแยก + คำต่อคำ -->
     <article class="card" data-keywords="phrasal verbs vocabulary">
       <div class="card-img-wrap cartoon-wrap">
         <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนกริยาวลี Phrasal Verbs">
           <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
-          <!-- คำกริยา (ซ้าย) -->
           <g class="box-active">
             <rect x="18" y="34" width="66" height="34" rx="12" fill="#fff"/>
             <text x="51" y="56" font-size="14" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">look</text>
           </g>
-
-          <!-- คำบุพบท (ขวา) -->
           <g class="box-passive">
             <rect x="116" y="34" width="66" height="34" rx="12" fill="#ffd6e7"/>
             <text x="149" y="56" font-size="14" font-weight="700" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">forward</text>
           </g>
-
-          <!-- ลูกศรเชื่อม -->
           <path d="M86 51 L112 51" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" class="flow-arrow"/>
           <path d="M106 44 L114 51 L106 58" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- ผลรวม -->
           <g class="bubble bubble-if">
             <rect x="52" y="84" width="96" height="32" rx="16" fill="#fff"/>
             <text x="100" y="105" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">look forward to</text>
           </g>
-
-          <!-- จุดเด้ง -->
           <circle cx="40" cy="124" r="6" fill="#38bdf8" class="pulse"/>
           <circle cx="64" cy="124" r="6" fill="#5b46f6" class="pulse d2"/>
           <circle cx="88" cy="124" r="6" fill="#ff5d8f" class="pulse d3"/>
-
-          <!-- ป้ายชื่อ -->
           <g class="badge-tenses">
             <rect x="36" y="134" width="128" height="22" rx="11" fill="#fff"/>
             <text x="100" y="150" font-size="12" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Phrasal Verbs</text>
@@ -1271,24 +1204,17 @@
       </div>
     </article>
 
-    <!-- การ์ด 3: Prefixes, Suffixes & Roots — การ์ตูนต้นไม้คำศัพท์ -->
     <article class="card" data-keywords="roots prefixes suffixes vocabulary exam">
       <div class="card-img-wrap cartoon-wrap">
         <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนต้นไม้รากศัพท์คำศัพท์">
           <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
-          <!-- ลำต้น -->
           <g class="book">
             <rect x="94" y="78" width="12" height="42" rx="4" fill="#fff" opacity="0.95"/>
-            <!-- กิ่ง -->
             <path d="M100 92 L72 78" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
             <path d="M100 92 L128 78" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-            <!-- ราก -->
             <path d="M100 120 L84 132" stroke="#fff" stroke-width="5" stroke-linecap="round" class="flow-arrow"/>
             <path d="M100 120 L116 132" stroke="#fff" stroke-width="5" stroke-linecap="round" class="flow-arrow"/>
           </g>
-
-          <!-- ใบไม้เป็นคำ -->
           <g class="num num1">
             <circle cx="60" cy="66" r="20" fill="#bae6fd"/>
             <text x="60" y="71" font-size="10" font-weight="700" fill="#0c4a6e" text-anchor="middle" font-family="Fredoka, sans-serif">pre-</text>
@@ -1301,12 +1227,8 @@
             <circle cx="140" cy="66" r="20" fill="#ffd6e7"/>
             <text x="140" y="71" font-size="10" font-weight="700" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">-tion</text>
           </g>
-
-          <!-- ประกาย -->
           <g class="num num4"><text x="20" y="40" font-size="16" fill="#fff">✨</text></g>
           <g class="num num5"><text x="160" y="40" font-size="14" fill="#fff">✦</text></g>
-
-          <!-- ป้ายชื่อ -->
           <g class="badge-tenses">
             <rect x="36" y="132" width="128" height="22" rx="11" fill="#fff"/>
             <text x="100" y="148" font-size="12" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Roots &amp; Affixes</text>
@@ -1336,13 +1258,10 @@
 
   <div class="cards-grid">
 
-    <!-- การ์ด 1: Short Stories — การ์ตูนหนังสือเปิด + ดาว -->
     <article class="card" data-keywords="short stories fiction reading">
       <div class="card-img-wrap cartoon-wrap">
         <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหนังสือเปิดสำหรับเรื่องสั้น">
           <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
-          <!-- หนังสือเปิด -->
           <g class="book">
             <path d="M100 40 Q68 30 38 40 L38 112 Q68 102 100 112 Z" fill="#5b46f6" opacity="0.9"/>
             <path d="M100 40 Q132 30 162 40 L162 112 Q132 102 100 112 Z" fill="#ff5d8f" opacity="0.9"/>
@@ -1356,14 +1275,10 @@
             <line x1="110" y1="68" x2="146" y2="70" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
             <line x1="114" y1="80" x2="142" y2="82" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
           </g>
-
-          <!-- ดาวและประกาย -->
           <g class="num num1"><text x="22" y="38" font-size="18" fill="#fff">✨</text></g>
           <g class="num num2"><text x="158" y="34" font-size="16" fill="#fff">✨</text></g>
           <g class="num num3"><text x="18" y="112" font-size="14" fill="#fff">✦</text></g>
           <g class="num num4"><text x="158" y="116" font-size="14" fill="#fff">✦</text></g>
-
-          <!-- ป้ายชื่อ -->
           <g class="badge-tenses">
             <rect x="46" y="118" width="108" height="26" rx="13" fill="#fff"/>
             <text x="100" y="136" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Short Stories</text>
@@ -1379,13 +1294,10 @@
       </div>
     </article>
 
-    <!-- การ์ด 2: Science & Environment — การ์ตูนโลก + ใบไม้ -->
     <article class="card" data-keywords="science environment articles reading">
       <div class="card-img-wrap cartoon-wrap">
         <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนโลกและใบไม้สำหรับบทความวิทยาศาสตร์">
           <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
-          <!-- โลก -->
           <g class="book">
             <circle cx="100" cy="74" r="38" fill="#38bdf8"/>
             <path d="M72 58 Q86 50 100 56 Q92 68 78 70 Z" fill="#22c55e"/>
@@ -1393,14 +1305,10 @@
             <path d="M88 90 Q100 96 112 92 Q106 104 94 100 Z" fill="#22c55e"/>
             <circle cx="100" cy="74" r="38" fill="none" stroke="#fff" stroke-width="3"/>
           </g>
-
-          <!-- ใบไม้ลอย -->
           <g class="num num1"><text x="24" y="46" font-size="18" fill="#fff">🍃</text></g>
           <g class="num num2"><text x="150" y="42" font-size="16" fill="#fff">🍃</text></g>
           <g class="num num3"><text x="30" y="112" font-size="14" fill="#fff">🌱</text></g>
           <g class="num num4"><text x="150" y="110" font-size="14" fill="#fff">🌍</text></g>
-
-          <!-- ป้ายชื่อ -->
           <g class="badge-tenses">
             <rect x="34" y="118" width="132" height="26" rx="13" fill="#fff"/>
             <text x="100" y="136" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Science &amp; Nature</text>
@@ -1416,32 +1324,24 @@
       </div>
     </article>
 
-    <!-- การ์ด 3: Youth News — การ์ตูนหนังสือพิมพ์ + ลูกโลก -->
     <article class="card" data-keywords="news media headlines reading">
       <div class="card-img-wrap cartoon-wrap">
         <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหนังสือพิมพ์สำหรับข่าวสั้น">
           <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
-          <!-- หนังสือพิมพ์ -->
           <g class="book">
             <rect x="34" y="38" width="132" height="72" rx="10" fill="#fff"/>
             <rect x="34" y="38" width="132" height="16" rx="6" fill="#5b46f6"/>
             <text x="100" y="50" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka, sans-serif">YOUTH NEWS</text>
-            <!-- คอลัมน์ข่าว -->
             <rect x="44" y="62" width="54" height="10" rx="4" fill="#ffd6e7"/>
             <rect x="44" y="78" width="54" height="6" rx="3" fill="#bae6fd"/>
             <rect x="44" y="88" width="44" height="6" rx="3" fill="#bae6fd"/>
             <rect x="106" y="62" width="50" height="36" rx="6" fill="#bae6fd"/>
             <circle cx="131" cy="80" r="10" fill="#38bdf8"/>
           </g>
-
-          <!-- ประกาย -->
           <g class="num num1"><text x="18" y="42" font-size="16" fill="#fff">✨</text></g>
           <g class="num num2"><text x="160" y="38" font-size="14" fill="#fff">✦</text></g>
           <g class="num num3"><text x="24" y="116" font-size="14" fill="#fff">📰</text></g>
           <g class="num num4"><text x="152" y="114" font-size="14" fill="#fff">✦</text></g>
-
-          <!-- ป้ายชื่อ -->
           <g class="badge-tenses">
             <rect x="42" y="118" width="116" height="26" rx="13" fill="#fff"/>
             <text x="100" y="136" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Youth News</text>
