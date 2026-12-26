@@ -21,7 +21,12 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      background: linear-gradient(135deg, #ede9fe 0%, #dbeafe 48%, #fce7f3 100%);
+      background:
+        radial-gradient(circle at 10% 8%, #c4b5fd 0%, transparent 38%),
+        radial-gradient(circle at 92% 12%, #f9a8d4 0%, transparent 36%),
+        radial-gradient(circle at 80% 72%, #7dd3fc 0%, transparent 40%),
+        radial-gradient(circle at 16% 88%, #fde68a 0%, transparent 34%),
+        linear-gradient(135deg, #e0d7ff 0%, #fce4f1 45%, #d4f0ff 100%);
       background-attachment: fixed;
       color: var(--ink);
       line-height: 1.6;
@@ -37,7 +42,7 @@
       z-index: 60;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
-      border-bottom: 2px solid rgba(124, 93, 250, 0.14);
+      border-bottom: 2px solid rgba(124, 93, 250, 0.18);
     }
 
     .nav-wrap {
@@ -107,38 +112,12 @@
     .banner h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; margin-bottom: 10px; }
     .banner p { font-size: 1.04rem; font-weight: 500; color: #2b215a; max-width: 62ch; }
 
-    .banner-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-    .banner-pill {
-      background: rgba(255, 255, 255, 0.88);
-      color: #241b4c;
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 6px 13px;
-      border-radius: 999px;
-    }
+    /* === ลบ .banner-pills / .banner-pill ออกแล้ว === */
 
     .banner-art { width: 100%; max-width: 310px; height: 225px; margin: 0 auto; }
     .banner-art svg { width: 100%; height: 100%; overflow: visible; }
 
     main { max-width: 1220px; margin: 0 auto; padding: 32px 20px 80px; }
-
-    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
-    .tab-btn {
-      border: 2px solid rgba(255, 255, 255, 0.95);
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--ink);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.96rem;
-      padding: 10px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(72, 46, 148, 0.08);
-    }
-    .tab-btn.active[data-cat="all"] { background: #7c5dfa; border-color: #7c5dfa; color: #fff; }
-    .tab-btn.active[data-cat="grammar"] { background: #6366f1; border-color: #6366f1; color: #fff; }
-    .tab-btn.active[data-cat="vocabulary"] { background: #ec4899; border-color: #ec4899; color: #fff; }
-    .tab-btn.active[data-cat="reading"] { background: #0ea5e9; border-color: #0ea5e9; color: #fff; }
 
     .section-card {
       background: rgba(255, 255, 255, 0.94);
@@ -158,7 +137,6 @@
       margin-bottom: 22px;
     }
     .section-head h2 { font-size: 1.65rem; color: #241b4c; }
-    .section-head p { color: var(--muted); font-size: 0.96rem; }
 
     .stats-bar { display: flex; gap: 10px; flex-wrap: wrap; }
     .stat-chip {
@@ -248,7 +226,7 @@
       color: #4c1d95;
       border: 1px solid rgba(124, 93, 250, 0.22);
     }
-    .card-art { width: 54px; height: 42px; flex-shrink: 0; }
+    .card-art { width: 62px; height: 48px; flex-shrink: 0; }
     .card-art svg { width: 100%; height: 100%; overflow: visible; }
 
     .game-card h5 { font-size: 1.08rem; color: #241b4c; }
@@ -274,13 +252,13 @@
     .btn-audio { background: #ffffff; color: #3b1b6b; border: 2px solid #c4b5fd; }
     .btn-soft { background: #ffffff; color: var(--ink); border: 2px solid #e2e8f0; }
 
-    /* Interactive Game Stage */
+    /* Interactive Game Stage — ใหญ่ขึ้น */
     .stage-box {
       background: linear-gradient(150deg, #ffffff 0%, #faf5ff 55%, #f0f9ff 100%);
       border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow);
-      border: 3px solid #ddd6fe;
+      padding: 40px;
+      box-shadow: 0 22px 48px rgba(124, 93, 250, 0.18);
+      border: 4px solid #ddd6fe;
       margin-bottom: 36px;
     }
     .stage-header {
@@ -289,38 +267,49 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      padding-bottom: 16px;
+      padding-bottom: 20px;
       border-bottom: 2px dashed #ddd6fe;
-      margin-bottom: 20px;
+      margin-bottom: 26px;
     }
+    .stage-header h2 { font-size: 2rem; }
+    .stage-header p { font-size: 1.02rem; color: var(--muted); }
     .stage-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .stage-body { display: grid; grid-template-columns: 1.45fr 0.72fr; gap: 22px; align-items: start; }
-    .stage-panel { background: #ffffff; border-radius: var(--radius-md); padding: 22px; border: 2px solid #ede9fe; }
+    .stage-meta .stat-chip { font-size: 0.96rem; padding: 9px 16px; }
+    .stage-meta .btn { font-size: 0.96rem; padding: 10px 18px; }
+
+    .stage-body { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 28px; align-items: start; }
+    .stage-panel { background: #ffffff; border-radius: var(--radius-md); padding: 30px; border: 3px solid #ede9fe; }
+    .stage-panel h3 { font-size: 1.35rem; margin-bottom: 12px; }
+    .stage-panel .clue-box { font-size: 1rem; padding: 14px 18px; }
 
     .stage-mascot {
       background: linear-gradient(160deg, #fce7f3 0%, #e0f2fe 100%);
       border-radius: var(--radius-md);
-      padding: 18px;
+      padding: 24px;
       text-align: center;
-      border: 2px solid #ffffff;
+      border: 3px solid #ffffff;
     }
-    .stage-mascot svg { width: 165px; height: 140px; margin: 0 auto 8px; display: block; overflow: visible; }
+    .stage-mascot svg { width: 200px; height: 170px; margin: 0 auto 10px; display: block; overflow: visible; }
+    .stage-mascot h4 { font-size: 1.15rem; margin-bottom: 6px; }
+    .stage-mascot p { font-size: 0.98rem; color: #3b1b6b; }
 
     .audio-script-box {
       background: linear-gradient(135deg, #eff6ff 0%, #fdf2f8 100%);
       border: 2px solid #93c5fd;
       border-radius: 14px;
-      padding: 14px 16px;
-      margin: 12px 0 14px;
+      padding: 16px 18px;
+      margin: 12px 0 18px;
     }
+    .audio-script-box h4 { font-size: 1.1rem; margin-bottom: 8px; }
     .audio-script-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    .audio-script-controls .btn { font-size: 0.95rem; padding: 9px 16px; }
     .transcript-box {
       margin-top: 10px;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.92);
       border-left: 4px solid #0ea5e9;
-      font-size: 0.94rem;
+      font-size: 0.97rem;
       color: #0f172a;
       display: none;
     }
@@ -328,14 +317,14 @@
     .clue-box {
       background: #fef9c3;
       border-left: 5px solid #eab308;
-      padding: 11px 14px;
+      padding: 13px 16px;
       border-radius: 10px;
-      margin: 10px 0;
-      font-size: 0.94rem;
+      margin: 12px 0;
+      font-size: 0.97rem;
       color: #422006;
     }
 
-    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
     .choice-btn {
       text-align: left;
       background: #f8fafc;
@@ -343,17 +332,18 @@
       color: var(--ink);
       font-family: inherit;
       font-weight: 600;
-      font-size: 0.95rem;
-      padding: 11px 14px;
+      font-size: 1rem;
+      padding: 14px 16px;
       border-radius: 12px;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
     .choice-btn:hover { background: #f3e8ff; border-color: #8b5cf6; }
     .choice-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
     .choice-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
 
-    .match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
     .match-btn {
       text-align: left;
       background: #fdf4ff;
@@ -361,9 +351,11 @@
       color: var(--ink);
       font-family: inherit;
       font-weight: 600;
-      padding: 10px 12px;
+      font-size: 0.98rem;
+      padding: 13px 15px;
       border-radius: 12px;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
     .match-btn.selected { border-color: #7c5dfa; background: #ede9fe; }
     .match-btn.matched { background: #d1fae5; border-color: #10b981; color: #065f46; cursor: default; }
@@ -372,17 +364,17 @@
       background: #f0f9ff;
       border: 1px solid #bae6fd;
       border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 9px;
-      font-size: 0.95rem;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      font-size: 1rem;
     }
 
-    .mission-steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
-    .step-pill { padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; background: #e2e8f0; color: #334155; }
+    .mission-steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    .step-pill { padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; background: #e2e8f0; color: #334155; }
     .step-pill.done { background: #bbf7d0; color: #166534; }
     .step-pill.current { background: #ddd6fe; color: #4c1d95; }
 
-    .stage-feedback { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-weight: 700; display: none; }
+    .stage-feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-weight: 700; font-size: 1.02rem; display: none; }
     .stage-feedback.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .stage-feedback.no { display: block; background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
 
@@ -481,14 +473,26 @@
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.08); }
     }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes bounceColor {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.06); }
+    }
 
     .anim-float { animation: floatSlow 3s ease-in-out infinite; transform-origin: center; }
     .anim-wave  { animation: waveArm 1.7s ease-in-out infinite; transform-origin: 72% 55%; }
     .anim-pulse { animation: pulsePop 2.2s ease-in-out infinite; transform-origin: center; }
+    .anim-spin  { animation: spinSlow 5s linear infinite; transform-origin: center; }
+    .anim-bounce { animation: bounceColor 1.6s ease-in-out infinite; transform-origin: center; }
 
     @media (max-width: 860px) {
       .banner { grid-template-columns: 1fr; }
       .stage-body { grid-template-columns: 1fr; }
+      .stage-box { padding: 26px 20px; }
+      .stage-panel { padding: 20px; }
       .match-columns { grid-template-columns: 1fr; }
       body { background-attachment: scroll; }
     }
@@ -512,13 +516,8 @@
       <div>
         <span class="banner-badge">🎮 ห้องเรียนภาษาอังกฤษออนไลน์ (Game-Based Learning)</span>
         <h1>Game List</h1>
-        <p>เรียนรู้ไวยากรณ์ คำศัพท์ สำนวน และการอ่านผ่านเกมหลากหลายรูปแบบที่แยกอิสระในแต่ละหัวข้อ พร้อมเสียงฟัง บทสนทนา เรื่องสั้น และแอนิเมชันสุดสนุก</p>
-        <div class="banner-pills">
-          <span class="banner-pill">💜 Grammar</span>
-          <span class="banner-pill">💗 Vocabulary</span>
-          <span class="banner-pill">💙 Reading</span>
-          <span class="banner-pill">🎧 Listening + Story</span>
-        </div>
+        <p>เรียนรู้ไวยากรณ์ คำศัพท์ สำนวน และการอ่านผ่านเกมหลากหลายรูปแบบ พร้อมเสียงฟัง บทสนทนา เรื่องสั้น และแอนิเมชันสุดสนุก</p>
+        <!-- === ลบ banner-pills ทั้ง 4 แท็กออกแล้ว === -->
       </div>
 
       <div class="banner-art">
@@ -557,18 +556,10 @@
   </section>
 
   <main>
-    <div class="tabs" role="tablist" aria-label="ตัวกรองหมวดหมู่เกม">
-      <button class="tab-btn active" data-cat="all">ทั้งหมด</button>
-      <button class="tab-btn" data-cat="grammar">💜 Grammar</button>
-      <button class="tab-btn" data-cat="vocabulary">💗 Vocabulary</button>
-      <button class="tab-btn" data-cat="reading">💙 Reading</button>
-    </div>
-
     <section id="game-library" class="section-card">
       <div class="section-head">
         <div>
           <h2>Game Library</h2>
-          <p>แต่ละหัวข้อแยกเกมของตัวเองชัดเจน พร้อมโหมดฟังบทสนทนาและเรื่องสั้นที่มีเนื้อหาให้ฟังจริง</p>
         </div>
         <div class="stats-bar">
           <span class="stat-chip" id="completed-count">เกมที่ผ่าน: 0 / 27</span>
@@ -587,19 +578,19 @@
           </div>
           <div class="games-grid">
             <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">⚡ Grammar Challenge</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><circle cx="32" cy="24" r="17" fill="#ddd6fe" stroke="#6366f1" stroke-width="3"/><path d="M32 14 V25 L40 29" stroke="#4338ca" stroke-width="3" fill="none"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">⚡ Grammar Challenge</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-spin"><circle cx="32" cy="24" r="17" fill="#fde047" stroke="#f59e0b" stroke-width="3"/><path d="M32 14 V25 L40 29" stroke="#b45309" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div></div>
               <h5>Tense Time Dash</h5>
               <p>จับคู่คำบอกเวลากับ Tense ที่ถูกต้อง</p>
               <button class="btn btn-play" data-open-game="tenses-1">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><circle cx="32" cy="24" r="16" fill="#c7d2fe"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#312e81">♪</text></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-bounce"><circle cx="32" cy="24" r="16" fill="#f472b6"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#fff">♪</text></svg></div></div>
               <h5>Tense Dialogue Listen</h5>
               <p>ฟังบทสนทนาเรื่องตารางเรียนแล้วระบุ Tense</p>
               <button class="btn btn-play" data-open-game="tenses-2">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="14" y="10" width="36" height="28" rx="8" fill="#ddd6fe" stroke="#4f46e5" stroke-width="3"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="14" y="10" width="36" height="28" rx="8" fill="#34d399" stroke="#059669" stroke-width="3"/><circle cx="24" cy="22" r="3" fill="#fff"/><circle cx="40" cy="22" r="3" fill="#fff"/></svg></div></div>
               <h5>Timeline Mission</h5>
               <p>ผ่านด่านลำดับเหตุการณ์อดีต ปัจจุบัน และอนาคต</p>
               <button class="btn btn-play" data-open-game="tenses-3">เริ่มเล่น</button>
@@ -614,19 +605,19 @@
           </div>
           <div class="games-grid">
             <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="12" y="12" width="40" height="26" rx="9" fill="#c7d2fe" stroke="#4f46e5" stroke-width="3"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="12" y="12" width="40" height="26" rx="9" fill="#fb923c" stroke="#ea580c" stroke-width="3"/><text x="32" y="30" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#fff">IF</text></svg></div></div>
               <h5>Condition Ladder</h5>
               <p>ผ่านภารกิจเงื่อนไข Type 0, Type 1 และ Type 2</p>
               <button class="btn btn-play" data-open-game="if-1">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🕵️ Detective Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><circle cx="28" cy="22" r="11" fill="#e0e7ff" stroke="#4338ca" stroke-width="3"/><line x1="36" y1="31" x2="50" y2="41" stroke="#4338ca" stroke-width="4"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🕵️ Detective Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-spin"><circle cx="28" cy="22" r="11" fill="#a78bfa" stroke="#6d28d9" stroke-width="3"/><line x1="36" y1="31" x2="50" y2="41" stroke="#6d28d9" stroke-width="4"/></svg></div></div>
               <h5>Clause Clue Hunt</h5>
               <p>สืบหาจุดผิดของโครงสร้าง If Clause ในประโยค</p>
               <button class="btn btn-play" data-open-game="if-2">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🎭 Role-play Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="10" y="10" width="28" height="18" rx="7" fill="#a5b4fc"/><rect x="26" y="22" width="28" height="18" rx="7" fill="#ddd6fe"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎭 Role-play Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-bounce"><rect x="10" y="10" width="28" height="18" rx="7" fill="#f472b6"/><rect x="26" y="22" width="28" height="18" rx="7" fill="#38bdf8"/></svg></div></div>
               <h5>What-If Camp Chat</h5>
               <p>จำลองบทสนทนาวางแผนเข้าค่ายด้วย If Clause</p>
               <button class="btn btn-play" data-open-game="if-3">เริ่มเล่น</button>
@@ -641,19 +632,19 @@
           </div>
           <div class="games-grid">
             <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🕵️ Detective Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><circle cx="32" cy="24" r="15" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🕵️ Detective Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><circle cx="32" cy="24" r="15" fill="#fde047" stroke="#ca8a04" stroke-width="3"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#713f12">🔍</text></svg></div></div>
               <h5>Subject vs Object Sleuth</h5>
               <p>แยกให้ชัดว่าประโยคเน้นผู้กระทำหรือผู้ถูกกระทำ</p>
               <button class="btn btn-play" data-open-game="voice-1">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="10" y="14" width="18" height="22" rx="6" fill="#c4b5fd"/><rect x="36" y="14" width="18" height="22" rx="6" fill="#a5b4fc"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="10" y="14" width="18" height="22" rx="6" fill="#34d399"/><rect x="36" y="14" width="18" height="22" rx="6" fill="#f472b6"/></svg></div></div>
               <h5>Voice Pair Match</h5>
               <p>จับคู่ประโยค Active กับรูป Passive ที่สมมูลกัน</p>
               <button class="btn btn-play" data-open-game="voice-2">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-grammar">
-              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><path d="M16 30 V22 A16 16 0 0 1 48 22 V30" stroke="#4f46e5" stroke-width="3.5" fill="none"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-bounce"><path d="M16 30 V22 A16 16 0 0 1 48 22 V30" stroke="#0ea5e9" stroke-width="4" fill="none"/><circle cx="48" cy="30" r="4" fill="#f472b6"/></svg></div></div>
               <h5>Radio Report Listen</h5>
               <p>ฟังรายงานข่าวสั้นแล้วตอบว่าใช้ Voice ใด</p>
               <button class="btn btn-play" data-open-game="voice-3">เริ่มเล่น</button>
@@ -673,19 +664,19 @@
           </div>
           <div class="games-grid">
             <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="10" y="14" width="20" height="22" rx="6" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/><rect x="34" y="14" width="20" height="22" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-spin"><rect x="10" y="14" width="20" height="22" rx="6" fill="#f472b6" stroke="#be185d" stroke-width="2.5"/><rect x="34" y="14" width="20" height="22" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/></svg></div></div>
               <h5>Idiom Pair Arena</h5>
               <p>จับคู่สำนวนยอดฮิตกับความหมายภาษาไทย</p>
               <button class="btn btn-play" data-open-game="idioms-1">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🎭 Role-play Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="10" y="10" width="30" height="18" rx="7" fill="#f9a8d4"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎭 Role-play Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-bounce"><rect x="10" y="10" width="30" height="18" rx="7" fill="#fb923c"/><rect x="24" y="22" width="30" height="18" rx="7" fill="#38bdf8"/></svg></div></div>
               <h5>Cafe Idiom Chat</h5>
               <p>เลือกสำนวนให้ตรงกับอารมณ์ในบทสนทนา</p>
               <button class="btn btn-play" data-open-game="idioms-2">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><circle cx="32" cy="24" r="15" fill="#fce7f3" stroke="#ec4899" stroke-width="3"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><circle cx="32" cy="24" r="15" fill="#a78bfa" stroke="#6d28d9" stroke-width="3"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#fff">🎧</text></svg></div></div>
               <h5>Idiom Story Listen</h5>
               <p>ฟังเรื่องสั้นเกี่ยวกับการสอบแล้วทายความหมายสำนวน</p>
               <button class="btn btn-play" data-open-game="idioms-3">เริ่มเล่น</button>
@@ -700,19 +691,19 @@
           </div>
           <div class="games-grid">
             <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🎭 Role-play Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="12" y="12" width="40" height="24" rx="9" fill="#fbcfe8"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎭 Role-play Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="12" y="12" width="40" height="24" rx="9" fill="#34d399" stroke="#059669" stroke-width="3"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#fff">VERB</text></svg></div></div>
               <h5>Classroom Role-play</h5>
               <p>สวมบทบาทเพื่อนร่วมชั้นและเติม Phrasal Verb</p>
               <button class="btn btn-play" data-open-game="phrasal-1">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><circle cx="32" cy="24" r="15" fill="#f472b6"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-spin"><circle cx="32" cy="24" r="15" fill="#fde047" stroke="#ca8a04" stroke-width="3"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#713f12">★</text></svg></div></div>
               <h5>Particle Rescue</h5>
               <p>ทำภารกิจเลือกคำบุพบทให้ตรงความหมาย</p>
               <button class="btn btn-play" data-open-game="phrasal-2">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="12" y="14" width="18" height="20" rx="5" fill="#fde68a"/><rect x="34" y="14" width="18" height="20" rx="5" fill="#fbcfe8"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="12" y="14" width="18" height="20" rx="5" fill="#fde047"/><rect x="34" y="14" width="18" height="20" rx="5" fill="#f472b6"/></svg></div></div>
               <h5>Verb + Up/Off Match</h5>
               <p>จับคู่ Phrasal Verb กับคำอธิบายสั้นๆ</p>
               <button class="btn btn-play" data-open-game="phrasal-3">เริ่มเล่น</button>
@@ -727,19 +718,19 @@
           </div>
           <div class="games-grid">
             <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🔍 Word Detective</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><polygon points="32,7 55,24 32,41 9,24" fill="#fce7f3" stroke="#ec4899" stroke-width="2.5"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🔍 Word Detective</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-spin"><polygon points="32,7 55,24 32,41 9,24" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.5"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#fff">pre</text></svg></div></div>
               <h5>Prefix Lab</h5>
               <p>ถอดรหัสคำนำหน้าเพื่อหาความหมายตรงข้าม</p>
               <button class="btn btn-play" data-open-game="affix-1">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">⚡ Grammar Challenge</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="12" y="12" width="40" height="24" rx="8" fill="#fbcfe8"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">⚡ Grammar Challenge</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-bounce"><rect x="12" y="12" width="40" height="24" rx="8" fill="#fb923c" stroke="#ea580c" stroke-width="3"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#fff">-tion</text></svg></div></div>
               <h5>Suffix Builder</h5>
               <p>เลือก Suffix ให้เปลี่ยนคำเป็นคำนามหรือคำคุณศัพท์</p>
               <button class="btn btn-play" data-open-game="affix-2">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-vocabulary">
-              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><circle cx="32" cy="24" r="14" fill="#f9a8d4"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><circle cx="32" cy="24" r="14" fill="#34d399" stroke="#059669" stroke-width="3"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#fff">un-</text></svg></div></div>
               <h5>Affix Meaning Match</h5>
               <p>จับคู่ส่วนประกอบคำกับหน้าที่ของมัน</p>
               <button class="btn btn-play" data-open-game="affix-3">เริ่มเล่น</button>
@@ -759,19 +750,19 @@
           </div>
           <div class="games-grid">
             <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><path d="M16 30 V22 A16 16 0 0 1 48 22 V30" stroke="#0284c7" stroke-width="3.5" fill="none"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><path d="M16 30 V22 A16 16 0 0 1 48 22 V30" stroke="#0ea5e9" stroke-width="4" fill="none"/><circle cx="48" cy="30" r="4" fill="#fde047"/></svg></div></div>
               <h5>Attic Story Audio</h5>
               <p>ฟังเรื่องสั้นของ Mia แล้วตอบคำถามจับใจความ</p>
               <button class="btn btn-play" data-open-game="story-1">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🕵️ Detective Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><circle cx="32" cy="24" r="14" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🕵️ Detective Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-spin"><circle cx="32" cy="24" r="14" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.5"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#fff">🔍</text></svg></div></div>
               <h5>Character Motive Clue</h5>
               <p>สืบหาเหตุผลของตัวละครจากรายละเอียดในเรื่อง</p>
               <button class="btn btn-play" data-open-game="story-2">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="14" y="10" width="36" height="28" rx="7" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-bounce"><rect x="14" y="10" width="36" height="28" rx="7" fill="#f472b6" stroke="#be185d" stroke-width="2.5"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#fff">1 2 3</text></svg></div></div>
               <h5>Plot Order Quest</h5>
               <p>เรียงลำดับเหตุการณ์สำคัญของเรื่องสั้นให้ถูกต้อง</p>
               <button class="btn btn-play" data-open-game="story-3">เริ่มเล่น</button>
@@ -786,19 +777,19 @@
           </div>
           <div class="games-grid">
             <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🕵️ Detective Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><path d="M24 12 H40 L36 22 L46 38 H18 L28 22 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🕵️ Detective Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><path d="M24 12 H40 L36 22 L46 38 H18 L28 22 Z" fill="#34d399" stroke="#059669" stroke-width="2.5"/></svg></div></div>
               <h5>Solar Lab Clue</h5>
               <p>สืบหาหลักฐานการทำงานของแผงโซลาร์เซลล์</p>
               <button class="btn btn-play" data-open-game="sci-1">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><circle cx="32" cy="24" r="15" fill="#7dd3fc"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><circle cx="32" cy="24" r="15" fill="#fde047" stroke="#ca8a04" stroke-width="3"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#713f12">🌿</text></svg></div></div>
               <h5>Podcast Science Listen</h5>
               <p>ฟังพอดแคสต์วิทย์สั้นเรื่องต้นไม้และออกซิเจน</p>
               <button class="btn btn-play" data-open-game="sci-2">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><rect x="12" y="14" width="18" height="20" rx="5" fill="#bae6fd"/><rect x="34" y="14" width="18" height="20" rx="5" fill="#a7f3d0"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🧩 Matching Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-spin"><rect x="12" y="14" width="18" height="20" rx="5" fill="#38bdf8"/><rect x="34" y="14" width="18" height="20" rx="5" fill="#34d399"/></svg></div></div>
               <h5>Term &amp; Fact Match</h5>
               <p>จับคู่คำศัพท์วิทย์กับคำอธิบายที่ถูกต้อง</p>
               <button class="btn btn-play" data-open-game="sci-3">เริ่มเล่น</button>
@@ -813,19 +804,19 @@
           </div>
           <div class="games-grid">
             <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="14" y="10" width="36" height="28" rx="7" fill="#bae6fd" stroke="#0369a1" stroke-width="2.5"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎯 Mission Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-bounce"><rect x="14" y="10" width="36" height="28" rx="7" fill="#fb923c" stroke="#ea580c" stroke-width="2.5"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#fff">NEWS</text></svg></div></div>
               <h5>Headline Mission</h5>
               <p>สรุปใจความสำคัญจากบทความยุคใหม่เรื่อง AI</p>
               <button class="btn btn-play" data-open-game="mod-1">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><path d="M16 30 V22 A16 16 0 0 1 48 22 V30" stroke="#0369a1" stroke-width="3.5" fill="none"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎧 Listening Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-pulse"><path d="M16 30 V22 A16 16 0 0 1 48 22 V30" stroke="#6d28d9" stroke-width="4" fill="none"/><circle cx="48" cy="30" r="4" fill="#f472b6"/></svg></div></div>
               <h5>Tech Brief Listen</h5>
               <p>ฟังบทสนทนาเรื่องการเรียนออนไลน์แล้วตอบคำถาม</p>
               <button class="btn btn-play" data-open-game="mod-2">เริ่มเล่น</button>
             </article>
             <article class="game-card cat-reading">
-              <div class="card-top"><span class="mode-badge">🎭 Role-play Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="12" y="12" width="40" height="24" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/></svg></div></div>
+              <div class="card-top"><span class="mode-badge">🎭 Role-play Game</span><div class="card-art"><svg viewBox="0 0 64 48" class="anim-float"><rect x="12" y="12" width="40" height="24" rx="9" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.5"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="10" fill="#fff">DEBATE</text></svg></div></div>
               <h5>Debate Club Chat</h5>
               <p>เลือกมุมมองที่สอดคล้องกับบทความในวงสนทนา</p>
               <button class="btn btn-play" data-open-game="mod-3">เริ่มเล่น</button>
@@ -835,7 +826,7 @@
       </div>
     </section>
 
-    <!-- Interactive Game Stage -->
+    <!-- Interactive Game Stage — ใหญ่ขึ้น -->
     <section id="game-stage" class="stage-box">
       <div class="stage-header">
         <div>
@@ -863,7 +854,7 @@
             <text x="90" y="127" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#fff">PLAY!</text>
           </svg>
           <h4 id="mascot-tip-title">คำแนะนำ</h4>
-          <p id="mascot-tip-text" style="font-size: 0.9rem; color: #3b1b6b;">ฟังเสียงให้จบก่อนตอบ แล้วลองกดดู Transcript เพื่อเทียบคำศัพท์</p>
+          <p id="mascot-tip-text">ฟังเสียงให้จบก่อนตอบ แล้วลองกดดู Transcript เพื่อเทียบคำศัพท์</p>
         </aside>
       </div>
     </section>
@@ -875,7 +866,6 @@
           <h2>🌈 แบบฝึกหัดท้ายบทเรียน (End-of-Lesson Practice)</h2>
           <p>สนุกครบทั้ง 9 หัวข้อจาก Grammar, Vocabulary และ Reading ✨</p>
         </div>
-        <div style="font-size:2rem;" class="anim-pulse">🎨🧠🏆</div>
       </div>
 
       <form id="practice-form">
@@ -893,7 +883,7 @@
         <div class="practice-card pc-grammar" data-type="fill" data-answer="studied">
           <span class="practice-tag">🔀 Grammar • If Clause</span>
           <p>2. เติมคำกริยา (Type 2): If I ______ harder, I would pass the test. (study)</p>
-          <input type="text" class="fill-input" name="p2" placeholder="พิมพ์ studied" />
+          <input type="text" class="fill-input" name="p2" placeholder="พิมพ์" />
           <div class="q-feedback"></div>
         </div>
 
@@ -933,7 +923,7 @@
         <div class="practice-card pc-vocab" data-type="fill" data-answer="un">
           <span class="practice-tag">🧩 Vocabulary • Prefixes and Suffixes</span>
           <p>6. เติม Prefix ที่ทำให้ "happy" มีความหมายตรงข้าม: ____happy</p>
-          <input type="text" class="fill-input" name="p6" placeholder="พิมพ์ un" />
+          <input type="text" class="fill-input" name="p6" placeholder="พิมพ์" />
           <div class="q-feedback"></div>
         </div>
 
@@ -992,86 +982,307 @@
       window.speechSynthesis.speak(utter);
     }
 
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.cat;
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('[data-domain]').forEach((block) => {
-          block.style.display = (cat === 'all' || block.dataset.domain === cat) ? 'block' : 'none';
-        });
-      });
-    });
+    function shuffleChoices(choices) {
+      const arr = choices.map((c) => ({ label: c[0], ok: c[1] }));
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function shuffleOptions(options, ansIdx) {
+      const arr = options.map((o, i) => ({ text: o, correct: i === ansIdx }));
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
 
     const games = {
-      'tenses-1': { title: 'Tense Time Dash', topic: '12 Tenses', mode: 'Grammar Challenge', tip: 'สังเกตคำว่า since + ปี ค.ศ.', type: 'mcq', prompt: 'Tom ______ football since 2020.', clue: 'เหตุการณ์เริ่มในอดีตและยังต่อเนื่องถึงปัจจุบัน', choices: [['plays', false], ['has played', true], ['will play', false]], explain: 'Present Perfect (has played)' },
-      'tenses-2': { title: 'Tense Dialogue Listen', topic: '12 Tenses', mode: 'Listening Game', tip: 'ฟังว่าตารางเรียนเกิดขึ้นซ้ำๆ ทุกวัน', type: 'listening', audioTitle: 'บทสนทนา: ตารางเรียนภาษาอังกฤษ', audio: 'Ploy: Do you practice English every evening? Ken: Yes, I read short articles at seven.', transcript: 'Ploy: "Do you practice English every evening?" Ken: "Yes, I read short articles at seven."', question: 'Ken ทำอะไรเวลา 1 ทุ่มตามบทสนทนา?', choices: [['อ่านบทความสั้น', true], ['ดูหนังตลก', false], ['เขียนจดหมาย', false]], explain: 'Ken บอกว่า "I read short articles at seven."' },
-      'tenses-3': { title: 'Timeline Mission', topic: '12 Tenses', mode: 'Mission Game', tip: 'ผ่านด่านให้ครบ 3 ช่วงเวลา', type: 'mission', steps: [
-        { q: 'ด่าน 1 (Past): Yesterday we ___ a quiz.', options: ['took', 'take', 'will take'], ans: 0 },
-        { q: 'ด่าน 2 (Present): Look! It ___ outside.', options: ['rained', 'is raining', 'had rained'], ans: 1 },
-        { q: 'ด่าน 3 (Future): Tomorrow they ___ to Chiang Mai.', options: ['go', 'went', 'will go'], ans: 2 }
-      ], explain: 'ผ่านภารกิจไทม์ไลน์ 12 Tenses ครบทั้ง 3 ด่าน!' },
+      'tenses-1': {
+        title: 'Tense Time Dash', topic: '12 Tenses', mode: 'Grammar Challenge',
+        tip: 'สังเกตคำว่า since + ปี ค.ศ. และ動作ที่ต่อเนื่อง',
+        type: 'mcq',
+        prompt: 'Tom ______ football since 2020.',
+        clue: 'เหตุการณ์เริ่มในอดีตและยังต่อเนื่องถึงปัจจุบัน',
+        choices: [['plays', false], ['has played', true], ['will play', false], ['had played', false]],
+        explain: 'Present Perfect (has played) ใช้กับ since + จุดเวลาในอดีต'
+      },
+      'tenses-2': {
+        title: 'Tense Dialogue Listen', topic: '12 Tenses', mode: 'Listening Game',
+        tip: 'ฟังว่าตารางเรียนเกิดขึ้นซ้ำๆ ทุกวัน',
+        type: 'listening',
+        audioTitle: 'บทสนทนา: ตารางเรียนภาษาอังกฤษ',
+        audio: 'Ploy: Do you practice English every evening? Ken: Yes, I read short articles at seven. Ploy: And what did you do last night? Ken: I watched a documentary about space.',
+        transcript: 'Ploy: "Do you practice English every evening?" Ken: "Yes, I read short articles at seven." Ploy: "And what did you do last night?" Ken: "I watched a documentary about space."',
+        question: 'Ken ทำอะไรเวลา 1 ทุ่มตามบทสนทนา?',
+        choices: [['อ่านบทความสั้น', true], ['ดูหนังตลก', false], ['เขียนจดหมาย', false], ['ฟังเพลง', false]],
+        explain: 'Ken บอกว่า "I read short articles at seven."'
+      },
+      'tenses-3': {
+        title: 'Timeline Mission', topic: '12 Tenses', mode: 'Mission Game',
+        tip: 'ผ่านด่านให้ครบ 3 ช่วงเวลา',
+        type: 'mission',
+        steps: [
+          { q: 'ด่าน 1 (Past): Yesterday we ___ a quiz.', options: ['took', 'take', 'will take'], ans: 0 },
+          { q: 'ด่าน 2 (Present): Look! It ___ outside.', options: ['rained', 'is raining', 'had rained'], ans: 1 },
+          { q: 'ด่าน 3 (Future): Tomorrow they ___ to Chiang Mai.', options: ['go', 'went', 'will go'], ans: 2 }
+        ],
+        explain: 'ผ่านภารกิจไทม์ไลน์ 12 Tenses ครบทั้ง 3 ด่าน!'
+      },
 
-      'if-1': { title: 'Condition Ladder', topic: 'If Clause', mode: 'Mission Game', tip: 'ไล่ระดับเงื่อนไข Type 0 → 1 → 2', type: 'mission', steps: [
-        { q: 'ด่าน 1 (Type 0): If you heat ice, it ___.', options: ['melts', 'melted', 'would melt'], ans: 0 },
-        { q: 'ด่าน 2 (Type 1): If it rains, I ___ my umbrella.', options: ['bring', 'will bring', 'brought'], ans: 1 },
-        { q: 'ด่าน 3 (Type 2): If I ___ rich, I would travel.', options: ['am', 'were', 'will be'], ans: 1 }
-      ], explain: 'ผ่านครบ 3 ระดับของ If Clause แล้ว!' },
-      'if-2': { title: 'Clause Clue Hunt', topic: 'If Clause', mode: 'Detective Game', tip: 'ตรวจดูคำกริยาหลัง If', type: 'mcq', prompt: 'เบาะแส: "If she studied more, she would get A."', clue: 'ประโยคนี้เป็น If Clause แบบใด?', choices: [['Type 2 (สมมติสิ่งที่ไม่เป็นจริงในปัจจุบัน)', true], ['Type 0 (ความจริงทั่วไป)', false], ['Type 3 (อดีตที่แก้ไขไม่ได้)', false]], explain: 'If + V.2, would + V.1 คือ Type 2' },
-      'if-3': { title: 'What-If Camp Chat', topic: 'If Clause', mode: 'Role-play Game', tip: 'เลือกคำตอบที่เข้ากับแผนเข้าค่าย', type: 'roleplay', lines: ['Nicha: "If we finish packing early, what will we do?"', 'oat: "If the sky is clear, we will stargaze."'], choices: [['วางแผนดูดาวในคืนที่ฟ้าโปร่ง', true], ['ยกเลิกการเข้าค่ายทันที', false], ['ลืมเอาเต็นท์ไป', false]], explain: 'เข้ากับบริบท Type 1 ในบทสนทนา' },
+      'if-1': {
+        title: 'Condition Ladder', topic: 'If Clause', mode: 'Mission Game',
+        tip: 'ไล่ระดับเงื่อนไข Type 0 → 1 → 2',
+        type: 'mission',
+        steps: [
+          { q: 'ด่าน 1 (Type 0): If you heat ice, it ___.', options: ['melts', 'melted', 'would melt'], ans: 0 },
+          { q: 'ด่าน 2 (Type 1): If it rains, I ___ my umbrella.', options: ['bring', 'will bring', 'brought'], ans: 1 },
+          { q: 'ด่าน 3 (Type 2): If I ___ rich, I would travel.', options: ['am', 'were', 'will be'], ans: 1 }
+        ],
+        explain: 'ผ่านครบ 3 ระดับของ If Clause แล้ว!'
+      },
+      'if-2': {
+        title: 'Clause Clue Hunt', topic: 'If Clause', mode: 'Detective Game',
+        tip: 'ตรวจดูคำกริยาหลัง If',
+        type: 'mcq',
+        prompt: 'เบาะแส: "If she studied more, she would get A."',
+        clue: 'ประโยคนี้เป็น If Clause แบบใด?',
+        choices: [['Type 2 (สมมติสิ่งที่ไม่เป็นจริงในปัจจุบัน)', true], ['Type 0 (ความจริงทั่วไป)', false], ['Type 3 (อดีตที่แก้ไขไม่ได้)', false], ['Type 1 (ความเป็นไปได้ในอนาคต)', false]],
+        explain: 'If + V.2, would + V.1 คือ Type 2'
+      },
+      'if-3': {
+        title: 'What-If Camp Chat', topic: 'If Clause', mode: 'Role-play Game',
+        tip: 'เลือกคำตอบที่เข้ากับแผนเข้าค่าย',
+        type: 'roleplay',
+        lines: ['Nicha: "If we finish packing early, what will we do?"', 'Oat: "If the sky is clear, we will stargaze."', 'Nicha: "And if it rains, we will play board games in the tent."'],
+        choices: [['วางแผนดูดาวในคืนที่ฟ้าโปร่ง', true], ['ยกเลิกการเข้าค่ายทันที', false], ['ลืมเอาเต็นท์ไป', false], ['กลับบ้านก่อนพระอาทิตย์ตก', false]],
+        explain: 'เข้ากับบริบท Type 1 ในบทสนทนา'
+      },
 
-      'voice-1': { title: 'Subject vs Object Sleuth', topic: 'Active & Passive Voice', mode: 'Detective Game', tip: 'ดูว่าประธานรับการกระทำหรือไม่', type: 'mcq', prompt: 'หลักฐาน: "The robot was built by students."', clue: 'หุ่นยนต์ไม่ได้สร้างตัวเอง', choices: [['Passive Voice', true], ['Active Voice', false]], explain: 'was built + by เป็น Passive Voice' },
-      'voice-2': { title: 'Voice Pair Match', topic: 'Active & Passive Voice', mode: 'Matching Game', tip: 'จับคู่ประโยคที่มีความหมายเดียวกัน', type: 'match', pairs: [
-        { id: 'v1', left: 'Chef cooks rice.', right: 'Rice is cooked by chef.' },
-        { id: 'v2', left: 'Tom wrote a poem.', right: 'A poem was written by Tom.' },
-        { id: 'v3', left: 'Kids plant trees.', right: 'Trees are planted by kids.' }
-      ], explain: 'จับคู่ Active–Passive ครบแล้ว!' },
-      'voice-3': { title: 'Radio Report Listen', topic: 'Active & Passive Voice', mode: 'Listening Game', tip: 'ฟังรายงานข่าวเรื่องนิทรรศการ', type: 'listening', audioTitle: 'รายงานข่าววิทยุโรงเรียน', audio: 'Announcer: The science fair is held in the main hall every November.', transcript: 'Announcer: "The science fair is held in the main hall every November."', question: 'ประโยคที่ได้ยินใช้โครงสร้างใด?', choices: [['Passive Voice (is held)', true], ['Active Voice (held)', false], ['Future Continuous', false]], explain: 'is held เป็น Present Simple Passive' },
+      'voice-1': {
+        title: 'Subject vs Object Sleuth', topic: 'Active & Passive Voice', mode: 'Detective Game',
+        tip: 'ดูว่าประธานรับการกระทำหรือไม่',
+        type: 'mcq',
+        prompt: 'หลักฐาน: "The robot was built by students."',
+        clue: 'หุ่นยนต์ไม่ได้สร้างตัวเอง',
+        choices: [['Passive Voice', true], ['Active Voice', false], ['Future Continuous', false], ['Present Perfect', false]],
+        explain: 'was built + by เป็น Passive Voice'
+      },
+      'voice-2': {
+        title: 'Voice Pair Match', topic: 'Active & Passive Voice', mode: 'Matching Game',
+        tip: 'จับคู่ประโยคที่มีความหมายเดียวกัน',
+        type: 'match',
+        pairs: [
+          { id: 'v1', left: 'Chef cooks rice.', right: 'Rice is cooked by chef.' },
+          { id: 'v2', left: 'Tom wrote a poem.', right: 'A poem was written by Tom.' },
+          { id: 'v3', left: 'Kids plant trees.', right: 'Trees are planted by kids.' },
+          { id: 'v4', left: 'The teacher explains the lesson.', right: 'The lesson is explained by the teacher.' }
+        ],
+        explain: 'จับคู่ Active–Passive ครบแล้ว!'
+      },
+      'voice-3': {
+        title: 'Radio Report Listen', topic: 'Active & Passive Voice', mode: 'Listening Game',
+        tip: 'ฟังรายงานข่าวเรื่องนิทรรศการ',
+        type: 'listening',
+        audioTitle: 'รายงานข่าววิทยุโรงเรียน',
+        audio: 'Announcer: The science fair is held in the main hall every November. Many projects are displayed by students from all grades.',
+        transcript: 'Announcer: "The science fair is held in the main hall every November. Many projects are displayed by students from all grades."',
+        question: 'ประโยคที่ได้ยินใช้โครงสร้างใด?',
+        choices: [['Passive Voice (is held)', true], ['Active Voice (held)', false], ['Future Continuous', false], ['Present Perfect', false]],
+        explain: 'is held เป็น Present Simple Passive'
+      },
 
-      'idioms-1': { title: 'Idiom Pair Arena', topic: 'Idioms', mode: 'Matching Game', tip: 'จับคู่สำนวนกับความหมาย', type: 'match', pairs: [
-        { id: 'i1', left: 'a piece of cake', right: 'ง่ายมาก / หมูๆ' },
-        { id: 'i2', left: 'under the weather', right: 'รู้สึกไม่ค่อยสบาย' },
-        { id: 'i3', left: 'once in a blue moon', right: 'นานๆ ครั้ง' }
-      ], explain: 'จับคู่สำนวนครบทั้ง 3 คู่!' },
-      'idioms-2': { title: 'Cafe Idiom Chat', topic: 'Idioms', mode: 'Role-play Game', tip: 'เลือกสำนวนให้เหมาะกับเพื่อนที่กำลังทักทาย', type: 'roleplay', lines: ['Beam: "Hi! We haven’t met for months. Let’s break the ice with a game."', 'Fern: "Great idea! That will help us relax."'], choices: [['เริ่มทักทายให้บรรยากาศผ่อนคลาย', true], ['ทำแก้วน้ำแตก', false], ['รีบกลับบ้าน', false]], explain: 'break the ice ใช้เริ่มเปิดบทสนทนาอย่างเป็นกันเอง' },
-      'idioms-3': { title: 'Idiom Story Listen', topic: 'Idioms', mode: 'Listening Game', tip: 'ฟังเรื่องสั้นก่อนสอบของ May', type: 'listening', audioTitle: 'เรื่องสั้น: ก่อนสอบคณิตศาสตร์', audio: 'May studied all week. When she saw the math test, she smiled and whispered, It is a piece of cake.', transcript: 'May studied all week. When she saw the math test, she smiled and whispered, "It is a piece of cake."', question: 'May รู้สึกอย่างไรกับข้อสอบคณิตศาสตร์?', choices: [['คิดว่ามันง่ายมาก', true], ['กังวลจนทำไม่ได้', false], ['ลืมเอาดินสอมา', false]], explain: 'a piece of cake แปลว่า ง่ายมาก' },
+      'idioms-1': {
+        title: 'Idiom Pair Arena', topic: 'Idioms', mode: 'Matching Game',
+        tip: 'จับคู่สำนวนกับความหมาย',
+        type: 'match',
+        pairs: [
+          { id: 'i1', left: 'a piece of cake', right: 'ง่ายมาก / หมูๆ' },
+          { id: 'i2', left: 'under the weather', right: 'รู้สึกไม่ค่อยสบาย' },
+          { id: 'i3', left: 'once in a blue moon', right: 'นานๆ ครั้ง' },
+          { id: 'i4', left: 'break the ice', right: 'เริ่มทักทายให้บรรยากาศผ่อนคลาย' }
+        ],
+        explain: 'จับคู่สำนวนครบทั้ง 4 คู่!'
+      },
+      'idioms-2': {
+        title: 'Cafe Idiom Chat', topic: 'Idioms', mode: 'Role-play Game',
+        tip: 'เลือกสำนวนให้เหมาะกับเพื่อนที่กำลังทักทาย',
+        type: 'roleplay',
+        lines: ['Beam: "Hi! We haven’t met for months. Let’s break the ice with a game."', 'Fern: "Great idea! That will help us relax."', 'Beam: "I was under the weather last week, but now I feel much better."'],
+        choices: [['เริ่มทักทายให้บรรยากาศผ่อนคลาย', true], ['ทำแก้วน้ำแตก', false], ['รีบกลับบ้าน', false], ['รู้สึกไม่สบาย', false]],
+        explain: 'break the ice ใช้เริ่มเปิดบทสนทนาอย่างเป็นกันเอง'
+      },
+      'idioms-3': {
+        title: 'Idiom Story Listen', topic: 'Idioms', mode: 'Listening Game',
+        tip: 'ฟังเรื่องสั้นก่อนสอบของ May',
+        type: 'listening',
+        audioTitle: 'เรื่องสั้น: ก่อนสอบคณิตศาสตร์',
+        audio: 'May studied all week. When she saw the math test, she smiled and whispered, It is a piece of cake. Her friend Leo, however, was under the weather and could not focus.',
+        transcript: 'May studied all week. When she saw the math test, she smiled and whispered, "It is a piece of cake." Her friend Leo, however, was under the weather and could not focus.',
+        question: 'May รู้สึกอย่างไรกับข้อสอบคณิตศาสตร์?',
+        choices: [['คิดว่ามันง่ายมาก', true], ['กังวลจนทำไม่ได้', false], ['ลืมเอาดินสอมา', false], ['รู้สึกไม่สบาย', false]],
+        explain: 'a piece of cake แปลว่า ง่ายมาก'
+      },
 
-      'phrasal-1': { title: 'Classroom Role-play', topic: 'Phrasal Verbs', mode: 'Role-play Game', tip: 'หาสมุดที่หายไป', type: 'roleplay', lines: ['Min: "I cannot find my notebook. Can you help me look for it?"', 'Boss: "Let’s check under your bag."'], choices: [['look for (มองหา)', true], ['give up (ยอมแพ้)', false], ['put off (เลื่อน)', false]], explain: 'look for แปลว่า มองหา' },
-      'phrasal-2': { title: 'Particle Rescue', topic: 'Phrasal Verbs', mode: 'Mission Game', tip: 'ผ่าน 2 ด่าน Phrasal Verb', type: 'mission', steps: [
-        { q: 'ด่าน 1: Please turn ___ the light before sleeping.', options: ['off', 'up', 'away'], ans: 0 },
-        { q: 'ด่าน 2: Never give ___ on your dreams.', options: ['in', 'up', 'over'], ans: 1 }
-      ], explain: 'ผ่านภารกิจ Particle Rescue แล้ว!' },
-      'phrasal-3': { title: 'Verb + Up/Off Match', topic: 'Phrasal Verbs', mode: 'Matching Game', tip: 'จับคู่คำกริยาวลีกับความหมาย', type: 'match', pairs: [
-        { id: 'ph1', left: 'look up', right: 'ค้นหาคำในพจนานุกรม' },
-        { id: 'ph2', left: 'take off', right: 'ถอดออก / เครื่องบินขึ้น' },
-        { id: 'ph3', left: 'wake up', right: 'ตื่นนอน' }
-      ], explain: 'จับคู่ Phrasal Verbs ครบแล้ว!' },
+      'phrasal-1': {
+        title: 'Classroom Role-play', topic: 'Phrasal Verbs', mode: 'Role-play Game',
+        tip: 'หาสมุดที่หายไป',
+        type: 'roleplay',
+        lines: ['Min: "I cannot find my notebook. Can you help me look for it?"', 'Boss: "Let’s check under your bag."', 'Min: "Oh! I need to hand in my homework before noon."'],
+        choices: [['look for (มองหา)', true], ['give up (ยอมแพ้)', false], ['put off (เลื่อน)', false], ['hand in (ส่ง)', false]],
+        explain: 'look for แปลว่า มองหา'
+      },
+      'phrasal-2': {
+        title: 'Particle Rescue', topic: 'Phrasal Verbs', mode: 'Mission Game',
+        tip: 'ผ่าน 3 ด่าน Phrasal Verb',
+        type: 'mission',
+        steps: [
+          { q: 'ด่าน 1: Please turn ___ the light before sleeping.', options: ['off', 'up', 'away'], ans: 0 },
+          { q: 'ด่าน 2: Never give ___ on your dreams.', options: ['in', 'up', 'over'], ans: 1 },
+          { q: 'ด่าน 3: I need to look ___ this new word in the dictionary.', options: ['after', 'for', 'up'], ans: 2 }
+        ],
+        explain: 'ผ่านภารกิจ Particle Rescue แล้ว!'
+      },
+      'phrasal-3': {
+        title: 'Verb + Up/Off Match', topic: 'Phrasal Verbs', mode: 'Matching Game',
+        tip: 'จับคู่คำกริยาวลีกับความหมาย',
+        type: 'match',
+        pairs: [
+          { id: 'ph1', left: 'look up', right: 'ค้นหาคำในพจนานุกรม' },
+          { id: 'ph2', left: 'take off', right: 'ถอดออก / เครื่องบินขึ้น' },
+          { id: 'ph3', left: 'wake up', right: 'ตื่นนอน' },
+          { id: 'ph4', left: 'turn on', right: 'เปิด (ไฟ/เครื่อง)' }
+        ],
+        explain: 'จับคู่ Phrasal Verbs ครบแล้ว!'
+      },
 
-      'affix-1': { title: 'Prefix Lab', topic: 'Prefixes and Suffixes', mode: 'Word Detective', tip: 'un- เปลี่ยนเป็นตรงข้าม', type: 'mcq', prompt: 'คำศัพท์: "unfair" (un- + fair)', clue: 'unfair หมายถึงอะไร?', choices: [['ไม่ยุติธรรม', true], ['ยุติธรรมมาก', false], ['สวยงาม', false]], explain: 'un- แปลว่า ไม่' },
-      'affix-2': { title: 'Suffix Builder', topic: 'Prefixes and Suffixes', mode: 'Grammar Challenge', tip: 'เติม Suffix ให้เป็นคำนาม', type: 'mcq', prompt: 'คำว่า "kind" เมื่อเติม -ness จะเป็นคำใด?', clue: 'kindness แปลว่า ความใจดี', choices: [['kindness', true], ['kindly', false], ['unkind', false]], explain: '-ness ทำให้เป็นคำนาม' },
-      'affix-3': { title: 'Affix Meaning Match', topic: 'Prefixes and Suffixes', mode: 'Matching Game', tip: 'จับคู่ Prefix/Suffix กับความหมาย', type: 'match', pairs: [
-        { id: 'af1', left: 're-', right: 'ทำอีกครั้ง' },
-        { id: 'af2', left: '-ful', right: 'เต็มไปด้วย' },
-        { id: 'af3', left: '-less', right: 'ปราศจาก / ไม่มี' }
-      ], explain: 'จับคู่ส่วนประกอบคำครบแล้ว!' },
+      'affix-1': {
+        title: 'Prefix Lab', topic: 'Prefixes and Suffixes', mode: 'Word Detective',
+        tip: 'un- เปลี่ยนเป็นตรงข้าม',
+        type: 'mcq',
+        prompt: 'คำศัพท์: "unfair" (un- + fair)',
+        clue: 'unfair หมายถึงอะไร?',
+        choices: [['ไม่ยุติธรรม', true], ['ยุติธรรมมาก', false], ['สวยงาม', false], ['รวดเร็ว', false]],
+        explain: 'un- แปลว่า ไม่'
+      },
+      'affix-2': {
+        title: 'Suffix Builder', topic: 'Prefixes and Suffixes', mode: 'Grammar Challenge',
+        tip: 'เติม Suffix ให้เป็นคำนาม',
+        type: 'mcq',
+        prompt: 'คำว่า "kind" เมื่อเติม -ness จะเป็นคำใด?',
+        clue: 'kindness แปลว่า ความใจดี',
+        choices: [['kindness', true], ['kindly', false], ['unkind', false], ['kindful', false]],
+        explain: '-ness ทำให้เป็นคำนาม'
+      },
+      'affix-3': {
+        title: 'Affix Meaning Match', topic: 'Prefixes and Suffixes', mode: 'Matching Game',
+        tip: 'จับคู่ Prefix/Suffix กับความหมาย',
+        type: 'match',
+        pairs: [
+          { id: 'af1', left: 're-', right: 'ทำอีกครั้ง' },
+          { id: 'af2', left: '-ful', right: 'เต็มไปด้วย' },
+          { id: 'af3', left: '-less', right: 'ปราศจาก / ไม่มี' },
+          { id: 'af4', left: 'pre-', right: 'ก่อน / ล่วงหน้า' }
+        ],
+        explain: 'จับคู่ส่วนประกอบคำครบแล้ว!'
+      },
 
-      'story-1': { title: 'Attic Story Audio', topic: 'Short Stories', mode: 'Listening Game', tip: 'ฟังเรื่องสั้นของ Mia ในห้องใต้หลังคา', type: 'listening', audioTitle: 'เรื่องสั้น: เข็มทิศในห้องใต้หลังคา', audio: 'Mia climbed up to the attic and found a glowing compass inside a wooden box.', transcript: 'Mia climbed up to the attic and found a glowing compass inside a wooden box.', question: 'Mia เจอสิ่งใดในกล่องไม้?', choices: [['เข็มทิศเรืองแสง', true], ['แผนที่เกาะ', false], ['กุญแจทอง', false]], explain: 'เธอพบ a glowing compass' },
-      'story-2': { title: 'Character Motive Clue', topic: 'Short Stories', mode: 'Detective Game', tip: 'สังเกตเหตุผลที่ตัวละครช่วยเพื่อน', type: 'mcq', prompt: 'เบาะแส: Leo แบ่งร่มให้เพื่อนที่เปียกฝน', clue: 'นิสัยของ Leo คืออะไร?', choices: [['มีน้ำใจและห่วงใยเพื่อน', true], ['ขี้ลืม', false], ['ไม่อยากกลับบ้าน', false]], explain: 'การแบ่งปันแสดงถึงน้ำใจ' },
-      'story-3': { title: 'Plot Order Quest', topic: 'Short Stories', mode: 'Mission Game', tip: 'เรียงลำดับเหตุการณ์', type: 'mission', steps: [
-        { q: 'เหตุการณ์แรก: Sam ___ a lost puppy in the park.', options: ['found', 'cooked', 'sold'], ans: 0 },
-        { q: 'เหตุการณ์ถัดมา: Sam ___ the puppy to the shelter.', options: ['took', 'forgot', 'hid'], ans: 0 }
-      ], explain: 'เรียงลำดับโครงเรื่องสำเร็จ!' },
+      'story-1': {
+        title: 'Attic Story Audio', topic: 'Short Stories', mode: 'Listening Game',
+        tip: 'ฟังเรื่องสั้นของ Mia ในห้องใต้หลังคา',
+        type: 'listening',
+        audioTitle: 'เรื่องสั้น: เข็มทิศในห้องใต้หลังคา',
+        audio: 'Mia climbed up to the attic and found a glowing compass inside a wooden box. Beside it lay an old map with strange symbols.',
+        transcript: 'Mia climbed up to the attic and found a glowing compass inside a wooden box. Beside it lay an old map with strange symbols.',
+        question: 'Mia เจอสิ่งใดในกล่องไม้?',
+        choices: [['เข็มทิศเรืองแสง', true], ['แผนที่เกาะ', false], ['กุญแจทอง', false], ['กล้องถ่ายรูป', false]],
+        explain: 'เธอพบ a glowing compass'
+      },
+      'story-2': {
+        title: 'Character Motive Clue', topic: 'Short Stories', mode: 'Detective Game',
+        tip: 'สังเกตเหตุผลที่ตัวละครช่วยเพื่อน',
+        type: 'mcq',
+        prompt: 'เบาะแส: Leo แบ่งร่มให้เพื่อนที่เปียกฝน',
+        clue: 'นิสัยของ Leo คืออะไร?',
+        choices: [['มีน้ำใจและห่วงใยเพื่อน', true], ['ขี้ลืม', false], ['ไม่อยากกลับบ้าน', false], ['ชอบฝนตก', false]],
+        explain: 'การแบ่งปันแสดงถึงน้ำใจ'
+      },
+      'story-3': {
+        title: 'Plot Order Quest', topic: 'Short Stories', mode: 'Mission Game',
+        tip: 'เรียงลำดับเหตุการณ์',
+        type: 'mission',
+        steps: [
+          { q: 'เหตุการณ์แรก: Sam ___ a lost puppy in the park.', options: ['found', 'cooked', 'sold'], ans: 0 },
+          { q: 'เหตุการณ์ถัดมา: Sam ___ the puppy to the shelter.', options: ['took', 'forgot', 'hid'], ans: 0 },
+          { q: 'เหตุการณ์สุดท้าย: The shelter ___ the puppy a warm home.', options: ['gave', 'ate', 'lost'], ans: 0 }
+        ],
+        explain: 'เรียงลำดับโครงเรื่องสำเร็จ!'
+      },
 
-      'sci-1': { title: 'Solar Lab Clue', topic: 'Science Shorts', mode: 'Detective Game', tip: 'สืบหาพลังงานต้นทาง', type: 'mcq', prompt: 'หลักฐาน: แผงโซลาร์เซลล์รับแสงอาทิตย์', clue: 'พลังงานที่ถูกแปลงออกมาคืออะไร?', choices: [['พลังงานไฟฟ้า', true], ['พลังงานเสียง', false], ['พลังงานความร้อนจากหิน', false]], explain: 'แปลงแสงอาทิตย์เป็นไฟฟ้า' },
-      'sci-2': { title: 'Podcast Science Listen', topic: 'Science Shorts', mode: 'Listening Game', tip: 'ฟังพอดแคสต์สั้นเรื่องต้นไม้', type: 'listening', audioTitle: 'พอดแคสต์วิทย์: ต้นไม้กับอากาศ', audio: 'During daytime, green leaves absorb sunlight and release fresh oxygen for us to breathe.', transcript: 'During daytime, green leaves absorb sunlight and release fresh oxygen for us to breathe.', question: 'ใบไม้สีเขียวปล่อยก๊าซใดในตอนกลางวัน?', choices: [['ออกซิเจน (oxygen)', true], ['ไนโตรเจน', false], ['ฮีเลียม', false]], explain: 'ใบไม้ปล่อย oxygen ในตอนกลางวัน' },
-      'sci-3': { title: 'Term & Fact Match', topic: 'Science Shorts', mode: 'Matching Game', tip: 'จับคู่คำศัพท์วิทย์', type: 'match', pairs: [
-        { id: 'sc1', left: 'gravity', right: 'แรงดึงดูดของโลก' },
-        { id: 'sc2', left: 'evaporation', right: 'การระเหยของน้ำ' },
-        { id: 'sc3', left: 'photosynthesis', right: 'การสังเคราะห์แสง' }
-      ], explain: 'จับคู่คำศัพท์วิทย์ครบแล้ว!' },
+      'sci-1': {
+        title: 'Solar Lab Clue', topic: 'Science Shorts', mode: 'Detective Game',
+        tip: 'สืบหาพลังงานต้นทาง',
+        type: 'mcq',
+        prompt: 'หลักฐาน: แผงโซลาร์เซลล์รับแสงอาทิตย์',
+        clue: 'พลังงานที่ถูกแปลงออกมาคืออะไร?',
+        choices: [['พลังงานไฟฟ้า', true], ['พลังงานเสียง', false], ['พลังงานความร้อนจากหิน', false], ['พลังงานลม', false]],
+        explain: 'แปลงแสงอาทิตย์เป็นไฟฟ้า'
+      },
+      'sci-2': {
+        title: 'Podcast Science Listen', topic: 'Science Shorts', mode: 'Listening Game',
+        tip: 'ฟังพอดแคสต์สั้นเรื่องต้นไม้',
+        type: 'listening',
+        audioTitle: 'พอดแคสต์วิทย์: ต้นไม้กับอากาศ',
+        audio: 'During daytime, green leaves absorb sunlight and release fresh oxygen for us to breathe. At night, the process slows down.',
+        transcript: 'During daytime, green leaves absorb sunlight and release fresh oxygen for us to breathe. At night, the process slows down.',
+        question: 'ใบไม้สีเขียวปล่อยก๊าซใดในตอนกลางวัน?',
+        choices: [['ออกซิเจน (oxygen)', true], ['ไนโตรเจน', false], ['ฮีเลียม', false], ['คาร์บอนไดออกไซด์', false]],
+        explain: 'ใบไม้ปล่อย oxygen ในตอนกลางวัน'
+      },
+      'sci-3': {
+        title: 'Term & Fact Match', topic: 'Science Shorts', mode: 'Matching Game',
+        tip: 'จับคู่คำศัพท์วิทย์',
+        type: 'match',
+        pairs: [
+          { id: 'sc1', left: 'gravity', right: 'แรงดึงดูดของโลก' },
+          { id: 'sc2', left: 'evaporation', right: 'การระเหยของน้ำ' },
+          { id: 'sc3', left: 'photosynthesis', right: 'การสังเคราะห์แสง' },
+          { id: 'sc4', left: 'habitat', right: 'ถิ่นที่อยู่อาศัย' }
+        ],
+        explain: 'จับคู่คำศัพท์วิทย์ครบแล้ว!'
+      },
 
-      'mod-1': { title: 'Headline Mission', topic: 'Modern Articles', mode: 'Mission Game', tip: 'เลือกใจความหลักของบทความ', type: 'mcq', prompt: 'หัวข้อข่าว: "Short Daily Study Beats Cramming"', clue: 'ข้อใดสรุปได้ตรงที่สุด?', choices: [['ฝึกสั้นๆ ทุกวันได้ผลดีกว่าอัดทีเดียว', true], ['ควรอ่านเฉพาะวันสอบ', false], ['ไม่ต้องทบทวนคำศัพท์', false]], explain: 'การฝึกสม่ำเสมอช่วยให้จำได้ดีกว่า' },
-      'mod-2': { title: 'Tech Brief Listen', topic: 'Modern Articles', mode: 'Listening Game', tip: 'ฟังบทสนทนาเรื่องแอปเรียนออนไลน์', type: 'listening', audioTitle: 'บทสนทนา: แอปเรียนภาษา', audio: 'Teacher: Audio flashcards help learners remember pronunciation faster than silent reading.', transcript: 'Teacher: "Audio flashcards help learners remember pronunciation faster than silent reading."', question: 'Audio flashcards ช่วยผู้เรียนด้านใดตามคำกล่าวของครู?', choices: [['จำการออกเสียงได้เร็วขึ้น', true], ['ไม่ต้องอ่านหนังสืออีกเลย', false], ['ลดเวลาพักผ่อน', false]], explain: 'ครูบอกว่าช่วยจำการออกเสียงได้เร็วขึ้น' },
-      'mod-3': { title: 'Debate Club Chat', topic: 'Modern Articles', mode: 'Role-play Game', tip: 'เลือกมุมมองที่สอดคล้องกับบทความ', type: 'roleplay', lines: ['Host: "Should students use AI tools to check grammar?"', 'Guest: "Yes, as long as they understand the explanation."'], choices: [['ใช้ AI ช่วยตรวจและเข้าใจเหตุผล', true], ['คัดลอกคำตอบโดยไม่อ่าน', false], ['ห้ามใช้เทคโนโลยีทุกชนิด', false]], explain: 'ใช้เครื่องมืออย่างเข้าใจคือแนวคิดหลักของบทความ' }
+      'mod-1': {
+        title: 'Headline Mission', topic: 'Modern Articles', mode: 'Mission Game',
+        tip: 'เลือกใจความหลักของบทความ',
+        type: 'mcq',
+        prompt: 'หัวข้อข่าว: "Short Daily Study Beats Cramming"',
+        clue: 'ข้อใดสรุปได้ตรงที่สุด?',
+        choices: [['ฝึกสั้นๆ ทุกวันได้ผลดีกว่าอัดทีเดียว', true], ['ควรอ่านเฉพาะวันสอบ', false], ['ไม่ต้องทบทวนคำศัพท์', false], ['อ่านครั้งเดียวให้จบ', false]],
+        explain: 'การฝึกสม่ำเสมอช่วยให้จำได้ดีกว่า'
+      },
+      'mod-2': {
+        title: 'Tech Brief Listen', topic: 'Modern Articles', mode: 'Listening Game',
+        tip: 'ฟังบทสนทนาเรื่องแอปเรียนออนไลน์',
+        type: 'listening',
+        audioTitle: 'บทสนทนา: แอปเรียนภาษา',
+        audio: 'Teacher: Audio flashcards help learners remember pronunciation faster than silent reading. They also make review more enjoyable.',
+        transcript: 'Teacher: "Audio flashcards help learners remember pronunciation faster than silent reading. They also make review more enjoyable."',
+        question: 'Audio flashcards ช่วยผู้เรียนด้านใดตามคำกล่าวของครู?',
+        choices: [['จำการออกเสียงได้เร็วขึ้น', true], ['ไม่ต้องอ่านหนังสืออีกเลย', false], ['ลดเวลาพักผ่อน', false], ['ทำให้สอบยากขึ้น', false]],
+        explain: 'ครูบอกว่าช่วยจำการออกเสียงได้เร็วขึ้น'
+      },
+      'mod-3': {
+        title: 'Debate Club Chat', topic: 'Modern Articles', mode: 'Role-play Game',
+        tip: 'เลือกมุมมองที่สอดคล้องกับบทความ',
+        type: 'roleplay',
+        lines: ['Host: "Should students use AI tools to check grammar?"', 'Guest: "Yes, as long as they understand the explanation."', 'Host: "What about copying answers directly?"', 'Guest: "That is not learning. We must think for ourselves."'],
+        choices: [['ใช้ AI ช่วยตรวจและเข้าใจเหตุผล', true], ['คัดลอกคำตอบโดยไม่อ่าน', false], ['ห้ามใช้เทคโนโลยีทุกชนิด', false], ['ใช้ AI ทำการบ้านแทนทั้งหมด', false]],
+        explain: 'ใช้เครื่องมืออย่างเข้าใจคือแนวคิดหลักของบทความ'
+      }
     };
 
     const gameKeys = Object.keys(games);
@@ -1103,6 +1314,7 @@
 
       let html = '';
       if (g.type === 'listening') {
+        const shuffled = shuffleChoices(g.choices);
         html += `
           <div class="audio-script-box">
             <h4>🎧 ${g.audioTitle}</h4>
@@ -1113,7 +1325,7 @@
             <div class="transcript-box" id="transcript-box">${g.transcript}</div>
           </div>
           <h3>${g.question}</h3>
-          <div class="choice-grid">${g.choices.map(([lbl, ok]) => `<button type="button" class="choice-btn" data-ok="${ok}">${lbl}</button>`).join('')}</div>
+          <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
         `;
       } else if (g.type === 'mission') {
         html += `<div class="mission-steps" id="m-steps"></div><div id="m-area"></div>`;
@@ -1125,7 +1337,8 @@
         } else {
           html += `<h3>${g.prompt}</h3><div class="clue-box">${g.clue}</div>`;
         }
-        html += `<div class="choice-grid">${g.choices.map(([lbl, ok]) => `<button type="button" class="choice-btn" data-ok="${ok}">${lbl}</button>`).join('')}</div>`;
+        const shuffled = shuffleChoices(g.choices);
+        html += `<div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>`;
       }
       html += `<div class="stage-feedback" id="stage-feedback"></div>`;
       stageContent.innerHTML = html;
@@ -1154,10 +1367,11 @@
             return;
           }
           const s = g.steps[idx];
-          area.innerHTML = `<h3>${s.q}</h3><div class="choice-grid">${s.options.map((o, i) => `<button type="button" class="choice-btn" data-i="${i}">${o}</button>`).join('')}</div>`;
+          const opts = shuffleOptions(s.options, s.ans);
+          area.innerHTML = `<h3>${s.q}</h3><div class="choice-grid">${opts.map((o, i) => `<button type="button" class="choice-btn" data-correct="${o.correct}">${o.text}</button>`).join('')}</div>`;
           area.querySelectorAll('.choice-btn').forEach((b) => {
             b.addEventListener('click', () => {
-              if (Number(b.dataset.i) === s.ans) {
+              if (b.dataset.correct === 'true') {
                 idx += 1;
                 fb.className = 'stage-feedback ok';
                 fb.textContent = '✓ ผ่านด่านนี้แล้ว!';
