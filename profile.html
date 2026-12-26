@@ -30,9 +30,17 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      background: var(--bg);
+      /* === พื้นหลังพาสเทลหลากหลายสี สดใส เน้นฟ้า ม่วง ชมพู === */
+      background:
+        radial-gradient(circle at 8% 6%, #c4b5fd 0%, transparent 38%),
+        radial-gradient(circle at 94% 10%, #f9a8d4 0%, transparent 36%),
+        radial-gradient(circle at 78% 74%, #7dd3fc 0%, transparent 40%),
+        radial-gradient(circle at 18% 88%, #fbcfe8 0%, transparent 34%),
+        linear-gradient(135deg, #e0d7ff 0%, #fce4f1 45%, #d4f0ff 100%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.65;
+      min-height: 100vh;
     }
 
     h1, h2, h3, .brand-font {
@@ -65,16 +73,19 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      background: #efeaff;
-      color: var(--primary);
+      background: linear-gradient(135deg, #c4b5fd 0%, #f9a8d4 100%);
+      color: #4c1d95;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
-      transition: background 0.2s ease;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 16px rgba(124, 93, 250, 0.18);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .back-btn:hover {
-      background: #e1d7ff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(124, 93, 250, 0.28);
     }
 
     .nav-links {
@@ -87,13 +98,14 @@
       text-decoration: none;
       color: var(--muted);
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .nav-links a:hover {
-      background: #f0edff;
-      color: var(--primary);
+      background: #f3e8ff;
+      color: #6d28d9;
     }
 
     /* Hero / Banner */
@@ -104,50 +116,90 @@
     }
 
     .banner {
-      background: linear-gradient(125deg, #4f3df5 0%, #7b4dff 52%, #ff5d8f 100%);
-      color: #fff;
+      background: linear-gradient(125deg, #a78bfa 0%, #7dd3fc 52%, #f9a8d4 100%);
+      color: #1e1646;
       border-radius: var(--radius-lg);
       padding: 36px 28px;
       display: grid;
       grid-template-columns: auto 1fr;
       gap: 28px;
       align-items: center;
-      box-shadow: 0 18px 40px rgba(91, 70, 246, 0.22);
+      box-shadow: 0 18px 40px rgba(124, 93, 250, 0.25);
+      border: 3px solid rgba(255, 255, 255, 0.78);
     }
 
+    /* === Avatar: การ์ตูนผู้หญิงมุสลิมสวมฮิญาบ โบกมือ === */
     .avatar {
-      width: 116px;
-      height: 116px;
+      width: 150px;
+      height: 150px;
       border-radius: 28px;
-      background: rgba(255, 255, 255, 0.2);
-      border: 3px solid rgba(255, 255, 255, 0.65);
+      background: linear-gradient(160deg, #fce7f3 0%, #e0f2fe 100%);
+      border: 3px solid rgba(255, 255, 255, 0.85);
       display: grid;
       place-items: center;
-      font-family: 'Fredoka', 'Sarabun', sans-serif;
-      font-size: 2.3rem;
-      font-weight: 700;
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
     }
+
+    .avatar svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* animation ตัวการ์ตูน */
+    @keyframes girlBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      75% { transform: rotate(18deg); }
+    }
+    @keyframes hijabShine {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 1; }
+    }
+    @keyframes sparkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(1.15) rotate(10deg); opacity: 1; }
+    }
+
+    .girl-body { animation: girlBob 3.2s ease-in-out infinite; transform-origin: center bottom; }
+    .girl-hand { animation: waveHand 1.6s ease-in-out infinite; transform-origin: 78% 60%; }
+    .girl-sparkle { animation: sparkle 2.2s ease-in-out infinite; transform-origin: center; }
+    .girl-sparkle.s2 { animation-delay: 0.4s; }
+    .girl-sparkle.s3 { animation-delay: 0.8s; }
 
     .banner-badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.22);
-      padding: 5px 14px;
+      background: rgba(255, 255, 255, 0.86);
+      color: #5b21b6;
+      padding: 6px 15px;
       border-radius: 999px;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 10px;
+      border: 1px solid rgba(124, 93, 250, 0.2);
     }
 
     .banner h1 {
       font-size: clamp(1.8rem, 3.5vw, 2.5rem);
       line-height: 1.2;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .banner p {
       opacity: 0.96;
       font-size: 1.05rem;
+      font-weight: 600;
+      color: #2b215a;
+      line-height: 1.7;
+    }
+
+    .banner p strong {
+      color: #5b21b6;
     }
 
     /* Main */
@@ -170,13 +222,34 @@
       border-radius: var(--radius-md);
       padding: 24px;
       box-shadow: var(--shadow);
-      border: 1px solid rgba(27, 24, 52, 0.05);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* === เพิ่มสีสันพื้นหลังการ์ดแต่ละใบ === */
+    .card.card-about {
+      background: linear-gradient(160deg, #ede9fe 0%, #ffffff 55%, #e0f2fe 100%);
+      border-left: 6px solid #8b5cf6;
+    }
+
+    .card.card-role {
+      background: linear-gradient(160deg, #fce7f3 0%, #ffffff 55%, #e0f2fe 100%);
+      border-left: 6px solid #ec4899;
+    }
+
+    .card.card-modules {
+      background: linear-gradient(160deg, #e0f2fe 0%, #ffffff 55%, #fce7f3 100%);
+      border-left: 6px solid #0ea5e9;
     }
 
     .card h2 {
       font-size: 1.35rem;
       margin-bottom: 14px;
-      color: var(--ink);
+      color: #241b4c;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .info-list {
@@ -189,20 +262,28 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed #e6e3f7;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border-bottom: none;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(196, 181, 253, 0.35);
     }
 
-    .info-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    /* === สีพื้นหลังแต่ละแถวต่างกันเล็กน้อย === */
+    .info-list li:nth-child(1) { background: linear-gradient(135deg, #ede9fe 0%, #ffffff 100%); border-color: #c4b5fd; }
+    .info-list li:nth-child(2) { background: linear-gradient(135deg, #fce7f3 0%, #ffffff 100%); border-color: #f9a8d4; }
+    .info-list li:nth-child(3) { background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%); border-color: #7dd3fc; }
+    .info-list li:nth-child(4) { background: linear-gradient(135deg, #fef3c7 0%, #ffffff 100%); border-color: #fcd34d; }
 
     .label {
       font-weight: 700;
-      color: var(--primary);
+      color: #5b21b6;
       min-width: 120px;
     }
+
+    .info-list li:nth-child(2) .label { color: #be185d; }
+    .info-list li:nth-child(3) .label { color: #0369a1; }
+    .info-list li:nth-child(4) .label { color: #b45309; }
 
     .chips {
       display: flex;
@@ -212,55 +293,98 @@
     }
 
     .chip {
-      background: #f4f2ff;
-      color: #3628b5;
-      font-weight: 600;
+      background: linear-gradient(135deg, #c4b5fd 0%, #f9a8d4 100%);
+      color: #4c1d95;
+      font-weight: 700;
       font-size: 0.9rem;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 10px rgba(124, 93, 250, 0.14);
     }
+
+    .chip:nth-child(2) { background: linear-gradient(135deg, #7dd3fc 0%, #c4b5fd 100%); color: #075985; }
+    .chip:nth-child(3) { background: linear-gradient(135deg, #f9a8d4 0%, #fbcfe8 100%); color: #9d174d; }
+    .chip:nth-child(4) { background: linear-gradient(135deg, #fcd34d 0%, #f9a8d4 100%); color: #78350f; }
 
     .pages-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+      gap: 14px;
+      margin-top: 14px;
     }
 
     .page-link {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       text-decoration: none;
-      background: #faf9ff;
-      border: 1.5px solid #e4e0fa;
+      background: #ffffff;
+      border: 2px solid #e4e0fa;
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       color: var(--ink);
       transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
     }
 
+    .page-link::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, #8b5cf6, #ec4899);
+    }
+
+    .page-link:nth-child(3n+1)::before { background: linear-gradient(180deg, #8b5cf6, #6366f1); }
+    .page-link:nth-child(3n+2)::before { background: linear-gradient(180deg, #ec4899, #f472b6); }
+    .page-link:nth-child(3n+3)::before { background: linear-gradient(180deg, #0ea5e9, #38bdf8); }
+
+    .page-link:nth-child(3n+1) { background: linear-gradient(135deg, #ede9fe 0%, #ffffff 100%); border-color: #c4b5fd; }
+    .page-link:nth-child(3n+2) { background: linear-gradient(135deg, #fce7f3 0%, #ffffff 100%); border-color: #f9a8d4; }
+    .page-link:nth-child(3n+3) { background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%); border-color: #7dd3fc; }
+
     .page-link:hover {
-      border-color: var(--primary);
-      background: #efeaff;
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(124, 93, 250, 0.18);
+      border-color: #a78bfa;
     }
 
     .page-link strong {
-      font-size: 0.98rem;
+      font-size: 1rem;
+      color: #241b4c;
+      padding-left: 8px;
     }
 
     .page-link span {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--muted);
+      padding-left: 8px;
     }
 
     footer {
-      background: #1b1834;
-      color: #dcd8f5;
+      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 55%, #ec4899 100%);
+      color: #f3e8ff;
       text-align: center;
-      padding: 26px 20px;
-      font-size: 0.92rem;
+      padding: 28px 20px;
+      font-size: 0.93rem;
+      line-height: 1.7;
+    }
+
+    footer a {
+      color: #fef08a;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    footer code {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.88rem;
     }
 
     @media (max-width: 720px) {
@@ -268,6 +392,10 @@
         grid-template-columns: 1fr;
         text-align: center;
         justify-items: center;
+      }
+      .avatar {
+        width: 130px;
+        height: 130px;
       }
     }
   </style>
@@ -287,30 +415,107 @@
 
   <section class="hero">
     <div class="banner">
-      <div class="avatar" aria-hidden="true">อล</div>
+      <!-- === การ์ตูนผู้หญิงมุสลิมสวมฮิญาบ โบกมือ Animation === -->
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การ์ตูนผู้หญิงมุสลิมสวมฮิญาบกำลังโบกมือทักทาย">
+          <!-- เงา -->
+          <ellipse cx="75" cy="142" rx="42" ry="6" fill="rgba(124, 93, 250, 0.18)"/>
+
+          <!-- ประกายรอบๆ -->
+          <g class="girl-sparkle">
+            <text x="18" y="34" font-size="14" fill="#f472b6">✦</text>
+          </g>
+          <g class="girl-sparkle s2">
+            <text x="122" y="30" font-size="12" fill="#38bdf8">✨</text>
+          </g>
+          <g class="girl-sparkle s3">
+            <text x="128" y="112" font-size="12" fill="#fde047">★</text>
+          </g>
+
+          <!-- ตัวการ์ตูน (ขยับขึ้นลง) -->
+          <g class="girl-body">
+            <!-- ฮิญาบด้านหลัง/คลุมไหล่ -->
+            <path d="M75 38 Q40 40 32 82 Q28 110 40 128 L110 128 Q122 110 118 82 Q110 40 75 38 Z" fill="#a78bfa"/>
+            <!-- ชุดคลุม -->
+            <path d="M52 104 Q75 96 98 104 L104 138 Q75 146 46 138 Z" fill="#c4b5fd"/>
+            <path d="M52 104 Q75 96 98 104 L100 118 Q75 110 50 118 Z" fill="#ddd6fe"/>
+
+            <!-- ใบหน้า -->
+            <ellipse cx="75" cy="72" rx="22" ry="24" fill="#ffe0c2"/>
+            <!-- ฮิญาบส่วนหน้า (กรอบหน้า) -->
+            <path d="M53 72 Q53 46 75 46 Q97 46 97 72 Q90 62 75 62 Q60 62 53 72 Z" fill="#8b5cf6"/>
+            <path d="M55 66 Q57 48 75 48 Q93 48 95 66 Q86 58 75 58 Q64 58 55 66 Z" fill="#a78bfa"/>
+            <!-- แถบฮิญาบตกแต่ง -->
+            <path d="M56 68 Q75 62 94 68" stroke="#fbcfe8" stroke-width="2" fill="none"/>
+
+            <!-- ดวงตา -->
+            <circle cx="67" cy="74" r="3" fill="#1b1834"/>
+            <circle cx="83" cy="74" r="3" fill="#1b1834"/>
+            <circle cx="68" cy="73" r="1" fill="#fff"/>
+            <circle cx="84" cy="73" r="1" fill="#fff"/>
+            <!-- คิ้ว -->
+            <path d="M62 68 Q67 65 72 68" stroke="#4c1d95" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M78 68 Q83 65 88 68" stroke="#4c1d95" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <!-- แก้ม -->
+            <circle cx="61" cy="82" r="4" fill="#f9a8d4" opacity="0.7"/>
+            <circle cx="89" cy="82" r="4" fill="#f9a8d4" opacity="0.7"/>
+            <!-- ยิ้ม -->
+            <path d="M69 84 Q75 90 81 84" stroke="#be185d" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+            <!-- มือซ้าย (ไม่โบก) -->
+            <ellipse cx="50" cy="116" rx="7" ry="9" fill="#ffe0c2"/>
+
+            <!-- มือขวา (โบก) -->
+            <g class="girl-hand">
+              <path d="M100 112 Q112 104 118 90" stroke="#c4b5fd" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <ellipse cx="120" cy="86" rx="8" ry="9" fill="#ffe0c2"/>
+              <!-- นิ้วมือ -->
+              <path d="M114 82 Q114 76 118 76" stroke="#ffe0c2" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M120 80 Q122 75 125 76" stroke="#ffe0c2" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M125 84 Q128 80 130 82" stroke="#ffe0c2" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- ดอกไม้ประดับ -->
+            <g>
+              <circle cx="95" cy="58" r="4" fill="#f472b6"/>
+              <circle cx="99" cy="55" r="3" fill="#fbcfe8"/>
+              <circle cx="99" cy="61" r="3" fill="#fbcfe8"/>
+              <circle cx="91" cy="55" r="3" fill="#fbcfe8"/>
+              <circle cx="91" cy="61" r="3" fill="#fbcfe8"/>
+              <circle cx="95" cy="58" r="2" fill="#fde047"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
       <div>
-        <span class="banner-badge">🎓 ผู้จัดทำสื่อการเรียนรู้ • English Hub</span>
-        <h1>นางสาว อลิชา มะลิวัล</h1>
-        <p>สาขาภาษาอังกฤษ คณะศึกษาศาสตร์• มหาวิทยาลัยฟาฏอนี</p>
+        <span class="banner-badge">🎓 English Hub • สื่อการเรียนรู้</span>
+        <h1>English Hub</h1>
+        <p>
+          <strong>ผู้จัดทำ:</strong> นางสาวอลิชา มะลิวัล<br />
+          <strong>สาขาวิชา:</strong> ภาษาอังกฤษ<br />
+          <strong>คณะ:</strong> ศึกษาศาสตร์ • มหาวิทยาลัยฟาฏอนี
+        </p>
       </div>
     </div>
   </section>
 
   <main>
     <div class="grid-2">
-      <section id="about" class="card">
+      <!-- === กล่องข้อมูลส่วนตัว: เรียง สาขาเป็นลำดับ 2, คณะเป็นลำดับ 3 === -->
+      <section id="about" class="card card-about">
         <h2>📌 ข้อมูลส่วนตัวและการศึกษา</h2>
         <ul class="info-list">
           <li><span class="label">ชื่อ–นามสกุล</span><span>นางสาว อลิชา มะลิวัล</span></li>
-          <li><span class="label">คณะ</span><span>คณะศึกษาศาสตร์</span></li>
           <li><span class="label">สาขาวิชา</span><span>ภาษาอังกฤษ</span></li>
+          <li><span class="label">คณะ</span><span>ศึกษาศาสตร์</span></li>
           <li><span class="label">สถาบัน</span><span>มหาวิทยาลัยฟาฏอนี</span></li>
         </ul>
       </section>
 
-      <section id="role" class="card">
+      <section id="role" class="card card-role">
         <h2>💡 แนวคิดในการพัฒนาสื่อ</h2>
-        <p style="color: var(--muted);">
+        <p style="color: var(--muted); font-size: 1rem; line-height: 1.75;">
           ออกแบบคลังสื่อการสอนภาษาอังกฤษระดับมัธยมศึกษา (ม.ต้น–ม.ปลาย) ให้เน้นความเข้าใจง่าย เห็นภาพชัดเจน
           ผสมผสานการเรียนรู้ไวยากรณ์ คำศัพท์ สำนวน การอ่านจับใจความ บทสนทนา และเกมทบทวนแบบโต้ตอบได้
         </p>
@@ -323,7 +528,7 @@
       </section>
     </div>
 
-    <section id="modules" class="card">
+    <section id="modules" class="card card-modules">
       <h2>🗂️ หน้าบทเรียนและกิจกรรมใน English Hub</h2>
       <div class="pages-grid">
         <a href="tenses.html" class="page-link">
@@ -362,10 +567,6 @@
           <strong>Youth News</strong>
           <span>youth-news.html • การอ่าน</span>
         </a>
-        <a href="daily-conversation.html" class="page-link">
-          <strong>Daily Conversation</strong>
-          <span>daily-conversation.html • การฟัง &amp; พูด</span>
-        </a>
         <a href="list-game.html" class="page-link">
           <strong>List Game</strong>
           <span>list-game.html • เกมทบทวน</span>
@@ -375,7 +576,8 @@
   </main>
 
   <footer>
-    English Hub ม.ต้น–ม.ปลาย • จัดทำโดย นางสาว อลิชา มะลิวัล คณะศึกษาศาสตร์ สาขาภาษาอังกฤษ มหาวิทยาลัยฟาฏอนี | บันทึกไว้ที่ <code>pages/profile.html</code>
+    English Hub ม.ต้น–ม.ปลาย • จัดทำโดย นางสาว อลิชา มะลิวัล คณะศึกษาศาสตร์ สาขาภาษาอังกฤษ มหาวิทยาลัยฟาฏอนี | บันทึกไว้ที่ <code>pages/profile.html</code><br />
+    <a href="../index.html">← กลับหน้าหลัก English Hub</a>
   </footer>
 
 </body>
