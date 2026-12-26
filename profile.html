@@ -395,8 +395,8 @@
 
   <header>
     <div class="nav-wrap">
-      <!-- === ลิงก์กลับหน้าหลัก: ใช้ /media/index.html (absolute path จาก root ของ XAMPP) === -->
-      <a href="/media/index.html" class="back-btn" data-home-link>← กลับหน้าหลัก English Hub</a>
+      <!-- === ลิงก์กลับหน้าหลัก: href="index.html" (เหมือน tenses.html) === -->
+      <a href="index.html" class="back-btn">← กลับหน้าหลัก English Hub</a>
       <nav class="nav-links">
         <a href="#about">ข้อมูลการศึกษา</a>
         <a href="#role">บทบาทผู้จัดทำ</a>
@@ -551,22 +551,9 @@
 
   <footer>
     English Hub ม.ต้น–ม.ปลาย • จัดทำโดย นางสาว อลิชา มะลิวัล คณะศึกษาศาสตร์ สาขาภาษาอังกฤษ มหาวิทยาลัยฟาฏอนี | บันทึกไว้ที่ <code>pages/profile.html</code><br />
-    <!-- === ลิงก์กลับหน้าหลักใน footer === -->
-    <a href="/media/index.html" data-home-link>← กลับหน้าหลัก English Hub</a>
+    <!-- === ลิงก์กลับหน้าหลัก: href="index.html" === -->
+    <a href="index.html">← กลับหน้าหลัก English Hub</a>
   </footer>
-
-  <!-- === สคริปต์ปรับลิงก์อัตโนมัติให้ทำงานได้ทั้ง file:/// และ http://localhost/ === -->
-  <script>
-    (function () {
-      // ตรวจสอบ protocol: ถ้าเปิดผ่าน file:/// ให้ใช้ relative path, ถ้า http/https ให้ใช้ absolute path
-      var isFile = window.location.protocol === 'file:';
-      var homeHref = isFile ? '../index.html' : '/media/index.html';
-
-      document.querySelectorAll('[data-home-link]').forEach(function (link) {
-        link.setAttribute('href', homeHref);
-      });
-    })();
-  </script>
 
 </body>
 </html>
