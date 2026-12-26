@@ -37,13 +37,16 @@
 
     body {
       font-family: 'Mali', sans-serif;
+      /* === พื้นหลังพาสเทสม่วง-ชมพู-ฟ้า ที่โดดเด่นและมองเห็นชัด === */
       background:
-        radial-gradient(circle at 10% 8%, #e4dcff 0%, transparent 32%),
-        radial-gradient(circle at 92% 12%, #ffd6e7 0%, transparent 30%),
-        radial-gradient(circle at 80% 70%, #bae6fd 0%, transparent 34%),
-        #f0f6ff;
+        radial-gradient(circle at 8% 6%, #c4b5fd 0%, transparent 38%),
+        radial-gradient(circle at 94% 10%, #f9a8d4 0%, transparent 36%),
+        radial-gradient(circle at 78% 74%, #7dd3fc 0%, transparent 40%),
+        radial-gradient(circle at 18% 88%, #fbcfe8 0%, transparent 34%),
+        linear-gradient(135deg, #e0d7ff 0%, #fce4f1 45%, #d4f0ff 100%);
       color: var(--ink);
       line-height: 1.6;
+      min-height: 100vh;
     }
 
     h1, h2, h3, .brand-font {
@@ -267,6 +270,7 @@
     .section-header.vocab   { border-color: #00a896; }
     .section-header.reading { border-color: #ff5d8f; }
     .section-header.speaking{ border-color: #ff9f1c; }
+    .section-header.objectives { border-color: #8b5cf6; }
 
     .section-header h2 {
       font-size: 1.55rem;
@@ -390,306 +394,389 @@
       padding: 28px 20px;
       font-size: 0.92rem;
     }
+
     .hero-menu {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  justify-content: center;
-}
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+    }
 
-.menu-box {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  font-family: 'Fredoka', 'Mali', sans-serif;
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.22);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  padding: 16px 22px;
-  border-radius: 16px;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
-  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-}
+    .menu-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-family: 'Fredoka', 'Mali', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 16px 22px;
+      border-radius: 16px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
 
-.menu-box:hover {
-  transform: translateX(6px);
-  background: rgba(255, 255, 255, 0.34);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
-}
+    .menu-box:hover {
+      transform: translateX(6px);
+      background: rgba(255, 255, 255, 0.34);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    }
 
-.mb-icon { font-size: 1.35rem; }
-.mb-text { line-height: 1.2; }
+    .mb-icon { font-size: 1.35rem; }
+    .mb-text { line-height: 1.2; }
 
-/* แถบสี accent ด้านซ้าย */
-.menu-box.grammar { border-left: 6px solid #38bdf8; }
-.menu-box.vocab   { border-left: 6px solid #ffd6e7; }
-.menu-box.reading { border-left: 6px solid #ff9f1c; }
-/* หนังสือโยกเบาๆ */
-.book {
-  transform-origin: 100px 82px;
-  animation: bookBounce 3s ease-in-out infinite;
-}
-@keyframes bookBounce {
-  0%, 100% { transform: rotate(-2deg) translateY(0); }
-  50%      { transform: rotate(2deg) translateY(-4px); }
-}
+    /* แถบสี accent ด้านซ้าย */
+    .menu-box.objectives { border-left: 6px solid #c4b5fd; }
+    .menu-box.grammar { border-left: 6px solid #38bdf8; }
+    .menu-box.vocab   { border-left: 6px solid #ffd6e7; }
+    .menu-box.reading { border-left: 6px solid #ff9f1c; }
 
-/* ตัวเลขลอยขึ้นลง */
-.num { animation: numFloat 2.6s ease-in-out infinite; }
-.num2 { animation-delay: 0.3s; }
-.num3 { animation-delay: 0.6s; }
-.num4 { animation-delay: 0.9s; }
-.num5 { animation-delay: 1.2s; }
-.num6 { animation-delay: 1.5s; }
-@keyframes numFloat {
-  0%, 100% { transform: translateY(0); opacity: 0.85; }
-  50%      { transform: translateY(-9px); opacity: 1; }
-}
+    /* หนังสือโยกเบาๆ */
+    .book {
+      transform-origin: 100px 82px;
+      animation: bookBounce 3s ease-in-out infinite;
+    }
+    @keyframes bookBounce {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50%      { transform: rotate(2deg) translateY(-4px); }
+    }
 
-/* ป้าย 12 Tenses หายใจเบาๆ */
-.badge-tenses {
-  transform-origin: 100px 139px;
-  animation: badgePulse 2.2s ease-in-out infinite;
-}
-@keyframes badgePulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.06); }
-}
+    /* ตัวเลขลอยขึ้นลง */
+    .num { animation: numFloat 2.6s ease-in-out infinite; }
+    .num2 { animation-delay: 0.3s; }
+    .num3 { animation-delay: 0.6s; }
+    .num4 { animation-delay: 0.9s; }
+    .num5 { animation-delay: 1.2s; }
+    .num6 { animation-delay: 1.5s; }
+    @keyframes numFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50%      { transform: translateY(-9px); opacity: 1; }
+    }
 
-@media (prefers-reduced-motion: reduce) {
-  .book, .num, .badge-tenses { animation: none; }
-}
+    /* ป้าย 12 Tenses หายใจเบาๆ */
+    .badge-tenses {
+      transform-origin: 100px 139px;
+      animation: badgePulse 2.2s ease-in-out infinite;
+    }
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.06); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .book, .num, .badge-tenses { animation: none; }
+    }
+
     @media (max-width: 860px) {
       .hero-card {
         grid-template-columns: 1fr;
         padding: 32px 22px;
       }
     }
+
     .credit {
-  font-family: 'Fredoka', 'Mali', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  opacity: 0.95;
-  margin-bottom: 22px;
-}
-.hero-visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.hero-cartoon {
-  width: 100%;
-  max-width: 420px;
-  height: auto;
-  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.18));
-}
-.student.girl { animation: bob 3.2s ease-in-out infinite; }
-.student.boy  { animation: bob 3.6s ease-in-out infinite 0.4s; }
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-8px); }
-}
-.float-letters text { animation: floatUp 4s ease-in-out infinite; }
-.float-letters .f2 { animation-delay: 0.6s; }
-.float-letters .f3 { animation-delay: 1.2s; }
-.float-letters .f4 { animation-delay: 1.8s; }
-.float-letters .f5 { animation-delay: 2.4s; }
-@keyframes floatUp {
-  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
-  50%      { transform: translateY(-10px) rotate(6deg); opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .student.girl, .student.boy, .float-letters text { animation: none; }
-}
-/* พื้นหลังการ์ตูน */
-.cartoon-wrap {
-  display: grid;
-  place-items: center;
-  height: 165px;
-  overflow: visible;
-  background: linear-gradient(135deg, #38bdf8, #5b46f6 55%, #ff5d8f);
-}
+      font-family: 'Fredoka', 'Mali', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      opacity: 0.95;
+      margin-bottom: 22px;
+    }
 
-.card-cartoon {
-  width: 100%;
-  height: 100%;
-  padding: 8px;
-}
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-cartoon {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.18));
+    }
+    .student.girl { animation: bob 3.2s ease-in-out infinite; }
+    .student.boy  { animation: bob 3.6s ease-in-out infinite 0.4s; }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    .float-letters text { animation: floatUp 4s ease-in-out infinite; }
+    .float-letters .f2 { animation-delay: 0.6s; }
+    .float-letters .f3 { animation-delay: 1.2s; }
+    .float-letters .f4 { animation-delay: 1.8s; }
+    .float-letters .f5 { animation-delay: 2.4s; }
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+      50%      { transform: translateY(-10px) rotate(6deg); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .student.girl, .student.boy, .float-letters text { animation: none; }
+    }
 
-/* หนังสือโยก */
-.book {
-  transform-origin: 100px 82px;
-  animation: bookBounce 3s ease-in-out infinite;
-}
-@keyframes bookBounce {
-  0%, 100% { transform: rotate(-2deg) translateY(0); }
-  50%      { transform: rotate(2deg) translateY(-4px); }
-}
+    /* พื้นหลังการ์ตูน */
+    .cartoon-wrap {
+      display: grid;
+      place-items: center;
+      height: 165px;
+      overflow: visible;
+      background: linear-gradient(135deg, #38bdf8, #5b46f6 55%, #ff5d8f);
+    }
 
-/* ตัวเลขลอย */
-.num { animation: numFloat 2.6s ease-in-out infinite; }
-.num2 { animation-delay: 0.3s; }
-.num3 { animation-delay: 0.6s; }
-.num4 { animation-delay: 0.9s; }
-.num5 { animation-delay: 1.2s; }
-.num6 { animation-delay: 1.5s; }
-@keyframes numFloat {
-  0%, 100% { transform: translateY(0); opacity: 0.85; }
-  50%      { transform: translateY(-9px); opacity: 1; }
-}
+    .card-cartoon {
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+    }
 
-/* ป้าย 12 Tenses */
-.badge-tenses {
-  transform-origin: 100px 126px;
-  animation: badgePulse 2.2s ease-in-out infinite;
-}
-@keyframes badgePulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.06); }
-}
+    /* ป้าย IF / THEN หายใจเบาๆ */
+    .bubble-if   { transform-origin: 57px 52px;  animation: bubblePop 2.4s ease-in-out infinite; }
+    .bubble-then { transform-origin: 143px 104px; animation: bubblePop 2.4s ease-in-out infinite 0.6s; }
+    @keyframes bubblePop {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.07); }
+    }
 
-@media (prefers-reduced-motion: reduce) {
-  .book, .num, .badge-tenses { animation: none; }
-}
-/* ป้าย IF / THEN หายใจเบาๆ */
-.bubble-if   { transform-origin: 57px 52px;  animation: bubblePop 2.4s ease-in-out infinite; }
-.bubble-then { transform-origin: 143px 104px; animation: bubblePop 2.4s ease-in-out infinite 0.6s; }
-@keyframes bubblePop {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.07); }
-}
+    /* ลูกศรไหล */
+    .flow-arrow { stroke-dasharray: 6 6; animation: dashFlow 1.4s linear infinite; }
+    @keyframes dashFlow { to { stroke-dashoffset: -24; } }
 
-/* ลูกศรไหล */
-.flow-arrow { stroke-dasharray: 6 6; animation: dashFlow 1.4s linear infinite; }
-@keyframes dashFlow { to { stroke-dashoffset: -24; } }
+    @media (prefers-reduced-motion: reduce) {
+      .bubble-if, .bubble-then, .flow-arrow { animation: none; }
+    }
 
-@media (prefers-reduced-motion: reduce) {
-  .bubble-if, .bubble-then, .flow-arrow { animation: none; }
-}
-/* กล่อง Active / Passive หายใจ */
-.box-active  { transform-origin: 58px 56px;  animation: boxPulse 2.4s ease-in-out infinite; }
-.box-passive { transform-origin: 143px 98px; animation: boxPulse 2.4s ease-in-out infinite 0.5s; }
-@keyframes boxPulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.06); }
-}
+    /* กล่อง Active / Passive หายใจ */
+    .box-active  { transform-origin: 58px 56px;  animation: boxPulse 2.4s ease-in-out infinite; }
+    .box-passive { transform-origin: 143px 98px; animation: boxPulse 2.4s ease-in-out infinite 0.5s; }
+    @keyframes boxPulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.06); }
+    }
 
-/* ลูกศรไหล */
-.flow-arrow { stroke-dasharray: 6 6; animation: dashFlow 1.4s linear infinite; }
-@keyframes dashFlow { to { stroke-dashoffset: -24; } }
+    /* จุดสีเด้ง */
+    .pulse {
+      animation: pulseDot 1.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .pulse.d2 { animation-delay: 0.3s; }
+    .pulse.d3 { animation-delay: 0.6s; }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50%      { transform: scale(1.3); opacity: 1; }
+    }
 
-/* จุดสีเด้ง */
-.pulse {
-  animation: pulseDot 1.8s ease-in-out infinite;
-  transform-origin: center;
-}
-.pulse.d2 { animation-delay: 0.3s; }
-.pulse.d3 { animation-delay: 0.6s; }
-@keyframes pulseDot {
-  0%, 100% { transform: scale(1); opacity: 0.85; }
-  50%      { transform: scale(1.3); opacity: 1; }
-}
+    @media (prefers-reduced-motion: reduce) {
+      .box-active, .box-passive, .flow-arrow, .pulse { animation: none; }
+    }
 
-@media (prefers-reduced-motion: reduce) {
-  .box-active, .box-passive, .flow-arrow, .pulse { animation: none; }
-}
-@media (max-width: 900px) {
-  .cards-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 600px) {
-  .cards-grid { grid-template-columns: 1fr; }
-}/* ปุ่มเข้าสู่บทเรียน หมวด Grammar — สีฟ้าอ่อน */
-.category-section.grammar .card-link {
-  background: #bae6fd;              /* ฟ้าอ่อน */
-  color: #0c4a6e;                   /* ตัวหนังสือฟ้าเข้ม อ่านชัด */
-  border: 1.5px solid #7dd3fc;
-  box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
-}
+    @media (max-width: 900px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
 
-.category-section.grammar .card-link:hover {
-  background: #7dd3fc;              /* เข้มขึ้นตอน hover */
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(56, 189, 248, 0.35);
-}
+    /* ปุ่มเข้าสู่บทเรียน หมวด Grammar — สีฟ้าอ่อน */
+    .category-section.grammar .card-link {
+      background: #bae6fd;
+      color: #0c4a6e;
+      border: 1.5px solid #7dd3fc;
+      box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
+    }
+    .category-section.grammar .card-link:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(56, 189, 248, 0.35);
+    }
 
-/* สามเหลี่ยม ▶ หมวด Grammar — ไม่มีวงกลมพื้นหลัง */
-.category-section.grammar .play-icon {
-  background: transparent;
-  color: #0c4a6e;
-  border-radius: 0;
-  width: auto;
-  height: auto;
-  padding: 0;
-  box-shadow: none;
-}
-/* ปุ่มเข้าสู่บทเรียน หมวด Vocab — สีฟ้าอ่อนเหมือน Grammar */
-.category-section.vocab .card-link {
-  background: #bae6fd;
-  color: #0c4a6e;
-  border: 1.5px solid #7dd3fc;
-  box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
-}
-.category-section.vocab .card-link:hover {
-  background: #7dd3fc;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(56, 189, 248, 0.35);
-}
+    .category-section.grammar .play-icon {
+      background: transparent;
+      color: #0c4a6e;
+      border-radius: 0;
+      width: auto;
+      height: auto;
+      padding: 0;
+      box-shadow: none;
+    }
 
-}
-.category-section.vocab .card-body h3 {
-  color: #1b1834;
-  margin-bottom: 14px;
-}/* === พื้นหลังการ์ดสีชมพู ทุกหมวด === */
-.category-section .card {
-  border-top: none;
-  background: linear-gradient(160deg, #ffe4ef 0%, #ffd6e7 50%, #ffc2dc 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.75);
-}
+    /* ปุ่มเข้าสู่บทเรียน หมวด Vocab — สีฟ้าอ่อนเหมือน Grammar */
+    .category-section.vocab .card-link {
+      background: #bae6fd;
+      color: #0c4a6e;
+      border: 1.5px solid #7dd3fc;
+      box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
+    }
+    .category-section.vocab .card-link:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(56, 189, 248, 0.35);
+    }
 
-.category-section .card-body h3 {
-  color: #1b1834;
-  margin-bottom: 14px;
-}
+    .category-section.vocab .card-body h3 {
+      color: #1b1834;
+      margin-bottom: 14px;
+    }
 
-/* === ปุ่มเข้าสู่บทเรียน ฟ้าอ่อน เหมือนกันทุกหมวด === */
-.category-section .card-link {
-  background: #bae6fd;
-  color: #0c4a6e;
-  border: 1.5px solid #7dd3fc;
-  box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
-}
+    /* === พื้นหลังการ์ดสีชมพู ทุกหมวด === */
+    .category-section .card {
+      border-top: none;
+      background: linear-gradient(160deg, #ffe4ef 0%, #ffd6e7 50%, #ffc2dc 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+    }
 
-.category-section .card-link:hover {
-  background: #7dd3fc;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(56, 189, 248, 0.35);
-}
-/* ปุ่มเข้าสู่บทเรียน + พื้นการ์ดชมพู หมวด Reading (เหมือนหมวดอื่น) */
-.category-section.reading .card {
-  border-top: none;
-  background: linear-gradient(160deg, #ffe4ef 0%, #ffd6e7 50%, #ffc2dc 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.75);
-}
-.category-section.reading .card-body h3 {
-  color: #1b1834;
-  margin-bottom: 14px;
-}
-.category-section.reading .card-link {
-  background: #bae6fd;
-  color: #0c4a6e;
-  border: 1.5px solid #7dd3fc;
-  box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
-}
-.category-section.reading .card-link:hover {
-  background: #7dd3fc;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(56, 189, 248, 0.35);
-}
+    .category-section .card-body h3 {
+      color: #1b1834;
+      margin-bottom: 14px;
+    }
+
+    /* === ปุ่มเข้าสู่บทเรียน ฟ้าอ่อน เหมือนกันทุกหมวด === */
+    .category-section .card-link {
+      background: #bae6fd;
+      color: #0c4a6e;
+      border: 1.5px solid #7dd3fc;
+      box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
+    }
+
+    .category-section .card-link:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(56, 189, 248, 0.35);
+    }
+
+    /* ปุ่มเข้าสู่บทเรียน + พื้นการ์ดชมพู หมวด Reading */
+    .category-section.reading .card {
+      border-top: none;
+      background: linear-gradient(160deg, #ffe4ef 0%, #ffd6e7 50%, #ffc2dc 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+    }
+    .category-section.reading .card-body h3 {
+      color: #1b1834;
+      margin-bottom: 14px;
+    }
+    .category-section.reading .card-link {
+      background: #bae6fd;
+      color: #0c4a6e;
+      border: 1.5px solid #7dd3fc;
+      box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
+    }
+    .category-section.reading .card-link:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(56, 189, 248, 0.35);
+    }
+
+    /* ============================================================
+       หมวด Objectives — การ์ดเต็มความกว้าง เรียงต่อกันลงมา
+       ============================================================ */
+    .objectives-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .objectives-stack .card {
+      width: 100%;
+      flex-direction: row;
+      align-items: stretch;
+      border-top: none;
+      background: linear-gradient(160deg, #ffe4ef 0%, #ffd6e7 50%, #ffc2dc 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+    }
+
+    /* ด้านซ้าย: การ์ตูน */
+    .objectives-stack .card-img-wrap {
+      width: 280px;
+      min-width: 280px;
+      height: auto;
+      min-height: 240px;
+      flex-shrink: 0;
+      border-radius: 0;
+    }
+
+    .objectives-stack .card-img-wrap .card-cartoon {
+      height: 100%;
+      min-height: 240px;
+    }
+
+    /* ด้านขวา: เนื้อหา */
+    .objectives-stack .card-body {
+      padding: 26px 30px;
+      justify-content: center;
+    }
+
+    .objectives-stack .card-body h3 {
+      font-size: 1.45rem;
+      color: #1b1834;
+      margin-bottom: 14px;
+    }
+
+    .objectives-stack .card-body p {
+      color: #3d3654;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      margin-bottom: 12px;
+      flex: none;
+    }
+
+    .objectives-stack .card-body ul {
+      margin: 0 0 12px 20px;
+      color: #3d3654;
+      font-size: 1.0rem;
+      line-height: 1.8;
+    }
+
+    .objectives-stack .card-body ul li {
+      margin-bottom: 6px;
+    }
+
+    .objectives-stack .card-body ul li::marker {
+      color: #8b5cf6;
+      font-weight: 700;
+    }
+
+    .objectives-stack .card-body strong {
+      color: #5b21b6;
+    }
+
+    /* ป้าย level pill ในโหมดการ์ดเต็มจอ */
+    .objectives-stack .level-pill {
+      top: 14px;
+      right: 14px;
+    }
+
+    /* responsive: จอเล็กให้การ์ดObjectives กลับเป็นแนวตั้ง */
+    @media (max-width: 820px) {
+      .objectives-stack .card {
+        flex-direction: column;
+      }
+      .objectives-stack .card-img-wrap {
+        width: 100%;
+        min-width: 0;
+        height: 200px;
+        min-height: 200px;
+      }
+      .objectives-stack .card-img-wrap .card-cartoon {
+        min-height: 200px;
+      }
+      .objectives-stack .card-body {
+        padding: 22px 20px;
+      }
+    }
+
+    /* การ์ตูนObjectives: animation */
+    .obj-book { transform-origin: 100px 82px; animation: bookBounce 3s ease-in-out infinite; }
+    .obj-star { animation: numFloat 2.6s ease-in-out infinite; }
+    .obj-star.s2 { animation-delay: 0.4s; }
+    .obj-star.s3 { animation-delay: 0.8s; }
+    .obj-target { transform-origin: 100px 80px; animation: badgePulse 2.2s ease-in-out infinite; }
+    .obj-bulb { transform-origin: 100px 70px; animation: bubblePop 2.4s ease-in-out infinite; }
+    .obj-arrow { stroke-dasharray: 6 6; animation: dashFlow 1.4s linear infinite; }
+    .obj-leaf { animation: numFloat 2.8s ease-in-out infinite; }
+    .obj-leaf.l2 { animation-delay: 0.5s; }
+    .obj-leaf.l3 { animation-delay: 1s; }
   </style>
 </head>
 <body>
@@ -740,8 +827,13 @@
             <text x="173" y="208" font-size="14" font-family="Fredoka, sans-serif" font-weight="700" fill="#5b46f6" text-anchor="middle">ENG</text>
           </g>
           <g class="student boy">
-            <ellipse cx="285" cy="120" rx="30" ry="10" fill="#fff"/>
-            <path d="M258 120 Q258 80 285 80 Q312 80 312 120" fill="#fff"/>
+            <!-- ฐานหมวก (ติดกับหัว) -->
+            <ellipse cx="285" cy="126" rx="32" ry="9" fill="#f1f5f9"/>
+            <!-- ตัวหมวกโค้งคลุมหัว -->
+            <path d="M253 126 Q253 78 285 78 Q317 78 317 126 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+            <!-- แถบหมวก -->
+            <path d="M253 126 Q285 118 317 126" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+            <!-- ใบหน้า -->
             <circle cx="285" cy="150" r="28" fill="#f5c9a0"/>
             <circle cx="275" cy="148" r="3.5" fill="#1b1834"/>
             <circle cx="295" cy="148" r="3.5" fill="#1b1834"/>
@@ -753,8 +845,13 @@
       </div>
     </div>
 
-    <!-- ด้านล่าง: 3 กล่องเมนู -->
+    <!-- ด้านล่าง: 4 กล่องเมนู -->
     <div class="hero-menu">
+
+      <a href="#objectives" class="menu-box objectives">
+        <span class="mb-icon">🎯</span>
+        <span class="mb-text">Objectives</span>
+      </a>
 
       <a href="#grammar" class="menu-box grammar">
         <span class="mb-icon">📘</span>
@@ -763,12 +860,12 @@
 
       <a href="#vocab" class="menu-box vocab">
         <span class="mb-icon">🧩</span>
-        <span class="mb-text">Vocabulary & Idioms</span>
+        <span class="mb-text">Vocabulary &amp; Idioms</span>
       </a>
 
       <a href="#reading" class="menu-box reading">
         <span class="mb-icon">📖</span>
-        <span class="mb-text">Reading & Comprehension</span>
+        <span class="mb-text">Reading &amp; Comprehension</span>
       </a>
 
     </div>
@@ -776,6 +873,157 @@
 </section>
 
   <main>
+
+    <!-- ============================================================
+         หมวด 0: Objectives — การ์ดเต็มจอ เรียงต่อกันลงมา (ไม่มีปุ่ม)
+         ============================================================ -->
+    <section id="objectives" class="category-section objectives" data-category="objectives">
+      <div class="section-header objectives">
+        <div>
+          <h2>🎯 วัตถุประสงค์ (Objectives)</h2>
+          <p>จุดประสงค์การเรียนรู้ กลุ่มเป้าหมาย และตัวชี้วัดตามหลักสูตรแกนกลาง</p>
+        </div>
+      </div>
+
+      <div class="objectives-stack">
+
+        <!-- การ์ด 1: จุดประสงค์การเรียนรู้ (เต็มความกว้าง) -->
+        <article class="card" data-keywords="objectives learning outcomes goals">
+          <div class="card-img-wrap cartoon-wrap">
+            <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหนังสือและดาวสำหรับจุดประสงค์การเรียนรู้">
+              <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+
+              <!-- หนังสือเปิด -->
+              <g class="obj-book">
+                <path d="M100 44 Q68 34 38 44 L38 112 Q68 102 100 112 Z" fill="#8b5cf6" opacity="0.9"/>
+                <path d="M100 44 Q132 34 162 44 L162 112 Q132 102 100 112 Z" fill="#ff5d8f" opacity="0.9"/>
+                <path d="M100 48 Q70 38 42 47 L42 106 Q70 97 100 107 Z" fill="#fff"/>
+                <path d="M100 48 Q130 38 158 47 L158 106 Q130 97 100 107 Z" fill="#fffdf8"/>
+                <line x1="100" y1="48" x2="100" y2="107" stroke="#8b5cf6" stroke-width="3"/>
+                <line x1="54" y1="62" x2="90" y2="60" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+                <line x1="54" y1="74" x2="90" y2="72" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+                <line x1="54" y1="86" x2="86" y2="84" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+                <line x1="110" y1="60" x2="146" y2="62" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="110" y1="72" x2="146" y2="74" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="114" y1="84" x2="142" y2="86" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+              </g>
+
+              <!-- ดาวเคลื่อนไหว -->
+              <g class="obj-star"><text x="22" y="40" font-size="20" fill="#fff">🌟</text></g>
+              <g class="obj-star s2"><text x="156" y="36" font-size="18" fill="#fff">✨</text></g>
+              <g class="obj-star s3"><text x="18" y="110" font-size="16" fill="#fff">✦</text></g>
+
+              <!-- ป้ายชื่อ -->
+              <g class="badge-tenses">
+                <rect x="36" y="118" width="128" height="26" rx="13" fill="#fff"/>
+                <text x="100" y="136" font-size="12" font-weight="700" fill="#8b5cf6" text-anchor="middle" font-family="Fredoka, sans-serif">Learning Goals</text>
+              </g>
+            </svg>
+            <span class="level-pill">ม.1–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>จุดประสงค์การเรียนรู้</h3>
+            <p>สื่อการเรียนรู้นี้จัดทำขึ้นเพื่อพัฒนาผู้เรียนให้มีความรู้ความเข้าใจและทักษะการใช้ภาษาอังกฤษอย่างครบถ้วน โดยมีจุดประสงค์การเรียนรู้ดังนี้</p>
+            <ul>
+              <li><strong>ด้านไวยากรณ์:</strong> ผู้เรียนสามารถเข้าใจและใช้โครงสร้างไวยากรณ์หลักได้อย่างถูกต้อง ครอบคลุม 12 Tenses, If-Clauses และ Active &amp; Passive Voice</li>
+              <li><strong>ด้านคำศัพท์และสำนวน:</strong> ผู้เรียนสามารถใช้คำศัพท์ สำนวน (Idioms) กริยาวลี (Phrasal Verbs) และวิเคราะห์รากศัพท์ (Prefixes, Suffixes &amp; Roots) เพื่อเดาความหมายคำศัพท์ใหม่ได้</li>
+              <li><strong>ด้านการอ่าน:</strong> ผู้เรียนสามารถอ่านจับใจความสำคัญ หาเหตุผล และวิเคราะห์บทความหลากหลายแนว ทั้งเรื่องสั้น บทความวิทยาศาสตร์ และข่าวสั้น</li>
+              <li><strong>ด้านการสื่อสาร:</strong> ผู้เรียนสามารถนำความรู้ไปใช้ในการสื่อสารในชีวิตประจำวันและการสอบได้อย่างมีประสิทธิภาพ</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- การ์ด 2: กลุ่มเป้าหมาย (เต็มความกว้าง) -->
+        <article class="card" data-keywords="target group audience students">
+          <div class="card-img-wrap cartoon-wrap">
+            <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนเป้าหมายสำหรับกลุ่มเป้าหมาย">
+              <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+
+              <!-- เป้าหมาย -->
+              <g class="obj-target">
+                <circle cx="100" cy="76" r="40" fill="#fff" opacity="0.95"/>
+                <circle cx="100" cy="76" r="30" fill="#ffd6e7"/>
+                <circle cx="100" cy="76" r="20" fill="#ff5d8f"/>
+                <circle cx="100" cy="76" r="10" fill="#fff"/>
+                <circle cx="100" cy="76" r="4" fill="#8b5cf6"/>
+              </g>
+
+              <!-- ลูกศร -->
+              <path d="M154 44 Q166 60 156 80" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" class="obj-arrow"/>
+              <path d="M150 74 L158 82 L146 84" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- ดาว -->
+              <g class="obj-star"><text x="24" y="42" font-size="18" fill="#fff">🎯</text></g>
+              <g class="obj-star s2"><text x="162" y="118" font-size="16" fill="#fff">⭐</text></g>
+              <g class="obj-star s3"><text x="30" y="112" font-size="14" fill="#fff">✦</text></g>
+
+              <!-- ป้ายชื่อ -->
+              <g class="badge-tenses">
+                <rect x="40" y="118" width="120" height="26" rx="13" fill="#fff"/>
+                <text x="100" y="136" font-size="12" font-weight="700" fill="#8b5cf6" text-anchor="middle" font-family="Fredoka, sans-serif">Target Group</text>
+              </g>
+            </svg>
+            <span class="level-pill">ม.ต้น–ม.ปลาย</span>
+          </div>
+          <div class="card-body">
+            <h3>กลุ่มเป้าหมาย</h3>
+            <p>สื่อการเรียนรู้นี้เหมาะสมสำหรับผู้เรียนในระดับมัธยมศึกษา โดยแบ่งกลุ่มเป้าหมายออกเป็น 2 ระดับ ดังนี้</p>
+            <ul>
+              <li><strong>นักเรียนระดับมัธยมศึกษาตอนต้น (ม.1–ม.3):</strong> เน้นการเรียนรู้ไวยากรณ์พื้นฐาน คำศัพท์ และการอ่านเรื่องสั้น เพื่อปูพื้นฐานภาษาอังกฤษให้แข็งแรง</li>
+              <li><strong>นักเรียนระดับมัธยมศึกษาตอนปลาย (ม.4–ม.6):</strong> เน้นการเรียนรู้ไวยากรณ์ขั้นสูง คำศัพท์เชิงวิชาการ การอ่านบทความวิทยาศาสตร์และข่าวสั้น เพื่อเตรียมความพร้อมสำหรับการสอบและการศึกษาต่อ</li>
+              <li><strong>ครูผู้สอน:</strong> สามารถใช้เป็นสื่อเสริมประกอบการเรียนการสอนในชั้นเรียน</li>
+              <li><strong>ผู้เรียนทั่วไป:</strong> ผู้ที่ต้องการทบทวนหรือพัฒนาทักษะภาษาอังกฤษด้วยตนเอง</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- การ์ด 3: ตัวชี้วัด/สาระการเรียนรู้แกนกลาง (เต็มความกว้าง) -->
+        <article class="card" data-keywords="indicators curriculum standards core content">
+          <div class="card-img-wrap cartoon-wrap">
+            <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหลอดไฟสำหรับตัวชี้วัดและสาระการเรียนรู้">
+              <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+
+              <!-- หลอดไฟ -->
+              <g class="obj-bulb">
+                <path d="M100 28 Q72 28 72 62 Q72 84 86 94 L86 108 L114 108 L114 94 Q128 84 128 62 Q128 28 100 28 Z" fill="#fff"/>
+                <circle cx="100" cy="58" r="14" fill="#ffd6e7"/>
+                <path d="M92 64 Q100 72 108 64" stroke="#ff5d8f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <rect x="88" y="108" width="24" height="8" rx="3" fill="#8b5cf6"/>
+                <rect x="90" y="118" width="20" height="6" rx="3" fill="#c4b5fd"/>
+              </g>
+
+              <!-- รังสี -->
+              <g class="obj-star"><text x="52" y="36" font-size="16" fill="#fff">⚡</text></g>
+              <g class="obj-star s2"><text x="140" y="34" font-size="14" fill="#fff">✨</text></g>
+
+              <!-- ใบไม้ -->
+              <g class="obj-leaf"><text x="22" y="104" font-size="16" fill="#fff">🌿</text></g>
+              <g class="obj-leaf l2"><text x="160" y="104" font-size="16" fill="#fff">🍃</text></g>
+
+              <!-- ป้ายชื่อ -->
+              <g class="badge-tenses">
+                <rect x="26" y="126" width="148" height="24" rx="12" fill="#fff"/>
+                <text x="100" y="143" font-size="11" font-weight="700" fill="#8b5cf6" text-anchor="middle" font-family="Fredoka, sans-serif">Indicators &amp; Core Content</text>
+              </g>
+            </svg>
+            <span class="level-pill">ตามหลักสูตร</span>
+          </div>
+          <div class="card-body">
+            <h3>ตัวชี้วัด / สาระการเรียนรู้แกนกลาง</h3>
+            <p>เนื้อหาของสื่อการเรียนรู้นี้สอดคล้องกับตัวชี้วัดและสาระการเรียนรู้แกนกลาง กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ (ภาษาอังกฤษ) ตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พุทธศักราช 2551 (ฉบับปรับปรุง) โดยมีรายละเอียดดังนี้</p>
+            <ul>
+              <li><strong>สาระที่ 1 ภาษาเพื่อการสื่อสาร:</strong> ใช้ภาษาต่างประเทศในการฟัง พูด อ่าน เขียน แลกเปลี่ยนข้อมูลข่าวสาร แสดงความรู้สึกและความคิดเห็น</li>
+              <li><strong>สาระที่ 2 ภาษาและวัฒนธรรม:</strong> เข้าใจความสัมพันธ์ระหว่างภาษากับวัฒนธรรมของเจ้าของภาษา และนำไปใช้ได้อย่างเหมาะสม</li>
+              <li><strong>สาระที่ 3 ภาษากับความสัมพันธ์กับกลุ่มสาระการเรียนรู้อื่น:</strong> ใช้ภาษาต่างประเทศในการเชื่อมโยงความรู้กับกลุ่มสาระการเรียนรู้อื่น</li>
+              <li><strong>สาระที่ 4 ภาษากับความสัมพันธ์กับชุมชนและโลก:</strong> ใช้ภาษาต่างประเทศในสถานการณ์ต่างๆ ทั้งในสถานศึกษา ชุมชน และสังคมโลก</li>
+              <li><strong>ตัวชี้วัดชั้นปี:</strong> สอดคล้องกับตัวชี้วัดชั้นปีของแต่ละระดับชั้น ตั้งแต่ ม.1 ถึง ม.6 ครอบคลุมทักษะการอ่าน การเขียน การฟัง และการพูด</li>
+              <li><strong>มาตรฐานการเรียนรู้:</strong> ต.1.1–ต.1.3, ต.2.1–ต.2.2, ต.3.1 และ ต.4.1–ต.4.2</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
 
     <!-- หมวด 1: ไวยากรณ์ -->
     <section id="grammar" class="category-section grammar" data-category="grammar">
@@ -1212,4 +1460,11 @@
   </div>
 </section>
 
-    
+  </main>
+
+  <footer>
+    <p>© 2025 English Hub — สื่อการเรียนรู้ภาษาอังกฤษระดับมัธยม | Created by Alicha Maliwan</p>
+  </footer>
+
+</body>
+</html>
