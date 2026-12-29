@@ -4,10 +4,10 @@ error_reporting(E_ALL);
 ini_set('display_errors', 0);
 
 // ------------------------------------------------------------------
-// ส่วนตั้งค่าสำหรับคุณครู (กรุณาแก้ไขอีเมลปลายทางตรงนี้)
+// ส่วนตั้งค่าสำหรับคุณครู (กรุณาแก้ไขอีเมลปลายทางและผู้ส่งตรงนี้)
 // ------------------------------------------------------------------
-$teacher_email = "ug672445057@ftu.ac.th"; // <-- เปลี่ยนเป็นอีเมลของคุณครู
-$from_email    = "noreply@example.com";   // <-- เปลี่ยนเป็นอีเมลของโดเมนโฮสติ้งจริง (ช่วยให้ส่งไม่ลงถังขยะ)
+$teacher_email = "ug672445057@ftu.ac.th"; // อีเมลคุณครู
+$from_email    = "noreply@example.com";   // <-- ต้องเปลี่ยนเป็นอีเมลของโดเมนโฮสติ้งจริง เช่น quiz@yourdomain.com
 $from_name     = "English Hub Quiz";
 $quiz_title    = "แบบทดสอบออนไลน์ วิชาภาษาอังกฤษ ระดับชั้นมัธยม";
 
@@ -41,7 +41,7 @@ $questions = [
     ],
     5 => [
         'question' => '5. ______ the heavy rain, they still played football.',
-        'options'  => ['A' => 'Although', 'B' => 'Despite', 'C' => 'Because', 'd' => 'Unless'],
+        'options'  => ['A' => 'Although', 'B' => 'Despite', 'C' => 'Because', 'D' => 'Unless'],
         'answer'   => 'B',
         'explain'  => 'despite + Noun Phrase (the heavy rain)'
     ],
@@ -88,6 +88,8 @@ $total_questions = count($questions);
 $error_msg = "";
 $mail_teacher_status = false;
 $mail_student_status = false;
+$mail_teacher_error = "";
+$mail_student_error = "";
 $student_name = "";
 $student_email = "";
 $student_results = [];
@@ -96,9 +98,6 @@ function clean_header(string $val): string {
     return str_replace(["\r", "\n"], '', trim($val));
 }
 
-// ------------------------------------------------------------------
-// ตรวจสอบเมื่อมีการกดปุ่มส่งคำตอบ (HTTP POST)
-// ------------------------------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $student_name  = clean_header((string)($_POST['student_name'] ?? ''));
     $student_email = clean_header((string)($_POST['student_email'] ?? ''));
@@ -144,6 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $encoded_subject = "=?UTF-8?B?" . base64_encode($subject_text) . "?=";
         $encoded_from_name = "=?UTF-8?B?" . base64_encode($from_name) . "?=";
         $clean_from = clean_header($from_email);
+        $clean_teacher = clean_header($teacher_email);
 
         $message  = "รายงานผลแบบทดสอบออนไลน์ วิชาภาษาอังกฤษ ระดับชั้นมัธยม\n";
         $message .= "--------------------------------------------------\n";
@@ -158,14 +158,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $headers  = "MIME-Version: 1.0\r\n";
         $headers .= "Content-type: text/plain; charset=UTF-8\r\n";
         $headers .= "From: {$encoded_from_name} <{$clean_from}>\r\n";
-        $headers .= "Reply-To: " . clean_header($teacher_email) . "\r\n";
+        $headers .= "Reply-To: {$clean_teacher}\r\n";
         $headers .= "X-Mailer: PHP/" . phpversion();
 
         $envelope = "-f{$clean_from}";
-        $mail_teacher_status = @mail(clean_header($teacher_email), $encoded_subject, $message, $headers, $envelope);
-        $mail_student_status = @mail($student_email, $encoded_subject, $message, $headers, $envelope);
 
-        // สำรองผลลง scores.csv กันคะแนนหาย
+        error_clear_last();
+        $mail_teacher_status = @mail($clean_teacher, $encoded_subject, $message, $headers, $envelope);
+        if (!$mail_teacher_status) {
+            $mail_teacher_error = error_get_last()['message'] ?? 'mail() ส่งไม่สำเร็จ';
+        }
+
+        error_clear_last();
+        $mail_student_status = @mail($student_email, $encoded_subject, $message, $headers, $envelope);
+        if (!$mail_student_status) {
+            $mail_student_error = error_get_last()['message'] ?? 'mail() ส่งไม่สำเร็จ';
+        }
+
         $fp = @fopen(__DIR__ . '/scores.csv', 'ab');
         if ($fp) {
             fputcsv($fp, [
@@ -301,10 +310,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="alert alert-success">✅ ส่งคะแนนไปยังอีเมลของคุณครูและอีเมลนักเรียนเรียบร้อยแล้วครับ!</div>
             <?php else: ?>
                 <div class="alert alert-warning">
-                    ℹ️ บันทึกคะแนนลง <code>scores.csv</code> แล้ว — สถานะส่งอีเมลครู:
-                    <strong><?php echo $mail_teacher_status ? 'สำเร็จ' : 'ไม่สำเร็จ'; ?></strong> |
-                    อีเมลนักเรียน: <strong><?php echo $mail_student_status ? 'สำเร็จ' : 'ไม่สำเร็จ'; ?></strong>
-                    (ตรวจสอบว่า `$from_email` เป็นอีเมลของโดเมนโฮสติ้งจริงและเปิดใช้งาน Mail Server แล้ว)
+                    ℹ️ บันทึกคะแนนลง <code>scores.csv</code> แล้ว —
+                    อีเมลครู: <strong><?php echo $mail_teacher_status ? 'สำเร็จ' : 'ไม่สำเร็จ (' . htmlspecialchars($mail_teacher_error) . ')'; ?></strong> |
+                    อีเมลนักเรียน: <strong><?php echo $mail_student_status ? 'สำเร็จ' : 'ไม่สำเร็จ (' . htmlspecialchars($mail_student_error) . ')'; ?></strong>
                 </div>
             <?php endif; ?>
 
