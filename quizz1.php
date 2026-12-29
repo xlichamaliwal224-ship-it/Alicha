@@ -1,308 +1,364 @@
 <?php
-declare(strict_types=1);
+// ตั้งค่าการแสดงผลข้อผิดพลาด (สามารถปิดได้เมื่อใช้งานจริงบนโฮสต์)
+error_reporting(E_ALL);
+ini_set('display_errors', 0);
 
-// ==========================================
-// 1. ตั้งค่าอีเมลและคลังข้อสอบ (แก้ได้ในไฟล์เดียว)
-// ==========================================
-define('TEACHER_EMAIL', 'xlichamaliwal224@gmail.com');
-define('FROM_EMAIL', 'noreply@example.com');
-define('FROM_NAME', 'English Hub Quiz');
+// ------------------------------------------------------------------
+// ส่วนตั้งค่าสำหรับคุณครู (กรุณาแก้ไขอีเมลปลายทางตรงนี้)
+// ------------------------------------------------------------------
+$teacher_email = "ug672445057@ftu.ac.th"; // <-- เปลี่ยนเป็นอีเมลของคุณครู
+$from_email    = "noreply@example.com";   // <-- เปลี่ยนเป็นอีเมลของโดเมนโฮสติ้งจริง (ช่วยให้ส่งไม่ลงถังขยะ)
+$from_name     = "English Hub Quiz";
+$quiz_title    = "แบบทดสอบออนไลน์ วิชาภาษาอังกฤษ ระดับชั้นมัธยม";
 
-$QUIZ_QUESTIONS = [
+// ------------------------------------------------------------------
+// ชุดคำถามและเฉลย จำนวน 10 ข้อ (ระดับชั้นมัธยม)
+// ------------------------------------------------------------------
+$questions = [
     1 => [
-        'q' => 'She ______ to school by bus every morning.',
-        'options' => ['a' => 'go', 'b' => 'goes', 'c' => 'going', 'd' => 'gone'],
-        'answer' => 'b',
-        'explain' => 'Present Simple กับประธานเอกพจน์ She ต้องเติม -es (goes)'
+        'question' => '1. She ______ to school by bus every morning.',
+        'options'  => ['A' => 'go', 'B' => 'goes', 'C' => 'going', 'D' => 'gone'],
+        'answer'   => 'B',
+        'explain'  => 'Present Simple กับประธานเอกพจน์ She ต้องเติม -es (goes)'
     ],
     2 => [
-        'q' => 'If it ______ tomorrow, we will cancel the trip.',
-        'options' => ['a' => 'rain', 'b' => 'rained', 'c' => 'rains', 'd' => 'will rain'],
-        'answer' => 'c',
-        'explain' => 'First Conditional: If + Present Simple, will + V.1'
+        'question' => '2. If it ______ tomorrow, we will cancel the trip.',
+        'options'  => ['A' => 'rain', 'B' => 'rained', 'C' => 'rains', 'D' => 'will rain'],
+        'answer'   => 'C',
+        'explain'  => 'First Conditional: If + Present Simple, will + V.1'
     ],
     3 => [
-        'q' => 'The report ______ by the students yesterday.',
-        'options' => ['a' => 'wrote', 'b' => 'was written', 'c' => 'is written', 'd' => 'has written'],
-        'answer' => 'b',
-        'explain' => 'Past Simple Passive: was/were + V.3'
+        'question' => '3. The report ______ by the students yesterday.',
+        'options'  => ['A' => 'wrote', 'B' => 'was written', 'C' => 'is written', 'D' => 'has written'],
+        'answer'   => 'B',
+        'explain'  => 'Past Simple Passive: was/were + V.3'
     ],
     4 => [
-        'q' => 'I have lived in Pattani ______ five years.',
-        'options' => ['a' => 'since', 'b' => 'for', 'c' => 'at', 'd' => 'in'],
-        'answer' => 'b',
-        'explain' => 'ใช้ for ตามด้วยระยะเวลา (five years)'
+        'question' => '4. I have lived in Pattani ______ five years.',
+        'options'  => ['A' => 'since', 'B' => 'for', 'C' => 'at', 'D' => 'in'],
+        'answer'   => 'B',
+        'explain'  => 'ใช้ for ตามด้วยระยะเวลา (five years)'
     ],
     5 => [
-        'q' => '______ the heavy rain, they still played football.',
-        'options' => ['a' => 'Although', 'b' => 'Despite', 'c' => 'Because', 'd' => 'Unless'],
-        'answer' => 'b',
-        'explain' => 'despite + Noun Phrase (the heavy rain)'
+        'question' => '5. ______ the heavy rain, they still played football.',
+        'options'  => ['A' => 'Although', 'B' => 'Despite', 'C' => 'Because', 'd' => 'Unless'],
+        'answer'   => 'B',
+        'explain'  => 'despite + Noun Phrase (the heavy rain)'
     ],
     6 => [
-        'q' => 'Could you please ______ the volume? I cannot hear clearly.',
-        'options' => ['a' => 'turn up', 'b' => 'give up', 'c' => 'put off', 'd' => 'run out'],
-        'answer' => 'a',
-        'explain' => 'turn up = เร่งเสียง'
+        'question' => '6. Could you please ______ the volume? I cannot hear clearly.',
+        'options'  => ['A' => 'turn up', 'B' => 'give up', 'C' => 'put off', 'D' => 'run out'],
+        'answer'   => 'A',
+        'explain'  => 'turn up = เร่งเสียง'
     ],
     7 => [
-        'q' => 'Neither Tom nor his brothers ______ coming to the party.',
-        'options' => ['a' => 'is', 'b' => 'am', 'c' => 'are', 'd' => 'was'],
-        'answer' => 'c',
-        'explain' => 'Neither...nor ผันกริยาตามประธานตัวหลัง (brothers -> are)'
+        'question' => '7. Neither Tom nor his brothers ______ coming to the party.',
+        'options'  => ['A' => 'is', 'B' => 'am', 'C' => 'are', 'D' => 'was'],
+        'answer'   => 'C',
+        'explain'  => 'Neither...nor ผันกริยาตามประธานตัวหลัง (brothers -> are)'
     ],
     8 => [
-        'q' => 'This math test is a piece of cake. "a piece of cake" means ______.',
-        'options' => ['a' => 'very delicious', 'b' => 'very expensive', 'c' => 'very easy', 'd' => 'very long'],
-        'answer' => 'c',
-        'explain' => 'สำนวน a piece of cake = ง่ายมาก'
+        'question' => '8. This math test is "a piece of cake". What does it mean?',
+        'options'  => ['A' => 'Very delicious', 'B' => 'Very expensive', 'C' => 'Very easy', 'D' => 'Very long'],
+        'answer'   => 'C',
+        'explain'  => 'สำนวน a piece of cake = ง่ายมาก'
     ],
     9 => [
-        'q' => 'By the time we arrived, the movie ______.',
-        'options' => ['a' => 'started', 'b' => 'had started', 'c' => 'has started', 'd' => 'starts'],
-        'answer' => 'b',
-        'explain' => 'เหตุการณ์ที่เกิดก่อนในอดีตใช้ Past Perfect (had started)'
+        'question' => '9. By the time we arrived, the movie ______.',
+        'options'  => ['A' => 'started', 'B' => 'had started', 'C' => 'has started', 'D' => 'starts'],
+        'answer'   => 'B',
+        'explain'  => 'เหตุการณ์ที่เกิดก่อนในอดีตใช้ Past Perfect (had started)'
     ],
     10 => [
-        'q' => 'Which sentence is grammatically correct?',
-        'options' => [
-            'a' => 'She is used to wake up early.',
-            'b' => 'She used to waking up early.',
-            'c' => 'She is used to waking up early.',
-            'd' => 'She use to wake up early.'
+        'question' => '10. Which sentence is grammatically correct?',
+        'options'  => [
+            'A' => 'She is used to wake up early.',
+            'B' => 'She used to waking up early.',
+            'C' => 'She is used to waking up early.',
+            'D' => 'She use to wake up early.'
         ],
-        'answer' => 'c',
-        'explain' => 'be used to + V.ing/Noun = คุ้นเคยกับสิ่งใดในปัจจุบัน'
-    ],
+        'answer'   => 'C',
+        'explain'  => 'be used to + V.ing/Noun = คุ้นเคยกับสิ่งใดในปัจจุบัน'
+    ]
 ];
 
-// ==========================================
-// 2. ฟังก์ชันช่วยและระบบตรวจคะแนน + ส่งอีเมล
-// ==========================================
-function h(string $str): string
-{
-    return htmlspecialchars($str, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
-
-function sanitizeHeaderValue(string $str): string
-{
-    return str_replace(["\r", "\n"], '', trim($str));
-}
-
-$errors = [];
-$submitted = false;
-$studentName = '';
-$studentEmail = '';
-$userAnswers = [];
+$is_submitted = false;
 $score = 0;
-$total = count($QUIZ_QUESTIONS);
-$mailStudentOk = false;
-$mailTeacherOk = false;
+$total_questions = count($questions);
+$error_msg = "";
+$mail_teacher_status = false;
+$mail_student_status = false;
+$student_name = "";
+$student_email = "";
+$student_results = [];
 
+function clean_header(string $val): string {
+    return str_replace(["\r", "\n"], '', trim($val));
+}
+
+// ------------------------------------------------------------------
+// ตรวจสอบเมื่อมีการกดปุ่มส่งคำตอบ (HTTP POST)
+// ------------------------------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $studentName = sanitizeHeaderValue((string)($_POST['student_name'] ?? ''));
-    $studentEmail = sanitizeHeaderValue((string)($_POST['student_email'] ?? ''));
+    $student_name  = clean_header((string)($_POST['student_name'] ?? ''));
+    $student_email = clean_header((string)($_POST['student_email'] ?? ''));
+    $answers       = $_POST['answers'] ?? [];
 
-    if ($studentName === '') {
-        $errors[] = 'กรุณากรอกชื่อ–นามสกุลของนักเรียน';
-    }
-    if ($studentEmail === '' || !filter_var($studentEmail, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = 'กรุณากรอกอีเมลของนักเรียนให้ถูกต้อง';
-    }
+    if ($student_name === '' || $student_email === '') {
+        $error_msg = "กรุณากรอกชื่อ-นามสกุล และอีเมลให้ครบถ้วนครับ";
+    } elseif (!filter_var($student_email, FILTER_VALIDATE_EMAIL)) {
+        $error_msg = "รูปแบบอีเมลไม่ถูกต้อง กรุณาตรวจสอบอีกครั้งครับ";
+    } elseif (!is_array($answers) || count($answers) < $total_questions) {
+        $error_msg = "กรุณาตอบคำถามให้ครบทั้ง 10 ข้อครับ";
+    } else {
+        $is_submitted = true;
+        $email_body_details = "";
 
-    foreach ($QUIZ_QUESTIONS as $num => $item) {
-        $ans = (string)($_POST['q' . $num] ?? '');
-        if (!array_key_exists($ans, $item['options'])) {
-            $errors[] = "กรุณาตอบคำถามข้อที่ {$num}";
-        }
-        $userAnswers[$num] = $ans;
-    }
-
-    if (empty($errors)) {
-        $submitted = true;
-        $detailLines = [];
-
-        foreach ($QUIZ_QUESTIONS as $num => $item) {
-            $ans = $userAnswers[$num];
-            $isCorrect = ($ans === $item['answer']);
-            if ($isCorrect) {
+        foreach ($questions as $num => $q) {
+            $chosen = strtoupper((string)($answers[$num] ?? ''));
+            $is_correct = ($chosen === $q['answer']);
+            if ($is_correct) {
                 $score++;
             }
-            $mark = $isCorrect ? 'ถูก (1)' : 'ผิด (0)';
-            $detailLines[] = sprintf(
-                "ข้อ %d: [%s] ตอบ %s (%s) | เฉลย: %s (%s)",
-                $num,
-                $mark,
-                strtoupper($ans),
-                $item['options'][$ans],
-                strtoupper($item['answer']),
-                $item['options'][$item['answer']]
-            );
+
+            $chosen_text  = $q['options'][$chosen] ?? 'ไม่ได้ตอบ';
+            $correct_text = $q['options'][$q['answer']];
+            $status_text  = $is_correct ? "ถูก ✅" : "ผิด ❌ (เฉลย: {$q['answer']}. {$correct_text})";
+
+            $student_results[$num] = [
+                'question'   => $q['question'],
+                'chosen'     => "{$chosen}. {$chosen_text}",
+                'correct'    => "{$q['answer']}. {$correct_text}",
+                'explain'    => $q['explain'],
+                'is_correct' => $is_correct
+            ];
+
+            $email_body_details .= "{$q['question']}\n";
+            $email_body_details .= "   - คำตอบนักเรียน: {$chosen}. {$chosen_text}\n";
+            $email_body_details .= "   - ผลการตรวจ: {$status_text}\n";
+            $email_body_details .= "   - คำอธิบาย: {$q['explain']}\n\n";
         }
 
-        $percent = round(($score / $total) * 100);
-        $checkedAt = date('Y-m-d H:i:s');
+        $checked_at = date("d/m/Y H:i:s");
+        $subject_text = "ผลสอบภาษาอังกฤษ (มัธยม): {$student_name} ({$score}/{$total_questions} คะแนน)";
+        $encoded_subject = "=?UTF-8?B?" . base64_encode($subject_text) . "?=";
+        $encoded_from_name = "=?UTF-8?B?" . base64_encode($from_name) . "?=";
+        $clean_from = clean_header($from_email);
 
-        $subject = "ผลสอบวิชาภาษาอังกฤษ (10 ข้อ) - {$studentName} ({$score}/{$total})";
-        $body = "รายงานผลแบบทดสอบออนไลน์ วิชาภาษาอังกฤษระดับมัธยม\n"
-              . "--------------------------------------------------\n"
-              . "ชื่อผู้สอบ: {$studentName}\n"
-              . "อีเมลผู้สอบ: {$studentEmail}\n"
-              . "คะแนนที่ได้: {$score} / {$total} ({$percent}%)\n"
-              . "เวลาที่ส่ง: {$checkedAt}\n"
-              . "--------------------------------------------------\n"
-              . implode("\n", $detailLines) . "\n";
+        $message  = "รายงานผลแบบทดสอบออนไลน์ วิชาภาษาอังกฤษ ระดับชั้นมัธยม\n";
+        $message .= "--------------------------------------------------\n";
+        $message .= "ชื่อ-นามสกุล: {$student_name}\n";
+        $message .= "อีเมลนักเรียน: {$student_email}\n";
+        $message .= "คะแนนที่ได้: {$score} / {$total_questions} คะแนน\n";
+        $message .= "วันที่ส่ง: {$checked_at}\n";
+        $message .= "--------------------------------------------------\n\n";
+        $message .= "รายละเอียดคำตอบ:\n\n";
+        $message .= $email_body_details;
 
-        $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-        $encodedFromName = '=?UTF-8?B?' . base64_encode(FROM_NAME) . '?=';
+        $headers  = "MIME-Version: 1.0\r\n";
+        $headers .= "Content-type: text/plain; charset=UTF-8\r\n";
+        $headers .= "From: {$encoded_from_name} <{$clean_from}>\r\n";
+        $headers .= "Reply-To: " . clean_header($teacher_email) . "\r\n";
+        $headers .= "X-Mailer: PHP/" . phpversion();
 
-        $headers = [
-            'MIME-Version: 1.0',
-            'Content-Type: text/plain; charset=UTF-8',
-            'Content-Transfer-Encoding: 8bit',
-            "From: {$encodedFromName} <" . FROM_EMAIL . ">",
-            'Reply-To: ' . TEACHER_EMAIL,
-            'X-Mailer: PHP/' . phpversion(),
-        ];
-        $headerStr = implode("\r\n", $headers);
+        $envelope = "-f{$clean_from}";
+        $mail_teacher_status = @mail(clean_header($teacher_email), $encoded_subject, $message, $headers, $envelope);
+        $mail_student_status = @mail($student_email, $encoded_subject, $message, $headers, $envelope);
 
-        $mailStudentOk = @mail($studentEmail, $encodedSubject, $body, $headerStr);
-        $mailTeacherOk = @mail(TEACHER_EMAIL, $encodedSubject, $body, $headerStr);
+        // สำรองผลลง scores.csv กันคะแนนหาย
+        $fp = @fopen(__DIR__ . '/scores.csv', 'ab');
+        if ($fp) {
+            fputcsv($fp, [
+                $checked_at,
+                $student_name,
+                $student_email,
+                "{$score}/{$total_questions}",
+                $mail_teacher_status ? 'OK' : 'FAIL',
+                $mail_student_status ? 'OK' : 'FAIL',
+            ]);
+            fclose($fp);
+        }
     }
 }
 ?>
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>แบบทดสอบออนไลน์วิชาภาษาอังกฤษ (10 ข้อ)</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Sarabun", sans-serif;
-      background: #f5f4ff;
-      color: #1b1834;
-      padding: 28px 16px 64px;
-      line-height: 1.6;
-    }
-    .container { max-width: 820px; margin: 0 auto; }
-    .card {
-      background: #fff;
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 10px 28px rgba(27, 24, 52, 0.08);
-      margin-bottom: 18px;
-    }
-    h1 { font-size: 1.7rem; margin-bottom: 6px; color: #4f3df5; }
-    .muted { color: #5c577a; font-size: 0.95rem; }
-    .field-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-    label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
-    input[type="text"], input[type="email"] {
-      padding: 11px 14px;
-      border: 1.5px solid #d5d0f5;
-      border-radius: 10px;
-      font-size: 1rem;
-    }
-    .q-title { font-weight: 700; margin-bottom: 10px; }
-    .options { display: grid; gap: 8px; }
-    .opt {
-      display: flex; align-items: center; gap: 10px;
-      padding: 10px 12px; border: 1px solid #e4e0fa; border-radius: 10px; cursor: pointer;
-    }
-    .opt:hover { background: #f5f3ff; }
-    .submit-btn {
-      background: #5b46f6; color: #fff; border: none;
-      padding: 13px 26px; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer;
-    }
-    .alert-err {
-      background: #ffe8ef; border: 1px solid #ff7aa2; color: #9e1142;
-      padding: 14px 18px; border-radius: 12px; margin-bottom: 18px;
-    }
-    .summary {
-      background: #eefcf8; border: 1.5px solid #00a896; border-radius: 16px;
-      padding: 20px; margin-bottom: 20px;
-    }
-    .ok-tag { color: #00796b; font-weight: 700; }
-    .bad-tag { color: #c2185b; font-weight: 700; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo htmlspecialchars($quiz_title); ?></title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 100%);
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        * {
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+        }
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px 16px;
+            color: var(--text-main);
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            margin-bottom: 24px;
+        }
+        .header { text-align: center; margin-bottom: 24px; }
+        .header h1 { color: var(--primary); font-size: 1.75rem; margin: 0 0 8px 0; }
+        .header p { color: var(--text-muted); margin: 0; font-size: 1.05rem; }
+        .alert { padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; font-weight: 600; }
+        .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        .alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+        .alert-warning { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .info-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+            background: #f8fafc; padding: 20px; border-radius: 16px;
+            margin-bottom: 28px; border: 2px dashed #cbd5e1;
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .card { padding: 20px; }
+        }
+        .form-group label { display: block; font-weight: 700; margin-bottom: 6px; color: #334155; }
+        .form-group input {
+            width: 100%; padding: 10px 14px; border: 2px solid #cbd5e1;
+            border-radius: 10px; font-size: 1rem; outline: none;
+        }
+        .form-group input:focus { border-color: var(--primary); }
+        .question-box {
+            background: #f9fafb; border: 1px solid #e5e7eb;
+            border-radius: 16px; padding: 20px; margin-bottom: 18px;
+        }
+        .question-title { font-size: 1.15rem; font-weight: 700; margin: 0 0 14px 0; color: #111827; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 500px) { .options-grid { grid-template-columns: 1fr; } }
+        .option-label {
+            display: flex; align-items: center; background: #ffffff;
+            border: 2px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; cursor: pointer;
+        }
+        .option-label:hover { border-color: #a5b4fc; background: #eef2ff; }
+        .option-label input[type="radio"] { margin-right: 10px; width: 18px; height: 18px; accent-color: var(--primary); }
+        .btn-submit {
+            display: block; width: 100%; background: var(--primary); color: #ffffff;
+            border: none; border-radius: 14px; padding: 16px; font-size: 1.2rem;
+            font-weight: 700; cursor: pointer; margin-top: 24px;
+        }
+        .btn-submit:hover { background: var(--primary-hover); }
+        .score-banner {
+            text-align: center; background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white; padding: 28px; border-radius: 18px; margin-bottom: 24px;
+        }
+        .score-banner .score-number { font-size: 3rem; font-weight: 700; margin: 8px 0; }
+        .result-item {
+            padding: 14px 16px; border-radius: 12px; margin-bottom: 12px;
+            border-left: 5px solid #cbd5e1; background: #f8fafc;
+        }
+        .result-item.correct { border-left-color: var(--success); background: #ecfdf5; }
+        .result-item.wrong { border-left-color: var(--danger); background: #fef2f2; }
+        .btn-retry {
+            display: inline-block; text-decoration: none; text-align: center;
+            background: #e5e7eb; color: #1f2937; padding: 12px 24px;
+            border-radius: 12px; font-weight: 700; margin-top: 16px;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
+
+<div class="container">
     <div class="card">
-      <h1>แบบทดสอบออนไลน์ วิชาภาษาอังกฤษ (10 ข้อ)</h1>
-      <p class="muted">ระดับชั้นมัธยมศึกษา • กรอกชื่อและอีเมลให้ครบ ระบบจะส่งผลคะแนนไปยังอีเมลนักเรียนและครู</p>
-    </div>
-
-    <?php if (!empty($errors)): ?>
-      <div class="alert-err">
-        <strong>กรุณาตรวจสอบข้อมูล:</strong>
-        <ul style="margin-left: 20px; margin-top: 6px;">
-          <?php foreach ($errors as $err): ?>
-            <li><?= h($err) ?></li>
-          <?php endforeach; ?>
-        </ul>
-      </div>
-    <?php endif; ?>
-
-    <?php if ($submitted): ?>
-      <div class="summary">
-        <h2>คะแนนของคุณ: <?= $score ?> / <?= $total ?> (<?= round(($score / $total) * 100) ?>%)</h2>
-        <p>ผู้สอบ: <strong><?= h($studentName) ?></strong> (<?= h($studentEmail) ?>)</p>
-        <p style="margin-top: 6px;">
-          สถานะการส่งอีเมลนักเรียน:
-          <?= $mailStudentOk ? '<span class="ok-tag">ส่งสำเร็จ</span>' : '<span class="bad-tag">ส่งไม่สำเร็จ (ตรวจสอบการตั้งค่า MTA/SMTP ของเซิร์ฟเวอร์)</span>' ?>
-          | สถานะการส่งอีเมลครู:
-          <?= $mailTeacherOk ? '<span class="ok-tag">ส่งสำเร็จ</span>' : '<span class="bad-tag">ส่งไม่สำเร็จ</span>' ?>
-        </p>
-      </div>
-    <?php endif; ?>
-
-    <form method="post" action="">
-      <div class="card">
-        <h2>ข้อมูลผู้เข้าสอบ</h2>
-        <div class="field-grid">
-          <label class="field">
-            ชื่อ–นามสกุล *
-            <input type="text" name="student_name" required value="<?= h($studentName) ?>" placeholder="เช่น อลิชา มะลิวัล" />
-          </label>
-          <label class="field">
-            อีเมลนักเรียน *
-            <input type="email" name="student_email" required value="<?= h($studentEmail) ?>" placeholder="student@example.com" />
-          </label>
+        <div class="header">
+            <h1>📚 <?php echo htmlspecialchars($quiz_title); ?></h1>
+            <p>จำนวน 10 ข้อ | กรอกชื่อและอีเมลให้ครบ ระบบจะส่งคะแนนไปที่อีเมลนักเรียนและคุณครู</p>
         </div>
-      </div>
 
-      <?php foreach ($QUIZ_QUESTIONS as $num => $item): ?>
-        <?php $picked = $userAnswers[$num] ?? ''; ?>
-        <div class="card">
-          <p class="q-title"><?= $num ?>. <?= h($item['q']) ?></p>
-          <div class="options">
-            <?php foreach ($item['options'] as $key => $label): ?>
-              <label class="opt">
-                <input type="radio" name="q<?= $num ?>" value="<?= $key ?>" required <?= $picked === $key ? 'checked' : '' ?> />
-                <span><strong><?= strtoupper($key) ?>.</strong> <?= h($label) ?></span>
-              </label>
+        <?php if (!empty($error_msg)): ?>
+            <div class="alert alert-error">⚠️ <?php echo htmlspecialchars($error_msg); ?></div>
+        <?php endif; ?>
+
+        <?php if ($is_submitted): ?>
+            <div class="score-banner">
+                <div>🎉 ยอดเยี่ยมมากครับคุณ <strong><?php echo htmlspecialchars($student_name); ?></strong></div>
+                <div class="score-number"><?php echo $score; ?> / <?php echo $total_questions; ?></div>
+                <div>คะแนนเต็ม <?php echo $total_questions; ?> คะแนน</div>
+            </div>
+
+            <?php if ($mail_teacher_status && $mail_student_status): ?>
+                <div class="alert alert-success">✅ ส่งคะแนนไปยังอีเมลของคุณครูและอีเมลนักเรียนเรียบร้อยแล้วครับ!</div>
+            <?php else: ?>
+                <div class="alert alert-warning">
+                    ℹ️ บันทึกคะแนนลง <code>scores.csv</code> แล้ว — สถานะส่งอีเมลครู:
+                    <strong><?php echo $mail_teacher_status ? 'สำเร็จ' : 'ไม่สำเร็จ'; ?></strong> |
+                    อีเมลนักเรียน: <strong><?php echo $mail_student_status ? 'สำเร็จ' : 'ไม่สำเร็จ'; ?></strong>
+                    (ตรวจสอบว่า `$from_email` เป็นอีเมลของโดเมนโฮสติ้งจริงและเปิดใช้งาน Mail Server แล้ว)
+                </div>
+            <?php endif; ?>
+
+            <h3 style="margin-top: 24px; margin-bottom: 14px;">📝 เฉลยและรายละเอียดคำตอบของคุณ</h3>
+            <?php foreach ($student_results as $num => $res): ?>
+                <div class="result-item <?php echo $res['is_correct'] ? 'correct' : 'wrong'; ?>">
+                    <div style="font-weight: 700; margin-bottom: 4px;"><?php echo htmlspecialchars($res['question']); ?></div>
+                    <div>คำตอบที่คุณเลือก: <strong><?php echo htmlspecialchars($res['chosen']); ?></strong>
+                        <?php echo $res['is_correct'] ? ' (ถูกต้อง ✅)' : ' (ไม่ถูกต้อง ❌)'; ?>
+                    </div>
+                    <?php if (!$res['is_correct']): ?>
+                        <div style="color: #059669; margin-top: 2px;">คำตอบที่ถูกต้องคือ: <strong><?php echo htmlspecialchars($res['correct']); ?></strong></div>
+                    <?php endif; ?>
+                    <div style="color: #4b5563; font-size: 0.92rem; margin-top: 4px;"><?php echo htmlspecialchars($res['explain']); ?></div>
+                </div>
             <?php endforeach; ?>
-          </div>
 
-          <?php if ($submitted): ?>
-            <?php $isCorrect = ($picked === $item['answer']); ?>
-            <p style="margin-top: 10px;" class="<?= $isCorrect ? 'ok-tag' : 'bad-tag' ?>">
-              <?= $isCorrect ? '✓ ถูกต้อง' : '✕ ไม่ถูกต้อง (เฉลย: ' . strtoupper($item['answer']) . ')' ?>
-              — <span class="muted"><?= h($item['explain']) ?></span>
-            </p>
-          <?php endif; ?>
-        </div>
-      <?php endforeach; ?>
+            <div style="text-align: center;">
+                <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" class="btn-retry">🔄 ทำแบบทดสอบใหม่อีกครั้ง</a>
+            </div>
 
-      <button type="submit" class="submit-btn">ส่งคำตอบและรับคะแนนทางอีเมล</button>
-    </form>
-  </div>
+        <?php else: ?>
+            <form method="POST" action="">
+                <div class="info-grid">
+                    <div class="form-group">
+                        <label for="student_name">ชื่อ - นามสกุล (นักเรียน) *</label>
+                        <input type="text" id="student_name" name="student_name" placeholder="เช่น อลิชา มะลิวัล" value="<?php echo htmlspecialchars($student_name); ?>" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student_email">อีเมลนักเรียน *</label>
+                        <input type="email" id="student_email" name="student_email" placeholder="example@gmail.com" value="<?php echo htmlspecialchars($student_email); ?>" required>
+                    </div>
+                </div>
+
+                <?php foreach ($questions as $num => $q): ?>
+                    <div class="question-box">
+                        <div class="question-title"><?php echo htmlspecialchars($q['question']); ?></div>
+                        <div class="options-grid">
+                            <?php foreach ($q['options'] as $key => $text): ?>
+                                <?php $checked = (isset($_POST['answers'][$num]) && strtoupper((string)$_POST['answers'][$num]) === $key) ? 'checked' : ''; ?>
+                                <label class="option-label">
+                                    <input type="radio" name="answers[<?php echo $num; ?>]" value="<?php echo $key; ?>" <?php echo $checked; ?> required>
+                                    <span><strong><?php echo $key; ?>.</strong> <?php echo htmlspecialchars($text); ?></span>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+
+                <button type="submit" class="btn-submit">ส่งคำตอบและดูคะแนน 🚀</button>
+            </form>
+        <?php endif; ?>
+    </div>
+</div>
+
 </body>
 </html>
