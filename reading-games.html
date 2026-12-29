@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading Games — Short Stories / Science Shorts / Modern Articles | English Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0c2a4a;
+      --muted: #3d6a94;
+      --blue-dark: #0369a1;
+      --blue: #0ea5e9;
+      --sky: #38bdf8;
+      --sky-light: #7dd3fc;
+      --sky-soft: #bae6fd;
+      --sky-pale: #e0f2fe;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --shadow: 0 14px 32px rgba(3, 105, 161, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background:
+        radial-gradient(circle at 10% 8%, #7dd3fc 0%, transparent 38%),
+        radial-gradient(circle at 92% 12%, #bae6fd 0%, transparent 36%),
+        radial-gradient(circle at 80% 74%, #38bdf8 0%, transparent 40%),
+        radial-gradient(circle at 16% 88%, #e0f2fe 0%, transparent 34%),
+        linear-gradient(135deg, #e0f2fe 0%, #bae6fd 45%, #7dd3fc 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .brand-font { font-family: 'Fredoka', 'Sarabun', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== Header ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(240, 249, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(14, 165, 233, 0.28);
+    }
+    .nav-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0369a1 0%, #38bdf8 100%);
+      color: #fff;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 18px rgba(3, 105, 161, 0.3);
+      transition: transform 0.15s ease;
+    }
+    .back-btn:hover { transform: translateY(-2px); }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: background 0.15s ease;
+    }
+    .nav-links a:hover { background: #e0f2fe; color: var(--blue-dark); }
+
+    /* ===== Hero ===== */
+    .hero { max-width: 1220px; margin: 24px auto 0; padding: 0 20px; }
+    .banner {
+      background: linear-gradient(125deg, #0369a1 0%, #0ea5e9 45%, #7dd3fc 100%);
+      color: #f0f9ff;
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 20px 42px rgba(3, 105, 161, 0.28);
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+    .banner::before {
+      content: "";
+      position: absolute;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      top: -90px; right: -60px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .banner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #0369a1;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .banner h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; margin-bottom: 10px; color: #fff; }
+    .banner p { font-size: 1.04rem; font-weight: 500; color: #e0f2fe; max-width: 62ch; }
+    .banner-art { width: 100%; max-width: 300px; height: 220px; margin: 0 auto; position: relative; z-index: 1; }
+    .banner-art svg { width: 100%; height: 100%; overflow: visible; }
+
+    /* ===== Main ===== */
+    main { max-width: 1220px; margin: 0 auto; padding: 30px 20px 80px; }
+
+    .topic-section { margin-bottom: 54px; }
+    .topic-section:last-child { margin-bottom: 0; }
+
+    .topic-intro {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      border-left: 8px solid var(--blue);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .topic-intro .intro-cartoon { width: 90px; height: 80px; flex-shrink: 0; }
+    .topic-intro .intro-cartoon svg { width: 100%; height: 100%; overflow: visible; }
+    .topic-intro h2 { font-size: 1.55rem; color: #0c2a4a; margin-bottom: 4px; }
+    .topic-intro p { font-size: 0.98rem; color: var(--muted); }
+
+    /* ===== Game Grid: 3 คอลัมน์พอดี ===== */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .games-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .games-grid { grid-template-columns: 1fr; } }
+
+    .game-card {
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 3px solid #fff;
+      box-shadow: 0 10px 24px rgba(3, 105, 161, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      background: linear-gradient(160deg, #f0f9ff 0%, #ffffff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .game-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(14, 165, 233, 0.28); }
+    .game-card::after {
+      content: "";
+      position: absolute;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      top: -35px; right: -30px;
+      background: rgba(125, 211, 252, 0.4);
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mode-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #fff;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+    .card-art { width: 62px; height: 52px; flex-shrink: 0; position: relative; z-index: 1; }
+    .card-art svg { width: 100%; height: 100%; overflow: visible; }
+    .game-card h3 { font-size: 1.12rem; color: #0c2a4a; position: relative; z-index: 1; }
+    .game-card p { font-size: 0.9rem; color: var(--muted); flex: 1; position: relative; z-index: 1; }
+
+    .btn {
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-play {
+      background: linear-gradient(135deg, #0369a1 0%, #38bdf8 100%);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(3, 105, 161, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+    .btn-audio { background: #fff; color: #0369a1; border: 2px solid #7dd3fc; }
+    .btn-soft { background: #fff; color: var(--ink); border: 2px solid #7dd3fc; }
+
+    /* ===== Game Stage ===== */
+    .stage-box {
+      background: linear-gradient(150deg, #ffffff 0%, #f0f9ff 55%, #e0f2fe 100%);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: 0 22px 48px rgba(14, 165, 233, 0.2);
+      border: 4px solid #bae6fd;
+      margin-bottom: 34px;
+      display: none;
+    }
+    .stage-box.show { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 2px dashed #7dd3fc;
+      margin-bottom: 22px;
+    }
+    .stage-header h2 { font-size: 1.7rem; color: #0c2a4a; }
+    .stage-header p { font-size: 1rem; color: var(--muted); }
+    .stage-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .stat-chip {
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      color: #075985;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid #7dd3fc;
+    }
+
+    .stage-body { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 24px; align-items: start; }
+    .stage-panel { background: #fff; border-radius: var(--radius-md); padding: 26px; border: 3px solid #e0f2fe; }
+    .stage-panel h3 { font-size: 1.3rem; margin-bottom: 12px; color: #0c2a4a; }
+
+    .stage-mascot {
+      background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 100%);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      border: 3px solid #fff;
+    }
+    .stage-mascot svg { width: 170px; height: 150px; margin: 0 auto 8px; display: block; overflow: visible; }
+    .stage-mascot h4 { font-size: 1.08rem; margin-bottom: 4px; color: #0c2a4a; }
+    .stage-mascot p { font-size: 0.94rem; color: #3d6a94; }
+
+    /* Clue / Audio */
+    .clue-box {
+      background: #fef9c3;
+      border-left: 5px solid #eab308;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 0.97rem;
+      color: #422006;
+    }
+    .audio-script-box {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 2px solid #7dd3fc;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 12px 0 18px;
+    }
+    .audio-script-box h4 { font-size: 1.06rem; margin-bottom: 8px; color: #0c2a4a; }
+    .audio-script-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    .transcript-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border-left: 4px solid #0ea5e9;
+      font-size: 0.95rem;
+      color: #0c2a4a;
+      display: none;
+    }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+    .choice-btn {
+      text-align: left;
+      background: #f0f9ff;
+      border: 2px solid #7dd3fc;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .choice-btn:hover { background: #e0f2fe; border-color: var(--blue); transform: translateY(-2px); }
+    .choice-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .choice-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+
+    .match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+    .match-btn {
+      text-align: left;
+      background: #f0f9ff;
+      border: 2px solid #7dd3fc;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 13px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .match-btn.selected { border-color: var(--blue); background: #e0f2fe; }
+    .match-btn.matched { background: #d1fae5; border-color: #10b981; color: #065f46; cursor: default; }
+
+    .mission-steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    .step-pill { padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; background: #e0f2fe; color: #075985; }
+    .step-pill.done { background: #bbf7d0; color: #166534; }
+    .step-pill.current { background: #7dd3fc; color: #0c4a6e; }
+
+    .fill-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .fill-input {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid #7dd3fc;
+      font-family: inherit;
+      font-size: 1rem;
+      min-width: 220px;
+      background: #fff;
+    }
+    .fill-input:focus { outline: none; border-color: var(--blue); }
+
+    .role-line {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+      color: #0c2a4a;
+    }
+
+    .stage-feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: none; }
+    .stage-feedback.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .stage-feedback.no { display: block; background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+
+    .progress-wrap { margin-top: 18px; }
+    .progress-bar {
+      height: 14px;
+      background: #e0f2fe;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #7dd3fc;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0369a1, #38bdf8);
+      transition: width 0.4s ease;
+    }
+
+    /* ===== Animations ===== */
+    @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes wobble { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    @keyframes bounceBall { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-9px) scale(1.05); } }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes pulsePop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    @keyframes twinkle { 0%,100% { opacity: .4; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+
+    .anim-float { animation: floatY 3s ease-in-out infinite; transform-origin: center; }
+    .anim-wobble { animation: wobble 2.6s ease-in-out infinite; transform-origin: center; }
+    .anim-bounce { animation: bounceBall 1.8s ease-in-out infinite; transform-origin: center; }
+    .anim-spin { animation: spinSlow 6s linear infinite; transform-origin: center; }
+    .anim-pulse { animation: pulsePop 2.2s ease-in-out infinite; transform-origin: center; }
+    .anim-twinkle { animation: twinkle 2s ease-in-out infinite; transform-origin: center; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-float, .anim-wobble, .anim-bounce, .anim-spin,
+      .anim-pulse, .anim-twinkle { animation: none !important; }
+    }
+
+    footer {
+      background: linear-gradient(135deg, #075985 0%, #0ea5e9 100%);
+      color: #f0f9ff;
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 860px) {
+      .banner { grid-template-columns: 1fr; }
+      .stage-body { grid-template-columns: 1fr; }
+      .stage-box { padding: 22px 16px; }
+      .stage-panel { padding: 18px; }
+      .match-columns { grid-template-columns: 1fr; }
+      body { background-attachment: scroll; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="list-game.html" class="back-btn">← กลับ Game List</a>
+      <nav class="nav-links">
+        <a href="#stories">Short Stories</a>
+        <a href="#science">Science Shorts</a>
+        <a href="#modern">Modern Articles</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="banner">
+      <div>
+        <span class="banner-badge">📖 Reading Games — เรียนการอ่านผ่านเกม</span>
+        <h1>Reading Playground</h1>
+        <p>ฝึกอ่านจับใจความ หาเหตุผล และวิเคราะห์บทความ ผ่านเกมเรื่องสั้น วิทยาศาสตร์ และข่าวยุคใหม่!</p>
+      </div>
+      <div class="banner-art">
+        <svg viewBox="0 0 300 220" role="img" aria-label="การ์ตูนหนังสือเปิดและโลกสำหรับการอ่าน">
+          <circle cx="150" cy="115" r="96" fill="rgba(255,255,255,0.22)"/>
+          <!-- หนังสือเปิด -->
+          <g class="anim-wobble">
+            <path d="M150 62 Q112 50 74 62 L74 148 Q112 136 150 148 Z" fill="#0369a1"/>
+            <path d="M150 62 Q188 50 226 62 L226 148 Q188 136 150 148 Z" fill="#0ea5e9"/>
+            <path d="M150 68 Q116 57 80 66 L80 140 Q116 131 150 142 Z" fill="#fff"/>
+            <path d="M150 68 Q184 57 220 66 L220 140 Q184 131 150 142 Z" fill="#f0f9ff"/>
+            <line x1="150" y1="68" x2="150" y2="142" stroke="#0369a1" stroke-width="4"/>
+            <line x1="94" y1="88" x2="138" y2="86" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+            <line x1="94" y1="104" x2="138" y2="102" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+            <line x1="94" y1="120" x2="130" y2="118" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+            <line x1="162" y1="86" x2="206" y2="88" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+            <line x1="162" y1="102" x2="206" y2="104" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+            <line x1="162" y1="118" x2="200" y2="120" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- โลก -->
+          <g class="anim-bounce" style="animation-delay:.4s">
+            <circle cx="240" cy="44" r="20" fill="#38bdf8" stroke="#fff" stroke-width="3"/>
+            <path d="M228 36 Q236 34 240 40 Q236 48 228 46 Z" fill="#22c55e"/>
+            <path d="M246 50 Q252 48 256 54 Q250 58 246 56 Z" fill="#22c55e"/>
+          </g>
+          <!-- ใบไม้ + ประกาย -->
+          <g class="anim-float" style="animation-delay:.3s"><text x="28" y="48" font-size="26" fill="#e0f2fe">🍃</text></g>
+          <g class="anim-twinkle"><text x="34" y="180" font-size="22" fill="#bae6fd">✨</text></g>
+          <g class="anim-float" style="animation-delay:.9s"><text x="238" y="176" font-size="24" fill="#e0f2fe">🌱</text></g>
+          <g class="anim-twinkle" style="animation-delay:.6s"><text x="200" y="30" font-size="18" fill="#bae6fd">✦</text></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ================= SHORT STORIES ================= -->
+    <section id="stories" class="topic-section">
+      <div class="topic-intro">
+        <div class="intro-cartoon">
+          <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+            <g class="anim-wobble">
+              <path d="M50 30 Q38 26 26 30 L26 60 Q38 56 50 60 Z" fill="#0369a1"/>
+              <path d="M50 30 Q62 26 74 30 L74 60 Q62 56 50 60 Z" fill="#38bdf8"/>
+              <path d="M50 32 Q40 29 29 32 L29 56 Q40 53 50 56 Z" fill="#fff"/>
+              <path d="M50 32 Q60 29 71 32 L71 56 Q60 53 50 56 Z" fill="#f0f9ff"/>
+              <line x1="50" y1="32" x2="50" y2="56" stroke="#0369a1" stroke-width="2.5"/>
+            </g>
+            <g class="anim-twinkle"><text x="70" y="78" font-size="16" fill="#38bdf8">✨</text></g>
+          </svg>
+        </div>
+        <div>
+          <h2>📚 Short Stories (เรื่องสั้น)</h2>
+          <p>ฟังเรื่องสั้น สืบหาเหตุผลของตัวละคร และเรียงลำดับเหตุการณ์</p>
+        </div>
+      </div>
+
+      <div class="games-grid">
+        <!-- Game 1: Listening -->
+        <article class="game-card">
+          <div class="card-top">
+            <span class="mode-badge">🎧 Listening Game</span>
+            <div class="card-art">
+              <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+                <g class="anim-pulse"><path d="M16 32 V24 A16 16 0 0 1 48 24 V32" stroke="#0ea5e9" stroke-width="4" fill="none"/><circle cx="48" cy="32" r="4" fill="#7dd3fc"/></g>
+              </svg>
+            </div>
+          </div>
+          <h3>Attic Story Audio</h3>
+          <p>ฟังเรื่องสั้นของ Mia แล้วตอบคำถามจับใจความ</p>
+          <button class="btn btn-play" data-open-game="story-1">▶ เริ่มเล่น</button>
+        </article>
+
+        <!-- Game 2: Detective -->
+        <article class="game-card">
+          <div class="card-top">
+            <span class="mode-badge">🕵️ Detective Game</span>
+            <div class="card-art">
+              <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+                <g class="anim-spin"><circle cx="32" cy="26" r="15" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/><text x="32" y="31" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#0c4a6e">🔍</text></g>
+              </svg>
+            </div>
+          </div>
+          <h3>Character Motive Clue</h3>
+          <p>สืบหาเหตุผลของตัวละครจากรายละเอียดในเรื่อง</p>
+          <button class="btn btn-play" data-open-game="story-2">▶ เริ่มเล่น</button>
+        </article>
+
+        <!-- Game 3: Mission -->
+        <article class="game-card">
+          <div class="card-top">
+            <span class="mode-badge">🎯 Mission Game</span>
+            <div class="card-art">
+              <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+                <g class="anim-bounce"><rect x="12" y="10" width="40" height="28" rx="8" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#fff">1 2 3</text></g>
+              </svg>
+            </div>
+          </div>
+          <h3>Plot Order Quest</h3>
+          <p>เรียงลำดับเหตุการณ์สำคัญของเรื่องสั้นให้ถูกต้อง</p>
+          <button class="btn btn-play" data-open-game="story-3">▶ เริ่มเล่น</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SCIENCE SHORTS ================= -->
+    <section id="science" class="topic-section">
+      <div class="topic-intro">
+        <div class="intro-cartoon">
+          <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+            <g class="anim-bounce">
+              <circle cx="50" cy="44" r="26" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+              <path d="M34 36 Q42 32 48 38 Q42 48 34 46 Z" fill="#22c55e"/>
+              <path d="M54 48 Q62 46 66 52 Q60 58 54 54 Z" fill="#22c55e"/>
+            </g>
+            <g class="anim-twinkle"><text x="72" y="26" font-size="18" fill="#e0f2fe">🍃</text></g>
+            <g class="anim-float"><text x="14" y="72" font-size="16" fill="#e0f2fe">🌱</text></g>
+          </svg>
+        </div>
+        <div>
+          <h2>🔬 Science Shorts (วิทยาศาสตร์สั้น)</h2>
+          <p>สืบหาหลักฐาน ฟังพอดแคสต์วิทย์ และจับคู่คำศัพท์วิทยาศาสตร์</p>
+        </div>
+      </div>
+
+      <div class="games-grid">
+        <!-- Game 1: Detective -->
+        <article class="game-card">
+          <div class="card-top">
+            <span class="mode-badge">🕵️ Detective Game</span>
+            <div class="card-art">
+              <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+                <g class="anim-float"><path d="M24 12 H40 L36 22 L46 40 H18 L28 22 Z" fill="#34d399" stroke="#059669" stroke-width="2.5"/></g>
+              </svg>
+            </div>
+          </div>
+          <h3>Solar Lab Clue</h3>
+          <p>สืบหาหลักฐานการทำงานของแผงโซลาร์เซลล์</p>
+          <button class="btn btn-play" data-open-game="sci-1">▶ เริ่มเล่น</button>
+        </article>
+
+        <!-- Game 2: Listening -->
+        <article class="game-card">
+          <div class="card-top">
+            <span class="mode-badge">🎧 Listening Game</span>
+            <div class="card-art">
+              <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+                <g class="anim-pulse"><circle cx="32" cy="26" r="16" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/><text x="32" y="31" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#0c4a6e">🌿</text></g>
+              </svg>
+            </div>
+          </div>
+          <h3>Podcast Science Listen</h3>
+          <p>ฟังพอดแคสต์วิทย์สั้นเรื่องต้นไม้และออกซิเจน</p>
+          <button class="btn btn-play" data-open-game="sci-2">▶ เริ่มเล่น</button>
+        </article>
+
+        <!-- Game 3: Matching -->
+        <article class="game-card">
+          <div class="card-top">
+            <span class="mode-badge">🧩 Matching Game</span>
+            <div class="card-art">
+              <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+                <g class="anim-spin"><rect x="10" y="14" width="20" height="24" rx="6" fill="#38bdf8"/><rect x="34" y="14" width="20" height="24" rx="6" fill="#34d399"/></g>
+              </svg>
+            </div>
+          </div>
+          <h3>Term &amp; Fact Match</h3>
+          <p>จับคู่คำศัพท์วิทย์กับคำอธิบายที่ถูกต้อง</p>
+          <button class="btn btn-play" data-open-game="sci-3">▶ เริ่มเล่น</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= MODERN ARTICLES ================= -->
+    <section id="modern" class="topic-section">
+      <div class="topic-intro">
+        <div class="intro-cartoon">
+          <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+            <g class="anim-bounce">
+              <rect x="18" y="22" width="64" height="40" rx="8" fill="#fff" stroke="#0369a1" stroke-width="3"/>
+              <rect x="18" y="22" width="64" height="10" rx="5" fill="#0369a1"/>
+              <text x="50" y="30" text-anchor="middle" font-family="Fredoka" font-size="7" font-weight="700" fill="#fff">NEWS</text>
+              <rect x="26" y="40" width="22" height="8" rx="3" fill="#7dd3fc"/>
+              <rect x="54" y="40" width="22" height="16" rx="4" fill="#bae6fd"/>
+            </g>
+            <g class="anim-twinkle"><text x="76" y="76" font-size="16" fill="#38bdf8">✨</text></g>
+          </svg>
+        </div>
+        <div>
+          <h2>📰 Modern Articles (บทความยุคใหม่)</h2>
+          <p>สรุปใจความสำคัญ ฟังบทสนทนาเทคโนโลยี และร่วมวงสนทนา Debate</p>
+        </div>
+      </div>
+
+      <div class="games-grid">
+        <!-- Game 1: Mission -->
+        <article class="game-card">
+          <div class="card-top">
+            <span class="mode-badge">🎯 Mission Game</span>
+            <div class="card-art">
+              <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+                <g class="anim-bounce"><rect x="12" y="10" width="40" height="28" rx="8" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/><text x="32" y="29" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#fff">NEWS</text></g>
+              </svg>
+            </div>
+          </div>
+          <h3>Headline Mission</h3>
+          <p>สรุปใจความสำคัญจากบทความยุคใหม่เรื่อง AI</p>
+          <button class="btn btn-play" data-open-game="mod-1">▶ เริ่มเล่น</button>
+        </article>
+
+        <!-- Game 2: Listening -->
+        <article class="game-card">
+          <div class="card-top">
+            <span class="mode-badge">🎧 Listening Game</span>
+            <div class="card-art">
+              <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+                <g class="anim-pulse"><path d="M16 32 V24 A16 16 0 0 1 48 24 V32" stroke="#0369a1" stroke-width="4" fill="none"/><circle cx="48" cy="32" r="4" fill="#7dd3fc"/></g>
+              </svg>
+            </div>
+          </div>
+          <h3>Tech Brief Listen</h3>
+          <p>ฟังบทสนทนาเรื่องการเรียนออนไลน์แล้วตอบคำถาม</p>
+          <button class="btn btn-play" data-open-game="mod-2">▶ เริ่มเล่น</button>
+        </article>
+
+        <!-- Game 3: Role-play -->
+        <article class="game-card">
+          <div class="card-top">
+            <span class="mode-badge">🎭 Role-play Game</span>
+            <div class="card-art">
+              <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+                <g class="anim-float"><rect x="10" y="12" width="44" height="26" rx="9" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/><text x="32" y="30" text-anchor="middle" font-family="Fredoka" font-size="9" fill="#0c4a6e">DEBATE</text></g>
+              </svg>
+            </div>
+          </div>
+          <h3>Debate Club Chat</h3>
+          <p>เลือกมุมมองที่สอดคล้องกับบทความในวงสนทนา</p>
+          <button class="btn btn-play" data-open-game="mod-3">▶ เริ่มเล่น</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= GAME STAGE ================= -->
+    <section id="game-stage" class="stage-box">
+      <div class="stage-header">
+        <div>
+          <h2 id="stage-title">เลือกเกมเพื่อเริ่มเล่น</h2>
+          <p id="stage-subtitle">คลิกการ์ดเกมด้านบน</p>
+        </div>
+        <div class="stage-meta">
+          <span class="stat-chip" id="stage-topic-chip">—</span>
+          <span class="stat-chip" id="xp-chip">⭐ 0 XP</span>
+          <button class="btn btn-soft" id="close-stage-btn">✕ ปิด</button>
+        </div>
+      </div>
+
+      <div class="stage-body">
+        <div class="stage-panel" id="stage-content">
+          <p style="color:#3d6a94;">👆 เลือกเกมจากการ์ดด้านบนเพื่อเริ่มเล่น</p>
+        </div>
+        <aside class="stage-mascot">
+          <svg viewBox="0 0 170 150" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="85" cy="80" r="56" fill="#fff" opacity="0.9"/>
+            <g class="anim-float">
+              <circle cx="85" cy="72" r="30" fill="#fed7aa"/>
+              <path d="M55 68 Q58 32 86 32 Q116 34 114 70 Q96 54 78 56 Q64 58 55 68 Z" fill="#0369a1"/>
+              <circle cx="74" cy="74" r="4" fill="#0c2a4a"/>
+              <circle cx="96" cy="74" r="4" fill="#0c2a4a"/>
+              <path d="M77 86 Q85 94 93 86" stroke="#0c2a4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+            <rect x="52" y="106" width="66" height="26" rx="13" fill="#38bdf8"/>
+            <text x="85" y="124" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#fff">PLAY!</text>
+          </svg>
+          <h4 id="mascot-tip-title">คำแนะนำ</h4>
+          <p id="mascot-tip-text">เลือกเกมที่สนใจ แล้วกดปุ่ม 🔊 เพื่อฟังเสียงภาษาอังกฤษได้เลย!</p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    English Hub • Reading Games — Short Stories / Science Shorts / Modern Articles
+  </footer>
+
+  <script>
+    /* ===== เสียง ===== */
+    function speakEnglish(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    let audioCtx = null;
+    function beep(freq = 660, duration = 0.12, type = 'sine') {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+    function playCorrect() { beep(880, 0.1); setTimeout(() => beep(1180, 0.14), 90); }
+    function playWrong() { beep(220, 0.18, 'square'); }
+    function playWin() { beep(660, 0.1); setTimeout(() => beep(880, 0.1), 100); setTimeout(() => beep(1320, 0.18), 200); }
+
+    /* ===== Utility ===== */
+    function shuffleChoices(choices) {
+      const arr = choices.map((c) => ({ label: c[0], ok: c[1] }));
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+    function shuffleOptions(options, ansIdx) {
+      const arr = options.map((o, i) => ({ text: o, correct: i === ansIdx }));
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /* ===== 9 เกม (หัวข้อละ 3) ===== */
+    const games = {
+      /* ---------- SHORT STORIES ---------- */
+      'story-1': {
+        title: 'Attic Story Audio', topic: 'Short Stories', mode: 'Listening Game',
+        tip: 'ฟังเรื่องสั้นของ Mia ในห้องใต้หลังคา',
+        type: 'listening',
+        audioTitle: 'เรื่องสั้น: เข็มทิศในห้องใต้หลังคา',
+        audio: 'Mia climbed up to the attic and found a glowing compass inside a wooden box. Beside it lay an old map with strange symbols.',
+        transcript: 'Mia climbed up to the attic and found a glowing compass inside a wooden box. Beside it lay an old map with strange symbols.',
+        question: 'Mia เจอสิ่งใดในกล่องไม้?',
+        choices: [['เข็มทิศเรืองแสง', true], ['แผนที่เกาะ', false], ['กุญแจทอง', false], ['กล้องถ่ายรูป', false]],
+        explain: 'เธอพบ a glowing compass'
+      },
+      'story-2': {
+        title: 'Character Motive Clue', topic: 'Short Stories', mode: 'Detective Game',
+        tip: 'สังเกตเหตุผลที่ตัวละครช่วยเพื่อน',
+        type: 'mcq',
+        prompt: 'เบาะแส: Leo แบ่งร่มให้เพื่อนที่เปียกฝน',
+        clue: 'นิสัยของ Leo คืออะไร?',
+        choices: [['มีน้ำใจและห่วงใยเพื่อน', true], ['ขี้ลืม', false], ['ไม่อยากกลับบ้าน', false], ['ชอบฝนตก', false]],
+        explain: 'การแบ่งปันแสดงถึงน้ำใจ'
+      },
+      'story-3': {
+        title: 'Plot Order Quest', topic: 'Short Stories', mode: 'Mission Game',
+        tip: 'เรียงลำดับเหตุการณ์',
+        type: 'mission',
+        steps: [
+          { q: 'เหตุการณ์แรก: Sam ___ a lost puppy in the park.', options: ['found', 'cooked', 'sold'], ans: 0 },
+          { q: 'เหตุการณ์ถัดมา: Sam ___ the puppy to the shelter.', options: ['took', 'forgot', 'hid'], ans: 0 },
+          { q: 'เหตุการณ์สุดท้าย: The shelter ___ the puppy a warm home.', options: ['gave', 'ate', 'lost'], ans: 0 }
+        ],
+        explain: 'เรียงลำดับโครงเรื่องสำเร็จ!'
+      },
+
+      /* ---------- SCIENCE SHORTS ---------- */
+      'sci-1': {
+        title: 'Solar Lab Clue', topic: 'Science Shorts', mode: 'Detective Game',
+        tip: 'สืบหาพลังงานต้นทาง',
+        type: 'mcq',
+        prompt: 'หลักฐาน: แผงโซลาร์เซลล์รับแสงอาทิตย์',
+        clue: 'พลังงานที่ถูกแปลงออกมาคืออะไร?',
+        choices: [['พลังงานไฟฟ้า', true], ['พลังงานเสียง', false], ['พลังงานความร้อนจากหิน', false], ['พลังงานลม', false]],
+        explain: 'แปลงแสงอาทิตย์เป็นไฟฟ้า'
+      },
+      'sci-2': {
+        title: 'Podcast Science Listen', topic: 'Science Shorts', mode: 'Listening Game',
+        tip: 'ฟังพอดแคสต์สั้นเรื่องต้นไม้',
+        type: 'listening',
+        audioTitle: 'พอดแคสต์วิทย์: ต้นไม้กับอากาศ',
+        audio: 'During daytime, green leaves absorb sunlight and release fresh oxygen for us to breathe. At night, the process slows down.',
+        transcript: 'During daytime, green leaves absorb sunlight and release fresh oxygen for us to breathe. At night, the process slows down.',
+        question: 'ใบไม้สีเขียวปล่อยก๊าซใดในตอนกลางวัน?',
+        choices: [['ออกซิเจน (oxygen)', true], ['ไนโตรเจน', false], ['ฮีเลียม', false], ['คาร์บอนไดออกไซด์', false]],
+        explain: 'ใบไม้ปล่อย oxygen ในตอนกลางวัน'
+      },
+      'sci-3': {
+        title: 'Term & Fact Match', topic: 'Science Shorts', mode: 'Matching Game',
+        tip: 'จับคู่คำศัพท์วิทย์',
+        type: 'match',
+        pairs: [
+          { id: 'sc1', left: 'gravity', right: 'แรงดึงดูดของโลก' },
+          { id: 'sc2', left: 'evaporation', right: 'การระเหยของน้ำ' },
+          { id: 'sc3', left: 'photosynthesis', right: 'การสังเคราะห์แสง' },
+          { id: 'sc4', left: 'habitat', right: 'ถิ่นที่อยู่อาศัย' }
+        ],
+        explain: 'จับคู่คำศัพท์วิทย์ครบแล้ว!'
+      },
+
+      /* ---------- MODERN ARTICLES ---------- */
+      'mod-1': {
+        title: 'Headline Mission', topic: 'Modern Articles', mode: 'Mission Game',
+        tip: 'เลือกใจความหลักของบทความ',
+        type: 'mcq',
+        prompt: 'หัวข้อข่าว: "Short Daily Study Beats Cramming"',
+        clue: 'ข้อใดสรุปได้ตรงที่สุด?',
+        choices: [['ฝึกสั้นๆ ทุกวันได้ผลดีกว่าอัดทีเดียว', true], ['ควรอ่านเฉพาะวันสอบ', false], ['ไม่ต้องทบทวนคำศัพท์', false], ['อ่านครั้งเดียวให้จบ', false]],
+        explain: 'การฝึกสม่ำเสมอช่วยให้จำได้ดีกว่า'
+      },
+      'mod-2': {
+        title: 'Tech Brief Listen', topic: 'Modern Articles', mode: 'Listening Game',
+        tip: 'ฟังบทสนทนาเรื่องแอปเรียนออนไลน์',
+        type: 'listening',
+        audioTitle: 'บทสนทนา: แอปเรียนภาษา',
+        audio: 'Teacher: Audio flashcards help learners remember pronunciation faster than silent reading. They also make review more enjoyable.',
+        transcript: 'Teacher: "Audio flashcards help learners remember pronunciation faster than silent reading. They also make review more enjoyable."',
+        question: 'Audio flashcards ช่วยผู้เรียนด้านใดตามคำกล่าวของครู?',
+        choices: [['จำการออกเสียงได้เร็วขึ้น', true], ['ไม่ต้องอ่านหนังสืออีกเลย', false], ['ลดเวลาพักผ่อน', false], ['ทำให้สอบยากขึ้น', false]],
+        explain: 'ครูบอกว่าช่วยจำการออกเสียงได้เร็วขึ้น'
+      },
+      'mod-3': {
+        title: 'Debate Club Chat', topic: 'Modern Articles', mode: 'Role-play Game',
+        tip: 'เลือกมุมมองที่สอดคล้องกับบทความ',
+        type: 'roleplay',
+        lines: ['Host: "Should students use AI tools to check grammar?"', 'Guest: "Yes, as long as they understand the explanation."', 'Host: "What about copying answers directly?"', 'Guest: "That is not learning. We must think for ourselves."'],
+        choices: [['ใช้ AI ช่วยตรวจและเข้าใจเหตุผล', true], ['คัดลอกคำตอบโดยไม่อ่าน', false], ['ห้ามใช้เทคโนโลยีทุกชนิด', false], ['ใช้ AI ทำการบ้านแทนทั้งหมด', false]],
+        explain: 'ใช้เครื่องมืออย่างเข้าใจคือแนวคิดหลักของบทความ'
+      }
+    };
+
+    /* ===== 状態 ===== */
+    let xp = 0;
+    const doneSet = new Set();
+
+    const stageBox = document.getElementById('game-stage');
+    const stageTitle = document.getElementById('stage-title');
+    const stageSubtitle = document.getElementById('stage-subtitle');
+    const stageTopicChip = document.getElementById('stage-topic-chip');
+    const stageContent = document.getElementById('stage-content');
+    const mascotTipTitle = document.getElementById('mascot-tip-title');
+    const mascotTipText = document.getElementById('mascot-tip-text');
+    const xpChip = document.getElementById('xp-chip');
+
+    function updateXP() { xpChip.textContent = `⭐ ${xp} XP`; }
+    function reward(key) {
+      if (!doneSet.has(key)) { doneSet.add(key); xp += 30; }
+      else { xp += 5; }
+      updateXP();
+      playWin();
+    }
+
+    function openGame(key) {
+      const g = games[key];
+      if (!g) return;
+      stageBox.classList.add('show');
+      stageTitle.textContent = g.title;
+      stageSubtitle.textContent = `${g.topic} • ${g.mode}`;
+      stageTopicChip.textContent = g.topic;
+      mascotTipTitle.textContent = g.mode;
+      mascotTipText.textContent = g.tip;
+
+      let html = '';
+      if (g.type === 'listening') {
+        const shuffled = shuffleChoices(g.choices);
+        html += `
+          <div class="audio-script-box">
+            <h4>🎧 ${g.audioTitle}</h4>
+            <div class="audio-script-controls">
+              <button type="button" class="btn btn-audio" id="play-listen-btn">🔊 ฟังเสียงภาษาอังกฤษ</button>
+              <button type="button" class="btn btn-soft" id="toggle-script-btn">📄 ดู Transcript</button>
+            </div>
+            <div class="transcript-box" id="transcript-box">${g.transcript}</div>
+          </div>
+          <h3>${g.question}</h3>
+          <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
+        `;
+      } else if (g.type === 'mission') {
+        html += `<div class="mission-steps" id="m-steps"></div><div id="m-area"></div>`;
+      } else if (g.type === 'match') {
+        html += `<div class="match-columns"><div class="match-col" id="m-left"></div><div class="match-col" id="m-right"></div></div>`;
+      } else {
+        if (g.type === 'roleplay') {
+          html += g.lines.map((l) => `<div class="role-line">${l}</div>`).join('');
+          html += `<button type="button" class="btn btn-audio" id="role-speak-btn">🔊 ฟังบทสนทนา</button>`;
+        } else {
+          html += `<h3>${g.prompt}</h3><div class="clue-box">💡 ${g.clue}</div>`;
+          html += `<button type="button" class="btn btn-audio" id="prompt-speak-btn" style="margin-top:8px;">🔊 ฟังประโยค</button>`;
+        }
+        const shuffled = shuffleChoices(g.choices);
+        html += `<div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>`;
+      }
+      html += `<div class="stage-feedback" id="stage-feedback"></div>`;
+      html += `<div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
+      stageContent.innerHTML = html;
+
+      const fb = document.getElementById('stage-feedback');
+      const progressFill = document.getElementById('progress-fill');
+
+      if (g.type === 'listening') {
+        document.getElementById('play-listen-btn').addEventListener('click', () => speakEnglish(g.audio));
+        document.getElementById('toggle-script-btn').addEventListener('click', () => {
+          const box = document.getElementById('transcript-box');
+          box.style.display = box.style.display === 'block' ? 'none' : 'block';
+        });
+      }
+
+      if (g.type === 'mission') {
+        let idx = 0;
+        const stepsEl = document.getElementById('m-steps');
+        const area = document.getElementById('m-area');
+        function drawStep() {
+          stepsEl.innerHTML = g.steps.map((_, i) => `<span class="step-pill ${i < idx ? 'done' : i === idx ? 'current' : ''}">ด่าน ${i + 1}</span>`).join('');
+          progressFill.style.width = `${(idx / g.steps.length) * 100}%`;
+          if (idx >= g.steps.length) {
+            reward(key);
+            fb.className = 'stage-feedback ok';
+            fb.textContent = `✓ ${g.explain}`;
+            area.innerHTML = '';
+            progressFill.style.width = '100%';
+            return;
+          }
+          const s = g.steps[idx];
+          const opts = shuffleOptions(s.options, s.ans);
+          area.innerHTML = `<h3>${s.q}</h3><div class="choice-grid">${opts.map((o) => `<button type="button" class="choice-btn" data-correct="${o.correct}">${o.text}</button>`).join('')}</div>`;
+          area.querySelectorAll('.choice-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+              if (b.dataset.correct === 'true') {
+                playCorrect();
+                idx += 1;
+                fb.className = 'stage-feedback ok';
+                fb.textContent = '✓ ผ่านด่านนี้แล้ว!';
+                drawStep();
+              } else {
+                playWrong();
+                b.classList.add('wrong');
+                fb.className = 'stage-feedback no';
+                fb.textContent = '✕ ลองอีกครั้งในด่านนี้';
+              }
+            });
+          });
+        }
+        drawStep();
+      } else if (g.type === 'match') {
+        const leftCol = document.getElementById('m-left');
+        const rightCol = document.getElementById('m-right');
+        const shuffled = [...g.pairs].sort(() => Math.random() - 0.5);
+        let selL = null, selR = null, matched = 0;
+        function checkMatch() {
+          if (!selL || !selR) return;
+          if (selL.dataset.id === selR.dataset.id) {
+            playCorrect();
+            selL.classList.add('matched'); selR.classList.add('matched');
+            selL.disabled = true; selR.disabled = true;
+            matched += 1;
+            progressFill.style.width = `${(matched / g.pairs.length) * 100}%`;
+            if (matched === g.pairs.length) {
+              reward(key);
+              fb.className = 'stage-feedback ok';
+              fb.textContent = `✓ ${g.explain}`;
+            }
+          } else {
+            playWrong();
+            fb.className = 'stage-feedback no';
+            fb.textContent = '✕ ยังไม่ตรงกัน ลองเลือกคู่อื่น';
+          }
+          selL.classList.remove('selected'); selR.classList.remove('selected');
+          selL = null; selR = null;
+        }
+        g.pairs.forEach((p) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'match-btn'; b.dataset.id = p.id; b.textContent = p.left;
+          b.addEventListener('click', () => { if (selL) selL.classList.remove('selected'); selL = b; b.classList.add('selected'); checkMatch(); });
+          leftCol.appendChild(b);
+        });
+        shuffled.forEach((p) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'match-btn'; b.dataset.id = p.id; b.textContent = p.right;
+          b.addEventListener('click', () => { if (selR) selR.classList.remove('selected'); selR = b; b.classList.add('selected'); checkMatch(); });
+          rightCol.appendChild(b);
+        });
+      } else {
+        if (g.type === 'roleplay') {
+          document.getElementById('role-speak-btn').addEventListener('click', () => speakEnglish(g.lines.join(' ')));
+        } else {
+          const psb = document.getElementById('prompt-speak-btn');
+          if (psb) psb.addEventListener('click', () => speakEnglish(g.prompt));
+        }
+        stageContent.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ok = btn.dataset.ok === 'true';
+            btn.classList.add(ok ? 'correct' : 'wrong');
+            if (ok) {
+              playCorrect();
+              reward(key);
+              fb.className = 'stage-feedback ok';
+              fb.textContent = `✓ ถูกต้อง! ${g.explain}`;
+              progressFill.style.width = '100%';
+            } else {
+              playWrong();
+              fb.className = 'stage-feedback no';
+              fb.textContent = '✕ ลองดูคำใบ้อีกครั้ง';
+            }
+          });
+        });
+      }
+    }
+
+    document.querySelectorAll('[data-open-game]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openGame(btn.dataset.openGame);
+        document.getElementById('game-stage').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('close-stage-btn').addEventListener('click', () => {
+      stageBox.classList.remove('show');
+    });
+  </script>
+</body>
+</html>
