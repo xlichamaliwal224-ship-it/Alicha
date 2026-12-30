@@ -14,9 +14,9 @@
       --shadow: 0 12px 30px rgba(27, 24, 52, 0.08);
       --shadow-hover: 0 18px 38px rgba(56, 189, 248, 0.25);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Mali', 'Sarabun', sans-serif;
+      font-family: 'Sarabun', sans-serif;
       background:
         radial-gradient(circle at 8% 6%, #c4b5fd 0%, transparent 38%),
         radial-gradient(circle at 94% 10%, #f9a8d4 0%, transparent 36%),
@@ -66,9 +66,7 @@
 
     main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 72px; }
 
-    /* ============================================================
-       Page Head — พร้อมการ์ตูนวิดีโอเคลื่อนไหว
-       ============================================================ */
+    /* Page Head */
     .page-head {
       background: linear-gradient(125deg, #4f3df5 0%, #a855f7 40%, #ff5d8f 75%, #facc15 100%);
       color: #fff; border-radius: 22px; padding: 30px 34px;
@@ -102,7 +100,6 @@
     }
     .back-btn:hover { transform: translateX(-4px); background: rgba(255,255,255,0.34); }
 
-    /* การ์ตูนวิดีโอในกล่อง Video Hub */
     .hero-cartoon {
       position: relative; z-index: 2;
       display: flex; justify-content: center; align-items: center;
@@ -110,9 +107,8 @@
     .hero-cartoon svg { width: 100%; max-width: 320px; height: auto; }
 
     .cam-body    { animation: camFloat 3.2s ease-in-out infinite; transform-origin: center; }
-    .cam-play    { animation: playPulse 1.8s ease-in-out infinite; transform-origin: 150px 74px; }
+    .cam-play    { animation: playPulse 1.8s ease-in-out infinite; transform-origin: 150px 85px; }
     .cam-reel    { animation: reelSpin 4s linear infinite; transform-origin: center; }
-    .cam-reel.r2 { animation-duration: 4s; }
     .cam-spark   { animation: sparkTwinkle 1.6s ease-in-out infinite; transform-origin: center; }
     .cam-spark.s2{ animation-delay: 0.4s; }
     .cam-spark.s3{ animation-delay: 0.8s; }
@@ -129,9 +125,7 @@
       0%, 100% { transform: scale(1); }
       50%      { transform: scale(1.12); }
     }
-    @keyframes reelSpin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes reelSpin { to { transform: rotate(360deg); } }
     @keyframes sparkTwinkle {
       0%, 100% { transform: scale(1); opacity: 0.85; }
       50%      { transform: scale(1.35); opacity: 1; }
@@ -148,11 +142,8 @@
       .hero-cartoon svg { max-width: 240px; }
     }
 
-    /* ============================================================
-       Section — สีต่างกันแต่ละหมวด
-       ============================================================ */
+    /* Sections */
     .video-section { margin-bottom: 52px; }
-
     .section-header {
       display: flex; align-items: center; gap: 14px;
       margin-bottom: 22px; padding-left: 16px;
@@ -167,7 +158,6 @@
     }
     .section-header p { color: var(--muted); font-size: 0.96rem; }
 
-    /* หมวด 1: Grammar — ฟ้า/ม่วง/ชมพู */
     .video-section.grammar {
       --sec-color: #5b46f6;
       --sec-grad: linear-gradient(90deg, #38bdf8, #5b46f6, #a855f7);
@@ -175,7 +165,6 @@
       --card-border: #a5b4fc;
       --pill-bg: #38bdf8; --pill-ink: #fff;
     }
-    /* หมวด 2: Vocabulary — เขียว/เหลือง/ส้ม */
     .video-section.vocab {
       --sec-color: #00a896;
       --sec-grad: linear-gradient(90deg, #22c55e, #00a896, #facc15);
@@ -183,7 +172,6 @@
       --card-border: #86efac;
       --pill-bg: #16a34a; --pill-ink: #fff;
     }
-    /* หมวด 3: Reading — ชมพู/แดง/ม่วง */
     .video-section.reading {
       --sec-color: #ff5d8f;
       --sec-grad: linear-gradient(90deg, #ff5d8f, #ec4899, #a855f7);
@@ -192,7 +180,6 @@
       --pill-bg: #ec4899; --pill-ink: #fff;
     }
 
-    /* Video Grid — 3 คอลัมน์ (3 หัวข้อย่อยอยู่แถวเดียวกัน) */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -211,7 +198,6 @@
       box-shadow: var(--shadow-hover);
     }
 
-    /* === การ์ตูนวิดีโอ (SVG) ในแต่ละการ์ด === */
     .cartoon-stage {
       position: relative;
       width: 100%;
@@ -221,62 +207,74 @@
       display: grid;
       place-items: center;
     }
-    .cartoon-stage svg {
-      width: 100%; height: 100%; display: block;
-    }
+    .cartoon-stage svg { width: 100%; height: 100%; display: block; }
 
-    /* แอนิเมชันการ์ตูนในแต่ละการ์ด */
     .mini-screen { animation: screenBob 3s ease-in-out infinite; transform-origin: center; }
-    .mini-play   { animation: miniPlay 1.6s ease-in-out infinite; transform-origin: center; }
     .mini-star   { animation: sparkTwinkle 1.8s ease-in-out infinite; transform-origin: center; }
     .mini-star.m2{ animation-delay: 0.4s; }
     .mini-star.m3{ animation-delay: 0.8s; }
-    .mini-wiggle { animation: wiggle 2.6s ease-in-out infinite; transform-origin: center; }
-    .mini-bounce { animation: miniBounce 2.2s ease-in-out infinite; transform-origin: center; }
 
     @keyframes screenBob {
       0%, 100% { transform: translateY(0); }
       50%      { transform: translateY(-4px); }
     }
-    @keyframes miniPlay {
-      0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.15); }
-    }
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(-4deg); }
-      50%      { transform: rotate(4deg); }
-    }
-    @keyframes miniBounce {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-8px); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .mini-screen, .mini-play, .mini-star, .mini-wiggle, .mini-bounce { animation: none; }
-    }
 
-    .video-body { padding: 16px 18px 20px; flex: 1; }
+    .video-body { padding: 16px 18px 20px; flex: 1; display: flex; flex-direction: column; }
     .video-body h3 { font-size: 1.12rem; margin-bottom: 6px; color: #1b1834; }
-    .video-body p { color: #3d3654; font-size: 0.93rem; }
+    .video-body p { color: #3d3654; font-size: 0.93rem; flex: 1; }
+    .card-actions {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 14px; flex-wrap: wrap;
+    }
     .tag-pill {
-      display: inline-block; margin-top: 10px;
+      display: inline-block;
       background: var(--pill-bg, #38bdf8);
       color: var(--pill-ink, #fff);
       font-size: 0.78rem; font-weight: 700;
       padding: 4px 12px; border-radius: 999px;
-      letter-spacing: 0.3px;
     }
+    .watch-btn {
+      border: 0; cursor: pointer;
+      background: #1b1834; color: #fff;
+      font-family: inherit; font-size: 0.85rem; font-weight: 700;
+      padding: 6px 14px; border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .watch-btn:hover { transform: translateY(-1px); opacity: 0.92; }
+
+    /* Modal */
+    .video-modal {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(27, 24, 52, 0.72);
+      backdrop-filter: blur(6px);
+      display: none; place-items: center; padding: 20px;
+    }
+    .video-modal.open { display: grid; }
+    .modal-box {
+      width: 100%; max-width: 820px;
+      background: #fff; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .modal-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; background: #1b1834; color: #fff;
+    }
+    .modal-close {
+      border: 0; background: rgba(255,255,255,0.16); color: #fff;
+      width: 34px; height: 34px; border-radius: 999px; cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .modal-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+    .modal-frame iframe { width: 100%; height: 100%; border: 0; }
 
     footer {
       background: #1b1834; color: #dcd8f5;
       text-align: center; padding: 28px 20px; font-size: 0.92rem;
     }
 
-    @media (max-width: 900px) {
-      .video-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-      .video-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 900px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .video-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -297,79 +295,41 @@
   </header>
 
   <main>
-
-    <!-- =========================
-         Page Head + การ์ตูนวิดีโอเคลื่อนไหว
-         ========================= -->
     <div class="page-head">
       <div class="page-head-text">
         <h1>🎬 Video Hub — สื่อวิดีโอภาษาอังกฤษ</h1>
-        <p>รวมวิดีโอการเรียนรู้ภาษาอังกฤษที่ครอบคลุมทุกเนื้อหาในบทเรียน ตั้งแต่ Grammar, Vocabulary &amp; Idioms ไปจนถึง Reading &amp; Comprehension</p>
+        <p>รวมวิดีโอการเรียนรู้ภาษาอังกฤษที่ครอบคลุมทุกเนื้อหาในบทเรียน เน้นการ์ตูนและแอนิเมชันเป็นหลัก พร้อมคลิปเสริมในหัวข้อที่ไม่มีการ์ตูน</p>
         <a href="index.html" class="back-btn">← กลับหน้าแรก</a>
       </div>
 
-      <!-- การ์ตูนวิดีโอเคลื่อนไหว -->
       <div class="hero-cartoon" aria-hidden="true">
         <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
-          <!-- จอภาพยนตร์ -->
           <g class="cam-body">
             <rect x="60" y="30" width="180" height="110" rx="16" fill="#fff"/>
             <rect x="68" y="38" width="164" height="94" rx="10" fill="#0f172a"/>
-            <!-- ฟิล์มด้านบน -->
             <g fill="#facc15">
-              <circle cx="86" cy="46" r="4"/>
-              <circle cx="110" cy="46" r="4"/>
-              <circle cx="134" cy="46" r="4"/>
-              <circle cx="158" cy="46" r="4"/>
-              <circle cx="182" cy="46" r="4"/>
-              <circle cx="206" cy="46" r="4"/>
-              <circle cx="230" cy="46" r="4"/>
+              <circle cx="86" cy="46" r="4"/><circle cx="110" cy="46" r="4"/><circle cx="134" cy="46" r="4"/>
+              <circle cx="158" cy="46" r="4"/><circle cx="182" cy="46" r="4"/><circle cx="206" cy="46" r="4"/><circle cx="230" cy="46" r="4"/>
             </g>
-            <!-- ฟิล์มด้านล่าง -->
             <g fill="#facc15">
-              <circle cx="86" cy="124" r="4"/>
-              <circle cx="110" cy="124" r="4"/>
-              <circle cx="134" cy="124" r="4"/>
-              <circle cx="158" cy="124" r="4"/>
-              <circle cx="182" cy="124" r="4"/>
-              <circle cx="206" cy="124" r="4"/>
-              <circle cx="230" cy="124" r="4"/>
+              <circle cx="86" cy="124" r="4"/><circle cx="110" cy="124" r="4"/><circle cx="134" cy="124" r="4"/>
+              <circle cx="158" cy="124" r="4"/><circle cx="182" cy="124" r="4"/><circle cx="206" cy="124" r="4"/><circle cx="230" cy="124" r="4"/>
             </g>
-            <!-- ปุ่ม play -->
             <g class="cam-play">
               <circle cx="150" cy="85" r="24" fill="#ff5d8f"/>
               <path d="M144 73 L164 85 L144 97 Z" fill="#fff"/>
             </g>
-            <!-- ม้วนฟิล์ม -->
             <g class="cam-reel">
-              <circle cx="72" cy="150" r="14" fill="#a855f7"/>
-              <circle cx="72" cy="150" r="6" fill="#fff"/>
-              <g fill="#fff">
-                <circle cx="72" cy="142" r="2.2"/>
-                <circle cx="79" cy="150" r="2.2"/>
-                <circle cx="72" cy="158" r="2.2"/>
-                <circle cx="65" cy="150" r="2.2"/>
-              </g>
+              <circle cx="72" cy="150" r="14" fill="#a855f7"/><circle cx="72" cy="150" r="6" fill="#fff"/>
             </g>
-            <g class="cam-reel r2">
-              <circle cx="230" cy="150" r="14" fill="#38bdf8"/>
-              <circle cx="230" cy="150" r="6" fill="#fff"/>
-              <g fill="#fff">
-                <circle cx="230" cy="142" r="2.2"/>
-                <circle cx="237" cy="150" r="2.2"/>
-                <circle cx="230" cy="158" r="2.2"/>
-                <circle cx="223" cy="150" r="2.2"/>
-              </g>
+            <g class="cam-reel">
+              <circle cx="230" cy="150" r="14" fill="#38bdf8"/><circle cx="230" cy="150" r="6" fill="#fff"/>
             </g>
           </g>
-
-          <!-- ดาวประกาย -->
           <g class="cam-spark"><text x="26" y="40" font-size="22" fill="#facc15">✨</text></g>
           <g class="cam-spark s2"><text x="256" y="30" font-size="20" fill="#facc15">✨</text></g>
           <g class="cam-spark s3"><text x="20" y="140" font-size="18" fill="#fff">✦</text></g>
           <g class="cam-spark s4"><text x="266" y="140" font-size="18" fill="#fff">✦</text></g>
-
-          <!-- โน้ตดนตรีลอย -->
           <g class="cam-note"><text x="40" y="78" font-size="20" fill="#22c55e">♪</text></g>
           <g class="cam-note n2"><text x="256" y="72" font-size="18" fill="#ff5d8f">♫</text></g>
           <g class="cam-note n3"><text x="246" y="112" font-size="16" fill="#38bdf8">♪</text></g>
@@ -377,11 +337,9 @@
       </div>
     </div>
 
-    <!-- =========================
-         หมวด 1: Grammar
-         ========================= -->
+    <!-- Grammar -->
     <section class="video-section grammar">
-      <div class="section-header grammar">
+      <div class="section-header">
         <div>
           <h2>📘 Grammar (ไวยากรณ์)</h2>
           <p>12 Tenses • If Clauses • Active and Passive Voice</p>
@@ -389,96 +347,78 @@
       </div>
 
       <div class="video-grid">
-
-        <!-- 1. 12 Tenses -->
         <div class="video-card">
           <div class="cartoon-stage">
-            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนวิดีโอ 12 Tenses">
+            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="12 Tenses">
               <g class="mini-screen">
                 <rect x="30" y="18" width="140" height="84" rx="12" fill="#38bdf8"/>
                 <rect x="38" y="26" width="124" height="68" rx="8" fill="#e0f2fe"/>
-                <!-- ตัวเลข 12 -->
                 <text x="100" y="66" font-size="30" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">12</text>
                 <text x="100" y="84" font-size="12" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">TENSES</text>
               </g>
-              <g class="mini-play">
-                <circle cx="100" cy="60" r="18" fill="#fff" opacity="0.85"/>
-                <path d="M95 51 L113 60 L95 69 Z" fill="#ff5d8f"/>
-              </g>
               <g class="mini-star"><text x="14" y="34" font-size="16" fill="#facc15">✨</text></g>
               <g class="mini-star m2"><text x="166" y="30" font-size="14" fill="#a855f7">✦</text></g>
-              <g class="mini-star m3"><text x="20" y="100" font-size="14" fill="#38bdf8">✦</text></g>
             </svg>
           </div>
           <div class="video-body">
             <h3>12 Tenses</h3>
-            <p>สรุปโครงสร้างและหลักการใช้ Tense ทั้ง 12 แบบ พร้อมตัวอย่างประโยค</p>
-            <span class="tag-pill">Grammar</span>
+            <p>สรุปโครงสร้างและหลักการใช้ Tense ทั้ง 12 แบบ (แอนิเมชันเพลงจำง่าย)</p>
+            <div class="card-actions">
+              <span class="tag-pill">Cartoon Song</span>
+              <button class="watch-btn" type="button" data-yt="0ceCEoXr6TQ" data-title="12 Tenses — English Tenses in One Fun Song">▶ ดูวิดีโอ</button>
+            </div>
           </div>
         </div>
 
-        <!-- 2. If Clauses -->
         <div class="video-card">
           <div class="cartoon-stage">
-            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนวิดีโอ If Clauses">
+            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="If Clauses">
               <g class="mini-screen">
                 <rect x="24" y="30" width="66" height="34" rx="14" fill="#fff"/>
                 <text x="57" y="52" font-size="16" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">IF</text>
                 <rect x="110" y="62" width="68" height="34" rx="14" fill="#ffd6e7"/>
                 <text x="144" y="84" font-size="14" font-weight="700" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">THEN</text>
                 <path d="M92 64 Q118 64 122 78" stroke="#5b46f6" stroke-width="4" fill="none" stroke-linecap="round"/>
-                <path d="M114 72 L124 82 L112 84" stroke="#5b46f6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
-              <g class="mini-play">
-                <circle cx="100" cy="62" r="16" fill="#fff" opacity="0.9"/>
-                <path d="M95 54 L111 62 L95 70 Z" fill="#5b46f6"/>
-              </g>
-              <g class="mini-star"><text x="12" y="30" font-size="14" fill="#a855f7">✨</text></g>
-              <g class="mini-star m2"><text x="170" y="40" font-size="14" fill="#facc15">✦</text></g>
             </svg>
           </div>
           <div class="video-body">
             <h3>If Clauses</h3>
-            <p>เงื่อนไข 0, 1, 2, 3 และ mixed conditionals อธิบายเข้าใจง่าย</p>
-            <span class="tag-pill">Grammar</span>
+            <p>แอนิเมชันอธิบายประโยคเงื่อนไข Zero Conditional เข้าใจง่าย</p>
+            <div class="card-actions">
+              <span class="tag-pill">Animation</span>
+              <button class="watch-btn" type="button" data-yt="WlStOWpZlyY" data-title="If Clauses — Zero Conditional Animation">▶ ดูวิดีโอ</button>
+            </div>
           </div>
         </div>
 
-        <!-- 3. Active and Passive Voice -->
         <div class="video-card">
           <div class="cartoon-stage">
-            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนวิดีโอ Active and Passive Voice">
+            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="Active and Passive Voice">
               <g class="mini-screen">
                 <rect x="20" y="28" width="72" height="34" rx="12" fill="#fff"/>
                 <text x="56" y="50" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Active</text>
                 <rect x="108" y="62" width="74" height="34" rx="12" fill="#ffd6e7"/>
                 <text x="145" y="84" font-size="13" font-weight="700" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">Passive</text>
                 <path d="M94 62 Q116 62 122 76" stroke="#38bdf8" stroke-width="4" fill="none" stroke-linecap="round"/>
-                <path d="M114 70 L124 80 L112 82" stroke="#38bdf8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
-              <g class="mini-play">
-                <circle cx="100" cy="60" r="16" fill="#fff" opacity="0.9"/>
-                <path d="M95 52 L111 60 L95 68 Z" fill="#ff5d8f"/>
-              </g>
-              <g class="mini-star"><text x="14" y="32" font-size="14" fill="#facc15">✨</text></g>
-              <g class="mini-star m2"><text x="168" y="34" font-size="14" fill="#38bdf8">✦</text></g>
             </svg>
           </div>
           <div class="video-body">
             <h3>Active and Passive Voice</h3>
-            <p>วิธีเปลี่ยนประโยค Active เป็น Passive พร้อมกฎและตัวอย่าง</p>
-            <span class="tag-pill">Grammar</span>
+            <p>แอนิเมชันเปรียบเทียบผู้กระทำและผู้ถูกกระทำแบบเห็นภาพ</p>
+            <div class="card-actions">
+              <span class="tag-pill">Animation</span>
+              <button class="watch-btn" type="button" data-yt="xL0TxFD63ZM" data-title="Active and Passive Voice — SuperMindz">▶ ดูวิดีโอ</button>
+            </div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- =========================
-         หมวด 2: Vocabulary and Idioms
-         ========================= -->
+    <!-- Vocabulary -->
     <section class="video-section vocab">
-      <div class="section-header vocab">
+      <div class="section-header">
         <div>
           <h2>🧩 Vocabulary and Idioms (คำศัพท์และสำนวน)</h2>
           <p>Idioms • Phrasal Verbs • Prefixes, Suffixes</p>
@@ -486,98 +426,74 @@
       </div>
 
       <div class="video-grid">
-
-        <!-- 1. Idioms -->
         <div class="video-card">
           <div class="cartoon-stage">
-            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนวิดีโอ Idioms">
+            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="Idioms">
               <g class="mini-screen">
                 <path d="M40 34 Q40 22 56 22 L132 22 Q148 22 148 38 L148 70 Q148 86 132 86 L96 86 L80 100 L84 86 L56 86 Q40 86 40 70 Z" fill="#dcfce7"/>
                 <text x="94" y="52" font-size="14" font-weight="700" fill="#16a34a" text-anchor="middle" font-family="Fredoka, sans-serif">Idioms</text>
                 <text x="94" y="72" font-size="11" font-weight="600" fill="#15803d" text-anchor="middle" font-family="Fredoka, sans-serif">break a leg!</text>
               </g>
-              <g class="mini-play">
-                <circle cx="152" cy="80" r="16" fill="#fff" opacity="0.9"/>
-                <path d="M147 72 L163 80 L147 88 Z" fill="#facc15"/>
-              </g>
-              <g class="mini-star"><text x="14" y="34" font-size="14" fill="#facc15">✨</text></g>
-              <g class="mini-star m2"><text x="166" y="34" font-size="14" fill="#22c55e">✦</text></g>
             </svg>
           </div>
           <div class="video-body">
             <h3>Idioms</h3>
-            <p>สำนวนภาษาอังกฤษที่ใช้บ่อยในชีวิตประจำวันและการสอบ</p>
-            <span class="tag-pill">Vocabulary</span>
+            <p>หนังสั้นแอนิเมชันเรียนรู้สำนวนภาษาอังกฤษ</p>
+            <div class="card-actions">
+              <span class="tag-pill">Animation</span>
+              <button class="watch-btn" type="button" data-yt="flCMjBo6hD0" data-title="Idioms — Confessions of an Idiom">▶ ดูวิดีโอ</button>
+            </div>
           </div>
         </div>
 
-        <!-- 2. Phrasal Verbs -->
         <div class="video-card">
           <div class="cartoon-stage">
-            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนวิดีโอ Phrasal Verbs">
+            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="Phrasal Verbs">
               <g class="mini-screen">
                 <rect x="16" y="30" width="66" height="32" rx="12" fill="#fff"/>
                 <text x="49" y="51" font-size="13" font-weight="700" fill="#16a34a" text-anchor="middle" font-family="Fredoka, sans-serif">look</text>
                 <rect x="116" y="30" width="68" height="32" rx="12" fill="#fef08a"/>
                 <text x="150" y="51" font-size="13" font-weight="700" fill="#ca8a04" text-anchor="middle" font-family="Fredoka, sans-serif">forward</text>
-                <path d="M86 46 L112 46" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"/>
-                <path d="M106 40 L114 46 L106 52" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
                 <rect x="52" y="80" width="96" height="28" rx="14" fill="#fff"/>
                 <text x="100" y="99" font-size="12" font-weight="700" fill="#16a34a" text-anchor="middle" font-family="Fredoka, sans-serif">look forward to</text>
               </g>
-              <g class="mini-play">
-                <circle cx="100" cy="46" r="14" fill="#fff" opacity="0.9"/>
-                <path d="M95 39 L109 46 L95 53 Z" fill="#facc15"/>
-              </g>
-              <g class="mini-star"><text x="14" y="34" font-size="14" fill="#facc15">✨</text></g>
-              <g class="mini-star m2"><text x="168" y="34" font-size="14" fill="#22c55e">✦</text></g>
             </svg>
           </div>
           <div class="video-body">
             <h3>Phrasal Verbs</h3>
-            <p>กริยาวลีที่สำคัญและวิธีใช้ในบริบทต่างๆ</p>
-            <span class="tag-pill">Vocabulary</span>
+            <p>บทสนทนาฝึกใช้ Phrasal Verbs ในชีวิตประจำวัน (คลิปเสริม)</p>
+            <div class="card-actions">
+              <span class="tag-pill">Conversation</span>
+              <button class="watch-btn" type="button" data-yt="YCXDqlFjg8o" data-title="Phrasal Verbs Conversation — Easy English">▶ ดูวิดีโอ</button>
+            </div>
           </div>
         </div>
 
-        <!-- 3. Prefixes Suffixes -->
         <div class="video-card">
           <div class="cartoon-stage">
-            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนวิดีโอ Prefixes Suffixes">
+            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="Prefixes Suffixes">
               <g class="mini-screen">
-                <rect x="90" y="60" width="10" height="36" rx="4" fill="#16a34a"/>
-                <path d="M96 72 L72 58" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
-                <path d="M96 72 L122 58" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="58" cy="52" r="16" fill="#dcfce7"/>
-                <text x="58" y="57" font-size="9" font-weight="700" fill="#15803d" text-anchor="middle" font-family="Fredoka, sans-serif">pre-</text>
-                <circle cx="96" cy="40" r="18" fill="#fff"/>
-                <text x="96" y="45" font-size="10" font-weight="700" fill="#16a34a" text-anchor="middle" font-family="Fredoka, sans-serif">root</text>
-                <circle cx="134" cy="52" r="16" fill="#fef08a"/>
-                <text x="134" y="57" font-size="9" font-weight="700" fill="#ca8a04" text-anchor="middle" font-family="Fredoka, sans-serif">-tion</text>
+                <circle cx="58" cy="52" r="16" fill="#dcfce7"/><text x="58" y="57" font-size="9" font-weight="700" fill="#15803d" text-anchor="middle" font-family="Fredoka, sans-serif">pre-</text>
+                <circle cx="96" cy="40" r="18" fill="#fff"/><text x="96" y="45" font-size="10" font-weight="700" fill="#16a34a" text-anchor="middle" font-family="Fredoka, sans-serif">root</text>
+                <circle cx="134" cy="52" r="16" fill="#fef08a"/><text x="134" y="57" font-size="9" font-weight="700" fill="#ca8a04" text-anchor="middle" font-family="Fredoka, sans-serif">-tion</text>
               </g>
-              <g class="mini-play">
-                <circle cx="96" cy="40" r="22" fill="#fff" opacity="0.7"/>
-                <path d="M88 32 L108 40 L88 48 Z" fill="#16a34a"/>
-              </g>
-              <g class="mini-star"><text x="14" y="34" font-size="14" fill="#facc15">✨</text></g>
-              <g class="mini-star m2"><text x="168" y="34" font-size="14" fill="#22c55e">✦</text></g>
             </svg>
           </div>
           <div class="video-body">
             <h3>Prefixes Suffixes</h3>
-            <p>รากศัพท์และคำเติมหน้า-หลัง ช่วยเดาความหมายคำศัพท์ใหม่</p>
-            <span class="tag-pill">Vocabulary</span>
+            <p>การ์ตูนมอนสเตอร์สอนคำอุปสรรค (Prefixes) จาก Scratch Garden</p>
+            <div class="card-actions">
+              <span class="tag-pill">Cartoon</span>
+              <button class="watch-btn" type="button" data-yt="jX5VVlU2hVQ" data-title="Prefixes — Monsters Learn English">▶ ดูวิดีโอ</button>
+            </div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- =========================
-         หมวด 3: Reading and Comprehension
-         ========================= -->
+    <!-- Reading -->
     <section class="video-section reading">
-      <div class="section-header reading">
+      <div class="section-header">
         <div>
           <h2>📖 Reading and Comprehension (การอ่านและความเข้าใจ)</h2>
           <p>Short Stories • Science and Environment • Short News and Modern</p>
@@ -585,100 +501,109 @@
       </div>
 
       <div class="video-grid">
-
-        <!-- 1. Short Stories -->
         <div class="video-card">
           <div class="cartoon-stage">
-            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนวิดีโอ Short Stories">
+            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="Short Stories">
               <g class="mini-screen">
                 <path d="M100 34 Q68 24 38 34 L38 102 Q68 92 100 102 Z" fill="#ec4899" opacity="0.9"/>
                 <path d="M100 34 Q132 24 162 34 L162 102 Q132 92 100 102 Z" fill="#a855f7" opacity="0.9"/>
-                <path d="M100 38 Q70 28 42 37 L42 96 Q70 87 100 97 Z" fill="#fff"/>
-                <path d="M100 38 Q130 28 158 37 L158 96 Q130 87 100 97 Z" fill="#fffdf8"/>
-                <line x1="100" y1="38" x2="100" y2="97" stroke="#ec4899" stroke-width="3"/>
-                <line x1="54" y1="52" x2="90" y2="50" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round"/>
-                <line x1="54" y1="64" x2="90" y2="62" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round"/>
-                <line x1="110" y1="50" x2="146" y2="52" stroke="#d8b4fe" stroke-width="3" stroke-linecap="round"/>
-                <line x1="110" y1="62" x2="146" y2="64" stroke="#d8b4fe" stroke-width="3" stroke-linecap="round"/>
+                <line x1="100" y1="38" x2="100" y2="97" stroke="#fff" stroke-width="3"/>
               </g>
-              <g class="mini-play">
-                <circle cx="100" cy="68" r="16" fill="#fff" opacity="0.92"/>
-                <path d="M95 60 L111 68 L95 76 Z" fill="#ec4899"/>
-              </g>
-              <g class="mini-star"><text x="14" y="34" font-size="14" fill="#facc15">✨</text></g>
-              <g class="mini-star m2"><text x="168" y="34" font-size="14" fill="#a855f7">✦</text></g>
             </svg>
           </div>
           <div class="video-body">
             <h3>Short Stories</h3>
-            <p>ฝึกการอ่านจับใจความจากเรื่องสั้นภาษาอังกฤษ</p>
-            <span class="tag-pill">Reading</span>
+            <p>นิทานแอนิเมชัน 3D ฝึกการฟังและจับใจความภาษาอังกฤษ</p>
+            <div class="card-actions">
+              <span class="tag-pill">3D Cartoon</span>
+              <button class="watch-btn" type="button" data-yt="m6YYlCOVy3A" data-title="Short Stories — Bunny Helps Mr. Turtle">▶ ดูวิดีโอ</button>
+            </div>
           </div>
         </div>
 
-        <!-- 2. Science and Environment -->
         <div class="video-card">
           <div class="cartoon-stage">
-            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนวิดีโอ Science and Environment">
+            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="Science and Environment">
               <g class="mini-screen">
                 <circle cx="100" cy="66" r="34" fill="#38bdf8"/>
                 <path d="M74 52 Q86 46 100 50 Q92 60 80 62 Z" fill="#22c55e"/>
                 <path d="M106 60 Q122 56 130 68 Q120 78 106 72 Z" fill="#22c55e"/>
-                <path d="M86 84 Q96 90 108 86 Q102 96 90 92 Z" fill="#22c55e"/>
-                <circle cx="100" cy="66" r="34" fill="none" stroke="#fff" stroke-width="3"/>
               </g>
-              <g class="mini-play">
-                <circle cx="100" cy="66" r="16" fill="#fff" opacity="0.92"/>
-                <path d="M95 58 L111 66 L95 74 Z" fill="#ec4899"/>
-              </g>
-              <g class="mini-star"><text x="14" y="34" font-size="14" fill="#facc15">✨</text></g>
-              <g class="mini-star m2"><text x="168" y="34" font-size="14" fill="#22c55e">✦</text></g>
             </svg>
           </div>
           <div class="video-body">
             <h3>Science and Environment</h3>
-            <p>บทความวิทยาศาสตร์และสิ่งแวดล้อมพร้อมคำศัพท์สำคัญ</p>
-            <span class="tag-pill">Reading</span>
+            <p>แอนิเมชันวิทยาศาสตร์และสิ่งแวดล้อม (Water Cycle)</p>
+            <div class="card-actions">
+              <span class="tag-pill">Animation</span>
+              <button class="watch-btn" type="button" data-yt="76K_5SrYyM4" data-title="Science - Environment - Water Cycle">▶ ดูวิดีโอ</button>
+            </div>
           </div>
         </div>
 
-        <!-- 3. Short News and Modern -->
         <div class="video-card">
           <div class="cartoon-stage">
-            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนวิดีโอ Short News and Modern">
+            <svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" aria-label="Short News and Modern">
               <g class="mini-screen">
                 <rect x="30" y="28" width="140" height="76" rx="10" fill="#fff"/>
                 <rect x="30" y="28" width="140" height="16" rx="6" fill="#ec4899"/>
                 <text x="100" y="40" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka, sans-serif">YOUTH NEWS</text>
-                <rect x="40" y="52" width="54" height="10" rx="4" fill="#e9d5ff"/>
-                <rect x="40" y="68" width="54" height="6" rx="3" fill="#f9a8d4"/>
-                <rect x="40" y="80" width="44" height="6" rx="3" fill="#f9a8d4"/>
-                <rect x="104" y="52" width="54" height="40" rx="6" fill="#e9d5ff"/>
-                <circle cx="131" cy="72" r="11" fill="#a855f7"/>
               </g>
-              <g class="mini-play">
-                <circle cx="131" cy="72" r="16" fill="#fff" opacity="0.92"/>
-                <path d="M126 64 L142 72 L126 80 Z" fill="#ec4899"/>
-              </g>
-              <g class="mini-star"><text x="14" y="34" font-size="14" fill="#facc15">✨</text></g>
-              <g class="mini-star m2"><text x="168" y="34" font-size="14" fill="#a855f7">✦</text></g>
             </svg>
           </div>
           <div class="video-body">
             <h3>Short News and Modern</h3>
-            <p>ข่าวสั้นภาษาอังกฤษสำหรับเยาวชน ฝึกอ่านและวิเคราะห์ข่าว</p>
-            <span class="tag-pill">Reading</span>
+            <p>ฝึกคำศัพท์และอ่านข่าวทันสมัยจาก BBC Learning English (คลิปเสริม)</p>
+            <div class="card-actions">
+              <span class="tag-pill">News Lesson</span>
+              <button class="watch-btn" type="button" data-yt="ngx5g7CwiaM" data-title="BBC Learning English from the News">▶ ดูวิดีโอ</button>
+            </div>
           </div>
         </div>
-
       </div>
     </section>
-
   </main>
 
+  <!-- Modal เล่นวิดีโอ -->
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong id="modalTitle">Video</strong>
+        <button class="modal-close" id="closeModal" type="button" aria-label="ปิด">✕</button>
+      </div>
+      <div class="modal-frame">
+        <iframe id="ytFrame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    <p>© 2025 English Hub — สื่อการเรียนรู้ภาษาอังกฤษระดับมัธยม | Created by Alicha Maliwan</p>
+    <p>© 2026 English Hub — สื่อการเรียนรู้ภาษาอังกฤษระดับมัธยม | Created by Alicha Maliwan</p>
   </footer>
 
+  <script>
+    const modal = document.getElementById('videoModal');
+    const frame = document.getElementById('ytFrame');
+    const titleEl = document.getElementById('modalTitle');
+    const closeBtn = document.getElementById('closeModal');
+
+    document.querySelectorAll('.watch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.yt;
+        titleEl.textContent = btn.dataset.title || 'Video';
+        frame.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      frame.src = '';
+    }
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  </script>
 </body>
 </html>
