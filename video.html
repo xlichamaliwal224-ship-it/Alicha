@@ -92,13 +92,18 @@
     .page-head p { opacity: 0.95; max-width: 620px; }
     .back-btn {
       display: inline-flex; align-items: center; gap: 6px;
-      margin-top: 18px; padding: 10px 18px; border-radius: 999px;
-      background: rgba(255,255,255,0.22);
-      border: 1.5px solid rgba(255,255,255,0.5);
-      color: #fff; text-decoration: none; font-weight: 600;
-      backdrop-filter: blur(6px); transition: transform 0.2s ease, background 0.2s ease;
+      margin-top: 18px; padding: 10px 20px; border-radius: 999px;
+      background: linear-gradient(135deg, #ffe4ef 0%, #fef08a 52%, #bae6fd 100%);
+      border: 2px solid rgba(255,255,255,0.92);
+      color: #5b21b6; text-decoration: none; font-weight: 700;
+      box-shadow: 0 10px 24px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(168, 85, 247, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .back-btn:hover { transform: translateX(-4px); background: rgba(255,255,255,0.34); }
+    .back-btn:hover {
+      transform: translateX(-4px) scale(1.03);
+      filter: brightness(1.03);
+      box-shadow: 0 14px 28px rgba(250, 204, 21, 0.4), 0 8px 20px rgba(236, 72, 153, 0.3);
+    }
 
     .hero-cartoon {
       position: relative; z-index: 2;
@@ -164,6 +169,8 @@
       --card-grad: linear-gradient(160deg, #e0f2fe 0%, #c7d2fe 50%, #ddd6fe 100%);
       --card-border: #a5b4fc;
       --pill-bg: #38bdf8; --pill-ink: #fff;
+      --btn-grad: linear-gradient(135deg, #60a5fa, #a855f7, #ec4899);
+      --btn-shadow: 0 6px 16px rgba(124, 58, 237, 0.25);
     }
     .video-section.vocab {
       --sec-color: #00a896;
@@ -171,6 +178,8 @@
       --card-grad: linear-gradient(160deg, #dcfce7 0%, #bbf7d0 50%, #fef08a 100%);
       --card-border: #86efac;
       --pill-bg: #16a34a; --pill-ink: #fff;
+      --btn-grad: linear-gradient(135deg, #34d399, #2dd4bf, #facc15);
+      --btn-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
     }
     .video-section.reading {
       --sec-color: #ff5d8f;
@@ -178,6 +187,8 @@
       --card-grad: linear-gradient(160deg, #ffe4ef 0%, #ffd6e7 50%, #e9d5ff 100%);
       --card-border: #f9a8d4;
       --pill-bg: #ec4899; --pill-ink: #fff;
+      --btn-grad: linear-gradient(135deg, #fb7185, #ec4899, #a855f7);
+      --btn-shadow: 0 6px 16px rgba(236, 72, 153, 0.25);
     }
 
     .video-grid {
@@ -234,42 +245,56 @@
       padding: 4px 12px; border-radius: 999px;
     }
     .watch-btn {
-      border: 0; cursor: pointer;
-      background: #1b1834; color: #fff;
-      font-family: inherit; font-size: 0.85rem; font-weight: 700;
-      padding: 6px 14px; border-radius: 999px;
+      border: 2px solid rgba(255,255,255,0.85);
+      cursor: pointer;
+      background: var(--btn-grad, linear-gradient(135deg, #a855f7, #ec4899, #38bdf8));
+      color: #fff;
+      font-family: 'Fredoka', 'Sarabun', sans-serif;
+      font-size: 0.86rem; font-weight: 600;
+      padding: 7px 15px; border-radius: 999px;
       text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      text-shadow: 0 1px 2px rgba(91, 33, 182, 0.25);
+      box-shadow: var(--btn-shadow, 0 6px 16px rgba(168, 85, 247, 0.25));
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
     }
-    .watch-btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .watch-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: brightness(1.05);
+    }
 
     /* Modal */
     .video-modal {
       position: fixed; inset: 0; z-index: 100;
-      background: rgba(27, 24, 52, 0.72);
-      backdrop-filter: blur(6px);
+      background: rgba(124, 58, 237, 0.36);
+      backdrop-filter: blur(8px);
       display: none; place-items: center; padding: 20px;
     }
     .video-modal.open { display: grid; }
     .modal-box {
       width: 100%; max-width: 820px;
-      background: #fff; border-radius: 20px; overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      background: #fff; border-radius: 22px; overflow: hidden;
+      border: 3px solid #f5d0fe;
+      box-shadow: 0 24px 60px rgba(124, 58, 237, 0.28);
     }
     .modal-top {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 20px; background: #1b1834; color: #fff;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, #7c3aed, #ec4899, #38bdf8);
+      color: #fff;
     }
     .modal-close {
-      border: 0; background: rgba(255,255,255,0.16); color: #fff;
+      border: 2px solid rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.28);
+      color: #fff;
       width: 34px; height: 34px; border-radius: 999px; cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1.1rem; font-weight: 700;
     }
-    .modal-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+    .modal-frame { position: relative; aspect-ratio: 16 / 9; background: #f3e8ff; }
     .modal-frame iframe { width: 100%; height: 100%; border: 0; }
 
     footer {
-      background: #1b1834; color: #dcd8f5;
+      background: linear-gradient(90deg, #6d28d9, #db2777, #0284c7);
+      color: #fff;
       text-align: center; padding: 28px 20px; font-size: 0.92rem;
     }
 
@@ -306,7 +331,7 @@
         <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
           <g class="cam-body">
             <rect x="60" y="30" width="180" height="110" rx="16" fill="#fff"/>
-            <rect x="68" y="38" width="164" height="94" rx="10" fill="#0f172a"/>
+            <rect x="68" y="38" width="164" height="94" rx="10" fill="#312e81"/>
             <g fill="#facc15">
               <circle cx="86" cy="46" r="4"/><circle cx="110" cy="46" r="4"/><circle cx="134" cy="46" r="4"/>
               <circle cx="158" cy="46" r="4"/><circle cx="182" cy="46" r="4"/><circle cx="206" cy="46" r="4"/><circle cx="230" cy="46" r="4"/>
@@ -365,7 +390,7 @@
             <p>สรุปโครงสร้างและหลักการใช้ Tense ทั้ง 12 แบบ (แอนิเมชันเพลงจำง่าย)</p>
             <div class="card-actions">
               <span class="tag-pill">Cartoon Song</span>
-              <button class="watch-btn" type="button" data-yt="0ceCEoXr6TQ" data-title="12 Tenses — English Tenses in One Fun Song">▶ ดูวิดีโอ</button>
+              <button class="watch-btn" type="button" data-yt="0ceCEoXr6TQ" data-title="12 Tenses — English Tenses in One Fun Song">▶ Watch Video</button>
             </div>
           </div>
         </div>
@@ -387,7 +412,7 @@
             <p>แอนิเมชันอธิบายประโยคเงื่อนไข Zero Conditional เข้าใจง่าย</p>
             <div class="card-actions">
               <span class="tag-pill">Animation</span>
-              <button class="watch-btn" type="button" data-yt="WlStOWpZlyY" data-title="If Clauses — Zero Conditional Animation">▶ ดูวิดีโอ</button>
+              <button class="watch-btn" type="button" data-yt="WlStOWpZlyY" data-title="If Clauses — Zero Conditional Animation">▶ Watch Video</button>
             </div>
           </div>
         </div>
@@ -409,7 +434,7 @@
             <p>แอนิเมชันเปรียบเทียบผู้กระทำและผู้ถูกกระทำแบบเห็นภาพ</p>
             <div class="card-actions">
               <span class="tag-pill">Animation</span>
-              <button class="watch-btn" type="button" data-yt="xL0TxFD63ZM" data-title="Active and Passive Voice — SuperMindz">▶ ดูวิดีโอ</button>
+              <button class="watch-btn" type="button" data-yt="xL0TxFD63ZM" data-title="Active and Passive Voice — SuperMindz">▶ Watch Video</button>
             </div>
           </div>
         </div>
@@ -441,7 +466,7 @@
             <p>หนังสั้นแอนิเมชันเรียนรู้สำนวนภาษาอังกฤษ</p>
             <div class="card-actions">
               <span class="tag-pill">Animation</span>
-              <button class="watch-btn" type="button" data-yt="flCMjBo6hD0" data-title="Idioms — Confessions of an Idiom">▶ ดูวิดีโอ</button>
+              <button class="watch-btn" type="button" data-yt="flCMjBo6hD0" data-title="Idioms — Confessions of an Idiom">▶ Watch Video</button>
             </div>
           </div>
         </div>
@@ -464,7 +489,7 @@
             <p>บทสนทนาฝึกใช้ Phrasal Verbs ในชีวิตประจำวัน (คลิปเสริม)</p>
             <div class="card-actions">
               <span class="tag-pill">Conversation</span>
-              <button class="watch-btn" type="button" data-yt="YCXDqlFjg8o" data-title="Phrasal Verbs Conversation — Easy English">▶ ดูวิดีโอ</button>
+              <button class="watch-btn" type="button" data-yt="YCXDqlFjg8o" data-title="Phrasal Verbs Conversation — Easy English">▶ Watch Video</button>
             </div>
           </div>
         </div>
@@ -484,7 +509,7 @@
             <p>การ์ตูนมอนสเตอร์สอนคำอุปสรรค (Prefixes) จาก Scratch Garden</p>
             <div class="card-actions">
               <span class="tag-pill">Cartoon</span>
-              <button class="watch-btn" type="button" data-yt="jX5VVlU2hVQ" data-title="Prefixes — Monsters Learn English">▶ ดูวิดีโอ</button>
+              <button class="watch-btn" type="button" data-yt="jX5VVlU2hVQ" data-title="Prefixes — Monsters Learn English">▶ Watch Video</button>
             </div>
           </div>
         </div>
@@ -516,7 +541,7 @@
             <p>นิทานแอนิเมชัน 3D ฝึกการฟังและจับใจความภาษาอังกฤษ</p>
             <div class="card-actions">
               <span class="tag-pill">3D Cartoon</span>
-              <button class="watch-btn" type="button" data-yt="m6YYlCOVy3A" data-title="Short Stories — Bunny Helps Mr. Turtle">▶ ดูวิดีโอ</button>
+              <button class="watch-btn" type="button" data-yt="m6YYlCOVy3A" data-title="Short Stories — Bunny Helps Mr. Turtle">▶ Watch Video</button>
             </div>
           </div>
         </div>
@@ -536,7 +561,7 @@
             <p>แอนิเมชันวิทยาศาสตร์และสิ่งแวดล้อม (Water Cycle)</p>
             <div class="card-actions">
               <span class="tag-pill">Animation</span>
-              <button class="watch-btn" type="button" data-yt="76K_5SrYyM4" data-title="Science - Environment - Water Cycle">▶ ดูวิดีโอ</button>
+              <button class="watch-btn" type="button" data-yt="76K_5SrYyM4" data-title="Science - Environment - Water Cycle">▶ Watch Video</button>
             </div>
           </div>
         </div>
@@ -556,7 +581,7 @@
             <p>ฝึกคำศัพท์และอ่านข่าวทันสมัยจาก BBC Learning English (คลิปเสริม)</p>
             <div class="card-actions">
               <span class="tag-pill">News Lesson</span>
-              <button class="watch-btn" type="button" data-yt="ngx5g7CwiaM" data-title="BBC Learning English from the News">▶ ดูวิดีโอ</button>
+              <button class="watch-btn" type="button" data-yt="ngx5g7CwiaM" data-title="BBC Learning English from the News">▶ Watch Video</button>
             </div>
           </div>
         </div>
