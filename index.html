@@ -36,7 +36,7 @@
     }
 
     body {
-      font-family: 'Mali', sans-serif;
+      font-family: 'Mali', 'Sarabun', sans-serif;
       background:
         radial-gradient(circle at 8% 6%, #c4b5fd 0%, transparent 38%),
         radial-gradient(circle at 94% 10%, #f9a8d4 0%, transparent 36%),
@@ -59,7 +59,7 @@
       z-index: 50;
       background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(27, 24, 52, 0.07);
+      border-bottom: 4px solid #d9cffc;
     }
 
     .nav-wrap {
@@ -84,15 +84,16 @@
     }
 
     .brand-badge {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #fff;
       display: grid;
       place-items: center;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       box-shadow: 0 6px 16px rgba(91, 70, 246, 0.3);
+      border: 3px solid #fff;
     }
 
     .nav-links {
@@ -108,12 +109,14 @@
       font-size: 0.95rem;
       padding: 7px 14px;
       border-radius: 999px;
+      border: 3px solid transparent;
       transition: all 0.2s ease;
     }
 
     .nav-links a:hover {
       background: #efeaff;
       color: var(--primary);
+      border-color: #c7b8ff;
     }
 
     /* Hero */
@@ -127,37 +130,75 @@
       background: linear-gradient(125deg, #4f3df5 0%, #7b4dff 48%, #ff5d8f 100%);
       color: #fff;
       border-radius: var(--radius-lg);
-      padding: 44px 32px;
-      display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
+      padding: 44px 36px;
+      display: flex;
+      flex-direction: column;
       gap: 28px;
-      align-items: center;
       box-shadow: 0 20px 45px rgba(79, 61, 245, 0.25);
+      border: 5px solid #ffffff;
       position: relative;
       overflow: hidden;
     }
 
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
     .hero-tag {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 3px solid rgba(255, 255, 255, 0.75);
+      padding: 8px 18px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 1rem;
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
+    /* === หัวข้อ English Hub ใหญ่ขึ้น มีสีสัน === */
     .hero h1 {
-      font-size: clamp(1.9rem, 4vw, 2.9rem);
-      line-height: 1.2;
+      font-size: clamp(2.8rem, 6vw, 4.4rem);
+      line-height: 1.1;
       margin-bottom: 14px;
+      letter-spacing: 1px;
+      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
 
-    .hero p {
-      font-size: 1.05rem;
-      opacity: 0.95;
-      max-width: 560px;
-      margin-bottom: 22px;
+    .hero h1 .word-en {
+      color: #ffe066;
+      -webkit-text-stroke: 2px #ffffff;
+      text-shadow: 0 0 22px rgba(255, 224, 102, 0.95);
+    }
+
+    .hero h1 .word-hub {
+      color: #a5f3fc;
+      -webkit-text-stroke: 2px #ffffff;
+      text-shadow: 0 0 22px rgba(165, 243, 252, 0.95);
+    }
+
+    /* === คำอธิบายใหญ่ขึ้น === */
+    .hero-subtitle {
+      font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+      font-weight: 700;
+      opacity: 0.98;
+      max-width: 600px;
+      margin-bottom: 14px;
+      color: #fff7d6;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .credit {
+      font-family: 'Fredoka', 'Mali', sans-serif;
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      opacity: 0.98;
+      margin-bottom: 0;
+      color: #e9fbff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
     }
 
     .search-box {
@@ -167,6 +208,7 @@
       padding: 6px 6px 6px 18px;
       max-width: 480px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      border: 3px solid #ffd6e7;
     }
 
     .search-box input {
@@ -180,7 +222,7 @@
     }
 
     .search-box button {
-      border: none;
+      border: 3px solid #fff;
       background: var(--accent-amber);
       color: #1b1834;
       font-weight: 700;
@@ -200,34 +242,26 @@
       justify-content: center;
     }
 
-    /* === กรอบรูปการ์ตูนในกล่อง Hero === */
+    /* === กรอบรูปการ์ตูนใหญ่ขึ้น + กรอบเส้นทึบสีชมพูหนาขึ้น (ไม่มีเส้นปะ) === */
     .hero-photo-frame {
       position: relative;
       width: 100%;
-      max-width: 420px;
-      padding: 7px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 35%, #ffd6e7 70%, #ffffff 100%);
+      max-width: 540px;
+      padding: 12px;
+      border-radius: 28px;
+      background: #ffffff;
+      border: 7px solid #ff5d8f;
       box-shadow:
-        0 18px 38px rgba(0, 0, 0, 0.22),
-        0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+        0 20px 42px rgba(0, 0, 0, 0.3),
+        0 0 0 5px #ffd6e7 inset;
       overflow: hidden;
-    }
-
-    .hero-photo-frame::before {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border-radius: 20px;
-      border: 2px dashed rgba(255, 255, 255, 0.85);
-      pointer-events: none;
-      z-index: 2;
     }
 
     .hero-photo {
       display: block;
       width: 100%;
       height: auto;
+      min-height: 320px;
       border-radius: 18px;
       object-fit: cover;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
@@ -250,7 +284,7 @@
     }
 
     .filter-btn {
-      border: 2px solid #e4e0fa;
+      border: 3.5px solid #c7b8ff;
       background: #fff;
       color: var(--ink);
       padding: 8px 16px;
@@ -281,7 +315,7 @@
       gap: 12px;
       margin-bottom: 20px;
       padding-left: 14px;
-      border-left: 6px solid var(--primary);
+      border-left: 8px solid var(--primary);
     }
 
     .section-header.grammar { border-color: #5b46f6; }
@@ -314,12 +348,13 @@
       display: flex;
       flex-direction: column;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
-      border: 1px solid rgba(27, 24, 52, 0.05);
+      border: 4px solid #d9cffc;
     }
 
     .card:hover {
       transform: translateY(-6px);
       box-shadow: var(--shadow-hover);
+      border-color: #ff9ec4;
     }
 
     .card-img-wrap {
@@ -347,8 +382,9 @@
       color: #fff;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
+      border: 2.5px solid #fff;
       backdrop-filter: blur(4px);
     }
 
@@ -384,6 +420,7 @@
       border-radius: 12px;
       color: #fff;
       background: var(--primary);
+      border: 3px solid #fff;
       transition: opacity 0.2s ease, transform 0.15s ease;
     }
 
@@ -401,6 +438,7 @@
       padding: 48px 20px;
       background: #fff;
       border-radius: var(--radius-md);
+      border: 4px solid #d9cffc;
       box-shadow: var(--shadow);
       display: none;
     }
@@ -411,46 +449,66 @@
       text-align: center;
       padding: 28px 20px;
       font-size: 0.92rem;
+      border-top: 5px solid #ff5d8f;
     }
 
+    /* === กล่องเมนู 4 หมวด แบบน่ารัก + กรอบหนา === */
     .hero-menu {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
       justify-content: center;
     }
 
     .menu-box {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
       text-decoration: none;
       font-family: 'Fredoka', 'Mali', sans-serif;
-      font-weight: 600;
-      font-size: 1.05rem;
+      font-weight: 700;
+      font-size: 1rem;
       color: #fff;
       background: rgba(255, 255, 255, 0.22);
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      padding: 16px 22px;
-      border-radius: 16px;
+      border: 4px solid #ffffff;
+      padding: 18px 14px;
+      border-radius: 22px;
       backdrop-filter: blur(6px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
     }
 
     .menu-box:hover {
-      transform: translateX(6px);
-      background: rgba(255, 255, 255, 0.34);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+      transform: translateY(-6px) scale(1.03);
+      background: rgba(255, 255, 255, 0.36);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
     }
 
-    .mb-icon { font-size: 1.35rem; }
-    .mb-text { line-height: 1.2; }
+    .mb-icon {
+      font-size: 1.7rem;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3.5px solid #ffe066;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
 
-    .menu-box.objectives { border-left: 6px solid #c4b5fd; }
-    .menu-box.grammar { border-left: 6px solid #38bdf8; }
-    .menu-box.vocab   { border-left: 6px solid #ffd6e7; }
-    .menu-box.reading { border-left: 6px solid #ff9f1c; }
+    .mb-text {
+      line-height: 1.25;
+      font-size: 1rem;
+    }
+
+    .menu-box.objectives { border-color: #c4b5fd; }
+    .menu-box.grammar    { border-color: #7dd3fc; }
+    .menu-box.vocab      { border-color: #ffb3cf; }
+    .menu-box.reading    { border-color: #ffd166; }
 
     /* หนังสือโยกเบาๆ */
     .book {
@@ -490,18 +548,14 @@
 
     @media (max-width: 860px) {
       .hero-card {
-        grid-template-columns: 1fr;
         padding: 32px 22px;
       }
-    }
-
-    .credit {
-      font-family: 'Fredoka', 'Mali', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      opacity: 0.95;
-      margin-bottom: 22px;
+      .hero-top {
+        grid-template-columns: 1fr;
+      }
+      .hero-menu {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .student.girl { animation: bob 3.2s ease-in-out infinite; }
@@ -530,6 +584,7 @@
       height: 165px;
       overflow: visible;
       background: linear-gradient(135deg, #38bdf8, #5b46f6 55%, #ff5d8f);
+      border-bottom: 4px solid #ffffff;
     }
 
     .card-cartoon {
@@ -583,13 +638,14 @@
     }
     @media (max-width: 600px) {
       .cards-grid { grid-template-columns: 1fr; }
+      .hero-menu { grid-template-columns: 1fr; }
     }
 
     /* ปุ่มเข้าสู่บทเรียน หมวด Grammar — สีฟ้าอ่อน */
     .category-section.grammar .card-link {
       background: #bae6fd;
       color: #0c4a6e;
-      border: 1.5px solid #7dd3fc;
+      border: 3.5px solid #38bdf8;
       box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
     }
     .category-section.grammar .card-link:hover {
@@ -612,7 +668,7 @@
     .category-section.vocab .card-link {
       background: #bae6fd;
       color: #0c4a6e;
-      border: 1.5px solid #7dd3fc;
+      border: 3.5px solid #38bdf8;
       box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
     }
     .category-section.vocab .card-link:hover {
@@ -630,7 +686,7 @@
     .category-section .card {
       border-top: none;
       background: linear-gradient(160deg, #ffe4ef 0%, #ffd6e7 50%, #ffc2dc 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border: 4px solid #ff9ec4;
     }
 
     .category-section .card-body h3 {
@@ -642,7 +698,7 @@
     .category-section .card-link {
       background: #bae6fd;
       color: #0c4a6e;
-      border: 1.5px solid #7dd3fc;
+      border: 3.5px solid #38bdf8;
       box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
     }
 
@@ -656,7 +712,7 @@
     .category-section.reading .card {
       border-top: none;
       background: linear-gradient(160deg, #ffe4ef 0%, #ffd6e7 50%, #ffc2dc 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border: 4px solid #ff9ec4;
     }
     .category-section.reading .card-body h3 {
       color: #1b1834;
@@ -665,7 +721,7 @@
     .category-section.reading .card-link {
       background: #bae6fd;
       color: #0c4a6e;
-      border: 1.5px solid #7dd3fc;
+      border: 3.5px solid #38bdf8;
       box-shadow: 0 6px 14px rgba(56, 189, 248, 0.25);
     }
     .category-section.reading .card-link:hover {
@@ -689,7 +745,7 @@
       align-items: stretch;
       border-top: none;
       background: linear-gradient(160deg, #ffe4ef 0%, #ffd6e7 50%, #ffc2dc 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border: 4px solid #ff9ec4;
     }
 
     .objectives-stack .card-img-wrap {
@@ -799,60 +855,51 @@
   </header>
 
   <section class="hero">
-  <div class="hero-card">
-    <!-- ด้านบน: ข้อความ + รูปการ์ตูน (ซ้าย-ขวา) -->
-    <div class="hero-top">
-      <div class="hero-text">
-        <span class="hero-tag">✨ สื่อการสอนภาษาอังกฤษระดับมัธยม</span>
-        <h1>เรียนภาษาอังกฤษสนุก เข้าใจง่าย</h1>
-        <p class="credit">Created by Alicha Maliwan</p>
-      </div>
+    <div class="hero-card">
+      <div class="hero-top">
+        <div class="hero-text">
+          <span class="hero-tag">✨ สื่อการสอนภาษาอังกฤษระดับมัธยม</span>
+          <h1><span class="word-en">English</span> <span class="word-hub">Hub</span></h1>
+          <p class="hero-subtitle">เรียนภาษาอังกฤษสนุก เข้าใจง่าย</p>
+          <p class="credit">Created by Alicha Maliwan</p>
+        </div>
 
-      <!-- === รูปการ์ตูนพร้อมกรอบเส้นสวยงาม === -->
-      <div class="hero-visual">
-        <div class="hero-photo-frame">
-          <img
-            class="hero-photo"
-            src="picture.png"
-            alt="การ์ตูนนักเรียนหญิงมุสลิมในห้องเรียนกำลังเรียนภาษาอังกฤษ พร้อมหนังสือ 12 Tense, Vocabulary และ Reading"
-            loading="eager"
-          />
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img
+              class="hero-photo"
+              src="picture.png"
+              alt="การ์ตูนนักเรียนหญิงมุสลิมในห้องเรียนกำลังเรียนภาษาอังกฤษ พร้อมหนังสือ 12 Tense, Vocabulary และ Reading"
+              loading="eager"
+            />
+          </div>
         </div>
       </div>
+
+      <div class="hero-menu">
+        <a href="#objectives" class="menu-box objectives">
+          <span class="mb-icon">🎯</span>
+          <span class="mb-text">Objectives</span>
+        </a>
+        <a href="#grammar" class="menu-box grammar">
+          <span class="mb-icon">📘</span>
+          <span class="mb-text">Grammar</span>
+        </a>
+        <a href="#vocab" class="menu-box vocab">
+          <span class="mb-icon">🧩</span>
+          <span class="mb-text">Vocabulary &amp; Idioms</span>
+        </a>
+        <a href="#reading" class="menu-box reading">
+          <span class="mb-icon">📖</span>
+          <span class="mb-text">Reading &amp; Comprehension</span>
+        </a>
+      </div>
     </div>
-
-    <!-- ด้านล่าง: 4 กล่องเมนู -->
-    <div class="hero-menu">
-
-      <a href="#objectives" class="menu-box objectives">
-        <span class="mb-icon">🎯</span>
-        <span class="mb-text">Objectives</span>
-      </a>
-
-      <a href="#grammar" class="menu-box grammar">
-        <span class="mb-icon">📘</span>
-        <span class="mb-text">Grammar</span>
-      </a>
-
-      <a href="#vocab" class="menu-box vocab">
-        <span class="mb-icon">🧩</span>
-        <span class="mb-text">Vocabulary &amp; Idioms</span>
-      </a>
-
-      <a href="#reading" class="menu-box reading">
-        <span class="mb-icon">📖</span>
-        <span class="mb-text">Reading &amp; Comprehension</span>
-      </a>
-
-    </div>
-  </div>
-</section>
+  </section>
 
   <main>
 
-    <!-- ============================================================
-         หมวด 0: Objectives — การ์ดเต็มจอ เรียงต่อกันลงมา (ไม่มีปุ่ม)
-         ============================================================ -->
+    <!-- หมวด 0: Objectives -->
     <section id="objectives" class="category-section objectives" data-category="objectives">
       <div class="section-header objectives">
         <div>
@@ -863,12 +910,10 @@
 
       <div class="objectives-stack">
 
-        <!-- การ์ด 1: จุดประสงค์การเรียนรู้ (เต็มความกว้าง) -->
         <article class="card" data-keywords="objectives learning outcomes goals">
           <div class="card-img-wrap cartoon-wrap">
             <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหนังสือและดาวสำหรับจุดประสงค์การเรียนรู้">
               <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
               <g class="obj-book">
                 <path d="M100 44 Q68 34 38 44 L38 112 Q68 102 100 112 Z" fill="#8b5cf6" opacity="0.9"/>
                 <path d="M100 44 Q132 34 162 44 L162 112 Q132 102 100 112 Z" fill="#ff5d8f" opacity="0.9"/>
@@ -882,11 +927,9 @@
                 <line x1="110" y1="72" x2="146" y2="74" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
                 <line x1="114" y1="84" x2="142" y2="86" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
               </g>
-
               <g class="obj-star"><text x="22" y="40" font-size="20" fill="#fff">🌟</text></g>
               <g class="obj-star s2"><text x="156" y="36" font-size="18" fill="#fff">✨</text></g>
               <g class="obj-star s3"><text x="18" y="110" font-size="16" fill="#fff">✦</text></g>
-
               <g class="badge-tenses">
                 <rect x="36" y="118" width="128" height="26" rx="13" fill="#fff"/>
                 <text x="100" y="136" font-size="12" font-weight="700" fill="#8b5cf6" text-anchor="middle" font-family="Fredoka, sans-serif">Learning Goals</text>
@@ -906,12 +949,10 @@
           </div>
         </article>
 
-        <!-- การ์ด 2: กลุ่มเป้าหมาย (เต็มความกว้าง) -->
         <article class="card" data-keywords="target group audience students">
           <div class="card-img-wrap cartoon-wrap">
             <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนเป้าหมายสำหรับกลุ่มเป้าหมาย">
               <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
               <g class="obj-target">
                 <circle cx="100" cy="76" r="40" fill="#fff" opacity="0.95"/>
                 <circle cx="100" cy="76" r="30" fill="#ffd6e7"/>
@@ -919,14 +960,11 @@
                 <circle cx="100" cy="76" r="10" fill="#fff"/>
                 <circle cx="100" cy="76" r="4" fill="#8b5cf6"/>
               </g>
-
               <path d="M154 44 Q166 60 156 80" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" class="obj-arrow"/>
               <path d="M150 74 L158 82 L146 84" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-
               <g class="obj-star"><text x="24" y="42" font-size="18" fill="#fff">🎯</text></g>
               <g class="obj-star s2"><text x="162" y="118" font-size="16" fill="#fff">⭐</text></g>
               <g class="obj-star s3"><text x="30" y="112" font-size="14" fill="#fff">✦</text></g>
-
               <g class="badge-tenses">
                 <rect x="40" y="118" width="120" height="26" rx="13" fill="#fff"/>
                 <text x="100" y="136" font-size="12" font-weight="700" fill="#8b5cf6" text-anchor="middle" font-family="Fredoka, sans-serif">Target Group</text>
@@ -946,12 +984,10 @@
           </div>
         </article>
 
-        <!-- การ์ด 3: ตัวชี้วัด/สาระการเรียนรู้แกนกลาง (เต็มความกว้าง) -->
         <article class="card" data-keywords="indicators curriculum standards core content">
           <div class="card-img-wrap cartoon-wrap">
             <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหลอดไฟสำหรับตัวชี้วัดและสาระการเรียนรู้">
               <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
-
               <g class="obj-bulb">
                 <path d="M100 28 Q72 28 72 62 Q72 84 86 94 L86 108 L114 108 L114 94 Q128 84 128 62 Q128 28 100 28 Z" fill="#fff"/>
                 <circle cx="100" cy="58" r="14" fill="#ffd6e7"/>
@@ -959,13 +995,10 @@
                 <rect x="88" y="108" width="24" height="8" rx="3" fill="#8b5cf6"/>
                 <rect x="90" y="118" width="20" height="6" rx="3" fill="#c4b5fd"/>
               </g>
-
               <g class="obj-star"><text x="52" y="36" font-size="16" fill="#fff">⚡</text></g>
               <g class="obj-star s2"><text x="140" y="34" font-size="14" fill="#fff">✨</text></g>
-
               <g class="obj-leaf"><text x="22" y="104" font-size="16" fill="#fff">🌿</text></g>
               <g class="obj-leaf l2"><text x="160" y="104" font-size="16" fill="#fff">🍃</text></g>
-
               <g class="badge-tenses">
                 <rect x="26" y="126" width="148" height="24" rx="12" fill="#fff"/>
                 <text x="100" y="143" font-size="11" font-weight="700" fill="#8b5cf6" text-anchor="middle" font-family="Fredoka, sans-serif">Indicators &amp; Core Content</text>
@@ -977,4 +1010,369 @@
             <h3>ตัวชี้วัด / สาระการเรียนรู้แกนกลาง</h3>
             <p>เนื้อหาของสื่อการเรียนรู้นี้สอดคล้องกับตัวชี้วัดและสาระการเรียนรู้แกนกลาง กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ (ภาษาอังกฤษ) ตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พุทธศักราช 2551 (ฉบับปรับปรุง) โดยมีรายละเอียดดังนี้</p>
             <ul>
-             
+              <li><strong>สาระที่ 1 ภาษาเพื่อการสื่อสาร:</strong> ใช้ภาษาต่างประเทศในการฟัง พูด อ่าน เขียน แลกเปลี่ยนข้อมูลข่าวสาร แสดงความรู้สึกและความคิดเห็น</li>
+              <li><strong>สาระที่ 2 ภาษาและวัฒนธรรม:</strong> เข้าใจความสัมพันธ์ระหว่างภาษากับวัฒนธรรมของเจ้าของภาษา และนำไปใช้ได้อย่างเหมาะสม</li>
+              <li><strong>สาระที่ 3 ภาษากับความสัมพันธ์กับกลุ่มสาระการเรียนรู้อื่น:</strong> ใช้ภาษาต่างประเทศในการเชื่อมโยงความรู้กับกลุ่มสาระการเรียนรู้อื่น</li>
+              <li><strong>สาระที่ 4 ภาษากับความสัมพันธ์กับชุมชนและโลก:</strong> ใช้ภาษาต่างประเทศในสถานการณ์ต่างๆ ทั้งในสถานศึกษา ชุมชน และสังคมโลก</li>
+              <li><strong>ตัวชี้วัดชั้นปี:</strong> สอดคล้องกับตัวชี้วัดชั้นปีของแต่ละระดับชั้น ตั้งแต่ ม.1 ถึง ม.6 ครอบคลุมทักษะการอ่าน การเขียน การฟัง และการพูด</li>
+              <li><strong>มาตรฐานการเรียนรู้:</strong> ต.1.1–ต.1.3, ต.2.1–ต.2.2, ต.3.1 และ ต.4.1–ต.4.2</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- หมวด 1: ไวยากรณ์ -->
+    <section id="grammar" class="category-section grammar" data-category="grammar">
+      <div class="section-header grammar">
+        <div>
+          <h2>📘 ไวยากรณ์ (Grammar)</h2>
+          <p>สรุปโครงสร้างประโยคและหลักการใช้</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card" data-keywords="tenses present past future grammar">
+          <div class="card-img-wrap cartoon-wrap">
+            <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหนังสือเปิดและเลข 12 Tenses ขยับ">
+              <ellipse cx="100" cy="120" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+              <g class="book">
+                <path d="M100 36 Q68 26 38 36 L38 108 Q68 98 100 108 Z" fill="#5b46f6" opacity="0.9"/>
+                <path d="M100 36 Q132 26 162 36 L162 108 Q132 98 100 108 Z" fill="#ff5d8f" opacity="0.9"/>
+                <path d="M100 40 Q70 30 42 39 L42 102 Q70 93 100 103 Z" fill="#fff"/>
+                <path d="M100 40 Q130 30 158 39 L158 102 Q130 93 100 103 Z" fill="#fffdf8"/>
+                <line x1="100" y1="40" x2="100" y2="103" stroke="#5b46f6" stroke-width="3"/>
+                <line x1="54" y1="54" x2="90" y2="52" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                <line x1="54" y1="66" x2="90" y2="64" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                <line x1="54" y1="78" x2="86" y2="76" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                <line x1="110" y1="52" x2="146" y2="54" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="110" y1="64" x2="146" y2="66" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="114" y1="76" x2="142" y2="78" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g class="num num1"><text x="22" y="34" font-size="20" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">1</text></g>
+              <g class="num num2"><text x="162" y="30" font-size="20" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">2</text></g>
+              <g class="num num3"><text x="170" y="70" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">3</text></g>
+              <g class="num num4"><text x="10" y="74" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">4</text></g>
+              <g class="num num5"><text x="26" y="118" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">5</text></g>
+              <g class="num num6"><text x="156" y="120" font-size="18" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">6</text></g>
+              <g class="badge-tenses">
+                <rect x="52" y="112" width="96" height="28" rx="14" fill="#fff"/>
+                <text x="100" y="131" font-size="15" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">12 Tenses</text>
+              </g>
+            </svg>
+            <span class="level-pill">ม.1–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>12 Tenses</h3>
+            <a href="tenses.html" class="card-link">
+              <span class="play-icon">▶</span> เข้าสู่บทเรียน
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-keywords="if clause conditional sentences grammar">
+          <div class="card-img-wrap cartoon-wrap">
+            <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนแผนภาพเงื่อนไข If Then">
+              <ellipse cx="100" cy="130" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+              <g class="bubble bubble-if">
+                <rect x="22" y="34" width="70" height="36" rx="18" fill="#fff"/>
+                <text x="57" y="58" font-size="18" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">IF</text>
+              </g>
+              <g class="bubble bubble-then">
+                <rect x="108" y="86" width="70" height="36" rx="18" fill="#ffd6e7"/>
+                <text x="143" y="110" font-size="16" font-weight="700" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">THEN</text>
+              </g>
+              <path d="M92 70 Q120 70 128 88" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" class="flow-arrow"/>
+              <path d="M122 80 L130 90 L118 92" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="num num1"><text x="18" y="110" font-size="16" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">if</text></g>
+              <g class="num num2"><text x="160" y="40" font-size="16" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">?</text></g>
+              <g class="num num3"><text x="150" y="140" font-size="16" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">!</text></g>
+              <g class="badge-tenses">
+                <rect x="46" y="124" width="108" height="26" rx="13" fill="#fff"/>
+                <text x="100" y="142" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">If-Clauses</text>
+              </g>
+            </svg>
+            <span class="level-pill">ม.3–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>If-Clauses</h3>
+            <a href="if-clause.html" class="card-link">
+              <span class="play-icon">▶</span> เข้าสู่บทเรียน
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-keywords="passive voice active grammar">
+          <div class="card-img-wrap cartoon-wrap">
+            <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูน Active และ Passive Voice">
+              <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+              <g class="box-active">
+                <rect x="22" y="38" width="72" height="36" rx="12" fill="#fff"/>
+                <text x="58" y="62" font-size="14" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Active</text>
+              </g>
+              <g class="box-passive">
+                <rect x="106" y="80" width="74" height="36" rx="12" fill="#ffd6e7"/>
+                <text x="143" y="104" font-size="14" font-weight="700" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">Passive</text>
+              </g>
+              <path d="M94 68 Q114 68 122 84" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" class="flow-arrow"/>
+              <path d="M116 76 L124 86 L112 88" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="40" cy="118" r="8" fill="#38bdf8" class="pulse"/>
+              <circle cx="68" cy="118" r="8" fill="#5b46f6" class="pulse d2"/>
+              <circle cx="96" cy="118" r="8" fill="#ff5d8f" class="pulse d3"/>
+              <g class="badge-tenses">
+                <rect x="40" y="126" width="120" height="24" rx="12" fill="#fff"/>
+                <text x="100" y="143" font-size="12" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Active → Passive</text>
+              </g>
+            </svg>
+            <span class="level-pill">ม.2–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>Active &amp; Passive Voice</h3>
+            <a href="passive-voice.html" class="card-link">
+              <span class="play-icon">▶</span> เข้าสู่บทเรียน
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- หมวด 2: คำศัพท์และสำนวน -->
+    <section id="vocab" class="category-section vocab" data-category="vocab">
+      <div class="section-header vocab">
+        <div>
+          <h2>🧩 คำศัพท์ &amp; สำนวน (Vocabulary &amp; Idioms)</h2>
+          <p>คลังคำศัพท์ สำนวนน่ารู้ และรากศัพท์</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card" data-keywords="idioms phrasal verbs slang vocabulary">
+          <div class="card-img-wrap cartoon-wrap">
+            <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนบับเบิลคำพูดสำหรับ Idioms">
+              <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+              <g class="bubble bubble-if">
+                <path d="M42 36 Q42 22 60 22 L128 22 Q146 22 146 40 L146 74 Q146 92 128 92 L92 92 L74 108 L78 92 L60 92 Q42 92 42 74 Z" fill="#fff"/>
+                <text x="94" y="52" font-size="15" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Idioms</text>
+                <text x="94" y="72" font-size="11" font-weight="600" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">break a leg!</text>
+              </g>
+              <g class="bubble bubble-then">
+                <path d="M138 70 Q138 60 150 60 L176 60 Q188 60 188 72 L188 92 Q188 104 176 104 L160 104 L152 114 L154 104 L150 104 Q138 104 138 92 Z" fill="#ffd6e7"/>
+                <text x="163" y="86" font-size="11" font-weight="700" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">?</text>
+              </g>
+              <g class="num num1"><text x="18" y="50" font-size="18" fill="#fff">✨</text></g>
+              <g class="num num2"><text x="160" y="34" font-size="16" fill="#fff">✨</text></g>
+              <g class="num num3"><text x="24" y="112" font-size="14" fill="#fff">✦</text></g>
+              <g class="num num4"><text x="150" y="126" font-size="14" fill="#fff">✦</text></g>
+              <g class="badge-tenses">
+                <rect x="46" y="122" width="108" height="26" rx="13" fill="#fff"/>
+                <text x="100" y="140" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Idioms</text>
+              </g>
+            </svg>
+            <span class="level-pill">ม.1–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>Idioms</h3>
+            <a href="idioms.html" class="card-link">
+              <span class="play-icon">▶</span> เข้าสู่บทเรียน
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-keywords="phrasal verbs vocabulary">
+          <div class="card-img-wrap cartoon-wrap">
+            <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนกริยาวลี Phrasal Verbs">
+              <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+              <g class="box-active">
+                <rect x="18" y="34" width="66" height="34" rx="12" fill="#fff"/>
+                <text x="51" y="56" font-size="14" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">look</text>
+              </g>
+              <g class="box-passive">
+                <rect x="116" y="34" width="66" height="34" rx="12" fill="#ffd6e7"/>
+                <text x="149" y="56" font-size="14" font-weight="700" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">forward</text>
+              </g>
+              <path d="M86 51 L112 51" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" class="flow-arrow"/>
+              <path d="M106 44 L114 51 L106 58" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="bubble bubble-if">
+                <rect x="52" y="84" width="96" height="32" rx="16" fill="#fff"/>
+                <text x="100" y="105" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">look forward to</text>
+              </g>
+              <circle cx="40" cy="124" r="6" fill="#38bdf8" class="pulse"/>
+              <circle cx="64" cy="124" r="6" fill="#5b46f6" class="pulse d2"/>
+              <circle cx="88" cy="124" r="6" fill="#ff5d8f" class="pulse d3"/>
+              <g class="badge-tenses">
+                <rect x="36" y="134" width="128" height="22" rx="11" fill="#fff"/>
+                <text x="100" y="150" font-size="12" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Phrasal Verbs</text>
+              </g>
+            </svg>
+            <span class="level-pill">ม.2–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>Phrasal Verbs</h3>
+            <a href="phrasal-verbs.html" class="card-link">
+              <span class="play-icon">▶</span> เข้าสู่บทเรียน
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-keywords="roots prefixes suffixes vocabulary exam">
+          <div class="card-img-wrap cartoon-wrap">
+            <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนต้นไม้รากศัพท์คำศัพท์">
+              <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+              <g class="book">
+                <rect x="94" y="78" width="12" height="42" rx="4" fill="#fff" opacity="0.95"/>
+                <path d="M100 92 L72 78" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+                <path d="M100 92 L128 78" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+                <path d="M100 120 L84 132" stroke="#fff" stroke-width="5" stroke-linecap="round" class="flow-arrow"/>
+                <path d="M100 120 L116 132" stroke="#fff" stroke-width="5" stroke-linecap="round" class="flow-arrow"/>
+              </g>
+              <g class="num num1">
+                <circle cx="60" cy="66" r="20" fill="#bae6fd"/>
+                <text x="60" y="71" font-size="10" font-weight="700" fill="#0c4a6e" text-anchor="middle" font-family="Fredoka, sans-serif">pre-</text>
+              </g>
+              <g class="num num2">
+                <circle cx="100" cy="50" r="22" fill="#fff"/>
+                <text x="100" y="55" font-size="11" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">root</text>
+              </g>
+              <g class="num num3">
+                <circle cx="140" cy="66" r="20" fill="#ffd6e7"/>
+                <text x="140" y="71" font-size="10" font-weight="700" fill="#ff5d8f" text-anchor="middle" font-family="Fredoka, sans-serif">-tion</text>
+              </g>
+              <g class="num num4"><text x="20" y="40" font-size="16" fill="#fff">✨</text></g>
+              <g class="num num5"><text x="160" y="40" font-size="14" fill="#fff">✦</text></g>
+              <g class="badge-tenses">
+                <rect x="36" y="132" width="128" height="22" rx="11" fill="#fff"/>
+                <text x="100" y="148" font-size="12" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Roots &amp; Affixes</text>
+              </g>
+            </svg>
+            <span class="level-pill">ม.4–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>Prefixes, Suffixes &amp; Roots</h3>
+            <a href="word-roots.html" class="card-link">
+              <span class="play-icon">▶</span> เข้าสู่บทเรียน
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- หมวด 3: การอ่าน -->
+    <section id="reading" class="category-section reading" data-category="reading">
+      <div class="section-header reading">
+        <div>
+          <h2>📖 การอ่าน &amp; เข้าใจ (Reading &amp; Comprehension)</h2>
+          <p>จับใจความสำคัญ หาเหตุผล และวิเคราะห์บทความหลากหลายแนว</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card" data-keywords="short stories fiction reading">
+          <div class="card-img-wrap cartoon-wrap">
+            <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหนังสือเปิดสำหรับเรื่องสั้น">
+              <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+              <g class="book">
+                <path d="M100 40 Q68 30 38 40 L38 112 Q68 102 100 112 Z" fill="#5b46f6" opacity="0.9"/>
+                <path d="M100 40 Q132 30 162 40 L162 112 Q132 102 100 112 Z" fill="#ff5d8f" opacity="0.9"/>
+                <path d="M100 44 Q70 34 42 43 L42 106 Q70 97 100 107 Z" fill="#fff"/>
+                <path d="M100 44 Q130 34 158 43 L158 106 Q130 97 100 107 Z" fill="#fffdf8"/>
+                <line x1="100" y1="44" x2="100" y2="107" stroke="#5b46f6" stroke-width="3"/>
+                <line x1="54" y1="58" x2="90" y2="56" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                <line x1="54" y1="70" x2="90" y2="68" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                <line x1="54" y1="82" x2="86" y2="80" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                <line x1="110" y1="56" x2="146" y2="58" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="110" y1="68" x2="146" y2="70" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+                <line x1="114" y1="80" x2="142" y2="82" stroke="#ffd6e7" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g class="num num1"><text x="22" y="38" font-size="18" fill="#fff">✨</text></g>
+              <g class="num num2"><text x="158" y="34" font-size="16" fill="#fff">✨</text></g>
+              <g class="num num3"><text x="18" y="112" font-size="14" fill="#fff">✦</text></g>
+              <g class="num num4"><text x="158" y="116" font-size="14" fill="#fff">✦</text></g>
+              <g class="badge-tenses">
+                <rect x="46" y="118" width="108" height="26" rx="13" fill="#fff"/>
+                <text x="100" y="136" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Short Stories</text>
+              </g>
+            </svg>
+            <span class="level-pill">ม.1–ม.3</span>
+          </div>
+          <div class="card-body">
+            <h3>Short Stories</h3>
+            <a href="short-stories.html" class="card-link">
+              <span class="play-icon">▶</span> เข้าสู่บทเรียน
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-keywords="science environment articles reading">
+          <div class="card-img-wrap cartoon-wrap">
+            <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนโลกและใบไม้สำหรับบทความวิทยาศาสตร์">
+              <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+              <g class="book">
+                <circle cx="100" cy="74" r="38" fill="#38bdf8"/>
+                <path d="M72 58 Q86 50 100 56 Q92 68 78 70 Z" fill="#22c55e"/>
+                <path d="M108 66 Q126 62 134 76 Q122 86 108 80 Z" fill="#22c55e"/>
+                <path d="M88 90 Q100 96 112 92 Q106 104 94 100 Z" fill="#22c55e"/>
+                <circle cx="100" cy="74" r="38" fill="none" stroke="#fff" stroke-width="3"/>
+              </g>
+              <g class="num num1"><text x="24" y="46" font-size="18" fill="#fff">🍃</text></g>
+              <g class="num num2"><text x="150" y="42" font-size="16" fill="#fff">🍃</text></g>
+              <g class="num num3"><text x="30" y="112" font-size="14" fill="#fff">🌱</text></g>
+              <g class="num num4"><text x="150" y="110" font-size="14" fill="#fff">🌍</text></g>
+              <g class="badge-tenses">
+                <rect x="34" y="118" width="132" height="26" rx="13" fill="#fff"/>
+                <text x="100" y="136" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Science &amp; Nature</text>
+              </g>
+            </svg>
+            <span class="level-pill">ม.4–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>Science &amp; Environment</h3>
+            <a href="science-articles.html" class="card-link">
+              <span class="play-icon">▶</span> เข้าสู่บทเรียน
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-keywords="news media headlines reading">
+          <div class="card-img-wrap cartoon-wrap">
+            <svg class="card-cartoon" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูนหนังสือพิมพ์สำหรับข่าวสั้น">
+              <ellipse cx="100" cy="132" rx="56" ry="7" fill="rgba(0,0,0,0.15)"/>
+              <g class="book">
+                <rect x="34" y="38" width="132" height="72" rx="10" fill="#fff"/>
+                <rect x="34" y="38" width="132" height="16" rx="6" fill="#5b46f6"/>
+                <text x="100" y="50" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka, sans-serif">YOUTH NEWS</text>
+                <rect x="44" y="62" width="54" height="10" rx="4" fill="#ffd6e7"/>
+                <rect x="44" y="78" width="54" height="6" rx="3" fill="#bae6fd"/>
+                <rect x="44" y="88" width="44" height="6" rx="3" fill="#bae6fd"/>
+                <rect x="106" y="62" width="50" height="36" rx="6" fill="#bae6fd"/>
+                <circle cx="131" cy="80" r="10" fill="#38bdf8"/>
+              </g>
+              <g class="num num1"><text x="18" y="42" font-size="16" fill="#fff">✨</text></g>
+              <g class="num num2"><text x="160" y="38" font-size="14" fill="#fff">✦</text></g>
+              <g class="num num3"><text x="24" y="116" font-size="14" fill="#fff">📰</text></g>
+              <g class="num num4"><text x="152" y="114" font-size="14" fill="#fff">✦</text></g>
+              <g class="badge-tenses">
+                <rect x="42" y="118" width="116" height="26" rx="13" fill="#fff"/>
+                <text x="100" y="136" font-size="13" font-weight="700" fill="#5b46f6" text-anchor="middle" font-family="Fredoka, sans-serif">Youth News</text>
+              </g>
+            </svg>
+            <span class="level-pill">ม.3–ม.6</span>
+          </div>
+          <div class="card-body">
+            <h3>Short News &amp; Modern</h3>
+            <a href="youth-news.html" class="card-link">
+              <span class="play-icon">▶</span> เข้าสู่บทเรียน
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 English Hub — สื่อการเรียนรู้ภาษาอังกฤษระดับมัธยม | Created by Alicha Maliwan</p>
+  </footer>
+
+</body>
+</html>
