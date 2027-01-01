@@ -48,7 +48,7 @@
       z-index: 60;
       background: rgba(240, 249, 255, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 2px solid rgba(14, 165, 233, 0.28);
+      border-bottom: 3px solid rgba(14, 165, 233, 0.35);
     }
     .nav-wrap {
       max-width: 1220px;
@@ -69,7 +69,7 @@
       font-weight: 700;
       padding: 9px 18px;
       border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      border: 3px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 8px 18px rgba(3, 105, 161, 0.3);
       transition: transform 0.15s ease;
     }
@@ -81,8 +81,9 @@
       padding: 7px 14px;
       border-radius: 999px;
       transition: background 0.15s ease;
+      border: 2px solid transparent;
     }
-    .nav-links a:hover { background: #e0f2fe; color: var(--blue-dark); }
+    .nav-links a:hover { background: #e0f2fe; color: var(--blue-dark); border-color: #7dd3fc; }
 
     /* ===== Hero ===== */
     .hero { max-width: 1220px; margin: 24px auto 0; padding: 0 20px; }
@@ -96,7 +97,7 @@
       gap: 24px;
       align-items: center;
       box-shadow: 0 20px 42px rgba(3, 105, 161, 0.28);
-      border: 3px solid rgba(255, 255, 255, 0.8);
+      border: 5px solid rgba(255, 255, 255, 0.95);
       position: relative;
       overflow: hidden;
     }
@@ -119,6 +120,7 @@
       font-size: 0.92rem;
       font-weight: 700;
       margin-bottom: 12px;
+      border: 2px solid #7dd3fc;
     }
     .banner h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; margin-bottom: 10px; color: #fff; }
     .banner p { font-size: 1.04rem; font-weight: 500; color: #e0f2fe; max-width: 62ch; }
@@ -136,7 +138,10 @@
       border-radius: var(--radius-md);
       padding: 20px 24px;
       margin-bottom: 22px;
-      border-left: 8px solid var(--blue);
+      border-left: 10px solid var(--blue);
+      border-top: 4px solid #bae6fd;
+      border-bottom: 4px solid #bae6fd;
+      border-right: 4px solid #bae6fd;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
@@ -160,17 +165,21 @@
     .game-card {
       border-radius: var(--radius-md);
       padding: 20px;
-      border: 3px solid #fff;
+      border: 4px solid #fff;
       box-shadow: 0 10px 24px rgba(3, 105, 161, 0.12);
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       background: linear-gradient(160deg, #f0f9ff 0%, #ffffff 100%);
       position: relative;
       overflow: hidden;
     }
-    .game-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(14, 165, 233, 0.28); }
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(14, 165, 233, 0.28);
+      border-color: #0ea5e9;
+    }
     .game-card::after {
       content: "";
       position: absolute;
@@ -187,7 +196,7 @@
       border-radius: 999px;
       background: #fff;
       color: #0369a1;
-      border: 1px solid #7dd3fc;
+      border: 2px solid #7dd3fc;
     }
     .card-art { width: 62px; height: 52px; flex-shrink: 0; position: relative; z-index: 1; }
     .card-art svg { width: 100%; height: 100%; overflow: visible; }
@@ -195,7 +204,7 @@
     .game-card p { font-size: 0.9rem; color: var(--muted); flex: 1; position: relative; z-index: 1; }
 
     .btn {
-      border: none;
+      border: 3px solid transparent;
       font-family: inherit;
       font-weight: 700;
       font-size: 0.92rem;
@@ -211,9 +220,24 @@
       box-shadow: 0 8px 18px rgba(3, 105, 161, 0.3);
       position: relative;
       z-index: 1;
+      border-color: #fff;
+      font-size: 1rem;
     }
-    .btn-audio { background: #fff; color: #0369a1; border: 2px solid #7dd3fc; }
-    .btn-soft { background: #fff; color: var(--ink); border: 2px solid #7dd3fc; }
+    .btn-audio { background: #fff; color: #0369a1; border: 3px solid #7dd3fc; }
+    .btn-soft { background: #fff; color: var(--ink); border: 3px solid #7dd3fc; }
+    .btn-next {
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      color: #fff;
+      border-color: #fff;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.3);
+      margin-top: 12px;
+    }
+    .btn-restart {
+      background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+      color: #fff;
+      border-color: #fff;
+      margin-top: 12px;
+    }
 
     /* ===== Game Stage ===== */
     .stage-box {
@@ -221,7 +245,7 @@
       border-radius: var(--radius-lg);
       padding: 34px;
       box-shadow: 0 22px 48px rgba(14, 165, 233, 0.2);
-      border: 4px solid #bae6fd;
+      border: 6px solid #38bdf8;
       margin-bottom: 34px;
       display: none;
     }
@@ -235,7 +259,7 @@
       gap: 14px;
       flex-wrap: wrap;
       padding-bottom: 18px;
-      border-bottom: 2px dashed #7dd3fc;
+      border-bottom: 3px dashed #7dd3fc;
       margin-bottom: 22px;
     }
     .stage-header h2 { font-size: 1.7rem; color: #0c2a4a; }
@@ -248,11 +272,16 @@
       padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.9rem;
-      border: 1px solid #7dd3fc;
+      border: 2px solid #38bdf8;
     }
 
     .stage-body { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 24px; align-items: start; }
-    .stage-panel { background: #fff; border-radius: var(--radius-md); padding: 26px; border: 3px solid #e0f2fe; }
+    .stage-panel {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 26px;
+      border: 4px solid #7dd3fc;
+    }
     .stage-panel h3 { font-size: 1.3rem; margin-bottom: 12px; color: #0c2a4a; }
 
     .stage-mascot {
@@ -260,7 +289,8 @@
       border-radius: var(--radius-md);
       padding: 20px;
       text-align: center;
-      border: 3px solid #fff;
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 3px #38bdf8 inset;
     }
     .stage-mascot svg { width: 170px; height: 150px; margin: 0 auto 8px; display: block; overflow: visible; }
     .stage-mascot h4 { font-size: 1.08rem; margin-bottom: 4px; color: #0c2a4a; }
@@ -269,7 +299,10 @@
     /* Clue / Audio */
     .clue-box {
       background: #fef9c3;
-      border-left: 5px solid #eab308;
+      border-left: 6px solid #eab308;
+      border-top: 2px solid #fde047;
+      border-right: 2px solid #fde047;
+      border-bottom: 2px solid #fde047;
       padding: 13px 16px;
       border-radius: 10px;
       margin: 12px 0;
@@ -278,7 +311,7 @@
     }
     .audio-script-box {
       background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-      border: 2px solid #7dd3fc;
+      border: 3px solid #7dd3fc;
       border-radius: 14px;
       padding: 16px 18px;
       margin: 12px 0 18px;
@@ -290,7 +323,7 @@
       padding: 12px 14px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.94);
-      border-left: 4px solid #0ea5e9;
+      border-left: 5px solid #0ea5e9;
       font-size: 0.95rem;
       color: #0c2a4a;
       display: none;
@@ -300,7 +333,7 @@
     .choice-btn {
       text-align: left;
       background: #f0f9ff;
-      border: 2px solid #7dd3fc;
+      border: 3px solid #7dd3fc;
       color: var(--ink);
       font-family: inherit;
       font-weight: 600;
@@ -313,13 +346,14 @@
     .choice-btn:hover { background: #e0f2fe; border-color: var(--blue); transform: translateY(-2px); }
     .choice-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
     .choice-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+    .choice-btn:disabled { cursor: default; opacity: 0.9; }
 
     .match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
     .match-col { display: flex; flex-direction: column; gap: 10px; }
     .match-btn {
       text-align: left;
       background: #f0f9ff;
-      border: 2px solid #7dd3fc;
+      border: 3px solid #7dd3fc;
       color: var(--ink);
       font-family: inherit;
       font-weight: 600;
@@ -333,15 +367,23 @@
     .match-btn.matched { background: #d1fae5; border-color: #10b981; color: #065f46; cursor: default; }
 
     .mission-steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
-    .step-pill { padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; background: #e0f2fe; color: #075985; }
-    .step-pill.done { background: #bbf7d0; color: #166534; }
-    .step-pill.current { background: #7dd3fc; color: #0c4a6e; }
+    .step-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #075985;
+      border: 2px solid #7dd3fc;
+    }
+    .step-pill.done { background: #bbf7d0; color: #166534; border-color: #22c55e; }
+    .step-pill.current { background: #7dd3fc; color: #0c4a6e; border-color: #0ea5e9; }
 
     .fill-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
     .fill-input {
       padding: 12px 16px;
       border-radius: 12px;
-      border: 2px solid #7dd3fc;
+      border: 3px solid #7dd3fc;
       font-family: inherit;
       font-size: 1rem;
       min-width: 220px;
@@ -351,7 +393,7 @@
 
     .role-line {
       background: #f0f9ff;
-      border: 1px solid #bae6fd;
+      border: 2px solid #bae6fd;
       border-radius: 12px;
       padding: 12px 16px;
       margin-bottom: 10px;
@@ -359,23 +401,35 @@
       color: #0c2a4a;
     }
 
-    .stage-feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: none; }
-    .stage-feedback.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .stage-feedback.no { display: block; background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+    .stage-feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: none; border: 2px solid transparent; }
+    .stage-feedback.ok { display: block; background: #dcfce7; color: #166534; border-color: #86efac; }
+    .stage-feedback.no { display: block; background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
 
     .progress-wrap { margin-top: 18px; }
     .progress-bar {
-      height: 14px;
+      height: 16px;
       background: #e0f2fe;
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid #7dd3fc;
+      border: 2px solid #38bdf8;
     }
     .progress-fill {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #0369a1, #38bdf8);
       transition: width 0.4s ease;
+    }
+
+    .question-counter {
+      font-size: 0.9rem;
+      color: #075985;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: inline-block;
+      padding: 4px 12px;
+      background: #e0f2fe;
+      border-radius: 999px;
+      border: 2px solid #7dd3fc;
     }
 
     /* ===== Animations ===== */
@@ -404,6 +458,7 @@
       text-align: center;
       padding: 26px 20px;
       font-size: 0.94rem;
+      border-top: 5px solid #38bdf8;
     }
 
     @media (max-width: 860px) {
@@ -420,7 +475,7 @@
 
   <header>
     <div class="nav-wrap">
-      <a href="list-game.html" class="back-btn">← กลับ Game List</a>
+      <a href="list-game.html" class="back-btn">← Back to Game List</a>
       <nav class="nav-links">
         <a href="#stories">Short Stories</a>
         <a href="#science">Science Shorts</a>
@@ -439,7 +494,6 @@
       <div class="banner-art">
         <svg viewBox="0 0 300 220" role="img" aria-label="การ์ตูนหนังสือเปิดและโลกสำหรับการอ่าน">
           <circle cx="150" cy="115" r="96" fill="rgba(255,255,255,0.22)"/>
-          <!-- หนังสือเปิด -->
           <g class="anim-wobble">
             <path d="M150 62 Q112 50 74 62 L74 148 Q112 136 150 148 Z" fill="#0369a1"/>
             <path d="M150 62 Q188 50 226 62 L226 148 Q188 136 150 148 Z" fill="#0ea5e9"/>
@@ -453,13 +507,11 @@
             <line x1="162" y1="102" x2="206" y2="104" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
             <line x1="162" y1="118" x2="200" y2="120" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
           </g>
-          <!-- โลก -->
           <g class="anim-bounce" style="animation-delay:.4s">
             <circle cx="240" cy="44" r="20" fill="#38bdf8" stroke="#fff" stroke-width="3"/>
             <path d="M228 36 Q236 34 240 40 Q236 48 228 46 Z" fill="#22c55e"/>
             <path d="M246 50 Q252 48 256 54 Q250 58 246 56 Z" fill="#22c55e"/>
           </g>
-          <!-- ใบไม้ + ประกาย -->
           <g class="anim-float" style="animation-delay:.3s"><text x="28" y="48" font-size="26" fill="#e0f2fe">🍃</text></g>
           <g class="anim-twinkle"><text x="34" y="180" font-size="22" fill="#bae6fd">✨</text></g>
           <g class="anim-float" style="animation-delay:.9s"><text x="238" y="176" font-size="24" fill="#e0f2fe">🌱</text></g>
@@ -504,8 +556,8 @@
             </div>
           </div>
           <h3>Attic Story Audio</h3>
-          <p>ฟังเรื่องสั้นของ Mia แล้วตอบคำถามจับใจความ</p>
-          <button class="btn btn-play" data-open-game="story-1">▶ เริ่มเล่น</button>
+          <p>ฟังเรื่องสั้นของ Mia แล้วตอบคำถามจับใจความ (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="story-1">▶ Start</button>
         </article>
 
         <!-- Game 2: Detective -->
@@ -519,8 +571,8 @@
             </div>
           </div>
           <h3>Character Motive Clue</h3>
-          <p>สืบหาเหตุผลของตัวละครจากรายละเอียดในเรื่อง</p>
-          <button class="btn btn-play" data-open-game="story-2">▶ เริ่มเล่น</button>
+          <p>สืบหาเหตุผลของตัวละครจากรายละเอียดในเรื่อง (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="story-2">▶ Start</button>
         </article>
 
         <!-- Game 3: Mission -->
@@ -535,7 +587,7 @@
           </div>
           <h3>Plot Order Quest</h3>
           <p>เรียงลำดับเหตุการณ์สำคัญของเรื่องสั้นให้ถูกต้อง</p>
-          <button class="btn btn-play" data-open-game="story-3">▶ เริ่มเล่น</button>
+          <button class="btn btn-play" data-open-game="story-3">▶ Start</button>
         </article>
       </div>
     </section>
@@ -572,8 +624,8 @@
             </div>
           </div>
           <h3>Solar Lab Clue</h3>
-          <p>สืบหาหลักฐานการทำงานของแผงโซลาร์เซลล์</p>
-          <button class="btn btn-play" data-open-game="sci-1">▶ เริ่มเล่น</button>
+          <p>สืบหาหลักฐานการทำงานของแผงโซลาร์เซลล์ (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="sci-1">▶ Start</button>
         </article>
 
         <!-- Game 2: Listening -->
@@ -587,8 +639,8 @@
             </div>
           </div>
           <h3>Podcast Science Listen</h3>
-          <p>ฟังพอดแคสต์วิทย์สั้นเรื่องต้นไม้และออกซิเจน</p>
-          <button class="btn btn-play" data-open-game="sci-2">▶ เริ่มเล่น</button>
+          <p>ฟังพอดแคสต์วิทย์สั้นเรื่องต้นไม้และออกซิเจน (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="sci-2">▶ Start</button>
         </article>
 
         <!-- Game 3: Matching -->
@@ -603,7 +655,7 @@
           </div>
           <h3>Term &amp; Fact Match</h3>
           <p>จับคู่คำศัพท์วิทย์กับคำอธิบายที่ถูกต้อง</p>
-          <button class="btn btn-play" data-open-game="sci-3">▶ เริ่มเล่น</button>
+          <button class="btn btn-play" data-open-game="sci-3">▶ Start</button>
         </article>
       </div>
     </section>
@@ -641,8 +693,8 @@
             </div>
           </div>
           <h3>Headline Mission</h3>
-          <p>สรุปใจความสำคัญจากบทความยุคใหม่เรื่อง AI</p>
-          <button class="btn btn-play" data-open-game="mod-1">▶ เริ่มเล่น</button>
+          <p>สรุปใจความสำคัญจากบทความยุคใหม่เรื่อง AI (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="mod-1">▶ Start</button>
         </article>
 
         <!-- Game 2: Listening -->
@@ -656,8 +708,8 @@
             </div>
           </div>
           <h3>Tech Brief Listen</h3>
-          <p>ฟังบทสนทนาเรื่องการเรียนออนไลน์แล้วตอบคำถาม</p>
-          <button class="btn btn-play" data-open-game="mod-2">▶ เริ่มเล่น</button>
+          <p>ฟังบทสนทนาเรื่องการเรียนออนไลน์แล้วตอบคำถาม (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="mod-2">▶ Start</button>
         </article>
 
         <!-- Game 3: Role-play -->
@@ -671,8 +723,8 @@
             </div>
           </div>
           <h3>Debate Club Chat</h3>
-          <p>เลือกมุมมองที่สอดคล้องกับบทความในวงสนทนา</p>
-          <button class="btn btn-play" data-open-game="mod-3">▶ เริ่มเล่น</button>
+          <p>เลือกมุมมองที่สอดคล้องกับบทความในวงสนทนา (หลายฉาก)</p>
+          <button class="btn btn-play" data-open-game="mod-3">▶ Start</button>
         </article>
       </div>
     </section>
@@ -681,19 +733,19 @@
     <section id="game-stage" class="stage-box">
       <div class="stage-header">
         <div>
-          <h2 id="stage-title">เลือกเกมเพื่อเริ่มเล่น</h2>
-          <p id="stage-subtitle">คลิกการ์ดเกมด้านบน</p>
+          <h2 id="stage-title">Select a game to start</h2>
+          <p id="stage-subtitle">Click a game card above</p>
         </div>
         <div class="stage-meta">
           <span class="stat-chip" id="stage-topic-chip">—</span>
           <span class="stat-chip" id="xp-chip">⭐ 0 XP</span>
-          <button class="btn btn-soft" id="close-stage-btn">✕ ปิด</button>
+          <button class="btn btn-soft" id="close-stage-btn">✕ Close</button>
         </div>
       </div>
 
       <div class="stage-body">
         <div class="stage-panel" id="stage-content">
-          <p style="color:#3d6a94;">👆 เลือกเกมจากการ์ดด้านบนเพื่อเริ่มเล่น</p>
+          <p style="color:#3d6a94;">👆 Choose a game from the cards above to start playing.</p>
         </div>
         <aside class="stage-mascot">
           <svg viewBox="0 0 170 150" xmlns="http://www.w3.org/2000/svg">
@@ -708,8 +760,8 @@
             <rect x="52" y="106" width="66" height="26" rx="13" fill="#38bdf8"/>
             <text x="85" y="124" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#fff">PLAY!</text>
           </svg>
-          <h4 id="mascot-tip-title">คำแนะนำ</h4>
-          <p id="mascot-tip-text">เลือกเกมที่สนใจ แล้วกดปุ่ม 🔊 เพื่อฟังเสียงภาษาอังกฤษได้เลย!</p>
+          <h4 id="mascot-tip-title">Tip</h4>
+          <p id="mascot-tip-text">Pick a game you like, then press 🔊 to listen to English audio!</p>
         </aside>
       </div>
     </section>
@@ -769,65 +821,71 @@
       return arr;
     }
 
-    /* ===== 9 เกม (หัวข้อละ 3) ===== */
+    /* ===== 9 เกม (หัวข้อละ 3) — แต่ละเกมมีหลายข้อ ===== */
     const games = {
       /* ---------- SHORT STORIES ---------- */
       'story-1': {
         title: 'Attic Story Audio', topic: 'Short Stories', mode: 'Listening Game',
-        tip: 'ฟังเรื่องสั้นของ Mia ในห้องใต้หลังคา',
+        tip: 'Listen to Mia’s short story in the attic.',
         type: 'listening',
-        audioTitle: 'เรื่องสั้น: เข็มทิศในห้องใต้หลังคา',
-        audio: 'Mia climbed up to the attic and found a glowing compass inside a wooden box. Beside it lay an old map with strange symbols.',
-        transcript: 'Mia climbed up to the attic and found a glowing compass inside a wooden box. Beside it lay an old map with strange symbols.',
-        question: 'Mia เจอสิ่งใดในกล่องไม้?',
-        choices: [['เข็มทิศเรืองแสง', true], ['แผนที่เกาะ', false], ['กุญแจทอง', false], ['กล้องถ่ายรูป', false]],
-        explain: 'เธอพบ a glowing compass'
+        audioTitle: 'Short Story: The Compass in the Attic',
+        audio: 'Mia climbed up to the attic and found a glowing compass inside a wooden box. Beside it lay an old map with strange symbols. She carefully opened the map and noticed a small red X near the river.',
+        transcript: 'Mia climbed up to the attic and found a glowing compass inside a wooden box. Beside it lay an old map with strange symbols. She carefully opened the map and noticed a small red X near the river.',
+        questions: [
+          { question: 'What did Mia find inside the wooden box?', choices: [['A glowing compass', true], ['A treasure map', false], ['A golden key', false], ['A camera', false]], explain: 'She found a glowing compass.' },
+          { question: 'What was beside the compass?', choices: [['An old map with strange symbols', true], ['A silver coin', false], ['A small toy', false], ['A letter from her friend', false]], explain: 'Beside it lay an old map with strange symbols.' },
+          { question: 'Where was the red X on the map?', choices: [['Near the river', true], ['On the mountain', false], ['In the forest', false], ['At the beach', false]], explain: 'She noticed a small red X near the river.' }
+        ]
       },
       'story-2': {
         title: 'Character Motive Clue', topic: 'Short Stories', mode: 'Detective Game',
-        tip: 'สังเกตเหตุผลที่ตัวละครช่วยเพื่อน',
+        tip: 'Look at the details to find why each character acts that way.',
         type: 'mcq',
-        prompt: 'เบาะแส: Leo แบ่งร่มให้เพื่อนที่เปียกฝน',
-        clue: 'นิสัยของ Leo คืออะไร?',
-        choices: [['มีน้ำใจและห่วงใยเพื่อน', true], ['ขี้ลืม', false], ['ไม่อยากกลับบ้าน', false], ['ชอบฝนตก', false]],
-        explain: 'การแบ่งปันแสดงถึงน้ำใจ'
+        questions: [
+          { prompt: 'Clue: Leo shared his umbrella with a friend in the rain.', clue: 'What is Leo’s personality?', choices: [['Kind and caring', true], ['Forgetful', false], ['Does not want to go home', false], ['Loves rain', false]], explain: 'Sharing shows kindness.' },
+          { prompt: 'Clue: Anna stayed up late to finish her friend’s birthday card.', clue: 'Why did Anna stay up late?', choices: [['She wanted her friend to feel special', true], ['She forgot the date', false], ['She was afraid of the dark', false], ['She wanted to watch TV', false]], explain: 'She cared about her friend.' },
+          { prompt: 'Clue: Ben practiced piano every day before the school show.', clue: 'What is Ben’s motive?', choices: [['He wanted to perform well', true], ['He wanted to avoid homework', false], ['He was bored', false], ['He wanted to sell the piano', false]], explain: 'Daily practice shows he wanted to do well.' }
+        ]
       },
       'story-3': {
         title: 'Plot Order Quest', topic: 'Short Stories', mode: 'Mission Game',
-        tip: 'เรียงลำดับเหตุการณ์',
+        tip: 'Put the story events in the correct order.',
         type: 'mission',
         steps: [
-          { q: 'เหตุการณ์แรก: Sam ___ a lost puppy in the park.', options: ['found', 'cooked', 'sold'], ans: 0 },
-          { q: 'เหตุการณ์ถัดมา: Sam ___ the puppy to the shelter.', options: ['took', 'forgot', 'hid'], ans: 0 },
-          { q: 'เหตุการณ์สุดท้าย: The shelter ___ the puppy a warm home.', options: ['gave', 'ate', 'lost'], ans: 0 }
+          { q: 'Stage 1 (First event): Sam ___ a lost puppy in the park.', options: ['found', 'cooked', 'sold'], ans: 0 },
+          { q: 'Stage 2 (Next event): Sam ___ the puppy to the shelter.', options: ['took', 'forgot', 'hid'], ans: 0 },
+          { q: 'Stage 3 (Last event): The shelter ___ the puppy a warm home.', options: ['gave', 'ate', 'lost'], ans: 0 }
         ],
-        explain: 'เรียงลำดับโครงเรื่องสำเร็จ!'
+        explain: 'You ordered the plot correctly!'
       },
 
       /* ---------- SCIENCE SHORTS ---------- */
       'sci-1': {
         title: 'Solar Lab Clue', topic: 'Science Shorts', mode: 'Detective Game',
-        tip: 'สืบหาพลังงานต้นทาง',
+        tip: 'Find the source of energy.',
         type: 'mcq',
-        prompt: 'หลักฐาน: แผงโซลาร์เซลล์รับแสงอาทิตย์',
-        clue: 'พลังงานที่ถูกแปลงออกมาคืออะไร?',
-        choices: [['พลังงานไฟฟ้า', true], ['พลังงานเสียง', false], ['พลังงานความร้อนจากหิน', false], ['พลังงานลม', false]],
-        explain: 'แปลงแสงอาทิตย์เป็นไฟฟ้า'
+        questions: [
+          { prompt: 'Evidence: Solar panels receive sunlight.', clue: 'What energy is produced?', choices: [['Electrical energy', true], ['Sound energy', false], ['Heat from rocks', false], ['Wind energy', false]], explain: 'Solar panels convert sunlight into electricity.' },
+          { prompt: 'Evidence: Plants absorb sunlight and water.', clue: 'What process is this?', choices: [['Photosynthesis', true], ['Evaporation', false], ['Gravity', false], ['Condensation', false]], explain: 'Photosynthesis = plants making food from sunlight.' },
+          { prompt: 'Evidence: Water turns into steam when heated.', clue: 'What is this process called?', choices: [['Evaporation', true], ['Freezing', false], ['Melting', false], ['Condensation', false]], explain: 'Evaporation = liquid turning into gas.' }
+        ]
       },
       'sci-2': {
         title: 'Podcast Science Listen', topic: 'Science Shorts', mode: 'Listening Game',
-        tip: 'ฟังพอดแคสต์สั้นเรื่องต้นไม้',
+        tip: 'Listen to the short science podcast about trees.',
         type: 'listening',
-        audioTitle: 'พอดแคสต์วิทย์: ต้นไม้กับอากาศ',
-        audio: 'During daytime, green leaves absorb sunlight and release fresh oxygen for us to breathe. At night, the process slows down.',
-        transcript: 'During daytime, green leaves absorb sunlight and release fresh oxygen for us to breathe. At night, the process slows down.',
-        question: 'ใบไม้สีเขียวปล่อยก๊าซใดในตอนกลางวัน?',
-        choices: [['ออกซิเจน (oxygen)', true], ['ไนโตรเจน', false], ['ฮีเลียม', false], ['คาร์บอนไดออกไซด์', false]],
-        explain: 'ใบไม้ปล่อย oxygen ในตอนกลางวัน'
+        audioTitle: 'Science Podcast: Trees and Air',
+        audio: 'During daytime, green leaves absorb sunlight and release fresh oxygen for us to breathe. At night, the process slows down. Trees also help cool the air around them.',
+        transcript: 'During daytime, green leaves absorb sunlight and release fresh oxygen for us to breathe. At night, the process slows down. Trees also help cool the air around them.',
+        questions: [
+          { question: 'What do green leaves release during the day?', choices: [['Oxygen', true], ['Nitrogen', false], ['Helium', false], ['Carbon dioxide', false]], explain: 'Leaves release oxygen during the day.' },
+          { question: 'What happens at night?', choices: [['The process slows down', true], ['Trees stop growing', false], ['Leaves turn yellow', false], ['Oxygen increases', false]], explain: 'The process slows down at night.' },
+          { question: 'What else do trees help with?', choices: [['Cooling the air around them', true], ['Making the air hotter', false], ['Stopping rain', false], ['Creating wind', false]], explain: 'Trees help cool the air around them.' }
+        ]
       },
       'sci-3': {
         title: 'Term & Fact Match', topic: 'Science Shorts', mode: 'Matching Game',
-        tip: 'จับคู่คำศัพท์วิทย์',
+        tip: 'Match each science term with its meaning.',
         type: 'match',
         pairs: [
           { id: 'sc1', left: 'gravity', right: 'แรงดึงดูดของโลก' },
@@ -835,41 +893,59 @@
           { id: 'sc3', left: 'photosynthesis', right: 'การสังเคราะห์แสง' },
           { id: 'sc4', left: 'habitat', right: 'ถิ่นที่อยู่อาศัย' }
         ],
-        explain: 'จับคู่คำศัพท์วิทย์ครบแล้ว!'
+        explain: 'You matched all science terms!'
       },
 
       /* ---------- MODERN ARTICLES ---------- */
       'mod-1': {
         title: 'Headline Mission', topic: 'Modern Articles', mode: 'Mission Game',
-        tip: 'เลือกใจความหลักของบทความ',
-        type: 'mcq',
-        prompt: 'หัวข้อข่าว: "Short Daily Study Beats Cramming"',
-        clue: 'ข้อใดสรุปได้ตรงที่สุด?',
-        choices: [['ฝึกสั้นๆ ทุกวันได้ผลดีกว่าอัดทีเดียว', true], ['ควรอ่านเฉพาะวันสอบ', false], ['ไม่ต้องทบทวนคำศัพท์', false], ['อ่านครั้งเดียวให้จบ', false]],
-        explain: 'การฝึกสม่ำเสมอช่วยให้จำได้ดีกว่า'
+        tip: 'Choose the main idea of each article.',
+        type: 'mission',
+        steps: [
+          { q: 'Stage 1: Headline "Short Daily Study Beats Cramming" — What is the main idea?', options: ['Studying a little every day works better than cramming', 'Only study on exam day', 'Never review vocabulary', 'Read everything once'], ans: 0 },
+          { q: 'Stage 2: Headline "AI Helps Doctors Read X-rays Faster" — What is the main idea?', options: ['AI can help doctors read X-rays more quickly', 'AI will replace all doctors', 'X-rays are no longer needed', 'Doctors do not use computers'], ans: 0 },
+          { q: 'Stage 3: Headline "City Opens More Bike Lanes" — What is the main idea?', options: ['The city is encouraging people to cycle', 'The city is banning cars', 'Bikes are too expensive', 'Roads are getting narrower for fun'], ans: 0 }
+        ],
+        explain: 'You summarized all 3 headlines!'
       },
       'mod-2': {
         title: 'Tech Brief Listen', topic: 'Modern Articles', mode: 'Listening Game',
-        tip: 'ฟังบทสนทนาเรื่องแอปเรียนออนไลน์',
+        tip: 'Listen to the conversation about online learning apps.',
         type: 'listening',
-        audioTitle: 'บทสนทนา: แอปเรียนภาษา',
-        audio: 'Teacher: Audio flashcards help learners remember pronunciation faster than silent reading. They also make review more enjoyable.',
-        transcript: 'Teacher: "Audio flashcards help learners remember pronunciation faster than silent reading. They also make review more enjoyable."',
-        question: 'Audio flashcards ช่วยผู้เรียนด้านใดตามคำกล่าวของครู?',
-        choices: [['จำการออกเสียงได้เร็วขึ้น', true], ['ไม่ต้องอ่านหนังสืออีกเลย', false], ['ลดเวลาพักผ่อน', false], ['ทำให้สอบยากขึ้น', false]],
-        explain: 'ครูบอกว่าช่วยจำการออกเสียงได้เร็วขึ้น'
+        audioTitle: 'Conversation: Language Learning Apps',
+        audio: 'Teacher: Audio flashcards help learners remember pronunciation faster than silent reading. They also make review more enjoyable. However, learners should still practice speaking with real people.',
+        transcript: 'Teacher: "Audio flashcards help learners remember pronunciation faster than silent reading. They also make review more enjoyable. However, learners should still practice speaking with real people."',
+        questions: [
+          { question: 'What do audio flashcards help learners do?', choices: [['Remember pronunciation faster', true], ['Never read books again', false], ['Reduce sleep time', false], ['Make exams harder', false]], explain: 'The teacher says they help remember pronunciation faster.' },
+          { question: 'What else do audio flashcards do?', choices: [['Make review more enjoyable', true], ['Replace teachers', false], ['Make learning boring', false], ['Stop students from speaking', false]], explain: 'They make review more enjoyable.' },
+          { question: 'What should learners still do?', choices: [['Practice speaking with real people', true], ['Only use apps', false], ['Stop studying grammar', false], ['Avoid conversations', false]], explain: 'Learners should still practice speaking with real people.' }
+        ]
       },
       'mod-3': {
         title: 'Debate Club Chat', topic: 'Modern Articles', mode: 'Role-play Game',
-        tip: 'เลือกมุมมองที่สอดคล้องกับบทความ',
+        tip: 'Pick the view that matches the article in each debate scene.',
         type: 'roleplay',
-        lines: ['Host: "Should students use AI tools to check grammar?"', 'Guest: "Yes, as long as they understand the explanation."', 'Host: "What about copying answers directly?"', 'Guest: "That is not learning. We must think for ourselves."'],
-        choices: [['ใช้ AI ช่วยตรวจและเข้าใจเหตุผล', true], ['คัดลอกคำตอบโดยไม่อ่าน', false], ['ห้ามใช้เทคโนโลยีทุกชนิด', false], ['ใช้ AI ทำการบ้านแทนทั้งหมด', false]],
-        explain: 'ใช้เครื่องมืออย่างเข้าใจคือแนวคิดหลักของบทความ'
+        scenes: [
+          {
+            lines: ['Host: "Should students use AI tools to check grammar?"', 'Guest: "Yes, as long as they understand the explanation."'],
+            choices: [['Use AI to check and understand the reasons', true], ['Copy answers without reading', false], ['Ban all technology', false], ['Let AI do all homework', false]],
+            explain: 'Use tools with understanding is the main idea.'
+          },
+          {
+            lines: ['Host: "Is online learning as effective as classroom learning?"', 'Guest: "It depends on the student’s self-discipline."'],
+            choices: [['Online learning works if students are disciplined', true], ['Online learning never works', false], ['Classrooms are always better', false], ['Students should not study online', false]],
+            explain: 'Self-discipline is the key factor.'
+          },
+          {
+            lines: ['Host: "Should schools ban smartphones?"', 'Guest: "Better to teach responsible use than to ban them."'],
+            choices: [['Teach responsible use instead of banning', true], ['Ban all phones immediately', false], ['Give phones to younger kids', false], ['Ignore the problem', false]],
+            explain: 'Responsible use is better than a ban.'
+          }
+        ]
       }
     };
 
-    /* ===== 状態 ===== */
+    /* ===== State ===== */
     let xp = 0;
     const doneSet = new Set();
 
@@ -902,86 +978,197 @@
 
       let html = '';
       if (g.type === 'listening') {
-        const shuffled = shuffleChoices(g.choices);
         html += `
           <div class="audio-script-box">
             <h4>🎧 ${g.audioTitle}</h4>
             <div class="audio-script-controls">
-              <button type="button" class="btn btn-audio" id="play-listen-btn">🔊 ฟังเสียงภาษาอังกฤษ</button>
-              <button type="button" class="btn btn-soft" id="toggle-script-btn">📄 ดู Transcript</button>
+              <button type="button" class="btn btn-audio" id="play-listen-btn">🔊 Listen (English)</button>
+              <button type="button" class="btn btn-soft" id="toggle-script-btn">📄 Show Transcript</button>
             </div>
             <div class="transcript-box" id="transcript-box">${g.transcript}</div>
           </div>
-          <h3>${g.question}</h3>
-          <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
+          <div id="listen-q-area"></div>
+          <div class="stage-feedback" id="stage-feedback"></div>
+          <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>
         `;
       } else if (g.type === 'mission') {
-        html += `<div class="mission-steps" id="m-steps"></div><div id="m-area"></div>`;
+        html += `<div class="mission-steps" id="m-steps"></div><div id="m-area"></div><div class="stage-feedback" id="stage-feedback"></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
       } else if (g.type === 'match') {
-        html += `<div class="match-columns"><div class="match-col" id="m-left"></div><div class="match-col" id="m-right"></div></div>`;
+        html += `<div class="match-columns"><div class="match-col" id="m-left"></div><div class="match-col" id="m-right"></div></div><div class="stage-feedback" id="stage-feedback"></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
+      } else if (g.type === 'roleplay') {
+        html += `<div id="role-area"></div><div class="stage-feedback" id="stage-feedback"></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
       } else {
-        if (g.type === 'roleplay') {
-          html += g.lines.map((l) => `<div class="role-line">${l}</div>`).join('');
-          html += `<button type="button" class="btn btn-audio" id="role-speak-btn">🔊 ฟังบทสนทนา</button>`;
-        } else {
-          html += `<h3>${g.prompt}</h3><div class="clue-box">💡 ${g.clue}</div>`;
-          html += `<button type="button" class="btn btn-audio" id="prompt-speak-btn" style="margin-top:8px;">🔊 ฟังประโยค</button>`;
-        }
-        const shuffled = shuffleChoices(g.choices);
-        html += `<div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>`;
+        html += `<div id="mcq-area"></div><div class="stage-feedback" id="stage-feedback"></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
       }
-      html += `<div class="stage-feedback" id="stage-feedback"></div>`;
-      html += `<div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
       stageContent.innerHTML = html;
 
       const fb = document.getElementById('stage-feedback');
       const progressFill = document.getElementById('progress-fill');
 
-      if (g.type === 'listening') {
+      function makeNextBtn(onClick, label = 'Next Question →') {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-next';
+        b.textContent = label;
+        b.addEventListener('click', onClick);
+        return b;
+      }
+
+      /* --- MCQ multi-question --- */
+      if (g.type === 'mcq') {
+        const area = document.getElementById('mcq-area');
+        let qi = 0;
+        function drawQ() {
+          if (qi >= g.questions.length) {
+            reward(key);
+            fb.className = 'stage-feedback ok';
+            fb.textContent = `✓ All questions done! ${g.questions[g.questions.length - 1].explain}`;
+            area.innerHTML = '<button type="button" class="btn btn-restart" id="restart-btn">🔁 Play Again</button>';
+            document.getElementById('restart-btn').addEventListener('click', () => openGame(key));
+            progressFill.style.width = '100%';
+            return;
+          }
+          const q = g.questions[qi];
+          const shuffled = shuffleChoices(q.choices);
+          area.innerHTML = `
+            <span class="question-counter">Question ${qi + 1} / ${g.questions.length}</span>
+            <h3>${q.prompt}</h3>
+            <div class="clue-box">💡 ${q.clue}</div>
+            <button type="button" class="btn btn-audio" id="prompt-speak-btn" style="margin-top:8px;">🔊 Listen</button>
+            <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
+          `;
+          progressFill.style.width = `${(qi / g.questions.length) * 100}%`;
+          fb.className = 'stage-feedback';
+          fb.textContent = '';
+
+          document.getElementById('prompt-speak-btn').addEventListener('click', () => speakEnglish(q.prompt));
+
+          let answered = false;
+          area.querySelectorAll('.choice-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (answered) return;
+              answered = true;
+              const ok = btn.dataset.ok === 'true';
+              btn.classList.add(ok ? 'correct' : 'wrong');
+              area.querySelectorAll('.choice-btn').forEach((b) => { if (b !== btn) b.disabled = true; });
+              btn.disabled = true;
+              if (ok) {
+                playCorrect();
+                fb.className = 'stage-feedback ok';
+                fb.textContent = `✓ Correct! ${q.explain}`;
+                xp += 10; updateXP();
+              } else {
+                playWrong();
+                fb.className = 'stage-feedback no';
+                fb.textContent = '✕ Not quite. See the explanation on the next question.';
+              }
+              const nextBtn = makeNextBtn(() => { qi += 1; drawQ(); }, qi + 1 < g.questions.length ? 'Next Question →' : 'Finish →');
+              area.appendChild(nextBtn);
+            });
+          });
+        }
+        drawQ();
+      }
+      /* --- Listening --- */
+      else if (g.type === 'listening') {
         document.getElementById('play-listen-btn').addEventListener('click', () => speakEnglish(g.audio));
         document.getElementById('toggle-script-btn').addEventListener('click', () => {
           const box = document.getElementById('transcript-box');
           box.style.display = box.style.display === 'block' ? 'none' : 'block';
         });
-      }
+        const area = document.getElementById('listen-q-area');
+        let qi = 0;
+        function drawQ() {
+          if (qi >= g.questions.length) {
+            reward(key);
+            fb.className = 'stage-feedback ok';
+            fb.textContent = '✓ Listening game complete!';
+            area.innerHTML = '<button type="button" class="btn btn-restart" id="restart-btn">🔁 Play Again</button>';
+            document.getElementById('restart-btn').addEventListener('click', () => openGame(key));
+            progressFill.style.width = '100%';
+            return;
+          }
+          const q = g.questions[qi];
+          const shuffled = shuffleChoices(q.choices);
+          area.innerHTML = `
+            <span class="question-counter">Question ${qi + 1} / ${g.questions.length}</span>
+            <h3>${q.question}</h3>
+            <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
+          `;
+          progressFill.style.width = `${(qi / g.questions.length) * 100}%`;
+          fb.className = 'stage-feedback';
+          fb.textContent = '';
 
-      if (g.type === 'mission') {
+          let answered = false;
+          area.querySelectorAll('.choice-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (answered) return;
+              answered = true;
+              const ok = btn.dataset.ok === 'true';
+              btn.classList.add(ok ? 'correct' : 'wrong');
+              area.querySelectorAll('.choice-btn').forEach((b) => { b.disabled = true; });
+              if (ok) {
+                playCorrect();
+                fb.className = 'stage-feedback ok';
+                fb.textContent = `✓ Correct! ${q.explain}`;
+                xp += 10; updateXP();
+              } else {
+                playWrong();
+                fb.className = 'stage-feedback no';
+                fb.textContent = '✕ Try again next time.';
+              }
+              const nextBtn = makeNextBtn(() => { qi += 1; drawQ(); }, qi + 1 < g.questions.length ? 'Next Question →' : 'Finish →');
+              area.appendChild(nextBtn);
+            });
+          });
+        }
+        drawQ();
+      }
+      /* --- Mission --- */
+      else if (g.type === 'mission') {
         let idx = 0;
         const stepsEl = document.getElementById('m-steps');
         const area = document.getElementById('m-area');
         function drawStep() {
-          stepsEl.innerHTML = g.steps.map((_, i) => `<span class="step-pill ${i < idx ? 'done' : i === idx ? 'current' : ''}">ด่าน ${i + 1}</span>`).join('');
+          stepsEl.innerHTML = g.steps.map((_, i) => `<span class="step-pill ${i < idx ? 'done' : i === idx ? 'current' : ''}">Stage ${i + 1}</span>`).join('');
           progressFill.style.width = `${(idx / g.steps.length) * 100}%`;
           if (idx >= g.steps.length) {
             reward(key);
             fb.className = 'stage-feedback ok';
             fb.textContent = `✓ ${g.explain}`;
-            area.innerHTML = '';
+            area.innerHTML = '<button type="button" class="btn btn-restart" id="restart-btn">🔁 Play Again</button>';
+            document.getElementById('restart-btn').addEventListener('click', () => openGame(key));
             progressFill.style.width = '100%';
             return;
           }
           const s = g.steps[idx];
           const opts = shuffleOptions(s.options, s.ans);
-          area.innerHTML = `<h3>${s.q}</h3><div class="choice-grid">${opts.map((o) => `<button type="button" class="choice-btn" data-correct="${o.correct}">${o.text}</button>`).join('')}</div>`;
+          area.innerHTML = `<span class="question-counter">Stage ${idx + 1} / ${g.steps.length}</span><h3>${s.q}</h3><div class="choice-grid">${opts.map((o) => `<button type="button" class="choice-btn" data-correct="${o.correct}">${o.text}</button>`).join('')}</div>`;
           area.querySelectorAll('.choice-btn').forEach((b) => {
             b.addEventListener('click', () => {
+              if (b.disabled) return;
               if (b.dataset.correct === 'true') {
                 playCorrect();
+                b.classList.add('correct');
+                area.querySelectorAll('.choice-btn').forEach((x) => x.disabled = true);
                 idx += 1;
                 fb.className = 'stage-feedback ok';
-                fb.textContent = '✓ ผ่านด่านนี้แล้ว!';
-                drawStep();
+                fb.textContent = '✓ Stage cleared!';
+                const nextBtn = makeNextBtn(drawStep, idx < g.steps.length ? 'Next Stage →' : 'Finish →');
+                area.appendChild(nextBtn);
               } else {
                 playWrong();
                 b.classList.add('wrong');
                 fb.className = 'stage-feedback no';
-                fb.textContent = '✕ ลองอีกครั้งในด่านนี้';
+                fb.textContent = '✕ Try again in this stage.';
               }
             });
           });
         }
         drawStep();
-      } else if (g.type === 'match') {
+      }
+      /* --- Match --- */
+      else if (g.type === 'match') {
         const leftCol = document.getElementById('m-left');
         const rightCol = document.getElementById('m-right');
         const shuffled = [...g.pairs].sort(() => Math.random() - 0.5);
@@ -994,55 +1181,93 @@
             selL.disabled = true; selR.disabled = true;
             matched += 1;
             progressFill.style.width = `${(matched / g.pairs.length) * 100}%`;
+            fb.className = 'stage-feedback ok';
+            fb.textContent = `✓ Matched! (${matched}/${g.pairs.length})`;
             if (matched === g.pairs.length) {
               reward(key);
-              fb.className = 'stage-feedback ok';
               fb.textContent = `✓ ${g.explain}`;
+              const restart = document.createElement('button');
+              restart.type = 'button';
+              restart.className = 'btn btn-restart';
+              restart.textContent = '🔁 Play Again';
+              restart.style.marginTop = '12px';
+              restart.addEventListener('click', () => openGame(key));
+              document.getElementById('m-left').appendChild(restart);
             }
           } else {
             playWrong();
             fb.className = 'stage-feedback no';
-            fb.textContent = '✕ ยังไม่ตรงกัน ลองเลือกคู่อื่น';
+            fb.textContent = '✕ Not a match. Try another pair.';
           }
-          selL.classList.remove('selected'); selR.classList.remove('selected');
+          if (selL) selL.classList.remove('selected');
+          if (selR) selR.classList.remove('selected');
           selL = null; selR = null;
         }
         g.pairs.forEach((p) => {
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'match-btn'; b.dataset.id = p.id; b.textContent = p.left;
-          b.addEventListener('click', () => { if (selL) selL.classList.remove('selected'); selL = b; b.classList.add('selected'); checkMatch(); });
+          b.addEventListener('click', () => { if (b.disabled) return; if (selL) selL.classList.remove('selected'); selL = b; b.classList.add('selected'); checkMatch(); });
           leftCol.appendChild(b);
         });
         shuffled.forEach((p) => {
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'match-btn'; b.dataset.id = p.id; b.textContent = p.right;
-          b.addEventListener('click', () => { if (selR) selR.classList.remove('selected'); selR = b; b.classList.add('selected'); checkMatch(); });
+          b.addEventListener('click', () => { if (b.disabled) return; if (selR) selR.classList.remove('selected'); selR = b; b.classList.add('selected'); checkMatch(); });
           rightCol.appendChild(b);
         });
-      } else {
-        if (g.type === 'roleplay') {
-          document.getElementById('role-speak-btn').addEventListener('click', () => speakEnglish(g.lines.join(' ')));
-        } else {
-          const psb = document.getElementById('prompt-speak-btn');
-          if (psb) psb.addEventListener('click', () => speakEnglish(g.prompt));
-        }
-        stageContent.querySelectorAll('.choice-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const ok = btn.dataset.ok === 'true';
-            btn.classList.add(ok ? 'correct' : 'wrong');
-            if (ok) {
-              playCorrect();
-              reward(key);
-              fb.className = 'stage-feedback ok';
-              fb.textContent = `✓ ถูกต้อง! ${g.explain}`;
-              progressFill.style.width = '100%';
-            } else {
-              playWrong();
-              fb.className = 'stage-feedback no';
-              fb.textContent = '✕ ลองดูคำใบ้อีกครั้ง';
-            }
+      }
+      /* --- Roleplay multi-scene --- */
+      else if (g.type === 'roleplay') {
+        const area = document.getElementById('role-area');
+        let si = 0;
+        function drawScene() {
+          if (si >= g.scenes.length) {
+            reward(key);
+            fb.className = 'stage-feedback ok';
+            fb.textContent = '✓ Role-play complete!';
+            area.innerHTML = '<button type="button" class="btn btn-restart" id="restart-btn">🔁 Play Again</button>';
+            document.getElementById('restart-btn').addEventListener('click', () => openGame(key));
+            progressFill.style.width = '100%';
+            return;
+          }
+          const sc = g.scenes[si];
+          const shuffled = shuffleChoices(sc.choices);
+          area.innerHTML = `
+            <span class="question-counter">Scene ${si + 1} / ${g.scenes.length}</span>
+            ${sc.lines.map((l) => `<div class="role-line">${l}</div>`).join('')}
+            <button type="button" class="btn btn-audio" id="role-speak-btn">🔊 Listen to Dialogue</button>
+            <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
+          `;
+          progressFill.style.width = `${(si / g.scenes.length) * 100}%`;
+          fb.className = 'stage-feedback';
+          fb.textContent = '';
+
+          document.getElementById('role-speak-btn').addEventListener('click', () => speakEnglish(sc.lines.join(' ')));
+
+          let answered = false;
+          area.querySelectorAll('.choice-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (answered) return;
+              answered = true;
+              const ok = btn.dataset.ok === 'true';
+              btn.classList.add(ok ? 'correct' : 'wrong');
+              area.querySelectorAll('.choice-btn').forEach((b) => b.disabled = true);
+              if (ok) {
+                playCorrect();
+                fb.className = 'stage-feedback ok';
+                fb.textContent = `✓ Correct! ${sc.explain}`;
+                xp += 10; updateXP();
+              } else {
+                playWrong();
+                fb.className = 'stage-feedback no';
+                fb.textContent = '✕ Look at the dialogue again.';
+              }
+              const nextBtn = makeNextBtn(() => { si += 1; drawScene(); }, si + 1 < g.scenes.length ? 'Next Scene →' : 'Finish →');
+              area.appendChild(nextBtn);
+            });
           });
-        });
+        }
+        drawScene();
       }
     }
 

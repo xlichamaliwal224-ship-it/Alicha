@@ -48,7 +48,7 @@
       z-index: 60;
       background: rgba(253, 244, 255, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 2px solid rgba(139, 92, 246, 0.25);
+      border-bottom: 3px solid rgba(139, 92, 246, 0.35);
     }
     .nav-wrap {
       max-width: 1220px;
@@ -69,7 +69,7 @@
       font-weight: 700;
       padding: 9px 18px;
       border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      border: 3px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 8px 18px rgba(139, 92, 246, 0.3);
       transition: transform 0.15s ease;
     }
@@ -81,8 +81,9 @@
       padding: 7px 14px;
       border-radius: 999px;
       transition: background 0.15s ease;
+      border: 2px solid transparent;
     }
-    .nav-links a:hover { background: #f3e8ff; color: var(--purple-dark); }
+    .nav-links a:hover { background: #f3e8ff; color: var(--purple-dark); border-color: #d8b4fe; }
 
     /* ===== Hero ===== */
     .hero { max-width: 1220px; margin: 24px auto 0; padding: 0 20px; }
@@ -96,7 +97,7 @@
       gap: 24px;
       align-items: center;
       box-shadow: 0 20px 42px rgba(139, 92, 246, 0.28);
-      border: 3px solid rgba(255, 255, 255, 0.8);
+      border: 5px solid rgba(255, 255, 255, 0.95);
       position: relative;
       overflow: hidden;
     }
@@ -119,6 +120,7 @@
       font-size: 0.92rem;
       font-weight: 700;
       margin-bottom: 12px;
+      border: 2px solid #d8b4fe;
     }
     .banner h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; margin-bottom: 10px; color: #3b0764; }
     .banner p { font-size: 1.04rem; font-weight: 500; color: #4a1d6e; max-width: 62ch; }
@@ -132,11 +134,14 @@
     .topic-section:last-child { margin-bottom: 0; }
 
     .topic-intro {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border-radius: var(--radius-md);
       padding: 20px 24px;
       margin-bottom: 22px;
-      border-left: 8px solid var(--pink);
+      border-left: 10px solid var(--pink);
+      border-top: 4px solid #e9d5ff;
+      border-bottom: 4px solid #e9d5ff;
+      border-right: 4px solid #e9d5ff;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
@@ -160,17 +165,21 @@
     .game-card {
       border-radius: var(--radius-md);
       padding: 20px;
-      border: 3px solid #fff;
+      border: 4px solid #fff;
       box-shadow: 0 10px 24px rgba(124, 58, 237, 0.12);
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       background: linear-gradient(160deg, #faf5ff 0%, #ffffff 100%);
       position: relative;
       overflow: hidden;
     }
-    .game-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(236, 72, 153, 0.24); }
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(236, 72, 153, 0.24);
+      border-color: #ec4899;
+    }
     .game-card::after {
       content: "";
       position: absolute;
@@ -187,7 +196,7 @@
       border-radius: 999px;
       background: #fff;
       color: #7c3aed;
-      border: 1px solid #d8b4fe;
+      border: 2px solid #d8b4fe;
     }
     .card-art { width: 62px; height: 52px; flex-shrink: 0; position: relative; z-index: 1; }
     .card-art svg { width: 100%; height: 100%; overflow: visible; }
@@ -195,7 +204,7 @@
     .game-card p { font-size: 0.9rem; color: var(--muted); flex: 1; position: relative; z-index: 1; }
 
     .btn {
-      border: none;
+      border: 3px solid transparent;
       font-family: inherit;
       font-weight: 700;
       font-size: 0.92rem;
@@ -211,9 +220,24 @@
       box-shadow: 0 8px 18px rgba(139, 92, 246, 0.3);
       position: relative;
       z-index: 1;
+      border-color: #fff;
+      font-size: 1rem;
     }
-    .btn-audio { background: #fff; color: #7c3aed; border: 2px solid #d8b4fe; }
-    .btn-soft { background: #fff; color: var(--ink); border: 2px solid #d8b4fe; }
+    .btn-audio { background: #fff; color: #7c3aed; border: 3px solid #d8b4fe; }
+    .btn-soft { background: #fff; color: var(--ink); border: 3px solid #d8b4fe; }
+    .btn-next {
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      color: #fff;
+      border-color: #fff;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.3);
+      margin-top: 12px;
+    }
+    .btn-restart {
+      background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+      color: #fff;
+      border-color: #fff;
+      margin-top: 12px;
+    }
 
     /* ===== Game Stage ===== */
     .stage-box {
@@ -221,7 +245,7 @@
       border-radius: var(--radius-lg);
       padding: 34px;
       box-shadow: 0 22px 48px rgba(139, 92, 246, 0.2);
-      border: 4px solid #e9d5ff;
+      border: 6px solid #a78bfa;
       margin-bottom: 34px;
       display: none;
     }
@@ -235,7 +259,7 @@
       gap: 14px;
       flex-wrap: wrap;
       padding-bottom: 18px;
-      border-bottom: 2px dashed #d8b4fe;
+      border-bottom: 3px dashed #d8b4fe;
       margin-bottom: 22px;
     }
     .stage-header h2 { font-size: 1.7rem; color: #3b0764; }
@@ -248,11 +272,16 @@
       padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.9rem;
-      border: 1px solid #d8b4fe;
+      border: 2px solid #a78bfa;
     }
 
     .stage-body { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 24px; align-items: start; }
-    .stage-panel { background: #fff; border-radius: var(--radius-md); padding: 26px; border: 3px solid #f3e8ff; }
+    .stage-panel {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 26px;
+      border: 4px solid #c4b5fd;
+    }
     .stage-panel h3 { font-size: 1.3rem; margin-bottom: 12px; color: #3b0764; }
 
     .stage-mascot {
@@ -260,7 +289,8 @@
       border-radius: var(--radius-md);
       padding: 20px;
       text-align: center;
-      border: 3px solid #fff;
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 3px #a78bfa inset;
     }
     .stage-mascot svg { width: 170px; height: 150px; margin: 0 auto 8px; display: block; overflow: visible; }
     .stage-mascot h4 { font-size: 1.08rem; margin-bottom: 4px; color: #3b0764; }
@@ -269,7 +299,10 @@
     /* Clue / Audio */
     .clue-box {
       background: #fef9c3;
-      border-left: 5px solid #eab308;
+      border-left: 6px solid #eab308;
+      border-top: 2px solid #fde047;
+      border-right: 2px solid #fde047;
+      border-bottom: 2px solid #fde047;
       padding: 13px 16px;
       border-radius: 10px;
       margin: 12px 0;
@@ -278,7 +311,7 @@
     }
     .audio-script-box {
       background: linear-gradient(135deg, #faf5ff 0%, #fdf2f8 100%);
-      border: 2px solid #d8b4fe;
+      border: 3px solid #d8b4fe;
       border-radius: 14px;
       padding: 16px 18px;
       margin: 12px 0 18px;
@@ -290,7 +323,7 @@
       padding: 12px 14px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.94);
-      border-left: 4px solid #ec4899;
+      border-left: 5px solid #ec4899;
       font-size: 0.95rem;
       color: #3b0764;
       display: none;
@@ -300,7 +333,7 @@
     .choice-btn {
       text-align: left;
       background: #faf5ff;
-      border: 2px solid #d8b4fe;
+      border: 3px solid #d8b4fe;
       color: var(--ink);
       font-family: inherit;
       font-weight: 600;
@@ -313,13 +346,14 @@
     .choice-btn:hover { background: #f3e8ff; border-color: var(--purple); transform: translateY(-2px); }
     .choice-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
     .choice-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+    .choice-btn:disabled { cursor: default; opacity: 0.9; }
 
     .match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
     .match-col { display: flex; flex-direction: column; gap: 10px; }
     .match-btn {
       text-align: left;
       background: #faf5ff;
-      border: 2px solid #d8b4fe;
+      border: 3px solid #d8b4fe;
       color: var(--ink);
       font-family: inherit;
       font-weight: 600;
@@ -333,15 +367,23 @@
     .match-btn.matched { background: #d1fae5; border-color: #10b981; color: #065f46; cursor: default; }
 
     .mission-steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
-    .step-pill { padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; background: #f3e8ff; color: #6d28d9; }
-    .step-pill.done { background: #bbf7d0; color: #166534; }
-    .step-pill.current { background: #f9a8d4; color: #831843; }
+    .step-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: #f3e8ff;
+      color: #6d28d9;
+      border: 2px solid #d8b4fe;
+    }
+    .step-pill.done { background: #bbf7d0; color: #166534; border-color: #22c55e; }
+    .step-pill.current { background: #f9a8d4; color: #831843; border-color: #ec4899; }
 
     .fill-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
     .fill-input {
       padding: 12px 16px;
       border-radius: 12px;
-      border: 2px solid #d8b4fe;
+      border: 3px solid #d8b4fe;
       font-family: inherit;
       font-size: 1rem;
       min-width: 220px;
@@ -351,7 +393,7 @@
 
     .role-line {
       background: #faf5ff;
-      border: 1px solid #e9d5ff;
+      border: 2px solid #e9d5ff;
       border-radius: 12px;
       padding: 12px 16px;
       margin-bottom: 10px;
@@ -359,23 +401,35 @@
       color: #3b0764;
     }
 
-    .stage-feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: none; }
-    .stage-feedback.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .stage-feedback.no { display: block; background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+    .stage-feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: none; border: 2px solid transparent; }
+    .stage-feedback.ok { display: block; background: #dcfce7; color: #166534; border-color: #86efac; }
+    .stage-feedback.no { display: block; background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
 
     .progress-wrap { margin-top: 18px; }
     .progress-bar {
-      height: 14px;
+      height: 16px;
       background: #f3e8ff;
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid #d8b4fe;
+      border: 2px solid #a78bfa;
     }
     .progress-fill {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #8b5cf6, #ec4899);
       transition: width 0.4s ease;
+    }
+
+    .question-counter {
+      font-size: 0.9rem;
+      color: #6d28d9;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: inline-block;
+      padding: 4px 12px;
+      background: #f3e8ff;
+      border-radius: 999px;
+      border: 2px solid #d8b4fe;
     }
 
     /* ===== Animations ===== */
@@ -404,6 +458,7 @@
       text-align: center;
       padding: 26px 20px;
       font-size: 0.94rem;
+      border-top: 5px solid #c084fc;
     }
 
     @media (max-width: 860px) {
@@ -420,7 +475,7 @@
 
   <header>
     <div class="nav-wrap">
-      <a href="list-game.html" class="back-btn">← กลับ Game List</a>
+      <a href="list-game.html" class="back-btn">← Back to Game List</a>
       <nav class="nav-links">
         <a href="#idioms">Idioms</a>
         <a href="#phrasal">Phrasal Verbs</a>
@@ -439,18 +494,15 @@
       <div class="banner-art">
         <svg viewBox="0 0 300 220" role="img" aria-label="การ์ตูนคำศัพท์และสำนวน">
           <circle cx="150" cy="115" r="96" fill="rgba(255,255,255,0.4)"/>
-          <!-- บับเบิลคำพูดใหญ่ -->
           <g class="anim-float">
             <path d="M70 60 Q70 42 92 42 L196 42 Q218 42 218 64 L218 118 Q218 140 196 140 L140 140 L112 168 L118 140 L92 140 Q70 140 70 118 Z" fill="#fff"/>
             <text x="144" y="82" font-size="22" font-weight="700" fill="#7c3aed" text-anchor="middle" font-family="Fredoka, sans-serif">Idioms</text>
             <text x="144" y="110" font-size="16" font-weight="600" fill="#ec4899" text-anchor="middle" font-family="Fredoka, sans-serif">break a leg!</text>
           </g>
-          <!-- บับเบิลเล็ก -->
           <g class="anim-bounce" style="animation-delay:.4s">
             <path d="M222 130 Q222 118 234 118 L268 118 Q280 118 280 130 L280 154 Q280 166 268 166 L250 166 L242 180 L244 166 L234 166 Q222 166 222 154 Z" fill="#fbcfe8"/>
             <text x="251" y="148" font-size="18" font-weight="700" fill="#db2777" text-anchor="middle" font-family="Fredoka, sans-serif">?</text>
           </g>
-          <!-- ประกาย -->
           <g class="anim-twinkle"><text x="30" y="60" font-size="24" fill="#c084fc">✨</text></g>
           <g class="anim-twinkle" style="animation-delay:.7s"><text x="250" y="50" font-size="20" fill="#f472b6">✦</text></g>
           <g class="anim-twinkle" style="animation-delay:1.2s"><text x="44" y="186" font-size="20" fill="#a78bfa">★</text></g>
@@ -494,7 +546,7 @@
           </div>
           <h3>Idiom Pair Arena</h3>
           <p>จับคู่สำนวนยอดฮิตกับความหมายภาษาไทย</p>
-          <button class="btn btn-play" data-open-game="idioms-1">▶ เริ่มเล่น</button>
+          <button class="btn btn-play" data-open-game="idioms-1">▶ Start</button>
         </article>
 
         <!-- Game 2: Role-play -->
@@ -508,8 +560,8 @@
             </div>
           </div>
           <h3>Cafe Idiom Chat</h3>
-          <p>เลือกสำนวนให้ตรงกับอารมณ์ในบทสนทนา</p>
-          <button class="btn btn-play" data-open-game="idioms-2">▶ เริ่มเล่น</button>
+          <p>เลือกสำนวนให้ตรงกับอารมณ์ในบทสนทนา (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="idioms-2">▶ Start</button>
         </article>
 
         <!-- Game 3: Listening -->
@@ -523,8 +575,8 @@
             </div>
           </div>
           <h3>Idiom Story Listen</h3>
-          <p>ฟังเรื่องสั้นเกี่ยวกับการสอบแล้วทายความหมายสำนวน</p>
-          <button class="btn btn-play" data-open-game="idioms-3">▶ เริ่มเล่น</button>
+          <p>ฟังเรื่องสั้นเกี่ยวกับการสอบแล้วทายความหมายสำนวน (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="idioms-3">▶ Start</button>
         </article>
       </div>
     </section>
@@ -563,8 +615,8 @@
             </div>
           </div>
           <h3>Classroom Role-play</h3>
-          <p>สวมบทบาทเพื่อนร่วมชั้นและเติม Phrasal Verb</p>
-          <button class="btn btn-play" data-open-game="phrasal-1">▶ เริ่มเล่น</button>
+          <p>สวมบทบาทเพื่อนร่วมชั้นและเติม Phrasal Verb (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="phrasal-1">▶ Start</button>
         </article>
 
         <!-- Game 2: Mission -->
@@ -579,7 +631,7 @@
           </div>
           <h3>Particle Rescue</h3>
           <p>ทำภารกิจเลือกคำบุพบทให้ตรงความหมาย</p>
-          <button class="btn btn-play" data-open-game="phrasal-2">▶ เริ่มเล่น</button>
+          <button class="btn btn-play" data-open-game="phrasal-2">▶ Start</button>
         </article>
 
         <!-- Game 3: Matching -->
@@ -594,7 +646,7 @@
           </div>
           <h3>Verb + Up/Off Match</h3>
           <p>จับคู่ Phrasal Verb กับคำอธิบายสั้นๆ</p>
-          <button class="btn btn-play" data-open-game="phrasal-3">▶ เริ่มเล่น</button>
+          <button class="btn btn-play" data-open-game="phrasal-3">▶ Start</button>
         </article>
       </div>
     </section>
@@ -637,8 +689,8 @@
             </div>
           </div>
           <h3>Prefix Lab</h3>
-          <p>ถอดรหัสคำนำหน้าเพื่อหาความหมายตรงข้าม</p>
-          <button class="btn btn-play" data-open-game="affix-1">▶ เริ่มเล่น</button>
+          <p>ถอดรหัสคำนำหน้าเพื่อหาความหมายตรงข้าม (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="affix-1">▶ Start</button>
         </article>
 
         <!-- Game 2: Grammar Challenge -->
@@ -652,8 +704,8 @@
             </div>
           </div>
           <h3>Suffix Builder</h3>
-          <p>เลือก Suffix ให้เปลี่ยนคำเป็นคำนามหรือคำคุณศัพท์</p>
-          <button class="btn btn-play" data-open-game="affix-2">▶ เริ่มเล่น</button>
+          <p>เลือก Suffix ให้เปลี่ยนคำเป็นคำนามหรือคำคุณศัพท์ (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="affix-2">▶ Start</button>
         </article>
 
         <!-- Game 3: Matching -->
@@ -668,7 +720,7 @@
           </div>
           <h3>Affix Meaning Match</h3>
           <p>จับคู่ส่วนประกอบคำกับหน้าที่ของมัน</p>
-          <button class="btn btn-play" data-open-game="affix-3">▶ เริ่มเล่น</button>
+          <button class="btn btn-play" data-open-game="affix-3">▶ Start</button>
         </article>
       </div>
     </section>
@@ -677,19 +729,19 @@
     <section id="game-stage" class="stage-box">
       <div class="stage-header">
         <div>
-          <h2 id="stage-title">เลือกเกมเพื่อเริ่มเล่น</h2>
-          <p id="stage-subtitle">คลิกการ์ดเกมด้านบน</p>
+          <h2 id="stage-title">Select a game to start</h2>
+          <p id="stage-subtitle">Click a game card above</p>
         </div>
         <div class="stage-meta">
           <span class="stat-chip" id="stage-topic-chip">—</span>
           <span class="stat-chip" id="xp-chip">⭐ 0 XP</span>
-          <button class="btn btn-soft" id="close-stage-btn">✕ ปิด</button>
+          <button class="btn btn-soft" id="close-stage-btn">✕ Close</button>
         </div>
       </div>
 
       <div class="stage-body">
         <div class="stage-panel" id="stage-content">
-          <p style="color:#6d4a86;">👆 เลือกเกมจากการ์ดด้านบนเพื่อเริ่มเล่น</p>
+          <p style="color:#6d4a86;">👆 Choose a game from the cards above to start playing.</p>
         </div>
         <aside class="stage-mascot">
           <svg viewBox="0 0 170 150" xmlns="http://www.w3.org/2000/svg">
@@ -704,8 +756,8 @@
             <rect x="52" y="106" width="66" height="26" rx="13" fill="#ec4899"/>
             <text x="85" y="124" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#fff">PLAY!</text>
           </svg>
-          <h4 id="mascot-tip-title">คำแนะนำ</h4>
-          <p id="mascot-tip-text">เลือกเกมที่สนใจ แล้วกดปุ่ม 🔊 เพื่อฟังเสียงภาษาอังกฤษได้เลย!</p>
+          <h4 id="mascot-tip-title">Tip</h4>
+          <p id="mascot-tip-text">Pick a game you like, then press 🔊 to listen to English audio!</p>
         </aside>
       </div>
     </section>
@@ -765,12 +817,12 @@
       return arr;
     }
 
-    /* ===== 9 เกม (หัวข้อละ 3) ===== */
+    /* ===== 9 เกม (หัวข้อละ 3) — แต่ละเกมมีหลายข้อ ===== */
     const games = {
       /* ---------- IDIOMS ---------- */
       'idioms-1': {
         title: 'Idiom Pair Arena', topic: 'Idioms', mode: 'Matching Game',
-        tip: 'จับคู่สำนวนกับความหมาย',
+        tip: 'Match each idiom with its meaning.',
         type: 'match',
         pairs: [
           { id: 'i1', left: 'a piece of cake', right: 'ง่ายมาก / หมูๆ' },
@@ -778,51 +830,81 @@
           { id: 'i3', left: 'once in a blue moon', right: 'นานๆ ครั้ง' },
           { id: 'i4', left: 'break the ice', right: 'เริ่มทักทายให้บรรยากาศผ่อนคลาย' }
         ],
-        explain: 'จับคู่สำนวนครบทั้ง 4 คู่!'
+        explain: 'You matched all 4 idiom pairs!'
       },
       'idioms-2': {
         title: 'Cafe Idiom Chat', topic: 'Idioms', mode: 'Role-play Game',
-        tip: 'เลือกสำนวนให้เหมาะกับเพื่อนที่กำลังทักทาย',
+        tip: 'Pick the idiom that fits the mood in each scene.',
         type: 'roleplay',
-        lines: ['Beam: "Hi! We haven’t met for months. Let’s break the ice with a game."', 'Fern: "Great idea! That will help us relax."', 'Beam: "I was under the weather last week, but now I feel much better."'],
-        choices: [['เริ่มทักทายให้บรรยากาศผ่อนคลาย', true], ['ทำแก้วน้ำแตก', false], ['รีบกลับบ้าน', false], ['รู้สึกไม่สบาย', false]],
-        explain: 'break the ice ใช้เริ่มเปิดบทสนทนาอย่างเป็นกันเอง'
+        scenes: [
+          {
+            lines: ['Beam: "Hi! We haven’t met for months. Let’s break the ice with a game."', 'Fern: "Great idea! That will help us relax."'],
+            choices: [['เริ่มทักทายให้บรรยากาศผ่อนคลาย', true], ['ทำแก้วน้ำแตก', false], ['รีบกลับบ้าน', false], ['รู้สึกไม่สบาย', false]],
+            explain: 'break the ice = เริ่มเปิดบทสนทนาอย่างเป็นกันเอง'
+          },
+          {
+            lines: ['Beam: "I was under the weather last week, but now I feel much better."', 'Fern: "Glad to hear that!"'],
+            choices: [['รู้สึกไม่สบาย', true], ['อากาศแย่มาก', false], ['อยู่ใต้ฝน', false], ['ดีใจมาก', false]],
+            explain: 'under the weather = รู้สึกไม่ค่อยสบาย'
+          },
+          {
+            lines: ['Fern: "This math problem is a piece of cake!"', 'Beam: "Wow, you solved it so fast."'],
+            choices: [['ง่ายมาก', true], ['ยากมาก', false], ['หวานมาก', false], ['แพงมาก', false]],
+            explain: 'a piece of cake = ง่ายมาก'
+          }
+        ]
       },
       'idioms-3': {
         title: 'Idiom Story Listen', topic: 'Idioms', mode: 'Listening Game',
-        tip: 'ฟังเรื่องสั้นก่อนสอบของ May',
+        tip: 'Listen to the short story and guess the idiom meaning.',
         type: 'listening',
-        audioTitle: 'เรื่องสั้น: ก่อนสอบคณิตศาสตร์',
+        audioTitle: 'Short Story: Before the Math Test',
         audio: 'May studied all week. When she saw the math test, she smiled and whispered, It is a piece of cake. Her friend Leo, however, was under the weather and could not focus.',
         transcript: 'May studied all week. When she saw the math test, she smiled and whispered, "It is a piece of cake." Her friend Leo, however, was under the weather and could not focus.',
-        question: 'May รู้สึกอย่างไรกับข้อสอบคณิตศาสตร์?',
-        choices: [['คิดว่ามันง่ายมาก', true], ['กังวลจนทำไม่ได้', false], ['ลืมเอาดินสอมา', false], ['รู้สึกไม่สบาย', false]],
-        explain: 'a piece of cake แปลว่า ง่ายมาก'
+        questions: [
+          { question: 'How did May feel about the math test?', choices: [['She thought it was very easy', true], ['She was worried and could not do it', false], ['She forgot her pencil', false], ['She felt sick', false]], explain: 'a piece of cake = very easy' },
+          { question: 'What happened to Leo?', choices: [['He was not feeling well', true], ['He was very happy', false], ['He finished first', false], ['He broke the ice', false]], explain: 'under the weather = not feeling well' },
+          { question: 'Which idiom means "very easy"?', choices: [['a piece of cake', true], ['under the weather', false], ['once in a blue moon', false], ['break the ice', false]], explain: 'a piece of cake = ง่ายมาก' }
+        ]
       },
 
       /* ---------- PHRASAL VERBS ---------- */
       'phrasal-1': {
         title: 'Classroom Role-play', topic: 'Phrasal Verbs', mode: 'Role-play Game',
-        tip: 'หาสมุดที่หายไป',
+        tip: 'Choose the correct phrasal verb for each classroom scene.',
         type: 'roleplay',
-        lines: ['Min: "I cannot find my notebook. Can you help me look for it?"', 'Boss: "Let’s check under your bag."', 'Min: "Oh! I need to hand in my homework before noon."'],
-        choices: [['look for (มองหา)', true], ['give up (ยอมแพ้)', false], ['put off (เลื่อน)', false], ['hand in (ส่ง)', false]],
-        explain: 'look for แปลว่า มองหา'
+        scenes: [
+          {
+            lines: ['Min: "I cannot find my notebook. Can you help me look for it?"', 'Boss: "Let’s check under your bag."'],
+            choices: [['look for (มองหา)', true], ['give up (ยอมแพ้)', false], ['put off (เลื่อน)', false], ['hand in (ส่ง)', false]],
+            explain: 'look for = มองหา'
+          },
+          {
+            lines: ['Min: "Oh! I need to hand in my homework before noon."', 'Boss: "Don’t forget!"'],
+            choices: [['hand in (ส่ง)', true], ['look for (มองหา)', false], ['turn off (ปิด)', false], ['wake up (ตื่น)', false]],
+            explain: 'hand in = ส่งงาน'
+          },
+          {
+            lines: ['Boss: "Don’t give up on this exercise. You can do it!"', 'Min: "Thanks, I’ll try again."'],
+            choices: [['give up (ยอมแพ้)', true], ['look up (ค้นหา)', false], ['take off (ถอด)', false], ['turn on (เปิด)', false]],
+            explain: 'give up = ยอมแพ้'
+          }
+        ]
       },
       'phrasal-2': {
         title: 'Particle Rescue', topic: 'Phrasal Verbs', mode: 'Mission Game',
-        tip: 'ผ่าน 3 ด่าน Phrasal Verb',
+        tip: 'Complete all 3 stages of phrasal verbs.',
         type: 'mission',
         steps: [
-          { q: 'ด่าน 1: Please turn ___ the light before sleeping.', options: ['off', 'up', 'away'], ans: 0 },
-          { q: 'ด่าน 2: Never give ___ on your dreams.', options: ['in', 'up', 'over'], ans: 1 },
-          { q: 'ด่าน 3: I need to look ___ this new word in the dictionary.', options: ['after', 'for', 'up'], ans: 2 }
+          { q: 'Stage 1: Please turn ___ the light before sleeping.', options: ['off', 'up', 'away'], ans: 0 },
+          { q: 'Stage 2: Never give ___ on your dreams.', options: ['in', 'up', 'over'], ans: 1 },
+          { q: 'Stage 3: I need to look ___ this new word in the dictionary.', options: ['after', 'for', 'up'], ans: 2 }
         ],
-        explain: 'ผ่านภารกิจ Particle Rescue แล้ว!'
+        explain: 'You completed the Particle Rescue mission!'
       },
       'phrasal-3': {
         title: 'Verb + Up/Off Match', topic: 'Phrasal Verbs', mode: 'Matching Game',
-        tip: 'จับคู่คำกริยาวลีกับความหมาย',
+        tip: 'Match each phrasal verb with its meaning.',
         type: 'match',
         pairs: [
           { id: 'ph1', left: 'look up', right: 'ค้นหาคำในพจนานุกรม' },
@@ -830,31 +912,33 @@
           { id: 'ph3', left: 'wake up', right: 'ตื่นนอน' },
           { id: 'ph4', left: 'turn on', right: 'เปิด (ไฟ/เครื่อง)' }
         ],
-        explain: 'จับคู่ Phrasal Verbs ครบแล้ว!'
+        explain: 'You matched all phrasal verbs!'
       },
 
       /* ---------- PREFIXES & SUFFIXES ---------- */
       'affix-1': {
         title: 'Prefix Lab', topic: 'Prefixes & Suffixes', mode: 'Word Detective',
-        tip: 'un- เปลี่ยนเป็นตรงข้าม',
+        tip: 'un- makes a word mean the opposite.',
         type: 'mcq',
-        prompt: 'คำศัพท์: "unfair" (un- + fair)',
-        clue: 'unfair หมายถึงอะไร?',
-        choices: [['ไม่ยุติธรรม', true], ['ยุติธรรมมาก', false], ['สวยงาม', false], ['รวดเร็ว', false]],
-        explain: 'un- แปลว่า ไม่'
+        questions: [
+          { prompt: 'Word: "unfair" (un- + fair)', clue: 'What does "unfair" mean?', choices: [['ไม่ยุติธรรม', true], ['ยุติธรรมมาก', false], ['สวยงาม', false], ['รวดเร็ว', false]], explain: 'un- = not' },
+          { prompt: 'Word: "rewrite" (re- + write)', clue: 'What does "rewrite" mean?', choices: [['เขียนใหม่อีกครั้ง', true], ['ลบข้อความ', false], ['อ่านออกเสียง', false], ['หยุดเขียน', false]], explain: 're- = again' },
+          { prompt: 'Word: "preview" (pre- + view)', clue: 'What does "preview" mean?', choices: [['ดูตัวอย่างก่อน', true], ['ดูย้อนหลัง', false], ['ดูพร้อมกัน', false], ['ไม่ดูเลย', false]], explain: 'pre- = before' }
+        ]
       },
       'affix-2': {
         title: 'Suffix Builder', topic: 'Prefixes & Suffixes', mode: 'Grammar Challenge',
-        tip: 'เติม Suffix ให้เป็นคำนาม',
+        tip: 'Add a suffix to change the word class.',
         type: 'mcq',
-        prompt: 'คำว่า "kind" เมื่อเติม -ness จะเป็นคำใด?',
-        clue: 'kindness แปลว่า ความใจดี',
-        choices: [['kindness', true], ['kindly', false], ['unkind', false], ['kindful', false]],
-        explain: '-ness ทำให้เป็นคำนาม'
+        questions: [
+          { prompt: 'Word "kind" + -ness = ?', clue: 'kindness = ความใจดี', choices: [['kindness', true], ['kindly', false], ['unkind', false], ['kindful', false]], explain: '-ness turns an adjective into a noun.' },
+          { prompt: 'Word "care" + -ful = ?', clue: 'careful = ระมัดระวัง', choices: [['careful', true], ['careless', false], ['careness', false], ['caring', false]], explain: '-ful means "full of".' },
+          { prompt: 'Word "hope" + -less = ?', clue: 'hopeless = หมดหวัง', choices: [['hopeless', true], ['hopeful', false], ['hopeness', false], ['hoping', false]], explain: '-less means "without".' }
+        ]
       },
       'affix-3': {
         title: 'Affix Meaning Match', topic: 'Prefixes & Suffixes', mode: 'Matching Game',
-        tip: 'จับคู่ Prefix/Suffix กับความหมาย',
+        tip: 'Match each prefix/suffix with its meaning.',
         type: 'match',
         pairs: [
           { id: 'af1', left: 're-', right: 'ทำอีกครั้ง' },
@@ -862,11 +946,11 @@
           { id: 'af3', left: '-less', right: 'ปราศจาก / ไม่มี' },
           { id: 'af4', left: 'pre-', right: 'ก่อน / ล่วงหน้า' }
         ],
-        explain: 'จับคู่ส่วนประกอบคำครบแล้ว!'
+        explain: 'You matched all affix meanings!'
       }
     };
 
-    /* ===== 状態 ===== */
+    /* ===== State ===== */
     let xp = 0;
     const doneSet = new Set();
 
@@ -899,86 +983,199 @@
 
       let html = '';
       if (g.type === 'listening') {
-        const shuffled = shuffleChoices(g.choices);
         html += `
           <div class="audio-script-box">
             <h4>🎧 ${g.audioTitle}</h4>
             <div class="audio-script-controls">
-              <button type="button" class="btn btn-audio" id="play-listen-btn">🔊 ฟังเสียงภาษาอังกฤษ</button>
-              <button type="button" class="btn btn-soft" id="toggle-script-btn">📄 ดู Transcript</button>
+              <button type="button" class="btn btn-audio" id="play-listen-btn">🔊 Listen (English)</button>
+              <button type="button" class="btn btn-soft" id="toggle-script-btn">📄 Show Transcript</button>
             </div>
             <div class="transcript-box" id="transcript-box">${g.transcript}</div>
           </div>
-          <h3>${g.question}</h3>
-          <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
+          <div id="listen-q-area"></div>
+          <div class="stage-feedback" id="stage-feedback"></div>
+          <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>
         `;
       } else if (g.type === 'mission') {
-        html += `<div class="mission-steps" id="m-steps"></div><div id="m-area"></div>`;
+        html += `<div class="mission-steps" id="m-steps"></div><div id="m-area"></div><div class="stage-feedback" id="stage-feedback"></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
       } else if (g.type === 'match') {
-        html += `<div class="match-columns"><div class="match-col" id="m-left"></div><div class="match-col" id="m-right"></div></div>`;
+        html += `<div class="match-columns"><div class="match-col" id="m-left"></div><div class="match-col" id="m-right"></div></div><div class="stage-feedback" id="stage-feedback"></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
+      } else if (g.type === 'roleplay') {
+        html += `<div id="role-area"></div><div class="stage-feedback" id="stage-feedback"></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
       } else {
-        if (g.type === 'roleplay') {
-          html += g.lines.map((l) => `<div class="role-line">${l}</div>`).join('');
-          html += `<button type="button" class="btn btn-audio" id="role-speak-btn">🔊 ฟังบทสนทนา</button>`;
-        } else {
-          html += `<h3>${g.prompt}</h3><div class="clue-box">💡 ${g.clue}</div>`;
-          html += `<button type="button" class="btn btn-audio" id="prompt-speak-btn" style="margin-top:8px;">🔊 ฟังประโยค</button>`;
-        }
-        const shuffled = shuffleChoices(g.choices);
-        html += `<div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>`;
+        // mcq
+        html += `<div id="mcq-area"></div><div class="stage-feedback" id="stage-feedback"></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
       }
-      html += `<div class="stage-feedback" id="stage-feedback"></div>`;
-      html += `<div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
       stageContent.innerHTML = html;
 
       const fb = document.getElementById('stage-feedback');
       const progressFill = document.getElementById('progress-fill');
 
-      if (g.type === 'listening') {
+      /* --- Helper: Next button --- */
+      function makeNextBtn(onClick, label = 'Next Question →') {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-next';
+        b.textContent = label;
+        b.addEventListener('click', onClick);
+        return b;
+      }
+
+      /* --- MCQ multi-question --- */
+      if (g.type === 'mcq') {
+        const area = document.getElementById('mcq-area');
+        let qi = 0;
+        function drawQ() {
+          if (qi >= g.questions.length) {
+            reward(key);
+            fb.className = 'stage-feedback ok';
+            fb.textContent = `✓ All questions done! ${g.questions[g.questions.length - 1].explain}`;
+            area.innerHTML = '<button type="button" class="btn btn-restart" id="restart-btn">🔁 Play Again</button>';
+            document.getElementById('restart-btn').addEventListener('click', () => openGame(key));
+            progressFill.style.width = '100%';
+            return;
+          }
+          const q = g.questions[qi];
+          const shuffled = shuffleChoices(q.choices);
+          area.innerHTML = `
+            <span class="question-counter">Question ${qi + 1} / ${g.questions.length}</span>
+            <h3>${q.prompt}</h3>
+            <div class="clue-box">💡 ${q.clue}</div>
+            <button type="button" class="btn btn-audio" id="prompt-speak-btn" style="margin-top:8px;">🔊 Listen</button>
+            <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
+          `;
+          progressFill.style.width = `${(qi / g.questions.length) * 100}%`;
+          fb.className = 'stage-feedback';
+          fb.textContent = '';
+
+          document.getElementById('prompt-speak-btn').addEventListener('click', () => speakEnglish(q.prompt));
+
+          let answered = false;
+          area.querySelectorAll('.choice-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (answered) return;
+              answered = true;
+              const ok = btn.dataset.ok === 'true';
+              btn.classList.add(ok ? 'correct' : 'wrong');
+              area.querySelectorAll('.choice-btn').forEach((b) => { if (b !== btn) b.disabled = true; });
+              btn.disabled = true;
+              if (ok) {
+                playCorrect();
+                fb.className = 'stage-feedback ok';
+                fb.textContent = `✓ Correct! ${q.explain}`;
+                xp += 10; updateXP();
+              } else {
+                playWrong();
+                fb.className = 'stage-feedback no';
+                fb.textContent = '✕ Not quite. See the explanation on the next question.';
+              }
+              const nextBtn = makeNextBtn(() => { qi += 1; drawQ(); }, qi + 1 < g.questions.length ? 'Next Question →' : 'Finish →');
+              area.appendChild(nextBtn);
+            });
+          });
+        }
+        drawQ();
+      }
+      /* --- Listening --- */
+      else if (g.type === 'listening') {
         document.getElementById('play-listen-btn').addEventListener('click', () => speakEnglish(g.audio));
         document.getElementById('toggle-script-btn').addEventListener('click', () => {
           const box = document.getElementById('transcript-box');
           box.style.display = box.style.display === 'block' ? 'none' : 'block';
         });
-      }
+        const area = document.getElementById('listen-q-area');
+        let qi = 0;
+        function drawQ() {
+          if (qi >= g.questions.length) {
+            reward(key);
+            fb.className = 'stage-feedback ok';
+            fb.textContent = '✓ Listening game complete!';
+            area.innerHTML = '<button type="button" class="btn btn-restart" id="restart-btn">🔁 Play Again</button>';
+            document.getElementById('restart-btn').addEventListener('click', () => openGame(key));
+            progressFill.style.width = '100%';
+            return;
+          }
+          const q = g.questions[qi];
+          const shuffled = shuffleChoices(q.choices);
+          area.innerHTML = `
+            <span class="question-counter">Question ${qi + 1} / ${g.questions.length}</span>
+            <h3>${q.question}</h3>
+            <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
+          `;
+          progressFill.style.width = `${(qi / g.questions.length) * 100}%`;
+          fb.className = 'stage-feedback';
+          fb.textContent = '';
 
-      if (g.type === 'mission') {
+          let answered = false;
+          area.querySelectorAll('.choice-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (answered) return;
+              answered = true;
+              const ok = btn.dataset.ok === 'true';
+              btn.classList.add(ok ? 'correct' : 'wrong');
+              area.querySelectorAll('.choice-btn').forEach((b) => { b.disabled = true; });
+              if (ok) {
+                playCorrect();
+                fb.className = 'stage-feedback ok';
+                fb.textContent = `✓ Correct! ${q.explain}`;
+                xp += 10; updateXP();
+              } else {
+                playWrong();
+                fb.className = 'stage-feedback no';
+                fb.textContent = '✕ Try again next time.';
+              }
+              const nextBtn = makeNextBtn(() => { qi += 1; drawQ(); }, qi + 1 < g.questions.length ? 'Next Question →' : 'Finish →');
+              area.appendChild(nextBtn);
+            });
+          });
+        }
+        drawQ();
+      }
+      /* --- Mission --- */
+      else if (g.type === 'mission') {
         let idx = 0;
         const stepsEl = document.getElementById('m-steps');
         const area = document.getElementById('m-area');
         function drawStep() {
-          stepsEl.innerHTML = g.steps.map((_, i) => `<span class="step-pill ${i < idx ? 'done' : i === idx ? 'current' : ''}">ด่าน ${i + 1}</span>`).join('');
+          stepsEl.innerHTML = g.steps.map((_, i) => `<span class="step-pill ${i < idx ? 'done' : i === idx ? 'current' : ''}">Stage ${i + 1}</span>`).join('');
           progressFill.style.width = `${(idx / g.steps.length) * 100}%`;
           if (idx >= g.steps.length) {
             reward(key);
             fb.className = 'stage-feedback ok';
             fb.textContent = `✓ ${g.explain}`;
-            area.innerHTML = '';
+            area.innerHTML = '<button type="button" class="btn btn-restart" id="restart-btn">🔁 Play Again</button>';
+            document.getElementById('restart-btn').addEventListener('click', () => openGame(key));
             progressFill.style.width = '100%';
             return;
           }
           const s = g.steps[idx];
           const opts = shuffleOptions(s.options, s.ans);
-          area.innerHTML = `<h3>${s.q}</h3><div class="choice-grid">${opts.map((o) => `<button type="button" class="choice-btn" data-correct="${o.correct}">${o.text}</button>`).join('')}</div>`;
+          area.innerHTML = `<span class="question-counter">Stage ${idx + 1} / ${g.steps.length}</span><h3>${s.q}</h3><div class="choice-grid">${opts.map((o) => `<button type="button" class="choice-btn" data-correct="${o.correct}">${o.text}</button>`).join('')}</div>`;
           area.querySelectorAll('.choice-btn').forEach((b) => {
             b.addEventListener('click', () => {
+              if (b.disabled) return;
               if (b.dataset.correct === 'true') {
                 playCorrect();
+                b.classList.add('correct');
+                area.querySelectorAll('.choice-btn').forEach((x) => x.disabled = true);
                 idx += 1;
                 fb.className = 'stage-feedback ok';
-                fb.textContent = '✓ ผ่านด่านนี้แล้ว!';
-                drawStep();
+                fb.textContent = '✓ Stage cleared!';
+                const nextBtn = makeNextBtn(drawStep, idx < g.steps.length ? 'Next Stage →' : 'Finish →');
+                area.appendChild(nextBtn);
               } else {
                 playWrong();
                 b.classList.add('wrong');
                 fb.className = 'stage-feedback no';
-                fb.textContent = '✕ ลองอีกครั้งในด่านนี้';
+                fb.textContent = '✕ Try again in this stage.';
               }
             });
           });
         }
         drawStep();
-      } else if (g.type === 'match') {
+      }
+      /* --- Match --- */
+      else if (g.type === 'match') {
         const leftCol = document.getElementById('m-left');
         const rightCol = document.getElementById('m-right');
         const shuffled = [...g.pairs].sort(() => Math.random() - 0.5);
@@ -991,55 +1188,93 @@
             selL.disabled = true; selR.disabled = true;
             matched += 1;
             progressFill.style.width = `${(matched / g.pairs.length) * 100}%`;
+            fb.className = 'stage-feedback ok';
+            fb.textContent = `✓ Matched! (${matched}/${g.pairs.length})`;
             if (matched === g.pairs.length) {
               reward(key);
-              fb.className = 'stage-feedback ok';
               fb.textContent = `✓ ${g.explain}`;
+              const restart = document.createElement('button');
+              restart.type = 'button';
+              restart.className = 'btn btn-restart';
+              restart.textContent = '🔁 Play Again';
+              restart.style.marginTop = '12px';
+              restart.addEventListener('click', () => openGame(key));
+              document.getElementById('m-left').appendChild(restart);
             }
           } else {
             playWrong();
             fb.className = 'stage-feedback no';
-            fb.textContent = '✕ ยังไม่ตรงกัน ลองเลือกคู่อื่น';
+            fb.textContent = '✕ Not a match. Try another pair.';
           }
-          selL.classList.remove('selected'); selR.classList.remove('selected');
+          if (selL) selL.classList.remove('selected');
+          if (selR) selR.classList.remove('selected');
           selL = null; selR = null;
         }
         g.pairs.forEach((p) => {
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'match-btn'; b.dataset.id = p.id; b.textContent = p.left;
-          b.addEventListener('click', () => { if (selL) selL.classList.remove('selected'); selL = b; b.classList.add('selected'); checkMatch(); });
+          b.addEventListener('click', () => { if (b.disabled) return; if (selL) selL.classList.remove('selected'); selL = b; b.classList.add('selected'); checkMatch(); });
           leftCol.appendChild(b);
         });
         shuffled.forEach((p) => {
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'match-btn'; b.dataset.id = p.id; b.textContent = p.right;
-          b.addEventListener('click', () => { if (selR) selR.classList.remove('selected'); selR = b; b.classList.add('selected'); checkMatch(); });
+          b.addEventListener('click', () => { if (b.disabled) return; if (selR) selR.classList.remove('selected'); selR = b; b.classList.add('selected'); checkMatch(); });
           rightCol.appendChild(b);
         });
-      } else {
-        if (g.type === 'roleplay') {
-          document.getElementById('role-speak-btn').addEventListener('click', () => speakEnglish(g.lines.join(' ')));
-        } else {
-          const psb = document.getElementById('prompt-speak-btn');
-          if (psb) psb.addEventListener('click', () => speakEnglish(g.prompt));
-        }
-        stageContent.querySelectorAll('.choice-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const ok = btn.dataset.ok === 'true';
-            btn.classList.add(ok ? 'correct' : 'wrong');
-            if (ok) {
-              playCorrect();
-              reward(key);
-              fb.className = 'stage-feedback ok';
-              fb.textContent = `✓ ถูกต้อง! ${g.explain}`;
-              progressFill.style.width = '100%';
-            } else {
-              playWrong();
-              fb.className = 'stage-feedback no';
-              fb.textContent = '✕ ลองดูคำใบ้อีกครั้ง';
-            }
+      }
+      /* --- Roleplay multi-scene --- */
+      else if (g.type === 'roleplay') {
+        const area = document.getElementById('role-area');
+        let si = 0;
+        function drawScene() {
+          if (si >= g.scenes.length) {
+            reward(key);
+            fb.className = 'stage-feedback ok';
+            fb.textContent = '✓ Role-play complete!';
+            area.innerHTML = '<button type="button" class="btn btn-restart" id="restart-btn">🔁 Play Again</button>';
+            document.getElementById('restart-btn').addEventListener('click', () => openGame(key));
+            progressFill.style.width = '100%';
+            return;
+          }
+          const sc = g.scenes[si];
+          const shuffled = shuffleChoices(sc.choices);
+          area.innerHTML = `
+            <span class="question-counter">Scene ${si + 1} / ${g.scenes.length}</span>
+            ${sc.lines.map((l) => `<div class="role-line">${l}</div>`).join('')}
+            <button type="button" class="btn btn-audio" id="role-speak-btn">🔊 Listen to Dialogue</button>
+            <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
+          `;
+          progressFill.style.width = `${(si / g.scenes.length) * 100}%`;
+          fb.className = 'stage-feedback';
+          fb.textContent = '';
+
+          document.getElementById('role-speak-btn').addEventListener('click', () => speakEnglish(sc.lines.join(' ')));
+
+          let answered = false;
+          area.querySelectorAll('.choice-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (answered) return;
+              answered = true;
+              const ok = btn.dataset.ok === 'true';
+              btn.classList.add(ok ? 'correct' : 'wrong');
+              area.querySelectorAll('.choice-btn').forEach((b) => b.disabled = true);
+              if (ok) {
+                playCorrect();
+                fb.className = 'stage-feedback ok';
+                fb.textContent = `✓ Correct! ${sc.explain}`;
+                xp += 10; updateXP();
+              } else {
+                playWrong();
+                fb.className = 'stage-feedback no';
+                fb.textContent = '✕ Look at the dialogue again.';
+              }
+              const nextBtn = makeNextBtn(() => { si += 1; drawScene(); }, si + 1 < g.scenes.length ? 'Next Scene →' : 'Finish →');
+              area.appendChild(nextBtn);
+            });
           });
-        });
+        }
+        drawScene();
       }
     }
 
