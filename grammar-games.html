@@ -48,7 +48,7 @@
       z-index: 60;
       background: rgba(255, 251, 235, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 2px solid rgba(249, 115, 22, 0.25);
+      border-bottom: 3px solid rgba(249, 115, 22, 0.35);
     }
     .nav-wrap {
       max-width: 1220px;
@@ -69,7 +69,7 @@
       font-weight: 700;
       padding: 9px 18px;
       border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      border: 3px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 8px 18px rgba(249, 115, 22, 0.3);
       transition: transform 0.15s ease;
     }
@@ -81,8 +81,9 @@
       padding: 7px 14px;
       border-radius: 999px;
       transition: background 0.15s ease;
+      border: 2px solid transparent;
     }
-    .nav-links a:hover { background: #fef3c7; color: var(--orange-dark); }
+    .nav-links a:hover { background: #fef3c7; color: var(--orange-dark); border-color: #fcd34d; }
 
     /* ===== Hero ===== */
     .hero { max-width: 1220px; margin: 24px auto 0; padding: 0 20px; }
@@ -96,7 +97,7 @@
       gap: 24px;
       align-items: center;
       box-shadow: 0 20px 42px rgba(249, 115, 22, 0.28);
-      border: 3px solid rgba(255, 255, 255, 0.8);
+      border: 5px solid rgba(255, 255, 255, 0.95);
       position: relative;
       overflow: hidden;
     }
@@ -119,6 +120,7 @@
       font-size: 0.92rem;
       font-weight: 700;
       margin-bottom: 12px;
+      border: 2px solid #fcd34d;
     }
     .banner h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; margin-bottom: 10px; color: #431407; }
     .banner p { font-size: 1.04rem; font-weight: 500; color: #5c3a0a; max-width: 62ch; }
@@ -132,11 +134,14 @@
     .topic-section:last-child { margin-bottom: 0; }
 
     .topic-intro {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border-radius: var(--radius-md);
       padding: 20px 24px;
       margin-bottom: 22px;
-      border-left: 8px solid var(--orange);
+      border-left: 10px solid var(--orange);
+      border-top: 4px solid #fde68a;
+      border-bottom: 4px solid #fde68a;
+      border-right: 4px solid #fde68a;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
@@ -160,17 +165,21 @@
     .game-card {
       border-radius: var(--radius-md);
       padding: 20px;
-      border: 3px solid #fff;
+      border: 4px solid #fff;
       box-shadow: 0 10px 24px rgba(180, 83, 9, 0.12);
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       background: linear-gradient(160deg, #fff7e6 0%, #ffffff 100%);
       position: relative;
       overflow: hidden;
     }
-    .game-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(249, 115, 22, 0.24); }
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(249, 115, 22, 0.24);
+      border-color: #f97316;
+    }
     .game-card::after {
       content: "";
       position: absolute;
@@ -187,7 +196,7 @@
       border-radius: 999px;
       background: #fff;
       color: #b45309;
-      border: 1px solid #fcd34d;
+      border: 2px solid #fcd34d;
     }
     .card-art { width: 62px; height: 52px; flex-shrink: 0; position: relative; z-index: 1; }
     .card-art svg { width: 100%; height: 100%; overflow: visible; }
@@ -195,7 +204,7 @@
     .game-card p { font-size: 0.9rem; color: var(--muted); flex: 1; position: relative; z-index: 1; }
 
     .btn {
-      border: none;
+      border: 3px solid transparent;
       font-family: inherit;
       font-weight: 700;
       font-size: 0.92rem;
@@ -211,9 +220,24 @@
       box-shadow: 0 8px 18px rgba(249, 115, 22, 0.3);
       position: relative;
       z-index: 1;
+      border-color: #fff;
+      font-size: 1rem;
     }
-    .btn-audio { background: #fff; color: #b45309; border: 2px solid #fcd34d; }
-    .btn-soft { background: #fff; color: var(--ink); border: 2px solid #fcd34d; }
+    .btn-audio { background: #fff; color: #b45309; border: 3px solid #fcd34d; }
+    .btn-soft { background: #fff; color: var(--ink); border: 3px solid #fcd34d; }
+    .btn-next {
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      color: #fff;
+      border-color: #fff;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.3);
+      margin-top: 12px;
+    }
+    .btn-restart {
+      background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+      color: #fff;
+      border-color: #fff;
+      margin-top: 12px;
+    }
 
     /* ===== Game Stage ===== */
     .stage-box {
@@ -221,7 +245,7 @@
       border-radius: var(--radius-lg);
       padding: 34px;
       box-shadow: 0 22px 48px rgba(249, 115, 22, 0.2);
-      border: 4px solid #fde68a;
+      border: 6px solid #f59e0b;
       margin-bottom: 34px;
       display: none;
     }
@@ -235,7 +259,7 @@
       gap: 14px;
       flex-wrap: wrap;
       padding-bottom: 18px;
-      border-bottom: 2px dashed #fcd34d;
+      border-bottom: 3px dashed #fcd34d;
       margin-bottom: 22px;
     }
     .stage-header h2 { font-size: 1.7rem; color: #431407; }
@@ -248,11 +272,16 @@
       padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.9rem;
-      border: 1px solid #fcd34d;
+      border: 2px solid #f59e0b;
     }
 
     .stage-body { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 24px; align-items: start; }
-    .stage-panel { background: #fff; border-radius: var(--radius-md); padding: 26px; border: 3px solid #fef3c7; }
+    .stage-panel {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 26px;
+      border: 4px solid #fbbf24;
+    }
     .stage-panel h3 { font-size: 1.3rem; margin-bottom: 12px; color: #431407; }
 
     .stage-mascot {
@@ -260,7 +289,8 @@
       border-radius: var(--radius-md);
       padding: 20px;
       text-align: center;
-      border: 3px solid #fff;
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 3px #fbbf24 inset;
     }
     .stage-mascot svg { width: 170px; height: 150px; margin: 0 auto 8px; display: block; overflow: visible; }
     .stage-mascot h4 { font-size: 1.08rem; margin-bottom: 4px; color: #431407; }
@@ -269,7 +299,10 @@
     /* Clue / Audio */
     .clue-box {
       background: #fef9c3;
-      border-left: 5px solid #eab308;
+      border-left: 6px solid #eab308;
+      border-top: 2px solid #fde047;
+      border-right: 2px solid #fde047;
+      border-bottom: 2px solid #fde047;
       padding: 13px 16px;
       border-radius: 10px;
       margin: 12px 0;
@@ -278,7 +311,7 @@
     }
     .audio-script-box {
       background: linear-gradient(135deg, #fff7e6 0%, #fef3c7 100%);
-      border: 2px solid #fcd34d;
+      border: 3px solid #fcd34d;
       border-radius: 14px;
       padding: 16px 18px;
       margin: 12px 0 18px;
@@ -290,7 +323,7 @@
       padding: 12px 14px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.94);
-      border-left: 4px solid #f97316;
+      border-left: 5px solid #f97316;
       font-size: 0.95rem;
       color: #431407;
       display: none;
@@ -300,7 +333,7 @@
     .choice-btn {
       text-align: left;
       background: #fffbeb;
-      border: 2px solid #fcd34d;
+      border: 3px solid #fcd34d;
       color: var(--ink);
       font-family: inherit;
       font-weight: 600;
@@ -313,13 +346,14 @@
     .choice-btn:hover { background: #fef3c7; border-color: var(--orange); transform: translateY(-2px); }
     .choice-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
     .choice-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+    .choice-btn:disabled { cursor: default; opacity: 0.9; }
 
     .match-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
     .match-col { display: flex; flex-direction: column; gap: 10px; }
     .match-btn {
       text-align: left;
       background: #fffbeb;
-      border: 2px solid #fcd34d;
+      border: 3px solid #fcd34d;
       color: var(--ink);
       font-family: inherit;
       font-weight: 600;
@@ -333,25 +367,21 @@
     .match-btn.matched { background: #d1fae5; border-color: #10b981; color: #065f46; cursor: default; }
 
     .mission-steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
-    .step-pill { padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; background: #fef3c7; color: #92400e; }
-    .step-pill.done { background: #bbf7d0; color: #166534; }
-    .step-pill.current { background: #fdba74; color: #7c2d12; }
-
-    .fill-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-    .fill-input {
-      padding: 12px 16px;
-      border-radius: 12px;
+    .step-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
       border: 2px solid #fcd34d;
-      font-family: inherit;
-      font-size: 1rem;
-      min-width: 220px;
-      background: #fff;
     }
-    .fill-input:focus { outline: none; border-color: var(--orange); }
+    .step-pill.done { background: #bbf7d0; color: #166534; border-color: #22c55e; }
+    .step-pill.current { background: #fdba74; color: #7c2d12; border-color: #f97316; }
 
     .role-line {
       background: #fff7e6;
-      border: 1px solid #fde68a;
+      border: 2px solid #fde68a;
       border-radius: 12px;
       padding: 12px 16px;
       margin-bottom: 10px;
@@ -359,23 +389,35 @@
       color: #431407;
     }
 
-    .stage-feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: none; }
-    .stage-feedback.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .stage-feedback.no { display: block; background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+    .stage-feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-weight: 700; font-size: 1rem; display: none; border: 2px solid transparent; }
+    .stage-feedback.ok { display: block; background: #dcfce7; color: #166534; border-color: #86efac; }
+    .stage-feedback.no { display: block; background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
 
     .progress-wrap { margin-top: 18px; }
     .progress-bar {
-      height: 14px;
+      height: 16px;
       background: #fef3c7;
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid #fcd34d;
+      border: 2px solid #f59e0b;
     }
     .progress-fill {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #f59e0b, #f97316);
       transition: width 0.4s ease;
+    }
+
+    .question-counter {
+      font-size: 0.9rem;
+      color: #92400e;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: inline-block;
+      padding: 4px 12px;
+      background: #fef3c7;
+      border-radius: 999px;
+      border: 2px solid #fcd34d;
     }
 
     /* ===== Animations ===== */
@@ -404,6 +446,7 @@
       text-align: center;
       padding: 26px 20px;
       font-size: 0.94rem;
+      border-top: 5px solid #fbbf24;
     }
 
     @media (max-width: 860px) {
@@ -420,7 +463,7 @@
 
   <header>
     <div class="nav-wrap">
-      <a href="list-game.html" class="back-btn">← กลับ Game List</a>
+      <a href="list-game.html" class="back-btn">← Back to Game List</a>
       <nav class="nav-links">
         <a href="#tenses">12 Tenses</a>
         <a href="#ifclause">If-Clauses</a>
@@ -496,8 +539,8 @@
             </div>
           </div>
           <h3>Tense Time Dash</h3>
-          <p>เลือก Tense ที่ถูกต้องจากประโยคที่กำหนด</p>
-          <button class="btn btn-play" data-open-game="tenses-1">▶ เริ่มเล่น</button>
+          <p>เลือก Tense ที่ถูกต้องจากประโยคที่กำหนด (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="tenses-1">▶ Start</button>
         </article>
 
         <!-- Game 2: Listening -->
@@ -511,8 +554,8 @@
             </div>
           </div>
           <h3>Tense Dialogue Listen</h3>
-          <p>ฟังบทสนทนาเรื่องตารางเรียนแล้วระบุ Tense</p>
-          <button class="btn btn-play" data-open-game="tenses-2">▶ เริ่มเล่น</button>
+          <p>ฟังบทสนทนาเรื่องตารางเรียนแล้วระบุ Tense (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="tenses-2">▶ Start</button>
         </article>
 
         <!-- Game 3: Mission -->
@@ -527,7 +570,7 @@
           </div>
           <h3>Timeline Mission</h3>
           <p>ผ่าน 3 ด่าน: Past → Present → Future</p>
-          <button class="btn btn-play" data-open-game="tenses-3">▶ เริ่มเล่น</button>
+          <button class="btn btn-play" data-open-game="tenses-3">▶ Start</button>
         </article>
       </div>
     </section>
@@ -567,7 +610,7 @@
           </div>
           <h3>Condition Ladder</h3>
           <p>ผ่านภารกิจเงื่อนไข Type 0 → 1 → 2</p>
-          <button class="btn btn-play" data-open-game="if-1">▶ เริ่มเล่น</button>
+          <button class="btn btn-play" data-open-game="if-1">▶ Start</button>
         </article>
 
         <!-- Game 2: Detective -->
@@ -581,8 +624,8 @@
             </div>
           </div>
           <h3>Clause Clue Hunt</h3>
-          <p>สืบหาจุดผิดของโครงสร้าง If-Clause</p>
-          <button class="btn btn-play" data-open-game="if-2">▶ เริ่มเล่น</button>
+          <p>สืบหาจุดผิดของโครงสร้าง If-Clause (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="if-2">▶ Start</button>
         </article>
 
         <!-- Game 3: Role-play -->
@@ -597,7 +640,7 @@
           </div>
           <h3>What-If Camp Chat</h3>
           <p>จำลองบทสนทนาวางแผนเข้าค่ายด้วย If-Clause</p>
-          <button class="btn btn-play" data-open-game="if-3">▶ เริ่มเล่น</button>
+          <button class="btn btn-play" data-open-game="if-3">▶ Start</button>
         </article>
       </div>
     </section>
@@ -636,8 +679,8 @@
             </div>
           </div>
           <h3>Subject vs Object Sleuth</h3>
-          <p>แยกให้ชัดว่าประโยคเน้นผู้กระทำหรือผู้ถูกกระทำ</p>
-          <button class="btn btn-play" data-open-game="voice-1">▶ เริ่มเล่น</button>
+          <p>แยกให้ชัดว่าประโยคเน้นผู้กระทำหรือผู้ถูกกระทำ (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="voice-1">▶ Start</button>
         </article>
 
         <!-- Game 2: Matching -->
@@ -652,7 +695,7 @@
           </div>
           <h3>Voice Pair Match</h3>
           <p>จับคู่ประโยค Active กับ Passive ที่สมมูลกัน</p>
-          <button class="btn btn-play" data-open-game="voice-2">▶ เริ่มเล่น</button>
+          <button class="btn btn-play" data-open-game="voice-2">▶ Start</button>
         </article>
 
         <!-- Game 3: Listening -->
@@ -666,8 +709,8 @@
             </div>
           </div>
           <h3>Radio Report Listen</h3>
-          <p>ฟังรายงานข่าวสั้นแล้วตอบว่าใช้ Voice ใด</p>
-          <button class="btn btn-play" data-open-game="voice-3">▶ เริ่มเล่น</button>
+          <p>ฟังรายงานข่าวสั้นแล้วตอบว่าใช้ Voice ใด (หลายข้อ)</p>
+          <button class="btn btn-play" data-open-game="voice-3">▶ Start</button>
         </article>
       </div>
     </section>
@@ -676,19 +719,19 @@
     <section id="game-stage" class="stage-box">
       <div class="stage-header">
         <div>
-          <h2 id="stage-title">เลือกเกมเพื่อเริ่มเล่น</h2>
-          <p id="stage-subtitle">คลิกการ์ดเกมด้านบน</p>
+          <h2 id="stage-title">Select a game to start</h2>
+          <p id="stage-subtitle">Click a game card above</p>
         </div>
         <div class="stage-meta">
           <span class="stat-chip" id="stage-topic-chip">—</span>
           <span class="stat-chip" id="xp-chip">⭐ 0 XP</span>
-          <button class="btn btn-soft" id="close-stage-btn">✕ ปิด</button>
+          <button class="btn btn-soft" id="close-stage-btn">✕ Close</button>
         </div>
       </div>
 
       <div class="stage-body">
         <div class="stage-panel" id="stage-content">
-          <p style="color:#7a5c1e;">👆 เลือกเกมจากการ์ดด้านบนเพื่อเริ่มเล่น</p>
+          <p style="color:#7a5c1e;">👆 Choose a game from the cards above to start playing.</p>
         </div>
         <aside class="stage-mascot">
           <svg viewBox="0 0 170 150" xmlns="http://www.w3.org/2000/svg">
@@ -703,8 +746,8 @@
             <rect x="52" y="106" width="66" height="26" rx="13" fill="#f59e0b"/>
             <text x="85" y="124" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#fff">PLAY!</text>
           </svg>
-          <h4 id="mascot-tip-title">คำแนะนำ</h4>
-          <p id="mascot-tip-text">เลือกเกมที่สนใจ แล้วกดปุ่ม 🔊 เพื่อฟังเสียงภาษาอังกฤษได้เลย!</p>
+          <h4 id="mascot-tip-title">Tip</h4>
+          <p id="mascot-tip-text">Pick a game you like, then press 🔊 to listen to English audio!</p>
         </aside>
       </div>
     </section>
@@ -764,84 +807,91 @@
       return arr;
     }
 
-    /* ===== 9 เกม (หัวข้อละ 3) ===== */
+    /* ===== 9 เกม (หัวข้อละ 3) — แต่ละเกมมีหลายข้อ ===== */
     const games = {
       /* ---------- 12 TENSES ---------- */
       'tenses-1': {
         title: 'Tense Time Dash', topic: '12 Tenses', mode: 'Grammar Challenge',
-        tip: 'สังเกตคำว่า since + ปี ค.ศ. และเหตุการณ์ที่ต่อเนื่อง',
+        tip: 'Observe "since + year" and ongoing actions.',
         type: 'mcq',
-        prompt: 'Tom ______ football since 2020.',
-        clue: 'เหตุการณ์เริ่มในอดีตและยังต่อเนื่องถึงปัจจุบัน',
-        choices: [['plays', false], ['has played', true], ['will play', false], ['had played', false]],
-        explain: 'Present Perfect (has played) ใช้กับ since + จุดเวลาในอดีต'
+        questions: [
+          { prompt: 'Tom ______ football since 2020.', clue: 'An action started in the past and continues to now.', choices: [['plays', false], ['has played', true], ['will play', false], ['had played', false]], explain: 'Present Perfect (has played) is used with since + point in time.' },
+          { prompt: 'Look! The baby ______ peacefully.', clue: 'Something happening right now.', choices: [['sleeps', false], ['slept', false], ['is sleeping', true], ['will sleep', false]], explain: 'Present Continuous (is sleeping) for actions happening now.' },
+          { prompt: 'They ______ to Japan last summer.', clue: 'A finished action in the past.', choices: [['go', false], ['went', true], ['have gone', false], ['will go', false]], explain: 'Past Simple (went) with "last summer".' },
+          { prompt: 'By next year, she ______ her degree.', clue: 'An action completed before a future point.', choices: [['finishes', false], ['finished', false], ['will have finished', true], ['has finished', false]], explain: 'Future Perfect (will have finished) for actions completed before a future time.' }
+        ]
       },
       'tenses-2': {
         title: 'Tense Dialogue Listen', topic: '12 Tenses', mode: 'Listening Game',
-        tip: 'ฟังว่าตารางเรียนเกิดขึ้นซ้ำๆ ทุกวัน',
+        tip: 'Listen for repeated daily activities.',
         type: 'listening',
-        audioTitle: 'บทสนทนา: ตารางเรียนภาษาอังกฤษ',
+        audioTitle: 'Dialogue: English Study Schedule',
         audio: 'Ploy: Do you practice English every evening? Ken: Yes, I read short articles at seven. Ploy: And what did you do last night? Ken: I watched a documentary about space.',
         transcript: 'Ploy: "Do you practice English every evening?" Ken: "Yes, I read short articles at seven." Ploy: "And what did you do last night?" Ken: "I watched a documentary about space."',
-        question: 'Ken ทำอะไรเวลา 1 ทุ่มตามบทสนทนา?',
-        choices: [['อ่านบทความสั้น', true], ['ดูหนังตลก', false], ['เขียนจดหมาย', false], ['ฟังเพลง', false]],
-        explain: 'Ken บอกว่า "I read short articles at seven."'
+        questions: [
+          { question: 'What does Ken do at 7 p.m.?', choices: [['Reads short articles', true], ['Watches comedy', false], ['Writes letters', false], ['Listens to music', false]], explain: 'Ken says "I read short articles at seven."' },
+          { question: 'What did Ken do last night?', choices: [['Watched a documentary about space', true], ['Played football', false], ['Read a novel', false], ['Cooked dinner', false]], explain: 'Ken says "I watched a documentary about space."' },
+          { question: 'Which tense is used in "I read short articles at seven"?', choices: [['Present Simple', true], ['Past Simple', false], ['Future Simple', false], ['Present Perfect', false]], explain: 'A daily habit uses Present Simple.' }
+        ]
       },
       'tenses-3': {
         title: 'Timeline Mission', topic: '12 Tenses', mode: 'Mission Game',
-        tip: 'ผ่านด่านให้ครบ 3 ช่วงเวลา',
+        tip: 'Complete all 3 time periods.',
         type: 'mission',
         steps: [
-          { q: 'ด่าน 1 (Past): Yesterday we ___ a quiz.', options: ['took', 'take', 'will take'], ans: 0 },
-          { q: 'ด่าน 2 (Present): Look! It ___ outside.', options: ['rained', 'is raining', 'had rained'], ans: 1 },
-          { q: 'ด่าน 3 (Future): Tomorrow they ___ to Chiang Mai.', options: ['go', 'went', 'will go'], ans: 2 }
+          { q: 'Stage 1 (Past): Yesterday we ___ a quiz.', options: ['took', 'take', 'will take'], ans: 0 },
+          { q: 'Stage 2 (Present): Look! It ___ outside.', options: ['rained', 'is raining', 'had rained'], ans: 1 },
+          { q: 'Stage 3 (Future): Tomorrow they ___ to Chiang Mai.', options: ['go', 'went', 'will go'], ans: 2 }
         ],
-        explain: 'ผ่านภารกิจไทม์ไลน์ 12 Tenses ครบทั้ง 3 ด่าน!'
+        explain: 'You completed the Timeline Mission across all 3 time periods!'
       },
 
       /* ---------- IF-CLAUSES ---------- */
       'if-1': {
         title: 'Condition Ladder', topic: 'If-Clauses', mode: 'Mission Game',
-        tip: 'ไล่ระดับเงื่อนไข Type 0 → 1 → 2',
+        tip: 'Climb through Type 0 → 1 → 2.',
         type: 'mission',
         steps: [
-          { q: 'ด่าน 1 (Type 0): If you heat ice, it ___.', options: ['melts', 'melted', 'would melt'], ans: 0 },
-          { q: 'ด่าน 2 (Type 1): If it rains, I ___ my umbrella.', options: ['bring', 'will bring', 'brought'], ans: 1 },
-          { q: 'ด่าน 3 (Type 2): If I ___ rich, I would travel.', options: ['am', 'were', 'will be'], ans: 1 }
+          { q: 'Stage 1 (Type 0): If you heat ice, it ___.', options: ['melts', 'melted', 'would melt'], ans: 0 },
+          { q: 'Stage 2 (Type 1): If it rains, I ___ my umbrella.', options: ['bring', 'will bring', 'brought'], ans: 1 },
+          { q: 'Stage 3 (Type 2): If I ___ rich, I would travel.', options: ['am', 'were', 'will be'], ans: 1 }
         ],
-        explain: 'ผ่านครบ 3 ระดับของ If-Clause แล้ว!'
+        explain: 'You climbed all 3 levels of If-Clauses!'
       },
       'if-2': {
         title: 'Clause Clue Hunt', topic: 'If-Clauses', mode: 'Detective Game',
-        tip: 'ตรวจดูคำกริยาหลัง If',
+        tip: 'Check the verb after IF.',
         type: 'mcq',
-        prompt: 'เบาะแส: "If she studied more, she would get A."',
-        clue: 'ประโยคนี้เป็น If-Clause แบบใด?',
-        choices: [['Type 2 (สมมติสิ่งที่ไม่เป็นจริงในปัจจุบัน)', true], ['Type 0 (ความจริงทั่วไป)', false], ['Type 3 (อดีตที่แก้ไขไม่ได้)', false], ['Type 1 (ความเป็นไปได้ในอนาคต)', false]],
-        explain: 'If + V.2, would + V.1 คือ Type 2'
+        questions: [
+          { prompt: 'Clue: "If she studied more, she would get A."', clue: 'What type of If-Clause is this?', choices: [['Type 2 (unreal present)', true], ['Type 0 (general truth)', false], ['Type 3 (unreal past)', false], ['Type 1 (possible future)', false]], explain: 'If + V.2, would + V.1 = Type 2.' },
+          { prompt: 'Clue: "If I had known, I would have told you."', clue: 'What type of If-Clause is this?', choices: [['Type 3 (unreal past)', true], ['Type 2', false], ['Type 1', false], ['Type 0', false]], explain: 'If + had + V.3, would have + V.3 = Type 3.' },
+          { prompt: 'Clue: "If water reaches 100°C, it boils."', clue: 'What type of If-Clause is this?', choices: [['Type 0 (general truth)', true], ['Type 1', false], ['Type 2', false], ['Type 3', false]], explain: 'A scientific fact uses Type 0.' },
+          { prompt: 'Clue: "If I see him, I will tell him."', clue: 'What type of If-Clause is this?', choices: [['Type 1 (possible future)', true], ['Type 0', false], ['Type 2', false], ['Type 3', false]], explain: 'A real possibility in the future = Type 1.' }
+        ]
       },
       'if-3': {
         title: 'What-If Camp Chat', topic: 'If-Clauses', mode: 'Role-play Game',
-        tip: 'เลือกคำตอบที่เข้ากับแผนเข้าค่าย',
+        tip: 'Pick the response that fits the camping plan.',
         type: 'roleplay',
         lines: ['Nicha: "If we finish packing early, what will we do?"', 'Oat: "If the sky is clear, we will stargaze."', 'Nicha: "And if it rains, we will play board games in the tent."'],
-        choices: [['วางแผนดูดาวในคืนที่ฟ้าโปร่ง', true], ['ยกเลิกการเข้าค่ายทันที', false], ['ลืมเอาเต็นท์ไป', false], ['กลับบ้านก่อนพระอาทิตย์ตก', false]],
-        explain: 'เข้ากับบริบท Type 1 ในบทสนทนา'
+        choices: [['Plan to stargaze on a clear night', true], ['Cancel the camping trip immediately', false], ['Forget to bring the tent', false], ['Go home before sunset', false]],
+        explain: 'It fits the Type 1 context in the dialogue.'
       },
 
       /* ---------- ACTIVE & PASSIVE ---------- */
       'voice-1': {
         title: 'Subject vs Object Sleuth', topic: 'Active & Passive Voice', mode: 'Detective Game',
-        tip: 'ดูว่าประธานรับการกระทำหรือไม่',
+        tip: 'Check if the subject receives the action.',
         type: 'mcq',
-        prompt: 'หลักฐาน: "The robot was built by students."',
-        clue: 'หุ่นยนต์ไม่ได้สร้างตัวเอง',
-        choices: [['Passive Voice', true], ['Active Voice', false], ['Future Continuous', false], ['Present Perfect', false]],
-        explain: 'was built + by เป็น Passive Voice'
+        questions: [
+          { prompt: 'Evidence: "The robot was built by students."', clue: 'The robot did not build itself.', choices: [['Passive Voice', true], ['Active Voice', false], ['Future Continuous', false], ['Present Perfect', false]], explain: 'was built + by = Passive Voice.' },
+          { prompt: 'Evidence: "Students built the robot."', clue: 'Who performed the action?', choices: [['Active Voice', true], ['Passive Voice', false], ['Past Perfect', false], ['Future Simple', false]], explain: 'Students (subject) performed the action = Active.' },
+          { prompt: 'Evidence: "The letter was sent yesterday."', clue: 'Did the letter send itself?', choices: [['Passive Voice', true], ['Active Voice', false], ['Present Continuous', false], ['Future Perfect', false]], explain: 'was sent = Past Simple Passive.' }
+        ]
       },
       'voice-2': {
         title: 'Voice Pair Match', topic: 'Active & Passive Voice', mode: 'Matching Game',
-        tip: 'จับคู่ประโยคที่มีความหมายเดียวกัน',
+        tip: 'Match sentences with the same meaning.',
         type: 'match',
         pairs: [
           { id: 'v1', left: 'Chef cooks rice.', right: 'Rice is cooked by chef.' },
@@ -849,22 +899,24 @@
           { id: 'v3', left: 'Kids plant trees.', right: 'Trees are planted by kids.' },
           { id: 'v4', left: 'The teacher explains the lesson.', right: 'The lesson is explained by the teacher.' }
         ],
-        explain: 'จับคู่ Active–Passive ครบแล้ว!'
+        explain: 'You matched all Active–Passive pairs!'
       },
       'voice-3': {
         title: 'Radio Report Listen', topic: 'Active & Passive Voice', mode: 'Listening Game',
-        tip: 'ฟังรายงานข่าวเรื่องนิทรรศการ',
+        tip: 'Listen to the school news report.',
         type: 'listening',
-        audioTitle: 'รายงานข่าววิทยุโรงเรียน',
+        audioTitle: 'School Radio News Report',
         audio: 'Announcer: The science fair is held in the main hall every November. Many projects are displayed by students from all grades.',
         transcript: 'Announcer: "The science fair is held in the main hall every November. Many projects are displayed by students from all grades."',
-        question: 'ประโยคที่ได้ยินใช้โครงสร้างใด?',
-        choices: [['Passive Voice (is held)', true], ['Active Voice (held)', false], ['Future Continuous', false], ['Present Perfect', false]],
-        explain: 'is held เป็น Present Simple Passive'
+        questions: [
+          { question: 'What structure is used in the announcement?', choices: [['Passive Voice (is held)', true], ['Active Voice (held)', false], ['Future Continuous', false], ['Present Perfect', false]], explain: 'is held is Present Simple Passive.' },
+          { question: 'Who displays the projects?', choices: [['Students from all grades', true], ['Teachers only', false], ['The principal', false], ['Parents', false]], explain: '"Many projects are displayed by students from all grades."' },
+          { question: 'Which sentence is Passive?', choices: [['Many projects are displayed by students.', true], ['Students display many projects.', false], ['Students are displaying projects.', false], ['Projects display students.', false]], explain: 'are displayed + by = Passive Voice.' }
+        ]
       }
     };
 
-    /* ===== 状態 ===== */
+    /* ===== State ===== */
     let xp = 0;
     const doneSet = new Set();
 
@@ -897,86 +949,203 @@
 
       let html = '';
       if (g.type === 'listening') {
-        const shuffled = shuffleChoices(g.choices);
         html += `
           <div class="audio-script-box">
             <h4>🎧 ${g.audioTitle}</h4>
             <div class="audio-script-controls">
-              <button type="button" class="btn btn-audio" id="play-listen-btn">🔊 ฟังเสียงภาษาอังกฤษ</button>
-              <button type="button" class="btn btn-soft" id="toggle-script-btn">📄 ดู Transcript</button>
+              <button type="button" class="btn btn-audio" id="play-listen-btn">🔊 Listen (English)</button>
+              <button type="button" class="btn btn-soft" id="toggle-script-btn">📄 Show Transcript</button>
             </div>
             <div class="transcript-box" id="transcript-box">${g.transcript}</div>
           </div>
-          <h3>${g.question}</h3>
-          <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
+          <div id="listen-q-area"></div>
+          <div class="stage-feedback" id="stage-feedback"></div>
+          <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>
         `;
       } else if (g.type === 'mission') {
-        html += `<div class="mission-steps" id="m-steps"></div><div id="m-area"></div>`;
+        html += `<div class="mission-steps" id="m-steps"></div><div id="m-area"></div><div class="stage-feedback" id="stage-feedback"></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
       } else if (g.type === 'match') {
-        html += `<div class="match-columns"><div class="match-col" id="m-left"></div><div class="match-col" id="m-right"></div></div>`;
-      } else {
-        if (g.type === 'roleplay') {
-          html += g.lines.map((l) => `<div class="role-line">${l}</div>`).join('');
-          html += `<button type="button" class="btn btn-audio" id="role-speak-btn">🔊 ฟังบทสนทนา</button>`;
-        } else {
-          html += `<h3>${g.prompt}</h3><div class="clue-box">💡 ${g.clue}</div>`;
-          html += `<button type="button" class="btn btn-audio" id="prompt-speak-btn" style="margin-top:8px;">🔊 ฟังประโยค</button>`;
-        }
+        html += `<div class="match-columns"><div class="match-col" id="m-left"></div><div class="match-col" id="m-right"></div></div><div class="stage-feedback" id="stage-feedback"></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
+      } else if (g.type === 'roleplay') {
+        html += g.lines.map((l) => `<div class="role-line">${l}</div>`).join('');
+        html += `<button type="button" class="btn btn-audio" id="role-speak-btn">🔊 Listen to Dialogue</button>`;
         const shuffled = shuffleChoices(g.choices);
         html += `<div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>`;
+        html += `<div class="stage-feedback" id="stage-feedback"></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
+      } else {
+        // mcq
+        html += `<div id="mcq-area"></div><div class="stage-feedback" id="stage-feedback"></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
       }
-      html += `<div class="stage-feedback" id="stage-feedback"></div>`;
-      html += `<div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>`;
       stageContent.innerHTML = html;
 
       const fb = document.getElementById('stage-feedback');
       const progressFill = document.getElementById('progress-fill');
 
-      if (g.type === 'listening') {
+      /* --- ตัวช่วยสร้างปุ่ม Next --- */
+      function makeNextBtn(onClick, label = 'Next Question →') {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-next';
+        b.textContent = label;
+        b.addEventListener('click', onClick);
+        return b;
+      }
+
+      /* --- MCQ multi-question --- */
+      if (g.type === 'mcq') {
+        const area = document.getElementById('mcq-area');
+        let qi = 0;
+        function drawQ() {
+          if (qi >= g.questions.length) {
+            reward(key);
+            fb.className = 'stage-feedback ok';
+            fb.textContent = `✓ All questions done! ${g.questions[g.questions.length - 1].explain}`;
+            area.innerHTML = '<button type="button" class="btn btn-restart" id="restart-btn">🔁 Play Again</button>';
+            document.getElementById('restart-btn').addEventListener('click', () => openGame(key));
+            progressFill.style.width = '100%';
+            return;
+          }
+          const q = g.questions[qi];
+          const shuffled = shuffleChoices(q.choices);
+          area.innerHTML = `
+            <span class="question-counter">Question ${qi + 1} / ${g.questions.length}</span>
+            <h3>${q.prompt}</h3>
+            <div class="clue-box">💡 ${q.clue}</div>
+            <button type="button" class="btn btn-audio" id="prompt-speak-btn" style="margin-top:8px;">🔊 Listen</button>
+            <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
+          `;
+          progressFill.style.width = `${(qi / g.questions.length) * 100}%`;
+          fb.className = 'stage-feedback';
+          fb.textContent = '';
+
+          document.getElementById('prompt-speak-btn').addEventListener('click', () => speakEnglish(q.prompt));
+
+          let answered = false;
+          area.querySelectorAll('.choice-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (answered) return;
+              answered = true;
+              const ok = btn.dataset.ok === 'true';
+              btn.classList.add(ok ? 'correct' : 'wrong');
+              area.querySelectorAll('.choice-btn').forEach((b) => { if (b !== btn) b.disabled = true; });
+              btn.disabled = true;
+              if (ok) {
+                playCorrect();
+                fb.className = 'stage-feedback ok';
+                fb.textContent = `✓ Correct! ${q.explain}`;
+                xp += 10; updateXP();
+              } else {
+                playWrong();
+                fb.className = 'stage-feedback no';
+                fb.textContent = '✕ Not quite. See the explanation on the next question.';
+              }
+              const nextBtn = makeNextBtn(() => { qi += 1; drawQ(); }, qi + 1 < g.questions.length ? 'Next Question →' : 'Finish →');
+              area.appendChild(nextBtn);
+            });
+          });
+        }
+        drawQ();
+      }
+      /* --- Listening --- */
+      else if (g.type === 'listening') {
         document.getElementById('play-listen-btn').addEventListener('click', () => speakEnglish(g.audio));
         document.getElementById('toggle-script-btn').addEventListener('click', () => {
           const box = document.getElementById('transcript-box');
           box.style.display = box.style.display === 'block' ? 'none' : 'block';
         });
-      }
+        const area = document.getElementById('listen-q-area');
+        let qi = 0;
+        function drawQ() {
+          if (qi >= g.questions.length) {
+            reward(key);
+            fb.className = 'stage-feedback ok';
+            fb.textContent = '✓ Listening game complete!';
+            area.innerHTML = '<button type="button" class="btn btn-restart" id="restart-btn">🔁 Play Again</button>';
+            document.getElementById('restart-btn').addEventListener('click', () => openGame(key));
+            progressFill.style.width = '100%';
+            return;
+          }
+          const q = g.questions[qi];
+          const shuffled = shuffleChoices(q.choices);
+          area.innerHTML = `
+            <span class="question-counter">Question ${qi + 1} / ${g.questions.length}</span>
+            <h3>${q.question}</h3>
+            <div class="choice-grid">${shuffled.map((c) => `<button type="button" class="choice-btn" data-ok="${c.ok}">${c.label}</button>`).join('')}</div>
+          `;
+          progressFill.style.width = `${(qi / g.questions.length) * 100}%`;
+          fb.className = 'stage-feedback';
+          fb.textContent = '';
 
-      if (g.type === 'mission') {
+          let answered = false;
+          area.querySelectorAll('.choice-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (answered) return;
+              answered = true;
+              const ok = btn.dataset.ok === 'true';
+              btn.classList.add(ok ? 'correct' : 'wrong');
+              area.querySelectorAll('.choice-btn').forEach((b) => { b.disabled = true; });
+              if (ok) {
+                playCorrect();
+                fb.className = 'stage-feedback ok';
+                fb.textContent = `✓ Correct! ${q.explain}`;
+                xp += 10; updateXP();
+              } else {
+                playWrong();
+                fb.className = 'stage-feedback no';
+                fb.textContent = '✕ Try again next time.';
+              }
+              const nextBtn = makeNextBtn(() => { qi += 1; drawQ(); }, qi + 1 < g.questions.length ? 'Next Question →' : 'Finish →');
+              area.appendChild(nextBtn);
+            });
+          });
+        }
+        drawQ();
+      }
+      /* --- Mission --- */
+      else if (g.type === 'mission') {
         let idx = 0;
         const stepsEl = document.getElementById('m-steps');
         const area = document.getElementById('m-area');
         function drawStep() {
-          stepsEl.innerHTML = g.steps.map((_, i) => `<span class="step-pill ${i < idx ? 'done' : i === idx ? 'current' : ''}">ด่าน ${i + 1}</span>`).join('');
+          stepsEl.innerHTML = g.steps.map((_, i) => `<span class="step-pill ${i < idx ? 'done' : i === idx ? 'current' : ''}">Stage ${i + 1}</span>`).join('');
           progressFill.style.width = `${(idx / g.steps.length) * 100}%`;
           if (idx >= g.steps.length) {
             reward(key);
             fb.className = 'stage-feedback ok';
             fb.textContent = `✓ ${g.explain}`;
-            area.innerHTML = '';
+            area.innerHTML = '<button type="button" class="btn btn-restart" id="restart-btn">🔁 Play Again</button>';
+            document.getElementById('restart-btn').addEventListener('click', () => openGame(key));
             progressFill.style.width = '100%';
             return;
           }
           const s = g.steps[idx];
           const opts = shuffleOptions(s.options, s.ans);
-          area.innerHTML = `<h3>${s.q}</h3><div class="choice-grid">${opts.map((o) => `<button type="button" class="choice-btn" data-correct="${o.correct}">${o.text}</button>`).join('')}</div>`;
+          area.innerHTML = `<span class="question-counter">Stage ${idx + 1} / ${g.steps.length}</span><h3>${s.q}</h3><div class="choice-grid">${opts.map((o) => `<button type="button" class="choice-btn" data-correct="${o.correct}">${o.text}</button>`).join('')}</div>`;
           area.querySelectorAll('.choice-btn').forEach((b) => {
             b.addEventListener('click', () => {
+              if (b.disabled) return;
               if (b.dataset.correct === 'true') {
                 playCorrect();
+                b.classList.add('correct');
+                area.querySelectorAll('.choice-btn').forEach((x) => x.disabled = true);
                 idx += 1;
                 fb.className = 'stage-feedback ok';
-                fb.textContent = '✓ ผ่านด่านนี้แล้ว!';
-                drawStep();
+                fb.textContent = '✓ Stage cleared!';
+                const nextBtn = makeNextBtn(drawStep, idx < g.steps.length ? 'Next Stage →' : 'Finish →');
+                area.appendChild(nextBtn);
               } else {
                 playWrong();
                 b.classList.add('wrong');
                 fb.className = 'stage-feedback no';
-                fb.textContent = '✕ ลองอีกครั้งในด่านนี้';
+                fb.textContent = '✕ Try again in this stage.';
               }
             });
           });
         }
         drawStep();
-      } else if (g.type === 'match') {
+      }
+      /* --- Match --- */
+      else if (g.type === 'match') {
         const leftCol = document.getElementById('m-left');
         const rightCol = document.getElementById('m-right');
         const shuffled = [...g.pairs].sort(() => Math.random() - 0.5);
@@ -989,53 +1158,66 @@
             selL.disabled = true; selR.disabled = true;
             matched += 1;
             progressFill.style.width = `${(matched / g.pairs.length) * 100}%`;
+            fb.className = 'stage-feedback ok';
+            fb.textContent = `✓ Matched! (${matched}/${g.pairs.length})`;
             if (matched === g.pairs.length) {
               reward(key);
-              fb.className = 'stage-feedback ok';
               fb.textContent = `✓ ${g.explain}`;
+              const restart = document.createElement('button');
+              restart.type = 'button';
+              restart.className = 'btn btn-restart';
+              restart.textContent = '🔁 Play Again';
+              restart.style.marginTop = '12px';
+              restart.addEventListener('click', () => openGame(key));
+              document.getElementById('m-left').appendChild(restart);
             }
           } else {
             playWrong();
             fb.className = 'stage-feedback no';
-            fb.textContent = '✕ ยังไม่ตรงกัน ลองเลือกคู่อื่น';
+            fb.textContent = '✕ Not a match. Try another pair.';
           }
-          selL.classList.remove('selected'); selR.classList.remove('selected');
+          if (selL) selL.classList.remove('selected');
+          if (selR) selR.classList.remove('selected');
           selL = null; selR = null;
         }
         g.pairs.forEach((p) => {
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'match-btn'; b.dataset.id = p.id; b.textContent = p.left;
-          b.addEventListener('click', () => { if (selL) selL.classList.remove('selected'); selL = b; b.classList.add('selected'); checkMatch(); });
+          b.addEventListener('click', () => { if (b.disabled) return; if (selL) selL.classList.remove('selected'); selL = b; b.classList.add('selected'); checkMatch(); });
           leftCol.appendChild(b);
         });
         shuffled.forEach((p) => {
           const b = document.createElement('button');
           b.type = 'button'; b.className = 'match-btn'; b.dataset.id = p.id; b.textContent = p.right;
-          b.addEventListener('click', () => { if (selR) selR.classList.remove('selected'); selR = b; b.classList.add('selected'); checkMatch(); });
+          b.addEventListener('click', () => { if (b.disabled) return; if (selR) selR.classList.remove('selected'); selR = b; b.classList.add('selected'); checkMatch(); });
           rightCol.appendChild(b);
         });
-      } else {
-        if (g.type === 'roleplay') {
-          document.getElementById('role-speak-btn').addEventListener('click', () => speakEnglish(g.lines.join(' ')));
-        } else {
-          const psb = document.getElementById('prompt-speak-btn');
-          if (psb) psb.addEventListener('click', () => speakEnglish(g.prompt));
-        }
+      }
+      /* --- Roleplay --- */
+      else if (g.type === 'roleplay') {
+        document.getElementById('role-speak-btn').addEventListener('click', () => speakEnglish(g.lines.join(' ')));
+        let answered = false;
         stageContent.querySelectorAll('.choice-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
+            if (answered) return;
+            answered = true;
             const ok = btn.dataset.ok === 'true';
             btn.classList.add(ok ? 'correct' : 'wrong');
+            stageContent.querySelectorAll('.choice-btn').forEach((b) => b.disabled = true);
             if (ok) {
               playCorrect();
               reward(key);
               fb.className = 'stage-feedback ok';
-              fb.textContent = `✓ ถูกต้อง! ${g.explain}`;
+              fb.textContent = `✓ Correct! ${g.explain}`;
               progressFill.style.width = '100%';
             } else {
               playWrong();
               fb.className = 'stage-feedback no';
-              fb.textContent = '✕ ลองดูคำใบ้อีกครั้ง';
+              fb.textContent = '✕ Look at the clue again.';
             }
+            const restart = makeNextBtn(() => openGame(key), '🔁 Play Again');
+            restart.className = 'btn btn-restart';
+            btn.parentElement.appendChild(restart);
           });
         });
       }
